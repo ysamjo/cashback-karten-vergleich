@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krypto-Karten-Konfigurator</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --card-bg: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-bright: #f0f6fc;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d29922;
+  --orange: #db6d28;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: var(--text-bright);
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* Input panel */
+.inputs {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .inputs { grid-template-columns: 1fr; }
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.input-group .hint {
+  font-size: 0.75rem;
+  color: var(--text);
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.input-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.input-group input[type="number"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-bright);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.input-group input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.value-display {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 6px;
+}
+
+/* Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle-row label {
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* Table */
+.table-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+th {
+  background: #1c232c;
+  color: var(--text-bright);
+  padding: 12px 14px;
+  text-align: right;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+
+th:hover { background: #222b35; }
+th:first-child, td:first-child { text-align: left; }
+th .sort-arrow { font-size: 0.7rem; opacity: 0.5; }
+
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+tr.best {
+  background: rgba(63, 185, 80, 0.08);
+  border-left: 3px solid var(--green);
+}
+
+tr.best td:first-child {
+  font-weight: 700;
+  color: var(--green);
+}
+
+tr:hover { background: rgba(88, 166, 255, 0.05); }
+
+.num { font-variant-numeric: tabular-nums; }
+.positive { color: var(--green); font-weight: 600; }
+.negative { color: var(--red); font-weight: 600; }
+.muted { color: var(--text); opacity: 0.5; }
+.token-lock { color: var(--yellow); }
+.risk { color: var(--orange); }
+
+.card-name {
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.card-tier {
+  font-size: 0.75rem;
+  color: var(--text);
+  opacity: 0.7;
+}
+.card-currency {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #21262d;
+  color: var(--text);
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.notes {
+  font-size: 0.7rem;
+  color: var(--text);
+  opacity: 0.6;
+  max-width: 180px;
+  white-space: normal;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Footer */
+.footer {
+  margin-top: 24px;
+  padding: 16px;
+  font-size: 0.75rem;
+  color: var(--text);
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+.footer p { margin-bottom: 6px; }
+
+.disclaimer {
+  background: rgba(210, 153, 34, 0.08);
+  border: 1px solid rgba(210, 153, 34, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--yellow);
+}
+</style>
+</head>
+<body>
+
+<h1>Krypto-Karten-Konfigurator</h1>
+<p class="subtitle">Vergleicht Cashback, Gebühren und Token-Risiko von Krypto-Kreditkarten — live berechnet für dein Portfolio.</p>
+
+<!-- Inputs -->
+<div class="inputs">
+  <div class="input-group">
+    <label for="portfolio">Portfolio (€)</label>
+    <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
+    <input type="range" id="portfolio-range" value="15000" min="0" max="100000" step="500" style="margin-top:10px">
+    <div class="value-display" id="portfolio-display">15.000 €</div>
+    <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
+  </div>
+
+  <div class="input-group">
+    <label for="risk">Risikoabschlag Token-Lock (%)</label>
+    <input type="number" id="risk" value="50" min="0" max="100" step="5">
+    <input type="range" id="risk-range" value="50" min="0" max="100" step="5" style="margin-top:10px">
+    <div class="value-display" id="risk-display">50 %</div>
+    <div class="hint">Wertverlustrisiko für Token-Locks (eigene Coins der Börse)</div>
+  </div>
+
+  <div class="input-group">
+    <label for="spending">Monatliche Ausgaben (€)</label>
+    <input type="number" id="spending" value="3000" min="0" max="20000" step="100">
+    <input type="range" id="spending-range" value="3000" min="0" max="10000" step="100" style="margin-top:10px">
+    <div class="value-display" id="spending-display">3.000 €</div>
+    <div class="hint">Kartenumsatz pro Monat</div>
+    <div class="toggle-row">
+      <input type="checkbox" id="salary">
+      <label for="salary">Gehalt per SEPA auf Krak (Salary Match Bonus)</label>
+    </div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-container">
+  <table id="result-table">
+    <thead>
+      <tr>
+        <th data-sort="name">Karte</th>
+        <th data-sort="cashbackBruttoEur">Cashback brutto/Jahr</th>
+        <th data-sort="tokenLockEur">Token-Lock</th>
+        <th data-sort="riskReserveEur">Risiko-Reserve</th>
+        <th data-sort="feesEur">Gebühren + FX/Jahr</th>
+        <th data-sort="netY1">Netto J1</th>
+        <th data-sort="netY2">Netto ab J2</th>
+        <th data-sort="interestEur">Zins auf Portfolio</th>
+        <th data-sort="totalY1">Gesamt J1</th>
+        <th>Haken</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <p><strong>Cashback-Währungen:</strong> Krak = EUR oder BTC · Wirex = USD · Nexo = NEXO-Token · ether.fi = ETHFI-Token · Solid = USDC · Bybit = USDC</p>
+  <p><strong>Token-Lock</strong> = Pflichtbestand im eigenen Token der Börse. <strong>Risiko-Reserve</strong> = Token-Lock × Risikoabschlag (einmalig, nur Jahr 1).</p>
+  <p><strong>Netto J1</strong> = Cashback brutto − Gebühren − FX − Risiko-Reserve. <strong>Netto ab J2</strong> = Cashback brutto − Gebühren − FX (Token-Lock bleibt, aber keine erneute Reserve).</p>
+  <p><strong>Zins auf Portfolio</strong> = geschätzter Jahresertrag, falls das Portfolio bei der jeweiligen Börse verzinst wird (USDC/EUR-Balances, nicht in Cashback eingerechnet).</p>
+  <p><strong>Steuer:</strong> Cashback ist kein steuerpflichtiger Zufluss. Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
+  <div class="disclaimer">
+    ⚠️ Alle Daten ohne Gewähr — Stand 12.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Zinssätze sind „bis zu"-Werte und variieren nach Tier. Prüfe immer die aktuelle Preisseite des Anbieters.
+  </div>
+</div>
+
+<script>
+// === KARTEN-DATEN (Stand 12.12.2026) ===
+const EUR_USD = 1.16; // Umrechnungskurs für $-Caps und $-Schwellen
+
+const cards = [
+  {
+    name: "Krak (Kraken)",
+    url: "https://www.krak.app/de/card",
+    pricingUrl: "https://www.krak.app/de/pricing",
+    // Tiers mit Schwellen in EUR
+    tiers: [
+      { name: "Max", minBalance: 50000, rate: 0.02, salaryBonus: 0.01 },
+      { name: "Elite", minBalance: 10000, rate: 0.015, salaryBonus: 0.0075 },
+      { name: "Pro", minBalance: 1000, rate: 0.01, salaryBonus: 0.005 },
+      { name: "Lite", minBalance: 200, rate: 0.005, salaryBonus: 0.0025 },
+      { name: "Starter", minBalance: 0, rate: 0, salaryBonus: 0 },
+    ],
+    cashbackCurrency: "EUR/BTC",
+    monthlyCap: null, // kein Cap veröffentlicht
+    tokenLockPct: 0, // % des Portfolios
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0, // %
+    interestAPY: 0, // 0 auf EUR; AutoEarn nur auf Krypto
+    interestNote: "0% auf EUR; AutoEarn auf Krypto (~3,6% − 30% Fee)",
+    notes: "Kein Token, kein FX, ATM gratis bis 4.800€/Monat",
+    requiresSalary: true, // Salary Match ist optionaler Bonus
+  },
+  {
+    name: "Wirex One",
+    url: "https://wirexapp.com/cards",
+    pricingUrl: "https://wirexone.freshdesk.com",
+    tiers: [
+      { name: "Private", minBalance: 25000 / EUR_USD, rate: 0.05, wpayPct: 0.05 },
+      { name: "Elite", minBalance: 2500 / EUR_USD, rate: 0.03, wpayPct: 0.03 },
+      { name: "Standard", minBalance: 0, rate: 0, wpayPct: 0 },
+    ],
+    cashbackCurrency: "USD",
+    monthlyCap: 300, // $/Monat Auszahlungscap
+    tokenLockPct: null, // wird pro Tier aus wpayPct berechnet
+    tokenName: "WPAY",
+    annualFee: 0,
+    fxFee: 0,
+    interestAPY: 0.06, // bis 6% + 1% Elite-Boost → ~7%, konservativ 6%
+    interestNote: "~6–7% (stablecoin Earn + Elite-Boost)",
+    notes: "Cashback in USD, WPAY-Pflicht, junges Programm (09/2026)",
+    requiresSalary: false,
+  },
+  {
+    name: "Nexo",
+    url: "https://nexo.com/card",
+    pricingUrl: "https://support.nexo.com",
+    tiers: [
+      { name: "Platinum", minBalance: 5000 / EUR_USD, rate: 0.02, nexoPct: 0.10 },
+      { name: "Gold", minBalance: 1000 / EUR_USD, rate: 0.015, nexoPct: 0.05 },
+      { name: "Silver", minBalance: 100 / EUR_USD, rate: 0.01, nexoPct: 0.01 },
+      { name: "Base", minBalance: 0, rate: 0, nexoPct: 0 },
+    ],
+    cashbackCurrency: "NEXO",
+    monthlyCap: 200, // $/Monat
+    tokenLockPct: null, // pro Tier aus nexoPct
+    tokenName: "NEXO",
+    annualFee: 0,
+    fxFee: 0.002, // 0,2% Wochentag (vereinfacht)
+    interestAPY: 0.105, // USDC fixed bis 10,5% (Platinum)
+    interestNote: "bis 10,5% USDC fixed (Platinum)",
+    creditInterest: 0.019, // ~1,9% p.a. auf genutzten Kredit im Kredit-Modus
+    notes: "Cashback nur Kredit-Modus (Schulden + Liquidationsrisiko)",
+    requiresSalary: false,
+    requiresCreditMode: true,
+  },
+  {
+    name: "ether.fi",
+    url: "https://www.ether.fi/cash",
+    pricingUrl: "https://www.ether.fi/personal/compare",
+    // Tier-Auswahl: Luxe via 15.000$ Deposit erreichbar, oder 199$/J
+    tiers: [
+      { name: "VIP", minBalance: 500000 / EUR_USD, rate: null, annualFee: 0, ethfiStake: 500000 },
+      { name: "Luxe (Deposit)", minBalance: 15000 / EUR_USD, rate: null, annualFee: 0, ethfiStake: 0, viaDeposit: true },
+      { name: "Pinnacle", minBalance: 15000 / EUR_USD, rate: null, annualFee: 999, ethfiStake: 0, pinnacle: true },
+      { name: "Luxe (199$/J)", minBalance: 0, rate: null, annualFee: 199, ethfiStake: 0 },
+      { name: "Core", minBalance: 0, rate: null, annualFee: 0, ethfiStake: 0 },
+    ],
+    cashbackCurrency: "ETHFI",
+    monthlyCap: null,
+    tokenLockPct: 0, // 0 bei Cash/Deposit/199$-Weg
+    tokenName: null,
+    annualFee: null, // pro Tier
+    fxFee: 0,
+    interestAPY: 0.035, // eETH-Staking ~3,5%
+    interestNote: "~3,5% (eETH-Staking)",
+    // EUR-Bänder pro Tier: [{ bis $X: rate }, ...]
+    bands: {
+      "Core": [
+        { upto: 800, rate: 0.03 },
+        { upto: 1500, rate: 0.01 },
+        { upto: Infinity, rate: 0.001 },
+      ],
+      "Luxe (199$/J)": [
+        { upto: 3000, rate: 0.03 },
+        { upto: 6000, rate: 0.01 },
+        { upto: Infinity, rate: 0.001 },
+      ],
+      "Luxe (Deposit)": [
+        { upto: 3000, rate: 0.03 },
+        { upto: 6000, rate: 0.01 },
+        { upto: Infinity, rate: 0.001 },
+      ],
+      "Pinnacle": [
+        { upto: 6000, rate: 0.03 },
+        { upto: 12000, rate: 0.01 },
+        { upto: Infinity, rate: 0.001 },
+      ],
+      "VIP": [
+        { upto: 10000, rate: 0.04 },
+        { upto: 20000, rate: 0.02 },
+        { upto: Infinity, rate: 0.005 },
+      ],
+    },
+    notes: "EUR-Bänder: hohe Raten nur bis 800$ (Core) bzw. 3.000$ (Luxe)",
+    requiresSalary: false,
+    hasBands: true,
+  },
+  {
+    name: "Solid",
+    url: "https://www.solid.xyz/card",
+    pricingUrl: "https://www.solid.xyz/pricing",
+    tiers: [
+      { name: "Ultra", minBalance: 0, rate: 0.05, cap: 200, annualFee: 0, fuseAmount: 600000, fuseUsd: 12000 },
+      { name: "Prime (199$/J)", minBalance: 0, rate: 0.04, cap: 100, annualFee: 199 },
+      { name: "Core", minBalance: 0, rate: 0.03, cap: 50, annualFee: 0 },
+    ],
+    cashbackCurrency: "USDC",
+    monthlyCap: null, // pro Tier
+    tokenLockPct: 0, // 0 bei 199$/J-Weg
+    tokenName: null,
+    annualFee: null, // pro Tier
+    fxFee: null, // pro Tier: Core 1,5%, Prime 0,75%, Ultra 0%
+    interestAPY: 0.045, // SoUSD ~4,5%
+    interestNote: "~4,5% (SoUSD)",
+    fxPerTier: { "Core": 0.015, "Prime (199$/J)": 0.0075, "Ultra": 0 },
+    notes: "Nur virtuell (kein ATM), Core: 1,5% FX frisst Cashback",
+    requiresSalary: false,
+  },
+  {
+    name: "Bybit",
+    url: "https://www.bybit.eu/de-EU/cards",
+    pricingUrl: "https://www.bybit.eu/de-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0.01 },
+    ],
+    cashbackCurrency: "USDC",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.005, // 0,5%
+    interestAPY: 0, // Auto-Interest, niedrig/unklar
+    interestNote: "~0% (niedrig)",
+    notes: "1% ohne Cap, 0,9% Krypto-Konversion → in EUR aufladen",
+    requiresSalary: false,
+  },
+];
+
+// === BERECHNUNG ===
+
+function selectTier(card, portfolio) {
+  // Wähle höchsten erreichbaren Tier
+  for (const tier of card.tiers) {
+    if (portfolio >= tier.minBalance) {
+      // Spezialfall ether.fi: Luxe (Deposit) nur wenn Portfolio >= 15k$
+      if (tier.viaDeposit && portfolio < 15000 / EUR_USD) continue;
+      // Spezialfall Solid: Ultra nur wenn Portfolio >= FUSE-Lock-Wert
+      if (tier.fuseUsd && portfolio < tier.fuseUsd / EUR_USD) continue;
+      return tier;
+    }
+  }
+  return card.tiers[card.tiers.length - 1]; // letzter = niedrigster
+}
+
+function calcBandCashband(tierBands, monthlySpendingEur) {
+  // monthlySpendingEur → USD
+  const spendingUsd = monthlySpendingEur * EUR_USD;
+  let remaining = spendingUsd;
+  let cashbackUsd = 0;
+  let prevLimit = 0;
+  for (const band of tierBands) {
+    const bandWidth = band.upto - prevLimit;
+    const amountInBand = Math.min(remaining, bandWidth);
+    if (amountInBand <= 0) break;
+    cashbackUsd += amountInBand * band.rate;
+    remaining -= amountInBand;
+    prevLimit = band.upto;
+  }
+  return cashbackUsd; // in USD
+}
+
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
+  const tier = selectTier(card, portfolio);
+  const tierName = tier.name;
+
+  // Annual fee (pro Tier oder Karte)
+  const annualFee = tier.annualFee != null ? tier.annualFee : (card.annualFee || 0);
+
+  // Cashback berechnen
+  let cashbackPerMonthUsd = 0;
+  let cashbackRateDisplay = "";
+
+  if (card.hasBands) {
+    // ether.fi: Bänder
+    const bands = card.bands[tierName];
+    if (bands) {
+      cashbackPerMonthUsd = calcBandCashband(bands, monthlySpending);
+      cashbackRateDisplay = "Bänder";
+    }
+  } else {
+    // Feste Rate + optional Salary Bonus
+    let rate = tier.rate || 0;
+    let salaryBonus = 0;
+    if (card.requiresSalary && salaryChecked && tier.salaryBonus) {
+      salaryBonus = tier.salaryBonus;
+    }
+    const totalRate = rate + salaryBonus;
+    cashbackRateDisplay = (totalRate * 100).toFixed(2) + "%" + (salaryBonus > 0 ? " (inkl. Gehalt)" : "");
+
+    let cashbackUsd = monthlySpending * EUR_USD * totalRate;
+
+    // Cap (pro Tier oder Karte)
+    let cap = tier.cap || card.monthlyCap;
+    if (cap != null && cashbackUsd > cap) {
+      cashbackUsd = cap;
+      cashbackRateDisplay += ` (cap ${cap}$/Mon)`;
+    }
+    cashbackPerMonthUsd = cashbackUsd;
+  }
+
+  const cashbackBruttoYearUsd = cashbackPerMonthUsd * 12;
+
+  // Token-Lock berechnen
+  let tokenLockEur = 0;
+  let tokenName = card.tokenName;
+  if (card.tokenLockPct != null && card.tokenLockPct > 0) {
+    tokenLockEur = portfolio * card.tokenLockPct;
+  } else if (tier.wpayPct) {
+    tokenLockEur = portfolio * tier.wpayPct;
+    tokenName = "WPAY";
+  } else if (tier.nexoPct) {
+    tokenLockEur = portfolio * tier.nexoPct;
+    tokenName = "NEXO";
+  } else if (tier.fuseUsd) {
+    tokenLockEur = tier.fuseUsd / EUR_USD;
+    tokenName = "FUSE";
+  } else if (tier.ethfiStake && tier.ethfiStake > 0 && tier.ethfiStake < 100000) {
+    tokenLockEur = 0;
+    tokenName = "ETHFI";
+  }
+
+  // Risiko-Reserve (einmalig, J1)
+  const riskReserveEur = tokenLockEur * (riskPct / 100);
+
+  // FX-Gebühren
+  let fxFeePct = card.fxFee;
+  if (card.fxPerTier && card.fxPerTier[tierName] != null) {
+    fxFeePct = card.fxPerTier[tierName];
+  }
+  const fxFeeYearEur = monthlySpending * 12 * fxFeePct;
+
+  // Kreditzins (Nexo: auf ~50% des Umsatzes als durchschnittlichen Kreditstand)
+  let creditInterestEur = 0;
+  if (card.requiresCreditMode && card.creditInterest) {
+    const avgCreditBalance = monthlySpending * 0.5; // grob: halber Monatsumsatz als mittlerer Kreditstand
+    creditInterestEur = avgCreditBalance * card.creditInterest;
+  }
+
+  // Cashback in EUR umrechnen (für Vergleich)
+  const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD;
+
+  // annualFee in $ → €
+  const annualFeeEur = annualFee / EUR_USD;
+  const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur;
+  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur;
+  const netY2Eur = cashbackBruttoYearEur - totalFeesEur;
+
+  // Zins auf Portfolio
+  let interestEur = 0;
+  if (card.interestAPY > 0 && portfolio > 0) {
+    // Nur relevantes Portfolio (minBalance oder gesamt)
+    interestEur = portfolio * card.interestAPY;
+  }
+
+  const totalY1 = netY1Eur + interestEur;
+  const totalY2 = netY2Eur + interestEur;
+
+  return {
+    name: card.name,
+    url: card.url,
+    tierName,
+    tier,
+    cashbackCurrency: card.cashbackCurrency,
+    cashbackRateDisplay,
+    cashbackBruttoEur: cashbackBruttoYearEur,
+    tokenLockEur,
+    tokenName,
+    riskReserveEur,
+    feesEur: totalFeesEur,
+    fxFeePct,
+    annualFeeEur,
+    creditInterestEur,
+    netY1: netY1Eur,
+    netY2: netY2Eur,
+    interestEur,
+    interestNote: card.interestNote,
+    totalY1,
+    totalY2,
+    notes: card.notes,
+    requiresCreditMode: card.requiresCreditMode,
+  };
+}
+
+// === FORMATIERUNG ===
+
+function fmtEur(val) {
+  if (val === 0) return '<span class="muted">—</span>';
+  const sign = val < 0 ? '-' : '';
+  const abs = Math.abs(val);
+  return `<span class="num ${val < 0 ? 'negative' : 'positive'}">${sign}${abs.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</span>`;
+}
+
+function fmtTokenLock(val, name) {
+  if (val === 0 || !name) return '<span class="muted">—</span>';
+  return `<span class="token-lock num">${val.toLocaleString('de-DE', { maximumFractionDigits: 0 })} € ${name}</span>`;
+}
+
+function fmtRisk(val) {
+  if (val === 0) return '<span class="muted">—</span>';
+  return `<span class="risk num">${val.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</span>`;
+}
+
+function fmtPct(val) {
+  if (val === 0) return '<span class="muted">0%</span>';
+  return `<span class="num">${(val * 100).toFixed(2)}%</span>`;
+}
+
+// === RENDERING ===
+
+let sortKey = 'totalY1';
+let sortDir = -1; // -1 = absteigend
+
+function render() {
+  const portfolio = parseFloat(document.getElementById('portfolio').value) || 0;
+  const risk = parseFloat(document.getElementById('risk').value) || 0;
+  const spending = parseFloat(document.getElementById('spending').value) || 0;
+  const salary = document.getElementById('salary').checked;
+
+  // Displays aktualisieren
+  document.getElementById('portfolio-display').textContent = portfolio.toLocaleString('de-DE') + ' €';
+  document.getElementById('risk-display').textContent = risk + ' %';
+  document.getElementById('spending-display').textContent = spending.toLocaleString('de-DE') + ' €';
+
+  // Alle Karten berechnen
+  const results = cards.map(card => calcCard(card, portfolio, risk, spending, salary));
+
+  // Sortieren
+  results.sort((a, b) => {
+    let av, bv;
+    if (sortKey === 'name') { av = a.name; bv = b.name; }
+    else { av = a[sortKey] || 0; bv = b[sortKey] || 0; }
+    if (typeof av === 'string') return sortDir * av.localeCompare(bv);
+    return sortDir * (av - bv);
+  });
+
+  // Beste Karte (höchster totalY1)
+  const bestName = results.reduce((best, r) => r.totalY1 > best.totalY1 ? r : best, results[0]);
+
+  // Tabelle rendern
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = results.map(r => {
+    const isBest = r.name === bestName.name && r.totalY1 > 0;
+    return `
+      <tr class="${isBest ? 'best' : ''}">
+        <td>
+          <div class="card-name"><a href="${r.url}" target="_blank">${r.name}</a></div>
+          <div class="card-tier">${r.tierName}</div>
+          <div class="card-currency">${r.cashbackCurrency}</div>
+        </td>
+        <td>
+          ${fmtEur(r.cashbackBruttoEur)}
+          <div class="card-tier">${r.cashbackRateDisplay}</div>
+        </td>
+        <td>${fmtTokenLock(r.tokenLockEur, r.tokenName)}</td>
+        <td>${fmtRisk(r.riskReserveEur)}</td>
+        <td>
+          ${fmtEur(r.feesEur)}
+          <div class="card-tier">${r.fxFeePct > 0 ? 'FX ' + (r.fxFeePct * 100).toFixed(2) + '%' : ''}${r.annualFeeEur > 0 ? (r.fxFeePct > 0 ? ' + ' : '') + 'Abo ' + Math.round(r.annualFeeEur) + '€' : ''}${r.creditInterestEur > 0 ? ' + Kreditzins' : ''}</div>
+        </td>
+        <td>${fmtEur(r.netY1)}</td>
+        <td>${fmtEur(r.netY2)}</td>
+        <td>
+          ${fmtEur(r.interestEur)}
+          <div class="card-tier">${r.interestNote}</div>
+        </td>
+        <td><strong>${fmtEur(r.totalY1)}</strong></td>
+        <td><div class="notes">${r.notes}</div></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// === INPUT HANDLING ===
+
+function syncInputs(numberId, rangeId) {
+  const numberEl = document.getElementById(numberId);
+  const rangeEl = document.getElementById(rangeId);
+
+  numberEl.addEventListener('input', () => {
+    rangeEl.value = Math.min(numberEl.value, rangeEl.max);
+    render();
+  });
+  rangeEl.addEventListener('input', () => {
+    numberEl.value = rangeEl.value;
+    render();
+  });
+}
+
+syncInputs('portfolio', 'portfolio-range');
+syncInputs('risk', 'risk-range');
+syncInputs('spending', 'spending-range');
+
+document.getElementById('salary').addEventListener('change', render);
+
+// Sortierung
+document.querySelectorAll('th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (sortKey === key) {
+      sortDir *= -1;
+    } else {
+      sortKey = key;
+      sortDir = (key === 'name') ? 1 : -1;
+    }
+    render();
+  });
+});
+
+// Init
+render();
+</script>
+
+</body>
+</html>
