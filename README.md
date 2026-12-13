@@ -20,7 +20,9 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit
 3. URL: `https://<user>.github.io/crypto-card-configurator/`
 
 ## Solid: drei Wege pro Tier
-Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Die Seite prüft alle erreichbaren Wege und zeigt den besten als Zeile; die übrigen stehen unter „Andere Wege“. FUSE-Locks werden zusätzlich mit Euro-Wert angezeigt. Der FUSE-Kurs kommt live von der CoinGecko-API (`fuse-network-token`); schlägt die Abfrage fehl (offline, Rate-Limit), gilt der Fallback-Kurs `FUSE_PRICE_FALLBACK` vom 12.12.2026 und die Fußzeile sagt das auch.
+Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Die Seite prüft alle erreichbaren Wege und zeigt den besten als Zeile; die übrigen stehen unter „Andere Wege“. Token-Locks werden zusätzlich mit Token-Menge und Euro-Wert angezeigt (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).
+
+Kurse: Die Seite lädt `fuse-network-token`, `ether-fi`, `wpay` und `nexo` in einem Aufruf von der CoinGecko-API, cached das Ergebnis 15 Minuten in `localStorage` (Rate-Limit-Schutz) und rechnet die Locks damit in Euro um. Bei fehlgeschlagener Abfrage gilt der Cache, sonst die Fallback-Kurse in `TOKEN_PRICES` (Stand 12.12.2026); die Fußzeile nennt Quelle und Zeitpunkt.
 
 ## Daten aktualisieren
 Alle Kartenbedingungen sind als JavaScript-Objekte im `<script>`-Block von `index.html` (Array `cards`). Quellen sind in jedem Objekt unter `url`/`pricingUrl` hinterlegt.

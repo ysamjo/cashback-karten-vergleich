@@ -377,6 +377,16 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .alt-paths summary::after { content: " ▾"; opacity: 0.6; }
 .alt-paths[open] summary::after { content: " ▴"; }
 .alt-paths[open] summary { color: var(--accent); border-color: rgba(124, 176, 255, 0.35); }
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  margin: 0 2px 0 4px;
+  vertical-align: middle;
+}
 .alt-paths > div { margin-top: 5px; }
 .alt-lock { display: block; color: #9a8a6e; }
 
@@ -498,7 +508,7 @@ a:hover { text-decoration: underline; }
 
 <div class="footer">
   <div class="footer-grid">
-    <p id="price-note"><strong>FUSE-Kurs</strong> — 0,006760 $ (Stand 12.12.2026, Live-Abfrage läuft)</p>
+    <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ (Stand 12.12.2026, Live-Abfrage läuft)</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Token der Börse. <strong>Reserve</strong> — Lock × Risikoabschlag, einmalig in Jahr 1.</p>
     <p><strong>Netto J1</strong> — Cashback − Gebühren − FX − Reserve. <strong>Netto ab J2</strong> — ohne erneute Reserve.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
@@ -514,9 +524,31 @@ a:hover { text-decoration: underline; }
 <script>
 // === KARTEN-DATEN (Stand 13.12.2026) ===
 const EUR_USD = 1.16; // Umrechnungskurs für $-Caps und $-Schwellen
-const FUSE_PRICE_FALLBACK = 0.00676; // FUSE-Kurs vom 12.12.2026 — Fallback, wenn die Live-Abfrage scheitert
-let fusePriceUsd = FUSE_PRICE_FALLBACK;
-const FUSE_PRICE_USD = FUSE_PRICE_FALLBACK; // Startwert für Aufbau der Karten-Daten
+// Token-Kurse: Fallback-Werte vom 12.12.2026, werden live von CoinGecko überschrieben
+globalThis.TOKEN_PRICES = {
+  FUSE: { id: "fuse-network-token", usd: 0.00676 },
+  ETHFI: { id: "ether-fi", usd: 0.355 },
+  WPAY: { id: "wpay", usd: 0.955 },
+  NEXO: { id: "nexo", usd: 0.525 },
+};
+const TOKEN_PRICES = globalThis.TOKEN_PRICES;
+const FUSE_PRICE_USD = TOKEN_PRICES.FUSE.usd; // Startwert für Aufbau der Karten-Daten
+
+// Token-Menge → Euro-Wert, z. B. "500.000 FUSE ≈ 2.914 €"
+function lockLabelFromAmount(symbol, amount) {
+  const p = TOKEN_PRICES[symbol];
+  if (!p) return null;
+  const eur = amount * p.usd / EUR_USD;
+  return `${Math.round(amount).toLocaleString('de-DE')} ${symbol} ≈ ${Math.round(eur).toLocaleString('de-DE')} €`;
+}
+
+// Euro-Wert → Token-Menge, z. B. "450 € WPAY ≈ 546 WPAY"
+function lockLabelFromEur(symbol, eurVal) {
+  const p = TOKEN_PRICES[symbol];
+  if (!p || !(p.usd > 0) || !(eurVal > 0)) return null;
+  const amount = (eurVal * EUR_USD) / p.usd;
+  return `${Math.round(eurVal).toLocaleString('de-DE')} € ${symbol} ≈ ${Math.round(amount).toLocaleString('de-DE')} ${symbol}`;
+}
 
 const cards = [
   {
@@ -591,7 +623,7 @@ const cards = [
     pricingUrl: "https://www.ether.fi/personal/compare",
     // Tier-Auswahl: Luxe via 15.000$ Deposit erreichbar, oder 199$/J
     tiers: [
-      { name: "VIP", minBalance: 500000 / EUR_USD, rate: null, annualFee: 0, ethfiStake: 500000 },
+      { name: "VIP", minBalance: 500000 / EUR_USD, rate: null, annualFee: 0, lock: { symbol: "ETHFI", amount: 500000 } },
       { name: "Luxe (Deposit)", minBalance: 15000 / EUR_USD, rate: null, annualFee: 0, ethfiStake: 0, viaDeposit: true },
       { name: "Pinnacle", minBalance: 15000 / EUR_USD, rate: null, annualFee: 999, ethfiStake: 0, pinnacle: true },
       { name: "Luxe (199$/J)", minBalance: 0, rate: null, annualFee: 199, ethfiStake: 0 },
@@ -772,23 +804,25 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   let tokenName = card.tokenName;
   let lockLabel = null;
   if (tier.lock) {
-    tokenLockEur = tier.lock.amount * tier.lock.priceUsd / EUR_USD;
+    // Fester Token-Betrag (Solid FUSE, ether.fi VIP ETHFI)
+    const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || 0;
+    tokenLockEur = tier.lock.amount * price / EUR_USD;
     tokenName = tier.lock.symbol;
-    lockLabel = `${tier.lock.amount.toLocaleString('de-DE')} ${tier.lock.symbol} ≈ ${Math.round(tokenLockEur).toLocaleString('de-DE')} €`;
+    lockLabel = lockLabelFromAmount(tier.lock.symbol, tier.lock.amount);
   } else if (card.tokenLockPct != null && card.tokenLockPct > 0) {
     tokenLockEur = portfolio * card.tokenLockPct;
+    lockLabel = lockLabelFromEur(tokenName, tokenLockEur);
   } else if (tier.wpayPct) {
     tokenLockEur = portfolio * tier.wpayPct;
     tokenName = "WPAY";
+    lockLabel = lockLabelFromEur("WPAY", tokenLockEur);
   } else if (tier.nexoPct) {
     tokenLockEur = portfolio * tier.nexoPct;
     tokenName = "NEXO";
+    lockLabel = lockLabelFromEur("NEXO", tokenLockEur);
   } else if (tier.fuseUsd) {
     tokenLockEur = tier.fuseUsd / EUR_USD;
     tokenName = "FUSE";
-  } else if (tier.ethfiStake && tier.ethfiStake > 0 && tier.ethfiStake < 100000) {
-    tokenLockEur = 0;
-    tokenName = "ETHFI";
   }
 
   // Risiko-Reserve (einmalig, J1)
@@ -1017,48 +1051,127 @@ document.querySelectorAll('th[data-sort]').forEach(th => {
   });
 });
 
-// === LIVE-KURS FÜR FUSE-LOCKS ===
+// === LIVE-TOKEN-KURSE (CoinGecko) ===
 
-// FUSE-Kurs in alle Lock-Varianten schreiben
-function applyFusePrice() {
+const PRICE_CACHE_KEY = 'crypto-card-configurator.prices.v1';
+const PRICE_TTL_MS = 15 * 60 * 1000; // Kurse 15 Minuten wiederverwenden (CoinGecko-Rate-Limit)
+
+function fmtUsdPrice(v) {
+  const digits = v < 0.01 ? 6 : 3;
+  return v.toFixed(digits).replace('.', ',');
+}
+
+function priceListText() {
+  return Object.entries(TOKEN_PRICES)
+    .map(([symbol, p]) => `${symbol} ${fmtUsdPrice(p.usd)} $`)
+    .join(' · ');
+}
+
+function fmtTime(ts) {
+  return new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+
+function readPriceCache() {
+  try {
+    const raw = localStorage.getItem(PRICE_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw);
+    if (!cached || !cached.ts || !cached.prices) return null;
+    return cached;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writePriceCache() {
+  try {
+    const prices = {};
+    for (const [symbol, p] of Object.entries(TOKEN_PRICES)) prices[symbol] = p.usd;
+    localStorage.setItem(PRICE_CACHE_KEY, JSON.stringify({ ts: Date.now(), prices }));
+  } catch (e) { /* privater Modus o. ä. */ }
+}
+
+function applyCachedPrices(cached) {
+  let applied = 0;
+  for (const [symbol, usd] of Object.entries(cached.prices)) {
+    if (TOKEN_PRICES[symbol] && typeof usd === 'number' && usd > 0) {
+      TOKEN_PRICES[symbol].usd = usd;
+      applied++;
+    }
+  }
+  return applied;
+}
+
+// Kurse in die Karten-Daten schreiben
+function applyTokenPrices() {
   for (const card of cards) {
     if (!card.variants) continue;
     for (const v of card.variants) {
-      if (v.lock) v.lock.priceUsd = fusePriceUsd;
+      if (v.lock) v.lock.priceUsd = (TOKEN_PRICES[v.lock.symbol] || {}).usd || 0;
     }
   }
 }
 
-async function loadFusePrice() {
+function setPriceNote(html) {
   const note = document.getElementById('price-note');
+  if (note) note.innerHTML = '<strong>Token-Kurse</strong> — ' + html;
+}
+
+async function loadTokenPrices() {
+  const cached = readPriceCache();
+
+  // Frischer Cache: kein Netzaufruf nötig
+  if (cached && Date.now() - cached.ts < PRICE_TTL_MS && applyCachedPrices(cached) > 0) {
+    applyTokenPrices();
+    render();
+    setPriceNote(`${priceListText()} <span class="live-dot"></span> live (CoinGecko, ${fmtTime(cached.ts)})`);
+    return;
+  }
+
+  const ids = Object.values(TOKEN_PRICES).map(p => p.id).join(',');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
 
   try {
-    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=fuse-network-token&vs_currencies=usd', {
+    const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd`, {
       signal: controller.signal,
       cache: 'no-store',
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    const usd = data && data['fuse-network-token'] && data['fuse-network-token'].usd;
-    if (typeof usd !== 'number' || !(usd > 0)) throw new Error('kein Kurs in der Antwort');
 
-    fusePriceUsd = usd;
-    applyFusePrice();
+    let updated = 0;
+    for (const entry of Object.values(TOKEN_PRICES)) {
+      const usd = data && data[entry.id] && data[entry.id].usd;
+      if (typeof usd === 'number' && usd > 0) {
+        entry.usd = usd;
+        updated++;
+      }
+    }
+    if (!updated) throw new Error('kein Kurs in der Antwort');
+
+    writePriceCache();
+    applyTokenPrices();
     render();
-    if (note) note.innerHTML = `<strong>FUSE-Kurs</strong> — ${usd.toFixed(6).replace('.', ',')} $ · live von CoinGecko`;
+    setPriceNote(`${priceListText()} <span class="live-dot"></span> live (CoinGecko, ${fmtTime(Date.now())})`);
   } catch (err) {
-    if (note) note.innerHTML = `<strong>FUSE-Kurs</strong> — ${FUSE_PRICE_FALLBACK.toFixed(6).replace('.', ',')} $ (Stand 12.12.2026, Live-Abfrage fehlgeschlagen)`;
+    // Älteren Cache verwenden, wenn vorhanden — sonst statische Fallback-Kurse
+    if (cached && applyCachedPrices(cached) > 0) {
+      applyTokenPrices();
+      render();
+      setPriceNote(`${priceListText()} (Cache ${fmtTime(cached.ts)}, Live-Abfrage fehlgeschlagen)`);
+    } else {
+      setPriceNote(`${priceListText()} (Stand 12.12.2026, Live-Abfrage fehlgeschlagen)`);
+    }
   } finally {
     clearTimeout(timer);
   }
 }
 
 // Init
-applyFusePrice();
+applyTokenPrices();
 render();
-loadFusePrice();
+loadTokenPrices();
 </script>
 
 </body>
