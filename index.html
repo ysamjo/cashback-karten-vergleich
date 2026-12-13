@@ -498,6 +498,7 @@ a:hover { text-decoration: underline; }
 
 <div class="footer">
   <div class="footer-grid">
+    <p id="price-note"><strong>FUSE-Kurs</strong> — 0,006760 $ (Stand 12.12.2026, Live-Abfrage läuft)</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Token der Börse. <strong>Reserve</strong> — Lock × Risikoabschlag, einmalig in Jahr 1.</p>
     <p><strong>Netto J1</strong> — Cashback − Gebühren − FX − Reserve. <strong>Netto ab J2</strong> — ohne erneute Reserve.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
@@ -513,7 +514,9 @@ a:hover { text-decoration: underline; }
 <script>
 // === KARTEN-DATEN (Stand 13.12.2026) ===
 const EUR_USD = 1.16; // Umrechnungskurs für $-Caps und $-Schwellen
-const FUSE_PRICE_USD = 0.00676; // FUSE-Kurs (12.12.2026) für FUSE-Locks bei Solid
+const FUSE_PRICE_FALLBACK = 0.00676; // FUSE-Kurs vom 12.12.2026 — Fallback, wenn die Live-Abfrage scheitert
+let fusePriceUsd = FUSE_PRICE_FALLBACK;
+const FUSE_PRICE_USD = FUSE_PRICE_FALLBACK; // Startwert für Aufbau der Karten-Daten
 
 const cards = [
   {
@@ -1014,8 +1017,48 @@ document.querySelectorAll('th[data-sort]').forEach(th => {
   });
 });
 
+// === LIVE-KURS FÜR FUSE-LOCKS ===
+
+// FUSE-Kurs in alle Lock-Varianten schreiben
+function applyFusePrice() {
+  for (const card of cards) {
+    if (!card.variants) continue;
+    for (const v of card.variants) {
+      if (v.lock) v.lock.priceUsd = fusePriceUsd;
+    }
+  }
+}
+
+async function loadFusePrice() {
+  const note = document.getElementById('price-note');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=fuse-network-token&vs_currencies=usd', {
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const usd = data && data['fuse-network-token'] && data['fuse-network-token'].usd;
+    if (typeof usd !== 'number' || !(usd > 0)) throw new Error('kein Kurs in der Antwort');
+
+    fusePriceUsd = usd;
+    applyFusePrice();
+    render();
+    if (note) note.innerHTML = `<strong>FUSE-Kurs</strong> — ${usd.toFixed(6).replace('.', ',')} $ · live von CoinGecko`;
+  } catch (err) {
+    if (note) note.innerHTML = `<strong>FUSE-Kurs</strong> — ${FUSE_PRICE_FALLBACK.toFixed(6).replace('.', ',')} $ (Stand 12.12.2026, Live-Abfrage fehlgeschlagen)`;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Init
+applyFusePrice();
 render();
+loadFusePrice();
 </script>
 
 </body>
