@@ -8,7 +8,7 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
 - **Gehalt per SEPA** — aktiviert Krak Salary Match Bonus
 
-## Karten (Stand 12.12.2026)
+## Karten (Stand 13.12.2026)
 Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit
 
 ## Lokal testen
@@ -18,6 +18,9 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit
 1. Repo nach GitHub pushen
 2. Settings → Pages → Source: `main` / root
 3. URL: `https://<user>.github.io/crypto-card-configurator/`
+
+## Solid: drei Wege pro Tier
+Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Die Seite prüft alle erreichbaren Wege und zeigt den besten als Zeile; die übrigen stehen unter „Andere Wege“. FUSE-Locks werden zusätzlich mit Euro-Wert angezeigt (Kurs in `FUSE_PRICE_USD`).
 
 ## Daten aktualisieren
 Alle Kartenbedingungen sind als JavaScript-Objekte im `<script>`-Block von `index.html` (Array `cards`). Quellen sind in jedem Objekt unter `url`/`pricingUrl` hinterlegt.

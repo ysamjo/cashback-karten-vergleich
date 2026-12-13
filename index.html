@@ -205,8 +205,16 @@ tr:hover { background: rgba(88, 166, 255, 0.05); }
   font-size: 0.7rem;
   color: var(--text);
   opacity: 0.6;
-  max-width: 180px;
+  max-width: 230px;
   white-space: normal;
+}
+
+.alt-paths {
+  margin-top: 6px;
+  font-size: 0.65rem;
+  line-height: 1.5;
+  color: var(--accent);
+  opacity: 0.85;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -293,19 +301,21 @@ a:hover { text-decoration: underline; }
 </div>
 
 <div class="footer">
-  <p><strong>Cashback-Währungen:</strong> Krak = EUR oder BTC · Wirex = USD · Nexo = NEXO-Token · ether.fi = ETHFI-Token · Solid = USDC · Bybit = USDC</p>
+  <p><strong>Cashback-Währungen:</strong> Krak = EUR oder BTC · Wirex = USD · Nexo = NEXO-Token · ether.fi = ETHFI-Token · Solid = USDC/USDT/EURC/BTC (90 % Wert) oder FUSE (100 %) · Bybit = USDC</p>
+  <p><strong>Solid:</strong> 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz (Core/Prime/Ultra), danach 1 %, kein Monats-Cap. Prime und Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum); bei Abo oder Lock zusätzlich Yield Boost. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %); €-Käufe aus dem €-Guthaben ohne FX.</p>
   <p><strong>Token-Lock</strong> = Pflichtbestand im eigenen Token der Börse. <strong>Risiko-Reserve</strong> = Token-Lock × Risikoabschlag (einmalig, nur Jahr 1).</p>
   <p><strong>Netto J1</strong> = Cashback brutto − Gebühren − FX − Risiko-Reserve. <strong>Netto ab J2</strong> = Cashback brutto − Gebühren − FX (Token-Lock bleibt, aber keine erneute Reserve).</p>
   <p><strong>Zins auf Portfolio</strong> = geschätzter Jahresertrag, falls das Portfolio bei der jeweiligen Börse verzinst wird (USDC/EUR-Balances, nicht in Cashback eingerechnet).</p>
   <p><strong>Steuer:</strong> Cashback ist kein steuerpflichtiger Zufluss. Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
   <div class="disclaimer">
-    ⚠️ Alle Daten ohne Gewähr — Stand 12.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Zinssätze sind „bis zu"-Werte und variieren nach Tier. Prüfe immer die aktuelle Preisseite des Anbieters.
+    ⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Zinssätze sind „bis zu"-Werte und variieren nach Tier. Prüfe immer die aktuelle Preisseite des Anbieters.
   </div>
 </div>
 
 <script>
-// === KARTEN-DATEN (Stand 12.12.2026) ===
+// === KARTEN-DATEN (Stand 13.12.2026) ===
 const EUR_USD = 1.16; // Umrechnungskurs für $-Caps und $-Schwellen
+const FUSE_PRICE_USD = 0.00676; // FUSE-Kurs (12.12.2026) für FUSE-Locks bei Solid
 
 const cards = [
   {
@@ -429,22 +439,35 @@ const cards = [
   {
     name: "Solid",
     url: "https://www.solid.xyz/card",
-    pricingUrl: "https://www.solid.xyz/pricing",
-    tiers: [
-      { name: "Ultra", minBalance: 0, rate: 0.05, cap: 200, annualFee: 0, fuseAmount: 600000, fuseUsd: 12000 },
-      { name: "Prime (199$/J)", minBalance: 0, rate: 0.04, cap: 100, annualFee: 199 },
-      { name: "Core", minBalance: 0, rate: 0.03, cap: 50, annualFee: 0 },
+    pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
+    // Cashback-Bänder in $ pro Monat, danach 1 % — kein Monats-Cap (seit 09.12.2026)
+    bands: {
+      Core: [{ upto: 500, rate: 0.03 }, { upto: Infinity, rate: 0.01 }],
+      Prime: [{ upto: 2000, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
+      Ultra: [{ upto: 4000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }],
+    },
+    hasBands: true,
+    // Drei Wege je Tier: Earn-Guthaben (30-Tage-Minimum), FUSE-Lock (12 Mon.), Abo
+    // Preise für Neumitglieder ab 14.12.2026 (vorher 199$/999$, 70k/600k FUSE, 7.500$/35.000$ Earn)
+    variants: [
+      { tier: "Ultra", path: "Earn 75k$", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0 },
+      { tier: "Ultra", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD }, yieldBoostPct: 0.03, yieldBoostCapUsd: 25000 },
+      { tier: "Ultra", path: "Abo 1.199$/J", minBalanceEur: 0, annualFeeUsd: 1199, yieldBoostPct: 0.03, yieldBoostCapUsd: 25000 },
+      { tier: "Prime", path: "Earn 15k$", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0 },
+      { tier: "Prime", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD }, yieldBoostPct: 0.02, yieldBoostCapUsd: 10000 },
+      { tier: "Prime", path: "Abo 299$/J", minBalanceEur: 0, annualFeeUsd: 299, yieldBoostPct: 0.02, yieldBoostCapUsd: 10000 },
+      { tier: "Core", path: "gratis", minBalanceEur: 0, annualFeeUsd: 0 },
     ],
-    cashbackCurrency: "USDC",
-    monthlyCap: null, // pro Tier
-    tokenLockPct: 0, // 0 bei 199$/J-Weg
+    cashbackCurrency: "USDC 90 % / FUSE 100 %",
+    cashbackFactor: 0.9, // Auszahlung in USDC/USDT/EURC/BTC = 90 %, 10 % gehen in FUSE
+    monthlyCap: null, // kein Cap
+    tokenLockPct: 0, // Lock nur über Varianten
     tokenName: null,
-    annualFee: null, // pro Tier
-    fxFee: null, // pro Tier: Core 1,5%, Prime 0,75%, Ultra 0%
-    interestAPY: 0.045, // SoUSD ~4,5%
-    interestNote: "~4,5% (SoUSD)",
-    fxPerTier: { "Core": 0.015, "Prime (199$/J)": 0.0075, "Ultra": 0 },
-    notes: "Nur virtuell (kein ATM), Core: 1,5% FX frisst Cashback",
+    annualFee: 0,
+    fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0 %
+    interestAPY: 0.045, // soUSD ~4,5 %
+    interestNote: "soUSD ~4,5 %",
+    notes: "Kein Monats-Cap; ab 26.12 nur 500 $/Einkauf cashback-fähig",
     requiresSalary: false,
   },
   {
@@ -500,12 +523,14 @@ function calcBandCashband(tierBands, monthlySpendingEur) {
   return cashbackUsd; // in USD
 }
 
-function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
-  const tier = selectTier(card, portfolio);
-  const tierName = tier.name;
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant) {
+  const tier = variant || selectTier(card, portfolio);
+  const tierName = variant ? variant.tier : tier.name;
+  const tierDisplay = variant ? `${variant.tier} · ${variant.path}` : tier.name;
 
-  // Annual fee (pro Tier oder Karte)
-  const annualFee = tier.annualFee != null ? tier.annualFee : (card.annualFee || 0);
+  // Annual fee (pro Variante/Tier oder Karte), in $
+  let annualFee = tier.annualFee != null ? tier.annualFee : (card.annualFee || 0);
+  if (variant && variant.annualFeeUsd != null) annualFee = variant.annualFeeUsd;
 
   // Cashback berechnen
   let cashbackPerMonthUsd = 0;
@@ -544,7 +569,12 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
   // Token-Lock berechnen
   let tokenLockEur = 0;
   let tokenName = card.tokenName;
-  if (card.tokenLockPct != null && card.tokenLockPct > 0) {
+  let lockLabel = null;
+  if (tier.lock) {
+    tokenLockEur = tier.lock.amount * tier.lock.priceUsd / EUR_USD;
+    tokenName = tier.lock.symbol;
+    lockLabel = `${tier.lock.amount.toLocaleString('de-DE')} ${tier.lock.symbol} ≈ ${Math.round(tokenLockEur).toLocaleString('de-DE')} €`;
+  } else if (card.tokenLockPct != null && card.tokenLockPct > 0) {
     tokenLockEur = portfolio * card.tokenLockPct;
   } else if (tier.wpayPct) {
     tokenLockEur = portfolio * tier.wpayPct;
@@ -578,7 +608,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
   }
 
   // Cashback in EUR umrechnen (für Vergleich)
-  const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD;
+  const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD * (card.cashbackFactor != null ? card.cashbackFactor : 1);
 
   // annualFee in $ → €
   const annualFeeEur = annualFee / EUR_USD;
@@ -591,6 +621,10 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
   if (card.interestAPY > 0 && portfolio > 0) {
     // Nur relevantes Portfolio (minBalance oder gesamt)
     interestEur = portfolio * card.interestAPY;
+    // Yield Boost (Solid: nur bei Abo oder FUSE-Lock, nicht bei Earn-Tier)
+    if (tier.yieldBoostPct) {
+      interestEur += Math.min(portfolio, tier.yieldBoostCapUsd / EUR_USD) * tier.yieldBoostPct;
+    }
   }
 
   const totalY1 = netY1Eur + interestEur;
@@ -599,13 +633,14 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
   return {
     name: card.name,
     url: card.url,
-    tierName,
+    tierName: tierDisplay,
     tier,
     cashbackCurrency: card.cashbackCurrency,
     cashbackRateDisplay,
     cashbackBruttoEur: cashbackBruttoYearEur,
     tokenLockEur,
     tokenName,
+    lockLabel,
     riskReserveEur,
     feesEur: totalFeesEur,
     fxFeePct,
@@ -614,7 +649,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked) {
     netY1: netY1Eur,
     netY2: netY2Eur,
     interestEur,
-    interestNote: card.interestNote,
+    interestNote: card.interestNote + (tier.yieldBoostPct ? ` +${(tier.yieldBoostPct * 100).toFixed(0)} % Boost` : ""),
     totalY1,
     totalY2,
     notes: card.notes,
@@ -631,8 +666,9 @@ function fmtEur(val) {
   return `<span class="num ${val < 0 ? 'negative' : 'positive'}">${sign}${abs.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</span>`;
 }
 
-function fmtTokenLock(val, name) {
+function fmtTokenLock(val, name, label) {
   if (val === 0 || !name) return '<span class="muted">—</span>';
+  if (label) return `<span class="token-lock num">${label}</span>`;
   return `<span class="token-lock num">${val.toLocaleString('de-DE', { maximumFractionDigits: 0 })} € ${name}</span>`;
 }
 
@@ -662,8 +698,19 @@ function render() {
   document.getElementById('risk-display').textContent = risk + ' %';
   document.getElementById('spending-display').textContent = spending.toLocaleString('de-DE') + ' €';
 
-  // Alle Karten berechnen
-  const results = cards.map(card => calcCard(card, portfolio, risk, spending, salary));
+  // Alle Karten berechnen — bei Karten mit mehreren Wegen (Solid) den besten Weg wählen
+  const results = cards.map(card => {
+    if (!card.variants) return calcCard(card, portfolio, risk, spending, salary);
+
+    const eligible = card.variants.filter(v => portfolio >= v.minBalanceEur - 0.5);
+    const variants = eligible
+      .map(v => calcCard(card, portfolio, risk, spending, salary, v))
+      .sort((a, b) => b.totalY1 - a.totalY1);
+
+    const best = variants[0];
+    best.alternatives = variants.slice(1);
+    return best;
+  });
 
   // Sortieren
   results.sort((a, b) => {
@@ -692,7 +739,7 @@ function render() {
           ${fmtEur(r.cashbackBruttoEur)}
           <div class="card-tier">${r.cashbackRateDisplay}</div>
         </td>
-        <td>${fmtTokenLock(r.tokenLockEur, r.tokenName)}</td>
+        <td>${fmtTokenLock(r.tokenLockEur, r.tokenName, r.lockLabel)}</td>
         <td>${fmtRisk(r.riskReserveEur)}</td>
         <td>
           ${fmtEur(r.feesEur)}
@@ -705,7 +752,7 @@ function render() {
           <div class="card-tier">${r.interestNote}</div>
         </td>
         <td><strong>${fmtEur(r.totalY1)}</strong></td>
-        <td><div class="notes">${r.notes}</div></td>
+        <td><div class="notes">${r.notes}${r.alternatives && r.alternatives.length ? `<div class="alt-paths"><strong>Andere Wege:</strong> ${r.alternatives.map(a => `${a.tierName} ${Math.round(a.totalY1).toLocaleString('de-DE')} €${a.lockLabel ? ` (${a.lockLabel})` : ''}`).join(' · ')}</div>` : ''}</div></td>
       </tr>
     `;
   }).join('');
