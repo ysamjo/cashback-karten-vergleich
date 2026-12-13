@@ -6,10 +6,11 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Portfolio (€)** — Kapital, das bei einer Börse geparkt werden kann
 - **Risikoabschlag (%)** — Wertverlustrisiko für Token-Locks (Default 50%)
 - **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
+- **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Gehalt per SEPA** — aktiviert Krak Salary Match Bonus
 
 ## Karten (Stand 13.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, PAYBACK Amex, Amex Green
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -18,6 +19,15 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit
 1. Repo nach GitHub pushen
 2. Settings → Pages → Source: `main` / root
 3. URL: `https://<user>.github.io/crypto-card-configurator/`
+
+## Weitere Karten (13.12.2026)
+- **Trade Republic** — 1 % Saveback (Cap 15 €/Monat) bzw. 2 % bei Krypto-Zahlung (Cap 30 €/Monat), Pflicht: ≥ 50 €/Monat Sparplan, 2,5 % Zins aufs Guthaben.
+- **Bitpanda Card** — 1 % nur bei Krypto-Zahlung, kein Cap, ~1,49 % Spread (`spreadPct`, fällt auf jeden Umsatz an), ATM 2 % (min. 2 €).
+- **eToro Visa** — 3 % (Platinum, Cap 25 $) / 4 % (Platinum+/Diamond, Cap 50/100 $) als StockBack in Aktien, 12 Monate Sperre, Zugang ab ~25k $ Club oder „Unlocked"-Abo (~60 €/Jahr).
+- **PAYBACK Amex** — 1 Punkt je 3 € ≈ 0,33 %, 0 € Gebühr, 2 % FX; Referenz für klassische Punktekarten.
+- **Amex Green** — 1 MR-Punkt je € ≈ 0,5 %, 55 €/Jahr, 2 % FX.
+
+FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpanda) immer.
 
 ## Solid: drei Wege pro Tier
 Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Die Seite prüft alle erreichbaren Wege und zeigt den besten als Zeile; die übrigen stehen unter „Andere Wege“. Token-Locks werden zusätzlich mit Token-Menge und Euro-Wert angezeigt (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).
