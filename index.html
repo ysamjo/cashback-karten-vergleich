@@ -415,6 +415,7 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .muted { color: var(--text-dim); }
 .token-lock { color: var(--amber); }
 .risk { color: #c98a5e; }
+.lock-yield { color: var(--green); }
 
 .sub.nowrap { white-space: nowrap; }
 
@@ -870,10 +871,10 @@ const cards = [
     // Preise für Neumitglieder ab 14.12.2026 (vorher 199$/999$, 70k/600k FUSE, 7.500$/35.000$ Earn)
     variants: [
       { tier: "Ultra", path: "Earn (75k $)", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0 },
-      { tier: "Ultra", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD } },
+      { tier: "Ultra", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10 } },
       { tier: "Ultra", path: "Abo (1.199 $)", minBalanceEur: 0, annualFeeUsd: 1199 },
       { tier: "Prime", path: "Earn (15k $)", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0 },
-      { tier: "Prime", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD } },
+      { tier: "Prime", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10 } },
       { tier: "Prime", path: "Abo (299 $)", minBalanceEur: 0, annualFeeUsd: 299 },
       { tier: "Core", path: "gratis", minBalanceEur: 0, annualFeeUsd: 0 },
     ],
@@ -1059,8 +1060,8 @@ const cards = [
       { tier: "Ruby", path: "CRO-Lock (450 €)", minBalanceEur: 0, lockEurValue: 450 },
       { tier: "Jade", path: "Abo (249,90 €/J)", minBalanceEur: 0, annualFeeUsd: 249.9 * EUR_USD },
       { tier: "Jade", path: "CRO-Lock (4.500 €)", minBalanceEur: 0, lockEurValue: 4500 },
-      { tier: "Icy", path: "CRO-Lock (45.000 €)", minBalanceEur: 0, lockEurValue: 45000 },
-      { tier: "Obsidian", path: "CRO-Lock (450.000 €)", minBalanceEur: 0, lockEurValue: 450000 },
+      { tier: "Icy", path: "CRO-Lock (45.000 €)", minBalanceEur: 0, lockEurValue: 45000, lockYieldPct: 0.085 },
+      { tier: "Obsidian", path: "CRO-Lock (450.000 €)", minBalanceEur: 0, lockEurValue: 450000, lockYieldPct: 0.095 },
     ],
     sellsCrypto: false,
     cashbackCurrency: "CRO",
@@ -1298,16 +1299,19 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   let tokenName = card.tokenName;
 
   let lockAmount = null;
+  let lockYieldPct = 0;
   if (tier.lockEurValue) {
     tokenLockEur = tier.lockEurValue;
     tokenName = "CRO";
     lockAmount = tokenAmountFromEur("CRO", tier.lockEurValue);
+    lockYieldPct = tier.lockYieldPct || 0;
   } else if (tier.lock) {
     // Fester Token-Betrag (Solid FUSE, ether.fi VIP ETHFI)
     const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || 0;
     tokenLockEur = tier.lock.amount * price / EUR_USD;
     tokenName = tier.lock.symbol;
     lockAmount = tier.lock.amount;
+    lockYieldPct = tier.lock.yieldPct || 0;
   } else if (card.tokenLockPct != null && card.tokenLockPct > 0) {
     tokenLockEur = portfolio * card.tokenLockPct;
     lockAmount = tokenAmountFromEur(tokenName, tokenLockEur);
@@ -1377,6 +1381,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     tokenName,
     lockAmount,
     lockSymbol: tokenName,
+    lockYieldEur: tokenLockEur * lockYieldPct,
     riskReserveEur,
     feesEur: totalFeesEur,
     fxFeePct,
@@ -1512,6 +1517,7 @@ function render() {
         <td>
           ${fmtTokenLock(r.tokenLockEur)}
           ${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}
+          ${r.lockYieldEur > 0 ? `<span class="sub lock-yield" title="Staking-/Lock-Ertrag (variabel, wird im Token gezahlt) — nicht ins Netto gerechnet">Ertrag +${Math.round(r.lockYieldEur).toLocaleString('de-DE')} €/Jahr</span>` : ''}
           ${r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : ''}
         </td>
         <td>
