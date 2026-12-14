@@ -267,7 +267,44 @@ h1 {
 
 #row-count { color: var(--text); }
 
-.sort-hint { margin-left: auto; margin-right: 16px; }
+.sort-hint { margin-left: 16px; margin-right: 0; }
+
+.legend { position: relative; }
+
+.legend > summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+  border-bottom: 1px dotted var(--line);
+  padding-bottom: 1px;
+}
+
+.legend > summary::-webkit-details-marker { display: none; }
+.legend > summary::after { content: " ▾"; opacity: 0.6; }
+.legend[open] > summary { color: var(--accent); border-bottom-color: transparent; }
+.legend[open] > summary::after { content: " ▴"; }
+
+.legend-body {
+  position: absolute;
+  z-index: 5;
+  top: 24px;
+  left: 0;
+  width: min(560px, 90vw);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.legend-body p {
+  margin-bottom: 8px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.legend-body p:last-child { margin-bottom: 0; }
+.legend-body strong { color: var(--text-bright); font-weight: 600; }
 
 .scroll-hint { display: none; }
 
@@ -575,7 +612,17 @@ a:hover { text-decoration: underline; }
 <!-- Table -->
 <div class="table-meta">
   <span id="row-count"></span>
-  <span class="sort-hint">Spaltenkopf anklicken = sortieren (z. B. Gesamt-Cashback)</span>
+  <details class="legend">
+    <summary>Spalten erklärt</summary>
+    <div class="legend-body">
+      <p><strong>Cashback / Jahr</strong> — was die Karte in 12 Monaten gutschreibt, vor Kosten.</p>
+      <p><strong>Gebühren + FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread.</p>
+      <p><strong>Token-Lock</strong> &amp; <strong>Reserve</strong> — Pflichtbestand im Börsen-Token; die Reserve ist Lock × Risikoabschlag und wird nur in Jahr 1 abgezogen (unterstellt einmaligen Wertverlust).</p>
+      <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren − Reserve. <strong>Netto ab Jahr 2</strong> — Cashback − Gebühren, ohne zweite Reserve.</p>
+      <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital; <strong>Gesamt Jahr 1</strong> = Netto Jahr 1 + Zins.</p>
+    </div>
+  </details>
+  <span class="sort-hint">Spaltenkopf anklicken = sortieren</span>
   <span class="scroll-hint">Tabelle lässt sich seitlich scrollen →</span>
 </div>
 <div class="table-container">
@@ -583,13 +630,13 @@ a:hover { text-decoration: underline; }
     <thead>
       <tr>
         <th data-sort="name">Karte</th>
-        <th data-sort="cashbackBruttoEur">Cashback / Jahr</th>
+        <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
         <th data-sort="tokenLockEur">Token-Lock</th>
-        <th data-sort="feesEur">Gebühren + FX</th>
-        <th data-sort="netY1">Netto J1</th>
-        <th data-sort="netY2">Netto ab J2</th>
-        <th data-sort="interestEur">Zins Portfolio</th>
-        <th data-sort="totalY1">Gesamt J1</th>
+        <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
+        <th data-sort="netY1" title="Cashback minus Gebühren/Abo, FX und Risiko-Reserve (Token-Lock × Risikoabschlag, einmalig in Jahr 1)">Netto Jahr 1</th>
+        <th data-sort="netY2" title="Cashback minus Gebühren und FX — ohne erneute Risiko-Reserve, weil der Wertverlust des Token-Locks schon in Jahr 1 verbucht wurde">Netto ab Jahr 2</th>
+        <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
+        <th data-sort="totalY1" title="Netto Jahr 1 plus Zinsen auf das geparkte Portfolio">Gesamt Jahr 1</th>
         <th>Hinweise</th>
       </tr>
     </thead>
