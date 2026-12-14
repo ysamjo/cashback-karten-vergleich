@@ -681,7 +681,7 @@ a:hover { text-decoration: underline; }
     <p><strong>Einzahlung</strong> — Wege, wie du Guthaben auf die Karte bringst, und deren Kosten; nur bei geprüften Karten hinterlegt.</p>
     <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
     <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
-    <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
+    <p><strong>Zins Portfolio</strong> — nur Ertrag auf Guthaben, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen zählen nicht, weil das Geld dabei gebunden ist.</p>
     <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
     <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $); Yield Boost nur bei Abo oder Lock. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
     <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
@@ -769,8 +769,8 @@ const cards = [
     tokenName: "WPAY",
     annualFee: 0,
     fxFee: 0,
-    interestAPY: 0.06, // bis 6% + 1% Elite-Boost → ~7%, konservativ 6%
-    interestNote: "~6–7% (stablecoin Earn + Elite-Boost)",
+    interestAPY: 0, // Earn-Zins nur mit Bindung, nicht sofort kartenverfügbar
+    interestNote: "Zins nur über Earn-Bindung, nicht kartenverfügbar",
     notes: "Cashback in USD, WPAY-Pflicht, junges Programm (09/2026)",
     requiresSalary: false,
   },
@@ -792,8 +792,8 @@ const cards = [
     tokenName: "NEXO",
     annualFee: 0,
     fxFee: 0.002, // 0,2% Wochentag (vereinfacht)
-    interestAPY: 0.105, // USDC fixed bis 10,5% (Platinum)
-    interestNote: "bis 10,5% USDC fixed (Platinum)",
+    interestAPY: 0, // 10,5% gibt es nur als Fixterm — dabei ist das Guthaben gesperrt
+    interestNote: "bis 10,5% nur mit Fixterm (gesperrt)",
     creditInterest: 0.019, // ~1,9% p.a. auf genutzten Kredit im Kredit-Modus
     notes: "Cashback nur Kredit-Modus (Schulden + Liquidationsrisiko)",
     requiresSalary: false,
@@ -819,8 +819,8 @@ const cards = [
     tokenName: null,
     annualFee: null, // pro Tier
     fxFee: 0,
-    interestAPY: 0.035, // eETH-Staking ~3,5%
-    interestNote: "~3,5% (eETH-Staking)",
+    interestAPY: 0, // eETH-Staking ist Sicherheiten für den Credit-Modus, nicht kartenverfügbar
+    interestNote: "Staking-Zins hängt am Sicherheiten-Einsatz",
     // EUR-Bänder pro Tier: [{ bis $X: rate }, ...]
     bands: {
       "Core": [
@@ -870,11 +870,11 @@ const cards = [
     // Preise für Neumitglieder ab 14.12.2026 (vorher 199$/999$, 70k/600k FUSE, 7.500$/35.000$ Earn)
     variants: [
       { tier: "Ultra", path: "Earn (75k $)", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0 },
-      { tier: "Ultra", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD }, yieldBoostPct: 0.03, yieldBoostCapUsd: 25000 },
-      { tier: "Ultra", path: "Abo (1.199 $)", minBalanceEur: 0, annualFeeUsd: 1199, yieldBoostPct: 0.03, yieldBoostCapUsd: 25000 },
+      { tier: "Ultra", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD } },
+      { tier: "Ultra", path: "Abo (1.199 $)", minBalanceEur: 0, annualFeeUsd: 1199 },
       { tier: "Prime", path: "Earn (15k $)", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0 },
-      { tier: "Prime", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD }, yieldBoostPct: 0.02, yieldBoostCapUsd: 10000 },
-      { tier: "Prime", path: "Abo (299 $)", minBalanceEur: 0, annualFeeUsd: 299, yieldBoostPct: 0.02, yieldBoostCapUsd: 10000 },
+      { tier: "Prime", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD } },
+      { tier: "Prime", path: "Abo (299 $)", minBalanceEur: 0, annualFeeUsd: 299 },
       { tier: "Core", path: "gratis", minBalanceEur: 0, annualFeeUsd: 0 },
     ],
     cashbackCurrency: "EURC (90 % Wert)",
@@ -885,8 +885,8 @@ const cards = [
     tokenName: null,
     annualFee: 0,
     fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0 %
-    interestAPY: 0.045, // soUSD ~4,5 %
-    interestNote: "soUSD ~4,5 %",
+    interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
+    interestNote: "Earn ~4,5 %, aber nicht kartenverfügbar",
     funding: "SEPA/Bank 0,5 % (Core), 0,25 % (Prime), 0 % (Ultra) · Krypto: Fuse gratis, andere Chains 0,03–0,1 %",
     notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig; 10 % des Cashbacks gehen zwangsweise in FUSE (in FUSE wären es 100 %)",
     requiresSalary: false,
@@ -972,8 +972,8 @@ const cards = [
     tokenName: null,
     annualFee: 0,
     fxFee: 0, // keine Fremdwährungsgebühr
-    interestAPY: 0.035, // Zins auf Cash-Guthaben
-    interestNote: "~3,55 % auf Cash",
+    interestAPY: 0, // Zins gilt aufs Trading-Guthaben, nicht auf das Karten-Konto
+    interestNote: "Zins nicht kartenverfügbar",
     funding: "SEPA/Echtzeit aufs eToro-Money-Konto gratis",
     notes: "Auszahlung in Aktien, 12 Mon. Sperre; Aktion bis 31.12.2026; Zugang ab ~25k $ Club oder Abo",
     requiresSalary: false,
@@ -1355,15 +1355,10 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur;
   const netY2Eur = cashbackBruttoYearEur - totalFeesEur;
 
-  // Zins auf Portfolio
+  // Zins auf Portfolio — nur, wenn das verzinste Guthaben sofort mit der Karte ausgebbar ist
   let interestEur = 0;
   if (card.interestAPY > 0 && portfolio > 0) {
-    // Nur relevantes Portfolio (minBalance oder gesamt)
     interestEur = portfolio * card.interestAPY;
-    // Yield Boost (Solid: nur bei Abo oder FUSE-Lock, nicht bei Earn-Tier)
-    if (tier.yieldBoostPct) {
-      interestEur += Math.min(portfolio, tier.yieldBoostCapUsd / EUR_USD) * tier.yieldBoostPct;
-    }
   }
 
   const totalY1 = netY1Eur + interestEur;
@@ -1391,7 +1386,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     netY1: netY1Eur,
     netY2: netY2Eur,
     interestEur,
-    interestNote: card.interestNote + (tier.yieldBoostPct ? ` +${(tier.yieldBoostPct * 100).toFixed(0)} % Boost` : ""),
+    interestNote: card.interestNote,
     totalY1,
     totalY2,
     notes: card.notes,
