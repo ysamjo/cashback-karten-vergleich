@@ -398,6 +398,12 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   margin-left: 6px;
 }
 
+.notes.variant-note {
+  display: block;
+  margin-top: 6px;
+  color: #9dbdea;
+}
+
 .notes.funding {
   display: block;
   margin-top: 6px;
@@ -1347,6 +1353,11 @@ function render() {
   let hiddenTax = 0;
   let hiddenFee = 0;
   for (const card of cards) {
+    // Wege, die erst unterhalb einer Depot-Schwelle gelten (z. B. eToro-Abo)
+    const belowThreshold = (card.variants || [])
+      .filter(v => v.maxBalanceEur != null && portfolio >= v.maxBalanceEur)
+      .map(v => `${v.tier} · ${v.path} — erst unter ${Math.round(v.maxBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert nötig`);
+
     const rows = card.variants
       ? card.variants
           .filter(v => portfolio >= v.minBalanceEur - 0.5 && (v.maxBalanceEur == null || portfolio < v.maxBalanceEur))
@@ -1356,6 +1367,7 @@ function render() {
     for (const row of rows) {
       if (taxSimple && row.sellsCrypto) { hiddenTax++; continue; }
       if (freeOnly && row.annualFeeEur > 0) { hiddenFee++; continue; }
+      if (belowThreshold.length) row.variantNote = belowThreshold.join(' · ');
       results.push(row);
     }
   }
@@ -1406,6 +1418,7 @@ function render() {
         <td>${fmtEur(r.totalY1, true)}</td>
         <td>
           <span class="notes">${r.notes}</span>
+          ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
           ${r.funding ? `<span class="notes funding"><strong>Einzahlung</strong> ${r.funding}</span>` : ''}
         </td>
       </tr>
