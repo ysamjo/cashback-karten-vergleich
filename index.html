@@ -306,6 +306,13 @@ h1 {
 .legend-body p:last-child { margin-bottom: 0; }
 .legend-body strong { color: var(--text-bright); font-weight: 600; }
 
+.legend-example {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+  color: var(--text) !important;
+}
+
 .scroll-hint { display: none; }
 
 @media (max-width: 1100px) {
@@ -347,6 +354,16 @@ th {
 }
 
 th:hover { color: var(--text-bright); }
+
+.th-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--text-dim);
+}
 
 th[data-sort]::after {
   content: "↕";
@@ -620,6 +637,8 @@ a:hover { text-decoration: underline; }
       <p><strong>Token-Lock</strong> &amp; <strong>Reserve</strong> — Pflichtbestand im Börsen-Token; die Reserve ist Lock × Risikoabschlag und wird nur in Jahr 1 abgezogen (unterstellt einmaligen Wertverlust).</p>
       <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren − Reserve. <strong>Netto ab Jahr 2</strong> — Cashback − Gebühren, ohne zweite Reserve.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital; <strong>Gesamt Jahr 1</strong> = Netto Jahr 1 + Zins.</p>
+      <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
+      <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
     </div>
   </details>
   <span class="sort-hint">Spaltenkopf anklicken = sortieren</span>
@@ -633,10 +652,10 @@ a:hover { text-decoration: underline; }
         <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
         <th data-sort="tokenLockEur">Token-Lock</th>
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
-        <th data-sort="netY1" title="Cashback minus Gebühren/Abo, FX und Risiko-Reserve (Token-Lock × Risikoabschlag, einmalig in Jahr 1)">Netto Jahr 1</th>
-        <th data-sort="netY2" title="Cashback minus Gebühren und FX — ohne erneute Risiko-Reserve, weil der Wertverlust des Token-Locks schon in Jahr 1 verbucht wurde">Netto ab Jahr 2</th>
+        <th data-sort="netY1" title="Cashback minus Gebühren/Abo, FX und Risiko-Reserve (Token-Lock × Risikoabschlag, einmalig in Jahr 1)">Netto Jahr 1<span class="th-sub">inkl. Token-Risiko</span></th>
+        <th data-sort="netY2" title="Cashback minus Gebühren und FX — ohne erneute Risiko-Reserve, weil der Wertverlust des Token-Locks schon in Jahr 1 verbucht wurde">Netto ab Jahr 2<span class="th-sub">ohne erneutes Risiko</span></th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
-        <th data-sort="totalY1" title="Netto Jahr 1 plus Zinsen auf das geparkte Portfolio">Gesamt Jahr 1</th>
+        <th data-sort="totalY1" title="Netto Jahr 1 plus Zinsen auf das geparkte Portfolio">Gesamt Jahr 1<span class="th-sub">Netto + Zins</span></th>
         <th>Hinweise</th>
       </tr>
     </thead>
@@ -1463,6 +1482,12 @@ function render() {
   tbody.innerHTML = results.map(r => {
     const isBest = r === bestRow && r.totalY1 > 0;
     const feeSub = feeSubLabel(r);
+    const eur = v => Math.round(v).toLocaleString('de-DE') + ' €';
+    const net1Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
+      (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') + ` = ${eur(r.netY1)}`;
+    const net2Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX = ${eur(r.netY2)}` +
+      (r.riskReserveEur > 0 ? ' (Token-Lock bleibt, Verlust wird nicht noch einmal abgezogen)' : '');
+    const totalTitle = `${eur(r.netY1)} Netto Jahr 1 + ${eur(r.interestEur)} Zins = ${eur(r.totalY1)}`;
     return `
       <tr class="${isBest ? 'best' : ''}">
         <td>
@@ -1483,13 +1508,13 @@ function render() {
           ${fmtEur(r.feesEur)}
           ${feeSub ? `<span class="sub">${feeSub}</span>` : ''}
         </td>
-        <td>${fmtEur(r.netY1, true)}</td>
-        <td>${fmtEur(r.netY2, true)}</td>
+        <td title="${net1Title}">${fmtEur(r.netY1, true)}</td>
+        <td title="${net2Title}">${fmtEur(r.netY2, true)}</td>
         <td>
           ${fmtEur(r.interestEur)}
           <span class="sub">${r.interestNote}</span>
         </td>
-        <td>${fmtEur(r.totalY1, true)}</td>
+        <td title="${totalTitle}">${fmtEur(r.totalY1, true)}</td>
         <td>
           <span class="notes">${r.notes}</span>
           ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
