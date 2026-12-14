@@ -571,7 +571,7 @@ a:hover { text-decoration: underline; }
     <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
     <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
-    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · PAYBACK/Amex: Punkte.</p>
+    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · PAYBACK/Amex: Punkte.</p>
     <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $); Yield Boost nur bei Abo oder Lock. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
     <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
   </div>
@@ -866,6 +866,26 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     notes: "1 Punkt je 3 € (≈ 0,33 %); 2 % nur bei Fremdwährung; Punkte statt Cash",
+    requiresSalary: false,
+  },
+  {
+    name: "Bleap",
+    url: "https://www.bleap.finance/de-de/card",
+    pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
+    sellsCrypto: false, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0.01 },
+    ],
+    cashbackCurrency: "USDC",
+    monthlyCap: 30 * EUR_USD, // 1 % auf max. 3.000 €/Monat
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0, // 0 % FX und 0 % Umwandlung
+    interestAPY: 0,
+    interestNote: "kein Guthabenzins",
+    funding: "SEPA über eigene IBAN (Monerium) gratis · Krypto-Transfer (Netzwerkgebühr)",
+    notes: "1 % bis 3.000 €/Monat; 3 % Fahrten/Lieferdienste, 20 % auf Abos; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage; ATM frei bis 400 €/Mon., dann 2 %",
     requiresSalary: false,
   },
   {
