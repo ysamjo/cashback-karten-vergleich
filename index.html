@@ -658,6 +658,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Token-Lock</strong> &amp; <strong>Reserve</strong> — Pflichtbestand im Börsen-Token; die Reserve ist Lock × Risikoabschlag und wird nur in Jahr 1 abgezogen (unterstellt einmaligen Wertverlust).</p>
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
+      <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
       <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
       <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
@@ -1543,7 +1544,7 @@ function render() {
         <td>
           ${fmtTokenLock(r.tokenLockEur)}
           ${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}
-          ${r.lockYieldEur > 0 ? `<span class="sub lock-yield" title="Staking-/Lock-Ertrag (variabel, wird im Token gezahlt) — nicht ins Netto gerechnet">Ertrag +${Math.round(r.lockYieldEur).toLocaleString('de-DE')} €/Jahr</span>` : ''}
+          ${r.lockYieldEur > 0 ? `<span class="sub lock-yield" title="${r.lockSymbol === 'FUSE' ? 'Schätzung: aktueller soFUSE-APY nur in der App sichtbar (Solid nennt bis zu 20 %), variabel, im Token gezahlt' : 'Staking-Ertrag laut Crypto.com Level Up (variabel, im Token gezahlt)'} — nach Risikoabschlag im Netto Jahr 1">Ertrag +${Math.round(r.lockYieldEur).toLocaleString('de-DE')} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}</span>` : ''}
           ${r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : ''}
         </td>
         <td>
