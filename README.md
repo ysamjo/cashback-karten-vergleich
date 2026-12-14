@@ -38,6 +38,9 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 - **Amex Green / Gold** — 1 MR-Punkt je € ≈ 0,5 %, 2 % FX; Green 55 €/Jahr, Gold 240 €/Jahr (trägt sich nur über die ~450 € Reise-/Shopping-Guthaben).
 - **Instabank** — keine allgemeine Cashback-Rate, nur wechselnder Kategorie-Rabatt (max. 50 €/Monat, 300 €/Jahr); FX 2,49 %, Bargeld 2,69 %, 0 zinsfreie Tage (18,9 % ab Tag 1).
 
+## Caps in Euro vs. Dollar
+Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €), stehen als `capEur`/`monthlyCapEur` und werden intern korrekt umgerechnet; Dollar-Caps (eToro, Crypto.com, Wirex, Nexo) als `cap`/`monthlyCap`.
+
 ## Bewusst nicht aufgenommen (Stand 13.12.2026, u. a. via mydealz geprüft)
 - **Advanzia Mastercard Gold / Cashback** — 0 €, aber Cashback nur als Händler-Aktionen in der App (bis 4 %, zeitlich begrenzt), keine feste Rate.
 - **TF Bank Mastercard Gold** — 1 % Cashback nur als personalisierte Aktion (max. 50 €), dauerhaft 0 %.

@@ -635,7 +635,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Cashback / Jahr</strong> — was die Karte in 12 Monaten gutschreibt, vor Kosten.</p>
       <p><strong>Gebühren + FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread.</p>
       <p><strong>Token-Lock</strong> &amp; <strong>Reserve</strong> — Pflichtbestand im Börsen-Token; die Reserve ist Lock × Risikoabschlag und wird nur in Jahr 1 abgezogen (unterstellt einmaligen Wertverlust).</p>
-      <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren − Reserve. <strong>Netto ab Jahr 2</strong> — Cashback − Gebühren, ohne zweite Reserve.</p>
+      <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital; <strong>Gesamt Jahr 1</strong> = Netto Jahr 1 + Zins.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
       <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
@@ -652,10 +652,8 @@ a:hover { text-decoration: underline; }
         <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
         <th data-sort="tokenLockEur">Token-Lock</th>
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
-        <th data-sort="netY1" title="Cashback minus Gebühren/Abo, FX und Risiko-Reserve (Token-Lock × Risikoabschlag, einmalig in Jahr 1)">Netto Jahr 1<span class="th-sub">inkl. Token-Risiko</span></th>
-        <th data-sort="netY2" title="Cashback minus Gebühren und FX — ohne erneute Risiko-Reserve, weil der Wertverlust des Token-Locks schon in Jahr 1 verbucht wurde">Netto ab Jahr 2<span class="th-sub">ohne erneutes Risiko</span></th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
-        <th data-sort="totalY1" title="Netto Jahr 1 plus Zinsen auf das geparkte Portfolio">Gesamt Jahr 1<span class="th-sub">Netto + Zins</span></th>
+        <th data-sort="totalY1" title="Netto Jahr 1 (unten als Unterzeile) plus Zinsen auf das geparkte Portfolio">Gesamt<span class="th-sub">Jahr 1 mit Zins</span></th>
         <th>Hinweise</th>
       </tr>
     </thead>
@@ -909,8 +907,8 @@ const cards = [
     pricingUrl: "https://support.traderepublic.com",
     // Saveback: 1 % (Euro-Zahlung, Cap 15 €/Mon) oder 2 % (Krypto-Zahlung, Cap 30 €/Mon)
     variants: [
-      { tier: "1 %", path: "Saveback (Euro)", minBalanceEur: 0, rate: 0.01, cap: 15, annualFeeUsd: 0 },
-      { tier: "2 %", path: "Saveback (Krypto)", minBalanceEur: 0, rate: 0.02, cap: 30, annualFeeUsd: 0, sellsCrypto: true },
+      { tier: "1 %", path: "Saveback (Euro)", minBalanceEur: 0, rate: 0.01, capEur: 15, annualFeeUsd: 0 },
+      { tier: "2 %", path: "Saveback (Krypto)", minBalanceEur: 0, rate: 0.02, capEur: 30, annualFeeUsd: 0, sellsCrypto: true },
     ],
     cashbackCurrency: "Sparplan (Wertpapiere)",
     monthlyCap: null,
@@ -1074,7 +1072,7 @@ const cards = [
       { name: "Standard", minBalance: 0, rate: 0.01 },
     ],
     cashbackCurrency: "USDC",
-    monthlyCap: 30 * EUR_USD, // 1 % auf max. 3.000 €/Monat
+    monthlyCapEur: 30, // 1 % auf max. 3.000 €/Monat
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
@@ -1254,11 +1252,16 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
 
     let cashbackUsd = monthlySpending * EUR_USD * rate;
 
-    // Cap (pro Tier oder Karte)
-    let cap = tier.cap || card.monthlyCap;
+    // Cap (pro Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
+    let cap = null;
+    let capIsEur = false;
+    if (tier.capEur != null) { cap = tier.capEur * EUR_USD; capIsEur = true; }
+    else if (tier.cap != null) cap = tier.cap;
+    else if (card.monthlyCapEur != null) { cap = card.monthlyCapEur * EUR_USD; capIsEur = true; }
+    else cap = card.monthlyCap;
     if (cap != null && cashbackUsd > cap) {
       cashbackUsd = cap;
-      cashbackRateDisplay += ` · Cap ${Math.round(cap)} $/Monat`;
+      cashbackRateDisplay += ` · Cap ${Math.round(capIsEur ? cap / EUR_USD : cap)} ${capIsEur ? '€' : '$'}/Monat`;
     }
     cashbackPerMonthUsd = cashbackUsd;
   }
@@ -1485,9 +1488,10 @@ function render() {
     const eur = v => Math.round(v).toLocaleString('de-DE') + ' €';
     const net1Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
       (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') + ` = ${eur(r.netY1)}`;
-    const net2Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX = ${eur(r.netY2)}` +
-      (r.riskReserveEur > 0 ? ' (Token-Lock bleibt, Verlust wird nicht noch einmal abgezogen)' : '');
-    const totalTitle = `${eur(r.netY1)} Netto Jahr 1 + ${eur(r.interestEur)} Zins = ${eur(r.totalY1)}`;
+    const totalTitle = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
+      (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') +
+      ` + ${eur(r.interestEur)} Zins = ${eur(r.totalY1)}` +
+      (r.riskReserveEur > 0 ? ' — ab Jahr 2 ohne Risiko-Reserve: ' + eur(r.netY2) : '');
     return `
       <tr class="${isBest ? 'best' : ''}">
         <td>
@@ -1508,13 +1512,15 @@ function render() {
           ${fmtEur(r.feesEur)}
           ${feeSub ? `<span class="sub">${feeSub}</span>` : ''}
         </td>
-        <td title="${net1Title}">${fmtEur(r.netY1, true)}</td>
-        <td title="${net2Title}">${fmtEur(r.netY2, true)}</td>
         <td>
           ${fmtEur(r.interestEur)}
           <span class="sub">${r.interestNote}</span>
         </td>
-        <td title="${totalTitle}">${fmtEur(r.totalY1, true)}</td>
+        <td title="${totalTitle}">
+          ${fmtEur(r.totalY1, true)}
+          <span class="sub">Netto ${eur(r.netY1)}</span>
+          <span class="sub">ab Jahr 2 ${eur(r.netY2)}</span>
+        </td>
         <td>
           <span class="notes">${r.notes}</span>
           ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
