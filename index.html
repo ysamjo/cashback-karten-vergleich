@@ -78,6 +78,14 @@ h1 {
 .inputs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.inputs.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.salary-field { display: none; }
+.salary-field.visible { display: block; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -601,7 +609,7 @@ a:hover { text-decoration: underline; }
     <input type="range" id="avgbuy-range" value="40" min="5" max="1000" step="5">
     <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
   </div>
-  <div class="input-group">
+  <div class="input-group salary-field">
     <label for="salaryAmount">Gehalt / Monat</label>
     <div class="value-row">
       <input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100">
@@ -1572,7 +1580,14 @@ syncInputs('spending', 'spending-range');
 syncInputs('foreign', 'foreign-range');
 syncInputs('salaryAmount', 'salaryAmount-range');
 
-document.getElementById('salary').addEventListener('change', render);
+function syncSalaryField() {
+  const on = document.getElementById('salary').checked;
+  document.querySelector('.salary-field').classList.toggle('visible', on);
+  document.querySelector('.inputs').classList.toggle('five', !on);
+}
+
+document.getElementById('salary').addEventListener('change', () => { syncSalaryField(); render(); });
+syncSalaryField();
 document.getElementById('taxSimple').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
 
