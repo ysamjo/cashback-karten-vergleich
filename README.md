@@ -47,9 +47,11 @@ Feld `funding` pro Karte, in der Hinweise-Spalte als „Einzahlung“-Block. Gep
 | Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide gratis (SEPA bis 3 Werktage) |
 | Bleap | SEPA über eigene IBAN (Monerium) · Krypto-Transfer | gratis · Netzwerkgebühr |
 | Instabank | kein Aufladen, Monatsrechnung per SEPA | Auszahlung aus Kreditrahmen 2,69 % |
+| Bybit | SEPA · Karte/Apple-Google Pay · Krypto | SEPA gratis · Karte 1,1 %, Apple/Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr |
+| ether.fi Cash | SEPA → USDC · Krypto (Bridge) · MoonPay | 0,90 € + 0,15 % · nur Gas, Bridge 0,03 % · MoonPay-Gebühr im Checkout |
 | PAYBACK Amex / Amex Green / Gold | kein Aufladen, Monatsrechnung per Lastschrift | — |
 
-Noch offen: **Bybit** und **ether.fi** (Gebührenstruktur nicht verifiziert).
+Damit sind alle 15 Karten abgedeckt.
 
 FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpanda) immer.
 
