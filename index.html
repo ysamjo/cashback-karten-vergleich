@@ -669,6 +669,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
       <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
+      <p><strong>Curve-kompatibel</strong> — Curve bündelt nur Visa- und Mastercard-Debit- und -Kreditkarten; American Express und Prepaid-Karten werden nicht unterstützt (Amex-Partnerschaft beendet). Bei Magenta Pay können Coins über zwischengeschaltete Wallets entfallen. Karten ohne verifizierte Angabe werden ausgeblendet, wenn der Filter aktiv ist.</p>
       <p><strong>Startbonus</strong> — einmalige Willkommensprämie, bewusst <strong>nicht</strong> in Cashback oder Gesamt eingerechnet, weil er nur Jahr 1 betrifft und oft Bedingungen hat (Mindestumsatz, KwK, Befristung).</p>
       <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
@@ -753,6 +754,7 @@ const cards = [
   {
     name: "Krak (Kraken)",
     url: "https://www.krak.app/de/card",
+    curve: true, // Mastercard Debit
     bonusEur: 10,
     bonusNote: "KwK-Aktion (Werber + Geworbener), befristet",
     earn: "Krak Vaults: bis 8 % APY auf ausgesuchte Assets (EEA)",
@@ -946,6 +948,7 @@ const cards = [
   {
     name: "Trade Republic",
     url: "https://traderepublic.com/de-de/card",
+    curve: true, // Visa Debit
     earn: "2,5 % aufs Verrechnungskonto — bereits eingerechnet",
     sellsCrypto: false, // Euro-Zahlung möglich
     pricingUrl: "https://support.traderepublic.com",
@@ -969,6 +972,7 @@ const cards = [
   {
     name: "Bitpanda Card",
     url: "https://www.bitpanda.com/de/card",
+    curve: true, // Visa Debit
     funding: "SEPA-Einzahlung 0 € · Karte/Apple Pay laut Anbieter ohne Zusatzgebühr",
     sellsCrypto: true, // Cashback nur bei Krypto-Zahlung
     pricingUrl: "https://support.bitpanda.com",
@@ -990,6 +994,7 @@ const cards = [
   {
     name: "eToro Visa",
     url: "https://www.etoro.com/de/money/debit-card/",
+    curve: true, // Visa Debit, von Vestonaut bestätigt
     earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
     sellsCrypto: false, // zahlt aus EUR
     pricingUrl: "https://www.etoro.com/de/money/debit-card/",
@@ -1015,6 +1020,7 @@ const cards = [
   {
     name: "Amazon Visa",
     url: "https://www.openbankpay.com/de-de/amazon/",
+    curve: true, // Visa Kredit
     bonusEur: 50,
     bonusNote: "zuletzt 50 € Startgutschrift (Aktion endete 09.12.2026)",
     bonusDealUrl: "https://www.mydealz.de/deals/50-eur-startgutschrift-mit-der-amazon-visa-kreditkarte-0-eur-jahresgebuhr-cashback-personalisiert-2874484",
@@ -1039,6 +1045,7 @@ const cards = [
   {
     name: "PAYBACK Visa",
     url: "https://www.payback.de/info/payback-karte",
+    curve: true, // Visa Kredit
     bonusEur: 49.44,
     bonusNote: "4.944 Punkte (4.444 + 500 für Online-Legitimation)",
     bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
@@ -1062,6 +1069,7 @@ const cards = [
   {
     name: "PAYBACK Amex",
     url: "https://www.payback.de/info/american-express",
+    curve: false, // Amex wird von Curve nicht unterstützt
     bonusEur: 50,
     bonusNote: "5.000 Punkte: 3.000 nach Ausstellung + 2.000 bei 500 € Umsatz in 2 Monaten",
     bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
@@ -1085,6 +1093,7 @@ const cards = [
   {
     name: "Crypto.com",
     url: "https://crypto.com/de/cards/",
+    curve: false, // Prepaid-Visa
     earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
     pricingUrl: "https://crypto.com/de/cards/",
     hasBands: true,
@@ -1121,6 +1130,7 @@ const cards = [
   {
     name: "Bleap",
     url: "https://www.bleap.finance/de-de/card",
+    curve: true, // Mastercard Debit
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
     sellsCrypto: false, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
     tiers: [
@@ -1141,6 +1151,7 @@ const cards = [
   {
     name: "Magenta Pay",
     url: "https://www.telekom.de/hilfe/magenta-pay",
+    curve: "caveat", // funktioniert, aber Coins können bei zwischengeschalteter Wallet entfallen
     funding: "Karten-Aufladung (Visa/Mastercard) gratis · SEPA gratis, bis 3 Werktage",
     sellsCrypto: false, // reine Fiat-Karte
     pricingUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
@@ -1180,6 +1191,7 @@ const cards = [
   {
     name: "Instabank",
     url: "https://instabank.de/kreditkarte",
+    curve: true, // Visa Kredit
     pricingUrl: "https://instabank.de/vollstandige-preisliste",
     tiers: [
       { name: "Standard", minBalance: 0, rate: 0 }, // nur wechselnder Kategorie-Rabatt
@@ -1199,6 +1211,7 @@ const cards = [
   {
     name: "Amex Green",
     url: "https://www.americanexpress.com/de/kreditkarten/green-card/",
+    curve: false, // Amex
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     sellsCrypto: false,
     pricingUrl: "https://www.americanexpress.com/de/kreditkarten/green-card/",
@@ -1445,6 +1458,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     notes: card.notes,
     funding: card.funding || null,
     earn: card.earn || null,
+    curve: card.curve != null ? card.curve : null,
     bonusEur: card.bonusEur || 0,
     bonusNote: card.bonusNote || null,
     bonusDealUrl: card.bonusDealUrl || null,
@@ -1506,11 +1520,13 @@ function render() {
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = document.getElementById('taxSimple').checked;
   const freeOnly = document.getElementById('freeOnly').checked;
+  const curveOnly = document.getElementById('curveOnly').checked;
 
   // Jede Karte / jeder Weg wird eine eigene Zeile
   const results = [];
   let hiddenTax = 0;
   let hiddenFee = 0;
+  let hiddenCurve = 0;
   for (const card of cards) {
     // Wege, die erst unterhalb einer Depot-Schwelle gelten (z. B. eToro-Abo)
     const belowThreshold = (card.variants || [])
@@ -1526,6 +1542,7 @@ function render() {
     for (const row of rows) {
       if (taxSimple && row.sellsCrypto) { hiddenTax++; continue; }
       if (freeOnly && row.annualFeeEur > 0) { hiddenFee++; continue; }
+      if (curveOnly && row.curve !== true && row.curve !== 'caveat') { hiddenCurve++; continue; }
       if (belowThreshold.length) row.variantNote = belowThreshold.join(' · ');
       results.push(row);
     }
@@ -1606,6 +1623,7 @@ function render() {
     const parts = [`${results.length} Zeilen`];
     if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
     if (hiddenFee) parts.push(`${hiddenFee} kostenpflichtig`);
+    if (hiddenCurve) parts.push(`${hiddenCurve} ohne verifizierte Curve-Unterstützung (Amex/Prepaid oder ungeklärt)`);
     counter.textContent = parts.join(' · ');
   }
 
@@ -1649,6 +1667,7 @@ document.getElementById('salary').addEventListener('change', () => { syncSalaryF
 syncSalaryField();
 document.getElementById('taxSimple').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
+document.getElementById('curveOnly').addEventListener('change', render);
 
 // Sortierung
 document.querySelectorAll('th[data-sort]').forEach(th => {
