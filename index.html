@@ -99,13 +99,6 @@ h1 {
   border-left: 1px solid var(--line-soft);
 }
 
-.field-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .input-group label {
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -114,34 +107,48 @@ h1 {
   font-weight: 600;
 }
 
+.value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 5px 0 13px;
+}
+
 .input-group input[type="number"] {
-  width: 92px;
+  width: 100%;
+  max-width: 190px;
   background: transparent;
   border: none;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px solid transparent;
   border-radius: 0;
-  padding: 2px 0;
+  padding: 0 0 2px;
   color: var(--text-bright);
-  font-size: 0.82rem;
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  text-align: right;
   font-family: inherit;
+  line-height: 1.15;
+  -moz-appearance: textfield;
 }
+
+.input-group input[type="number"]::-webkit-outer-spin-button,
+.input-group input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-group input[type="number"]:hover { border-bottom-color: var(--line); }
 
 .input-group input[type="number"]:focus {
   outline: none;
   border-bottom-color: var(--accent);
-  color: var(--text-bright);
 }
 
-.value-display {
-  font-size: 1.7rem;
+.unit {
+  font-size: 1.05rem;
   font-weight: 650;
-  letter-spacing: -0.02em;
-  color: var(--text-bright);
-  font-variant-numeric: tabular-nums;
-  margin: 4px 0 12px;
-  line-height: 1.15;
+  color: var(--text-dim);
 }
 
 .input-group input[type="range"] {
@@ -482,51 +489,47 @@ a:hover { text-decoration: underline; }
 <!-- Inputs -->
 <div class="inputs">
   <div class="input-group">
-    <div class="field-head">
-      <label for="portfolio">Portfolio</label>
-      <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500" aria-label="Portfolio in Euro">
+    <label for="portfolio">Portfolio</label>
+    <div class="value-row">
+      <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
+      <span class="unit">€</span>
     </div>
-    <div class="value-display" id="portfolio-display">15.000 €</div>
     <input type="range" id="portfolio-range" value="15000" min="0" max="100000" step="500">
     <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
   </div>
-
   <div class="input-group">
-    <div class="field-head">
-      <label for="risk">Risikoabschlag Token-Lock</label>
-      <input type="number" id="risk" value="50" min="0" max="100" step="5" aria-label="Risikoabschlag in Prozent">
+    <label for="risk">Risikoabschlag Token-Lock</label>
+    <div class="value-row">
+      <input type="number" id="risk" value="50" min="0" max="100" step="5">
+      <span class="unit">%</span>
     </div>
-    <div class="value-display" id="risk-display">50 %</div>
     <input type="range" id="risk-range" value="50" min="0" max="100" step="5">
     <div class="hint">Wertverlustrisiko für Token-Locks (Coins der Börse)</div>
   </div>
-
   <div class="input-group">
-    <div class="field-head">
-      <label for="spending">Ausgaben / Monat</label>
-      <input type="number" id="spending" value="3000" min="0" max="20000" step="100" aria-label="Monatliche Ausgaben in Euro">
+    <label for="spending">Ausgaben / Monat</label>
+    <div class="value-row">
+      <input type="number" id="spending" value="3000" min="0" max="20000" step="100">
+      <span class="unit">€</span>
     </div>
-    <div class="value-display" id="spending-display">3.000 €</div>
     <input type="range" id="spending-range" value="3000" min="0" max="10000" step="100">
     <div class="hint">Kartenumsatz pro Monat</div>
   </div>
-
   <div class="input-group">
-    <div class="field-head">
-      <label for="avgbuy">Ø Einkauf</label>
-      <input type="number" id="avgbuy" value="40" min="5" max="2000" step="5" aria-label="Durchschnittlicher Einkaufswert in Euro">
+    <label for="avgbuy">Ø Einkauf</label>
+    <div class="value-row">
+      <input type="number" id="avgbuy" value="40" min="5" max="2000" step="5">
+      <span class="unit">€</span>
     </div>
-    <div class="value-display" id="avgbuy-display">40 €</div>
     <input type="range" id="avgbuy-range" value="40" min="5" max="1000" step="5">
     <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
   </div>
-
   <div class="input-group">
-    <div class="field-head">
-      <label for="foreign">Auslandsanteil</label>
-      <input type="number" id="foreign" value="10" min="0" max="100" step="5" aria-label="Anteil an Fremdwährungsumsätzen in Prozent">
+    <label for="foreign">Auslandsanteil</label>
+    <div class="value-row">
+      <input type="number" id="foreign" value="10" min="0" max="100" step="5">
+      <span class="unit">%</span>
     </div>
-    <div class="value-display" id="foreign-display">10 %</div>
     <input type="range" id="foreign-range" value="10" min="0" max="100" step="5">
     <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
   </div>
@@ -571,7 +574,7 @@ a:hover { text-decoration: underline; }
     <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
     <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
-    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · PAYBACK/Amex: Punkte.</p>
+    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · PAYBACK/Amex: Punkte.</p>
     <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $); Yield Boost nur bei Abo oder Lock. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
     <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
   </div>
@@ -589,6 +592,7 @@ globalThis.TOKEN_PRICES = {
   ETHFI: { id: "ether-fi", usd: 0.355 },
   WPAY: { id: "wpay", usd: 0.955 },
   NEXO: { id: "nexo", usd: 0.525 },
+  CRO: { id: "crypto-com-chain", usd: 0.0355 },
 };
 const TOKEN_PRICES = globalThis.TOKEN_PRICES;
 const FUSE_PRICE_USD = TOKEN_PRICES.FUSE.usd; // Startwert für Aufbau der Karten-Daten
@@ -876,6 +880,41 @@ const cards = [
     requiresSalary: false,
   },
   {
+    name: "Crypto.com",
+    url: "https://crypto.com/de/cards/",
+    pricingUrl: "https://crypto.com/de/cards/",
+    hasBands: true,
+    bands: {
+      Midnight: [{ upto: Infinity, rate: 0 }],
+      Ruby: [{ upto: 750, rate: 0.015 }, { upto: Infinity, rate: 0 }],
+      Jade: [{ upto: 1500, rate: 0.025 }, { upto: Infinity, rate: 0 }],
+      Icy: [{ upto: 3000, rate: 0.035 }, { upto: Infinity, rate: 0.005 }],
+      Obsidian: [{ upto: 5000, rate: 0.045 }, { upto: Infinity, rate: 0.01 }],
+    },
+    fxPerTier: { Midnight: 0.002, Ruby: 0.002, Jade: 0.002, Icy: 0, Obsidian: 0 },
+    // Stufen per Abo oder 12-Monats-CRO-Lock (Wert in Euro)
+    variants: [
+      { tier: "Midnight", path: "gratis, 0 %", minBalanceEur: 0, annualFeeUsd: 0 },
+      { tier: "Ruby", path: "Abo (39,90 €/J)", minBalanceEur: 0, annualFeeUsd: 39.9 * EUR_USD },
+      { tier: "Ruby", path: "CRO-Lock (450 €)", minBalanceEur: 0, lockEurValue: 450 },
+      { tier: "Jade", path: "Abo (249,90 €/J)", minBalanceEur: 0, annualFeeUsd: 249.9 * EUR_USD },
+      { tier: "Jade", path: "CRO-Lock (4.500 €)", minBalanceEur: 0, lockEurValue: 4500 },
+      { tier: "Icy", path: "CRO-Lock (45.000 €)", minBalanceEur: 0, lockEurValue: 45000 },
+      { tier: "Obsidian", path: "CRO-Lock (450.000 €)", minBalanceEur: 0, lockEurValue: 450000 },
+    ],
+    sellsCrypto: false,
+    cashbackCurrency: "CRO",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.002, // EU/UK; Icy/Obsidian 0 %
+    interestAPY: 0,
+    interestNote: "Earn nur mit CRO-Stake",
+    notes: "Cashback in CRO; Vollrate nur bis 750/1.500/3.000/5.000 $ im Monat; physische Karte 4,99 €; ATM 200–1.000 €/Mon. frei, dann 2 %",
+    requiresSalary: false,
+  },
+  {
     name: "Bleap",
     url: "https://www.bleap.finance/de-de/card",
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
@@ -1084,7 +1123,11 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   let tokenLockEur = 0;
   let tokenName = card.tokenName;
   let lockAmountLabel = null;
-  if (tier.lock) {
+  if (tier.lockEurValue) {
+    tokenLockEur = tier.lockEurValue;
+    tokenName = "CRO";
+    lockAmountLabel = tokenAmountFromEur("CRO", tier.lockEurValue);
+  } else if (tier.lock) {
     // Fester Token-Betrag (Solid FUSE, ether.fi VIP ETHFI)
     const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || 0;
     tokenLockEur = tier.lock.amount * price / EUR_USD;
@@ -1229,13 +1272,6 @@ function render() {
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const avgBuy = parseFloat(document.getElementById('avgbuy').value) || 0;
   const taxSimple = document.getElementById('taxSimple').checked;
-
-  // Displays aktualisieren
-  document.getElementById('portfolio-display').textContent = portfolio.toLocaleString('de-DE') + ' €';
-  document.getElementById('risk-display').textContent = risk + ' %';
-  document.getElementById('spending-display').textContent = spending.toLocaleString('de-DE') + ' €';
-  document.getElementById('foreign-display').textContent = foreign + ' %';
-  document.getElementById('avgbuy-display').textContent = avgBuy.toLocaleString('de-DE') + ' €';
 
   // Jede Karte / jeder Weg wird eine eigene Zeile
   const results = [];
