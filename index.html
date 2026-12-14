@@ -523,7 +523,7 @@ a:hover { text-decoration: underline; }
     <p><strong>Netto J1</strong> — Cashback − Gebühren − FX − Reserve. <strong>Netto ab J2</strong> — ohne erneute Reserve.</p>
     <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
-    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC.</p>
+    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · PAYBACK/Amex: Punkte.</p>
     <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $); Yield Boost nur bei Abo oder Lock. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
     <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
   </div>
@@ -809,6 +809,24 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     notes: "1 Punkt je 3 € (≈ 0,33 %); 2 % nur bei Fremdwährung; Punkte statt Cash",
+    requiresSalary: false,
+  },
+  {
+    name: "Magenta Pay",
+    url: "https://www.telekom.de/hilfe/magenta-pay",
+    pricingUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0.01 }, // 1 Coin je 1 €, 100 Coins = 1 €
+    ],
+    cashbackCurrency: "Coins (100 = 1 €)",
+    monthlyCap: null, // kein Cap, nur Monatslimit 15.000 €
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.025, // max. 7,50 € je Transaktion
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "1 % ohne Cap; FX 2,5 % (max. 7,50 €/Zahlung); nur virtuelle Karte, kein Bargeld im Ausland",
     requiresSalary: false,
   },
   {
