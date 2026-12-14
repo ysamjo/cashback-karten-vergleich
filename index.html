@@ -77,7 +77,7 @@ h1 {
 /* Steuerleiste */
 .inputs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -519,7 +519,7 @@ a:hover { text-decoration: underline; }
     <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
   </div>
   <div class="input-group">
-    <label for="risk">Risikoabschlag Token-Lock</label>
+    <label for="risk">Risikoabschlag</label>
     <div class="value-row">
       <input type="number" id="risk" value="50" min="0" max="100" step="5">
       <span class="unit">%</span>
@@ -545,6 +545,16 @@ a:hover { text-decoration: underline; }
     <input type="range" id="avgbuy-range" value="40" min="5" max="1000" step="5">
     <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
   </div>
+  <div class="input-group">
+    <label for="salaryAmount">Gehalt / Monat</label>
+    <div class="value-row">
+      <input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100">
+      <span class="unit">€</span>
+    </div>
+    <input type="range" id="salaryAmount-range" value="3500" min="0" max="15000" step="100">
+    <div class="hint">Für Salary Match (Krak): 0,25–1 % des Gehalts, max. 250 €/Monat, ab 2.500 €</div>
+  </div>
+
   <div class="input-group">
     <label for="foreign">Auslandsanteil</label>
     <div class="value-row">
@@ -654,6 +664,8 @@ const cards = [
       { name: "Starter", minBalance: 0, rate: 0, salaryBonus: 0 },
     ],
     cashbackCurrency: "EUR/BTC",
+    salaryMinEur: 2500, // Salary Match erst ab 2.500 € Gehaltseingang
+    salaryCapEur: 250, // max. 250 €/Monat
     monthlyCap: null, // kein Cap veröffentlicht
     tokenLockPct: 0, // % des Portfolios
     tokenName: null,
@@ -1144,7 +1156,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, avgPurchaseEur, perPurc
   return cashbackUsd;
 }
 
-function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, avgPurchase) {
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, avgPurchase, salary) {
   const tier = variant || selectTier(card, portfolio);
   const tierName = variant ? variant.tier : tier.name;
   const tierDisplay = variant ? `${variant.tier} · ${variant.path}` : tier.name;
@@ -1169,16 +1181,11 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
         .join(' · ');
     }
   } else {
-    // Feste Rate + optional Salary Bonus
-    let rate = tier.rate || 0;
-    let salaryBonus = 0;
-    if (card.requiresSalary && salaryChecked && tier.salaryBonus) {
-      salaryBonus = tier.salaryBonus;
-    }
-    const totalRate = rate + salaryBonus;
-    cashbackRateDisplay = pct(totalRate) + (salaryBonus > 0 ? " (inkl. Gehalt)" : "");
+    // Feste Rate auf den Kartenumsatz
+    const rate = tier.rate || 0;
+    cashbackRateDisplay = pct(rate);
 
-    let cashbackUsd = monthlySpending * EUR_USD * totalRate;
+    let cashbackUsd = monthlySpending * EUR_USD * rate;
 
     // Cap (pro Tier oder Karte)
     let cap = tier.cap || card.monthlyCap;
@@ -1187,6 +1194,19 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
       cashbackRateDisplay += ` · Cap ${Math.round(cap)} $/Monat`;
     }
     cashbackPerMonthUsd = cashbackUsd;
+  }
+
+  // Salary Match (Krak): Prozent des Gehalts, nicht des Umsatzes — Cap pro Monat, Mindestgehalt
+  let salaryMatchEur = 0;
+  if (card.requiresSalary && salaryChecked && tier.salaryBonus) {
+    const minSalary = card.salaryMinEur != null ? card.salaryMinEur : 2500;
+    const capEur = card.salaryCapEur != null ? card.salaryCapEur : 250;
+    salaryMatchEur = salary >= minSalary ? Math.min(salary * tier.salaryBonus, capEur) : 0;
+    if (salaryMatchEur > 0) {
+      cashbackRateDisplay += ` + Salary Match ${Math.round(salaryMatchEur)} €/Mon`;
+    } else {
+      cashbackRateDisplay += ` · Salary Match ab ${Math.round(minSalary)} € Gehalt`;
+    }
   }
 
   const cashbackBruttoYearUsd = cashbackPerMonthUsd * 12;
@@ -1245,7 +1265,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   // Cashback in EUR umrechnen (für Vergleich)
   const rawFactor = card.cashbackFactor;
   const factor = typeof rawFactor === 'function' ? rawFactor() : (rawFactor != null ? rawFactor : 1);
-  const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD * factor;
+  const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD * factor + salaryMatchEur * 12;
 
   // annualFee in $ → €
   const annualFeeEur = annualFee / EUR_USD;
@@ -1349,6 +1369,7 @@ function render() {
   const salary = document.getElementById('salary').checked;
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const avgBuy = parseFloat(document.getElementById('avgbuy').value) || 0;
+  const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = document.getElementById('taxSimple').checked;
   const freeOnly = document.getElementById('freeOnly').checked;
 
@@ -1365,8 +1386,8 @@ function render() {
     const rows = card.variants
       ? card.variants
           .filter(v => portfolio >= v.minBalanceEur - 0.5 && (v.maxBalanceEur == null || portfolio < v.maxBalanceEur))
-          .map(v => calcCard(card, portfolio, risk, spending, salary, v, foreign, avgBuy))
-      : [calcCard(card, portfolio, risk, spending, salary, null, foreign, avgBuy)];
+          .map(v => calcCard(card, portfolio, risk, spending, salary, v, foreign, avgBuy, salaryAmount))
+      : [calcCard(card, portfolio, risk, spending, salary, null, foreign, avgBuy, salaryAmount)];
 
     for (const row of rows) {
       if (taxSimple && row.sellsCrypto) { hiddenTax++; continue; }
@@ -1466,6 +1487,7 @@ syncInputs('portfolio', 'portfolio-range');
 syncInputs('risk', 'risk-range');
 syncInputs('spending', 'spending-range');
 syncInputs('foreign', 'foreign-range');
+syncInputs('salaryAmount', 'salaryAmount-range');
 
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);

@@ -6,12 +6,13 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Portfolio (€)** — Kapital, das bei einer Börse geparkt werden kann
 - **Risikoabschlag (%)** — Wertverlustrisiko für Token-Locks (Default 50%)
 - **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
+- **Gehalt / Monat (€)** — nur für Krak Salary Match: 0,25–1 % des Gehalts je Tier, gedeckelt auf 250 €/Monat, erst ab 2.500 € Gehaltseingang
 - **Ø Einkauf (€)** — durchschnittlicher Einkaufswert; nur für Karten mit Deckel je Transaktion (Solid: 500 $)
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt)
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
 - **Sortierung** — jede Spalte sortiert per Klick auf den Kopf (z. B. „Cashback / Jahr" = Gesamt-Cashback), erneuter Klick dreht die Richtung
-- **Gehalt per SEPA** — aktiviert Krak Salary Match Bonus
+- **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz)
 
 ## Karten (Stand 13.12.2026)
 Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
