@@ -591,7 +591,7 @@ a:hover { text-decoration: underline; }
     <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
     <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
-    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · PAYBACK/Amex: Punkte.</p>
+    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
     <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $); Yield Boost nur bei Abo oder Lock. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
     <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
   </div>
@@ -881,6 +881,47 @@ const cards = [
     interestNote: "~3,55 % auf Cash",
     funding: "SEPA/Echtzeit aufs eToro-Money-Konto gratis",
     notes: "Auszahlung in Aktien, 12 Mon. Sperre; Aktion bis 31.12.2026; Zugang ab ~25k $ Club oder Abo",
+    requiresSalary: false,
+  },
+  {
+    name: "Amazon Visa",
+    url: "https://www.openbankpay.com/de-de/amazon/",
+    pricingUrl: "https://www.cardscout.de/vergleich/kreditkarte/amazon-visa-kreditkarte",
+    variants: [
+      { tier: "0,5 %", path: "alle Umsätze", minBalanceEur: 0, rate: 0.005, annualFeeUsd: 0 },
+      { tier: "1 %", path: "Amazon.de", minBalanceEur: 0, rate: 0.01, annualFeeUsd: 0 },
+    ],
+    sellsCrypto: false,
+    cashbackCurrency: "Amazon-Punkte",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.015, // 1,5 % außerhalb der Euro-Zone
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    funding: "kein Aufladen — Rechnung per Lastschrift (Teilzahlung voreingestellt, 18,25 % eff.)",
+    notes: "1 Punkt je 1 € bei Amazon.de, 1 Punkt je 2 € sonst; Punkte nur bei Amazon einlösbar; Bargeld 3,9 %",
+    requiresSalary: false,
+  },
+  {
+    name: "PAYBACK Visa",
+    url: "https://www.payback.de/info/payback-karte",
+    pricingUrl: "https://www.payback.de/info/payback-karte",
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 1 / 5 / 100 }, // 1 Punkt je 5 € = 0,2 %
+    ],
+    sellsCrypto: false,
+    cashbackCurrency: "Punkte (1 P. = 1 ct)",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 29 * EUR_USD, // 29 €/Jahr
+    fxFee: 0, // 0 % Fremdwährungsgebühr
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    funding: "kein Aufladen — Rechnung per Lastschrift",
+    notes: "1 Punkt je 5 € (≈ 0,2 %); 29 €/Jahr; dafür 0 % FX und weltweit kostenlos Bargeld",
     requiresSalary: false,
   },
   {
