@@ -408,6 +408,8 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .token-lock { color: var(--amber); }
 .risk { color: #c98a5e; }
 
+.sub.nowrap { white-space: nowrap; }
+
 .sub {
   display: block;
   max-width: 148px;
@@ -458,15 +460,15 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   color: #9dbdea;
 }
 
-.notes.funding {
+.funding-cell {
   display: block;
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--line-soft);
+  font-size: 0.7rem;
   color: #8392a4;
+  max-width: 200px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
 }
-
-.notes.funding strong { color: var(--text); font-weight: 600; }
 
 .notes {
   font-size: 0.72rem;
@@ -654,6 +656,7 @@ a:hover { text-decoration: underline; }
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
         <th data-sort="totalY1" title="Netto Jahr 1 (unten als Unterzeile) plus Zinsen auf das geparkte Portfolio">Gesamt<span class="th-sub">Jahr 1 mit Zins</span></th>
+        <th>Einzahlung</th>
         <th>Hinweise</th>
       </tr>
     </thead>
@@ -1518,13 +1521,13 @@ function render() {
         </td>
         <td title="${totalTitle}">
           ${fmtEur(r.totalY1, true)}
-          <span class="sub">Netto ${eur(r.netY1)}</span>
-          <span class="sub">ab Jahr 2 ${eur(r.netY2)}</span>
+          <span class="sub nowrap">Netto ${eur(r.netY1)}</span>
+          <span class="sub nowrap">ab Jahr 2 ${eur(r.netY2)}</span>
         </td>
+        <td><span class="funding-cell">${r.funding || '<span class="muted">—</span>'}</span></td>
         <td>
           <span class="notes">${r.notes}</span>
           ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
-          ${r.funding ? `<span class="notes funding"><strong>Einzahlung</strong> ${r.funding}</span>` : ''}
         </td>
       </tr>
     `;
