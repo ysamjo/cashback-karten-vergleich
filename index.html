@@ -348,7 +348,7 @@ th {
   z-index: 1;
   background: var(--surface-2);
   color: var(--text-dim);
-  padding: 13px 14px;
+  padding: 13px 9px;
   text-align: right;
   font-size: 0.66rem;
   font-weight: 600;
@@ -384,11 +384,11 @@ th.sorted { color: var(--accent); }
 th.sorted::after { content: "↓"; opacity: 0.8; }
 th.sorted.asc::after { content: "↑"; }
 
-th:first-child, td:first-child { text-align: left; padding-left: 20px; }
-th:last-child, td:last-child { padding-right: 24px; }
+th:first-child, td:first-child { text-align: left; padding-left: 16px; }
+th:last-child, td:last-child { padding-right: 16px; }
 
 td {
-  padding: 15px 14px;
+  padding: 15px 9px;
   border-bottom: 1px solid var(--line-soft);
   text-align: right;
   vertical-align: top;
@@ -469,11 +469,21 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   color: #9dbdea;
 }
 
+.bonus { color: var(--green); font-weight: 600; }
+
+.deal-link {
+  color: #9dbdea;
+  border-bottom: 1px dotted rgba(157, 189, 234, 0.5);
+  text-decoration: none;
+}
+
+.deal-link:hover { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
+
 .earn-cell {
   display: block;
   font-size: 0.7rem;
   color: #8392a4;
-  max-width: 190px;
+  max-width: 170px;
   white-space: normal;
   text-align: left;
   line-height: 1.5;
@@ -483,7 +493,7 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   display: block;
   font-size: 0.7rem;
   color: #8392a4;
-  max-width: 200px;
+  max-width: 180px;
   white-space: normal;
   text-align: left;
   line-height: 1.5;
@@ -492,7 +502,7 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .notes {
   font-size: 0.72rem;
   color: var(--text-dim);
-  max-width: 215px;
+  max-width: 175px;
   white-space: normal;
   text-align: left;
   display: block;
@@ -659,6 +669,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
       <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
+      <p><strong>Startbonus</strong> — einmalige Willkommensprämie, bewusst <strong>nicht</strong> in Cashback oder Gesamt eingerechnet, weil er nur Jahr 1 betrifft und oft Bedingungen hat (Mindestumsatz, KwK, Befristung).</p>
       <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
       <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
@@ -673,6 +684,7 @@ a:hover { text-decoration: underline; }
       <tr>
         <th data-sort="name">Karte</th>
         <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
+        <th title="Einmalige Willkommensprämie — bewusst NICHT in Cashback oder Gesamt eingerechnet">Startbonus<span class="th-sub">einmalig</span></th>
         <th data-sort="tokenLockEur">Token-Lock</th>
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
@@ -741,6 +753,8 @@ const cards = [
   {
     name: "Krak (Kraken)",
     url: "https://www.krak.app/de/card",
+    bonusEur: 10,
+    bonusNote: "KwK-Aktion (Werber + Geworbener), befristet",
     earn: "Krak Vaults: bis 8 % APY auf ausgesuchte Assets (EEA)",
     funding: "SEPA/Instant gratis · Karte & Apple/Google Pay 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // EUR-Guthaben bei Kraken möglich
@@ -1001,6 +1015,9 @@ const cards = [
   {
     name: "Amazon Visa",
     url: "https://www.openbankpay.com/de-de/amazon/",
+    bonusEur: 50,
+    bonusNote: "zuletzt 50 € Startgutschrift (Aktion endete 09.12.2026)",
+    bonusDealUrl: "https://www.mydealz.de/deals/50-eur-startgutschrift-mit-der-amazon-visa-kreditkarte-0-eur-jahresgebuhr-cashback-personalisiert-2874484",
     pricingUrl: "https://www.cardscout.de/vergleich/kreditkarte/amazon-visa-kreditkarte",
     variants: [
       { tier: "0,5 %", path: "alle Umsätze", minBalanceEur: 0, rate: 0.005, annualFeeUsd: 0 },
@@ -1022,6 +1039,9 @@ const cards = [
   {
     name: "PAYBACK Visa",
     url: "https://www.payback.de/info/payback-karte",
+    bonusEur: 49.44,
+    bonusNote: "4.944 Punkte (4.444 + 500 für Online-Legitimation)",
+    bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
     pricingUrl: "https://www.payback.de/info/payback-karte",
     tiers: [
       { name: "Standard", minBalance: 0, rate: 1 / 5 / 100 }, // 1 Punkt je 5 € = 0,2 %
@@ -1042,6 +1062,9 @@ const cards = [
   {
     name: "PAYBACK Amex",
     url: "https://www.payback.de/info/american-express",
+    bonusEur: 50,
+    bonusNote: "5.000 Punkte: 3.000 nach Ausstellung + 2.000 bei 500 € Umsatz in 2 Monaten",
+    bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     sellsCrypto: false,
     pricingUrl: "https://www.payback.de/info/american-express",
@@ -1422,6 +1445,9 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     notes: card.notes,
     funding: card.funding || null,
     earn: card.earn || null,
+    bonusEur: card.bonusEur || 0,
+    bonusNote: card.bonusNote || null,
+    bonusDealUrl: card.bonusDealUrl || null,
     sellsCrypto: variant && variant.sellsCrypto != null ? variant.sellsCrypto : !!card.sellsCrypto,
     requiresCreditMode: card.requiresCreditMode,
   };
@@ -1542,6 +1568,9 @@ function render() {
           <span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>
         </td>
         <td>
+          ${r.bonusEur ? `<span class="num bonus" title="Einmalig, nicht in den Jahreswerten enthalten">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}</span>` : ''}` : '<span class="muted">—</span>'}
+        </td>
+        <td>
           ${fmtTokenLock(r.tokenLockEur)}
           ${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}
           ${r.lockYieldEur > 0 ? `<span class="sub lock-yield" title="${r.lockSymbol === 'FUSE' ? 'Schätzung: aktueller soFUSE-APY nur in der App sichtbar (Solid nennt bis zu 20 %), variabel, im Token gezahlt' : 'Staking-Ertrag laut Crypto.com Level Up (variabel, im Token gezahlt)'} — nach Risikoabschlag im Netto Jahr 1">Ertrag +${Math.round(r.lockYieldEur).toLocaleString('de-DE')} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}</span>` : ''}
@@ -1565,6 +1594,7 @@ function render() {
         <td>
           <span class="notes">${r.notes}</span>
           ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
+          ${r.bonusDealUrl ? `<span class="notes"><a class="deal-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener" title="mydealz-Deal zum Startbonus">mydealz-Deal ↗</a></span>` : ''}
         </td>
       </tr>
     `;
