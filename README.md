@@ -9,7 +9,6 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Ø Einkauf (€)** — durchschnittlicher Einkaufswert; nur für Karten mit Deckel je Transaktion (Solid: 500 $)
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt)
-- **Filter „Solid in FUSE"** — Solid zahlt Cashback in EUR/USDC/USDT/EURC/BTC nur zu **90 % des Werts** aus (10 % gehen zwangsweise in FUSE); in FUSE sind es 100 %. Der Chip schaltet zwischen beiden Annahmen.
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
 - **Sortierung** — jede Spalte sortiert per Klick auf den Kopf (z. B. „Cashback / Jahr" = Gesamt-Cashback), erneuter Klick dreht die Richtung
 - **Gehalt per SEPA** — aktiviert Krak Salary Match Bonus
@@ -67,6 +66,9 @@ Feld `funding` pro Karte, in der Hinweise-Spalte als „Einzahlung“-Block. Gep
 Damit sind alle 15 Karten abgedeckt.
 
 FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpanda) immer.
+
+## Solid: Auszahlung in EURC
+Der Rechner geht von **EURC** als Cashback-Asset aus: 90 % des Werts, weil 10 % zwangsweise in FUSE gekauft werden (`cashbackFactor: 0.9`). Wer FUSE wählt, bekommt 100 % — dann wären die Solid-Werte um ~11 % höher.
 
 ## Solid: drei Wege pro Tier
 Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Jeder erreichbare Weg wird als **eigene Tabellenzeile** geführt (jede Karte kann also mehrfach erscheinen); sortiert wird über alle Zeilen. Token-Locks stehen in Euro in der Lock-Spalte, die Token-Menge als Unterzeile (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).

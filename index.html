@@ -559,7 +559,6 @@ a:hover { text-decoration: underline; }
 <div class="filters">
   <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>blendet Karten aus, bei denen Krypto verkauft wird</em></label>
   <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo oder Jahresgebühr</em></label>
-  <label class="filter"><input type="checkbox" id="solidFuse"> <span>Solid in FUSE</span><em>Cashback in FUSE = 100 %, in EUR/USDC nur 90 %</em></label>
   <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><em>Gehalt per SEPA auf Krak (Bonus)</em></label>
 </div>
 
@@ -790,9 +789,9 @@ const cards = [
       { tier: "Prime", path: "Abo (299 $)", minBalanceEur: 0, annualFeeUsd: 299, yieldBoostPct: 0.02, yieldBoostCapUsd: 10000 },
       { tier: "Core", path: "gratis", minBalanceEur: 0, annualFeeUsd: 0 },
     ],
-    cashbackCurrency: "USDC 90 % / FUSE 100 %",
-    // Auszahlung in EUR/USDC/USDT/EURC/BTC: nur 90 % des Werts (10 % gehen zwangsweise in FUSE)
-    cashbackFactor: () => (document.getElementById('solidFuse') && document.getElementById('solidFuse').checked ? 1 : 0.9),
+    cashbackCurrency: "EURC (90 % Wert)",
+    // Auszahlung in EURC (oder USDC/USDT/BTC): nur 90 % des Werts, 10 % gehen zwangsweise in FUSE
+    cashbackFactor: 0.9,
     monthlyCap: null, // kein Cap
     tokenLockPct: 0, // Lock nur über Varianten
     tokenName: null,
@@ -801,7 +800,7 @@ const cards = [
     interestAPY: 0.045, // soUSD ~4,5 %
     interestNote: "soUSD ~4,5 %",
     funding: "SEPA gratis · Krypto gratis (Fuse) bzw. 0,03–0,1 % (andere Chains)",
-    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig",
+    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig; 10 % des Cashbacks gehen zwangsweise in FUSE (in FUSE wären es 100 %)",
     requiresSalary: false,
   },
   {
@@ -1471,7 +1470,6 @@ syncInputs('foreign', 'foreign-range');
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
-document.getElementById('solidFuse').addEventListener('change', render);
 
 // Sortierung
 document.querySelectorAll('th[data-sort]').forEach(th => {
