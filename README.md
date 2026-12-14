@@ -27,7 +27,7 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 ## Weitere Karten (13.12.2026)
 - **Trade Republic** — 1 % Saveback (Cap 15 €/Monat) bzw. 2 % bei Krypto-Zahlung (Cap 30 €/Monat), Pflicht: ≥ 50 €/Monat Sparplan, 2,5 % Zins aufs Guthaben.
 - **Bitpanda Card** — 1 % nur bei Krypto-Zahlung, kein Cap, ~1,49 % Spread (`spreadPct`, fällt auf jeden Umsatz an), ATM 2 % (min. 2 €).
-- **eToro Visa** — 3 % (Platinum, Cap 25 $) / 4 % (Platinum+/Diamond, Cap 50/100 $) als StockBack in Aktien, 12 Monate Sperre, Zugang ab ~25k $ Club oder „Unlocked"-Abo (~60 €/Jahr).
+- **eToro Visa** — 3 % (Platinum, Cap 25 $) / 4 % (Platinum+/Diamond, Cap 50/100 $) als StockBack in Aktien, 12 Monate Sperre. Der Club-Status ist **kostenlos ab Depotwert** (Platinum ~25k $, Platinum+ 50k $, Diamond 250k $); unterhalb der Schwelle greift das „Unlocked"-Abo (4,99 €/Monat, ~60 €/Jahr) — die Abo-Zeile wird ab 25k $ automatisch ausgeblendet (`maxBalanceEur`).
 - **Crypto.com** — Cashback in CRO mit Monatsband: Ruby 1,5 % bis 750 $, Jade 2,5 % bis 1.500 $, Icy 3,5 % bis 3.000 $ (+0,5 %), Obsidian 4,5 % bis 5.000 $ (+1 %); Stufe per Abo (39,90 / 249,90 €/Jahr) oder 12-Monats-CRO-Lock (`lockEurValue`: 450 / 4.500 / 45.000 / 450.000 €), FX 0,2 % (Icy/Obsidian 0 %). Midnight ist gratis ohne Cashback.
 - **Bleap** — 1 % in USDC bis 3.000 €/Monat (Cap 30 €/Monat), 3 % Fahrten/Lieferdienste, 20 % auf ausgewählte Abos; 0 % FX und 0 % Umwandlung; ATM frei bis 400 €/Monat; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage. Self-Custody, SEPA über eigene IBAN (Monerium).
 - **Magenta Pay** (Telekom, ehem. payzy) — 1 % in Coins (100 Coins = 1 €), kein Cap, FX 2,5 % (max. 7,50 € je Zahlung), nur virtuelle Visa Debit.
