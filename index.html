@@ -389,6 +389,16 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   margin-left: 6px;
 }
 
+.notes.funding {
+  display: block;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line-soft);
+  color: #8392a4;
+}
+
+.notes.funding strong { color: var(--text); font-weight: 600; }
+
 .notes {
   font-size: 0.72rem;
   color: var(--text-dim);
@@ -557,6 +567,7 @@ a:hover { text-decoration: underline; }
     <p><strong>Token-Lock</strong> — Pflichtbestand im Token der Börse. <strong>Reserve</strong> — Lock × Risikoabschlag, einmalig in Jahr 1.</p>
     <p><strong>Netto J1</strong> — Cashback − Gebühren − FX − Reserve. <strong>Netto ab J2</strong> — ohne erneute Reserve.</p>
     <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (steuerpflichtige Veräußerung). Punkte/Coins/Token als Cashback sind kein Verkauf.</p>
+    <p><strong>Einzahlung</strong> — Wege, wie du Guthaben auf die Karte bringst, und deren Kosten; nur bei geprüften Karten hinterlegt.</p>
     <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
     <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
     <p><strong>Zins Portfolio</strong> — Jahresertrag, falls das Kapital bei der Börse verzinst wird (nicht im Cashback enthalten).</p>
@@ -749,6 +760,7 @@ const cards = [
     fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0 %
     interestAPY: 0.045, // soUSD ~4,5 %
     interestNote: "soUSD ~4,5 %",
+    funding: "SEPA gratis · Krypto gratis (Fuse) bzw. 0,03–0,1 % (andere Chains)",
     notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig",
     requiresSalary: false,
   },
@@ -789,6 +801,7 @@ const cards = [
     fxFee: 0, // keine Fremdwährungsgebühr
     interestAPY: 0.025, // 2,5 % p. a. aufs Guthaben
     interestNote: "2,5 % aufs Guthaben",
+    funding: "SEPA aufs TR-Konto gratis",
     notes: "Saveback nur mit ≥ 50 €/Monat Sparplan; Auszahlung als Sparplan, nicht bar. ATM frei ab 100 €",
     requiresSalary: false,
   },
@@ -832,6 +845,7 @@ const cards = [
     fxFee: 0, // keine Fremdwährungsgebühr
     interestAPY: 0.035, // Zins auf Cash-Guthaben
     interestNote: "~3,55 % auf Cash",
+    funding: "SEPA/Echtzeit aufs eToro-Money-Konto gratis",
     notes: "Auszahlung in Aktien, 12 Mon. Sperre; Aktion bis 31.12.2026; Zugang ab ~25k $ Club oder Abo",
     requiresSalary: false,
   },
@@ -871,6 +885,43 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     notes: "1 % ohne Cap; FX 2,5 % (max. 7,50 €/Zahlung); nur virtuelle Karte, kein Bargeld im Ausland",
+    requiresSalary: false,
+  },
+  {
+    name: "Amex Gold",
+    url: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
+    pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
+    tiers: [
+      { name: "Gold", minBalance: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+    ],
+    cashbackCurrency: "Membership Rewards",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 240 * EUR_USD, // 240 €/Jahr
+    fxFee: 0.02,
+    interestAPY: 0,
+    interestNote: "Charge-Karte, keine Zinsen",
+    notes: "1 MR-Punkt je € (~0,5 %); 240 €/Jahr — trägt sich nur über ~450 € Guthaben/Reisen",
+    requiresSalary: false,
+  },
+  {
+    name: "Instabank",
+    url: "https://instabank.de/kreditkarte",
+    pricingUrl: "https://instabank.de/vollstandige-preisliste",
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0 }, // nur wechselnder Kategorie-Rabatt
+    ],
+    cashbackCurrency: "Rechnungsrabatt (Kategorie)",
+    monthlyCap: 50, // max. 50 €/Monat, zusätzlich 300 €/Jahr
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.0249,
+    interestAPY: 0,
+    interestNote: "kein Guthabenzins",
+    funding: "kein Aufladen; Monatsrechnung per SEPA · Auszahlung Kreditrahmen 2,69 %",
+    notes: "Rabatt nur auf wechselnde Monatskategorie (max. 50 €/Mon., 300 €/Jahr); 0 zinsfreie Tage, 18,9 % ab Tag 1; Bargeld 2,69 %",
     requiresSalary: false,
   },
   {
@@ -1092,6 +1143,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     totalY1,
     totalY2,
     notes: card.notes,
+    funding: card.funding || null,
     requiresCreditMode: card.requiresCreditMode,
   };
 }
@@ -1214,7 +1266,10 @@ function render() {
           <span class="sub">${r.interestNote}</span>
         </td>
         <td>${fmtEur(r.totalY1, true)}</td>
-        <td><span class="notes">${r.notes}</span></td>
+        <td>
+          <span class="notes">${r.notes}</span>
+          ${r.funding ? `<span class="notes funding"><strong>Einzahlung</strong> ${r.funding}</span>` : ''}
+        </td>
       </tr>
     `;
   }).join('');
@@ -1256,6 +1311,7 @@ syncInputs('spending', 'spending-range');
 syncInputs('foreign', 'foreign-range');
 
 document.getElementById('salary').addEventListener('change', render);
+document.getElementById('taxSimple').addEventListener('change', render);
 
 // Sortierung
 document.querySelectorAll('th[data-sort]').forEach(th => {
