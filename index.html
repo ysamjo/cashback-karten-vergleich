@@ -267,6 +267,8 @@ h1 {
 
 #row-count { color: var(--text); }
 
+.sort-hint { margin-left: auto; margin-right: 16px; }
+
 .scroll-hint { display: none; }
 
 @media (max-width: 1100px) {
@@ -550,12 +552,14 @@ a:hover { text-decoration: underline; }
 
 <div class="filters">
   <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>blendet Karten aus, bei denen Krypto verkauft wird</em></label>
+  <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo oder Jahresgebühr</em></label>
   <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><em>Gehalt per SEPA auf Krak (Bonus)</em></label>
 </div>
 
 <!-- Table -->
 <div class="table-meta">
   <span id="row-count"></span>
+  <span class="sort-hint">Spaltenkopf anklicken = sortieren (z. B. Gesamt-Cashback)</span>
   <span class="scroll-hint">Tabelle lässt sich seitlich scrollen →</span>
 </div>
 <div class="table-container">
@@ -1239,6 +1243,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     totalY2,
     notes: card.notes,
     funding: card.funding || null,
+    sellsCrypto: variant && variant.sellsCrypto != null ? variant.sellsCrypto : !!card.sellsCrypto,
     requiresCreditMode: card.requiresCreditMode,
   };
 }
@@ -1294,19 +1299,23 @@ function render() {
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const avgBuy = parseFloat(document.getElementById('avgbuy').value) || 0;
   const taxSimple = document.getElementById('taxSimple').checked;
+  const freeOnly = document.getElementById('freeOnly').checked;
 
   // Jede Karte / jeder Weg wird eine eigene Zeile
   const results = [];
+  let hiddenTax = 0;
+  let hiddenFee = 0;
   for (const card of cards) {
-    if (card.variants) {
-      for (const v of card.variants) {
-        if (portfolio < v.minBalanceEur - 0.5) continue;
-        if (taxSimple && (v.sellsCrypto || (v.sellsCrypto == null && card.sellsCrypto))) continue;
-        results.push(calcCard(card, portfolio, risk, spending, salary, v, foreign, avgBuy));
-      }
-    } else {
-      if (taxSimple && card.sellsCrypto) continue;
-      results.push(calcCard(card, portfolio, risk, spending, salary, null, foreign, avgBuy));
+    const rows = card.variants
+      ? card.variants
+          .filter(v => portfolio >= v.minBalanceEur - 0.5)
+          .map(v => calcCard(card, portfolio, risk, spending, salary, v, foreign, avgBuy))
+      : [calcCard(card, portfolio, risk, spending, salary, null, foreign, avgBuy)];
+
+    for (const row of rows) {
+      if (taxSimple && row.sellsCrypto) { hiddenTax++; continue; }
+      if (freeOnly && row.annualFeeEur > 0) { hiddenFee++; continue; }
+      results.push(row);
     }
   }
 
@@ -1365,8 +1374,10 @@ function render() {
   // Hinweis, wie viele Karten der Filter ausblendet
   const counter = document.getElementById('row-count');
   if (counter) {
-    const hidden = taxSimple ? cards.reduce((n, c) => n + (c.sellsCrypto && !c.variants ? 1 : 0) + (c.variants ? c.variants.filter(v => v.sellsCrypto || (v.sellsCrypto == null && c.sellsCrypto)).length : 0), 0) : 0;
-    counter.textContent = `${results.length} Zeilen` + (hidden ? ` · ${hidden} wegen Steuer-Filter ausgeblendet` : '');
+    const parts = [`${results.length} Zeilen`];
+    if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
+    if (hiddenFee) parts.push(`${hiddenFee} kostenpflichtig`);
+    counter.textContent = parts.join(' · ');
   }
 
   // Sortier-Indikator in den Spaltenköpfen
@@ -1400,6 +1411,7 @@ syncInputs('foreign', 'foreign-range');
 
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);
+document.getElementById('freeOnly').addEventListener('change', render);
 
 // Sortierung
 document.querySelectorAll('th[data-sort]').forEach(th => {

@@ -9,6 +9,8 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Ø Einkauf (€)** — durchschnittlicher Einkaufswert; nur für Karten mit Deckel je Transaktion (Solid: 500 $)
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt)
+- **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
+- **Sortierung** — jede Spalte sortiert per Klick auf den Kopf (z. B. „Cashback / Jahr" = Gesamt-Cashback), erneuter Klick dreht die Richtung
 - **Gehalt per SEPA** — aktiviert Krak Salary Match Bonus
 
 ## Karten (Stand 13.12.2026)
