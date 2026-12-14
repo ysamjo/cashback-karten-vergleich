@@ -416,6 +416,19 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   line-height: 1.5;
 }
 
+.coin-link {
+  color: #9dbdea;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(157, 189, 234, 0.5);
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.coin-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
 .live-dot {
   display: inline-block;
   width: 6px;
@@ -598,14 +611,21 @@ const TOKEN_PRICES = globalThis.TOKEN_PRICES;
 const FUSE_PRICE_USD = TOKEN_PRICES.FUSE.usd; // Startwert für Aufbau der Karten-Daten
 
 // Token-Menge → Euro-Wert, z. B. "500.000 FUSE ≈ 2.914 €"
-function tokenAmountLabel(symbol, amount) {
-  return `${Math.round(amount).toLocaleString('de-DE')} ${symbol}`;
+function coinUrl(symbol) {
+  const p = TOKEN_PRICES[symbol];
+  return p ? `https://www.coingecko.com/de/coins/${p.id}` : null;
+}
+
+function coinLink(symbol) {
+  const url = coinUrl(symbol);
+  if (!url) return symbol;
+  return `<a class="coin-link" href="${url}" target="_blank" rel="noopener" title="Kursverlauf ${symbol} (CoinGecko)">${symbol} ↗</a>`;
 }
 
 function tokenAmountFromEur(symbol, eurVal) {
   const p = TOKEN_PRICES[symbol];
   if (!p || !(p.usd > 0) || !(eurVal > 0)) return null;
-  return tokenAmountLabel(symbol, (eurVal * EUR_USD) / p.usd);
+  return Math.round((eurVal * EUR_USD) / p.usd);
 }
 
 const cards = [
@@ -1122,28 +1142,29 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   // Token-Lock berechnen
   let tokenLockEur = 0;
   let tokenName = card.tokenName;
-  let lockAmountLabel = null;
+
+  let lockAmount = null;
   if (tier.lockEurValue) {
     tokenLockEur = tier.lockEurValue;
     tokenName = "CRO";
-    lockAmountLabel = tokenAmountFromEur("CRO", tier.lockEurValue);
+    lockAmount = tokenAmountFromEur("CRO", tier.lockEurValue);
   } else if (tier.lock) {
     // Fester Token-Betrag (Solid FUSE, ether.fi VIP ETHFI)
     const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || 0;
     tokenLockEur = tier.lock.amount * price / EUR_USD;
     tokenName = tier.lock.symbol;
-    lockAmountLabel = tokenAmountLabel(tier.lock.symbol, tier.lock.amount);
+    lockAmount = tier.lock.amount;
   } else if (card.tokenLockPct != null && card.tokenLockPct > 0) {
     tokenLockEur = portfolio * card.tokenLockPct;
-    lockAmountLabel = tokenAmountFromEur(tokenName, tokenLockEur);
+    lockAmount = tokenAmountFromEur(tokenName, tokenLockEur);
   } else if (tier.wpayPct) {
     tokenLockEur = portfolio * tier.wpayPct;
     tokenName = "WPAY";
-    lockAmountLabel = tokenAmountFromEur("WPAY", tokenLockEur);
+    lockAmount = tokenAmountFromEur("WPAY", tokenLockEur);
   } else if (tier.nexoPct) {
     tokenLockEur = portfolio * tier.nexoPct;
     tokenName = "NEXO";
-    lockAmountLabel = tokenAmountFromEur("NEXO", tokenLockEur);
+    lockAmount = tokenAmountFromEur("NEXO", tokenLockEur);
   } else if (tier.fuseUsd) {
     tokenLockEur = tier.fuseUsd / EUR_USD;
     tokenName = "FUSE";
@@ -1202,7 +1223,8 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     cashbackBruttoEur: cashbackBruttoYearEur,
     tokenLockEur,
     tokenName,
-    lockAmountLabel,
+    lockAmount,
+    lockSymbol: tokenName,
     riskReserveEur,
     feesEur: totalFeesEur,
     fxFeePct,
@@ -1238,7 +1260,7 @@ function fmtTokenLock(val) {
 
 function fmtRisk(val) {
   if (val === 0) return '<span class="muted">—</span>';
-  return `<span class="risk num">${val.toLocaleString('de-DE', { maximumFractionDigits: 0 })} €</span>`;
+  return `<span class="num" style="color:#b08d6a">${Math.round(val).toLocaleString('de-DE')} €</span>`;
 }
 
 function pct(val) {
@@ -1318,7 +1340,7 @@ function render() {
         </td>
         <td>
           ${fmtTokenLock(r.tokenLockEur)}
-          ${r.lockAmountLabel ? `<span class="sub">${r.lockAmountLabel}</span>` : ''}
+          ${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}
           ${r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : ''}
         </td>
         <td>
@@ -1405,7 +1427,7 @@ function fmtUsdPrice(v) {
 
 function priceListText() {
   return Object.entries(TOKEN_PRICES)
-    .map(([symbol, p]) => `${symbol} ${fmtUsdPrice(p.usd)} $`)
+    .map(([symbol, p]) => `${coinLink(symbol)} ${fmtUsdPrice(p.usd)} $`)
     .join(' · ');
 }
 
