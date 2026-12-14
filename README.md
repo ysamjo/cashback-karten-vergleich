@@ -6,7 +6,7 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Portfolio (€)** — Kapital, das bei einer Börse geparkt werden kann
 - **Risikoabschlag (%)** — Wertverlustrisiko für Token-Locks (Default 50%)
 - **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
-- **Gehalt / Monat (€)** — nur für Krak Salary Match: 0,25–1 % des Gehalts je Tier, gedeckelt auf 250 €/Monat, erst ab 2.500 € Gehaltseingang
+- **Gehalt / Monat (€)** — nur für Krak Salary Match, geprüft am 13.12.2026 gegen die Krak-Support-Seite: Satz 0,25/0,5/0,75/1 % je Guthaben-Tier, **Mindestgehalt 2.500 €/Monat** (harte Schwelle, darunter null), **max. 25.000 € anrechenbar**, Cap **250 €/Monat bzw. 3.000 €/Jahr**. Gilt u. a. in Deutschland (nicht in FR/IE/IT/NL/ES/LI); P2P- und Eigenüberweisungen zählen nicht.
 - **Ø Einkauf (€)** — durchschnittlicher Einkaufswert; nur für Karten mit Deckel je Transaktion (Solid: 500 $)
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt)

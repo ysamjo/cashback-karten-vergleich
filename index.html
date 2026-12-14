@@ -589,7 +589,7 @@ a:hover { text-decoration: underline; }
       <span class="unit">€</span>
     </div>
     <input type="range" id="salaryAmount-range" value="3500" min="0" max="15000" step="100">
-    <div class="hint">Für Salary Match (Krak): 0,25–1 % des Gehalts, max. 250 €/Monat, ab 2.500 €</div>
+    <div class="hint">Für Salary Match (Krak): 0,25–1 % des Gehalts, ab 2.500 €/Monat, max. 250 €/Monat (25.000 € anrechenbar)</div>
   </div>
 
   <div class="input-group">
@@ -711,8 +711,9 @@ const cards = [
       { name: "Starter", minBalance: 0, rate: 0, salaryBonus: 0 },
     ],
     cashbackCurrency: "EUR/BTC",
-    salaryMinEur: 2500, // Salary Match erst ab 2.500 € Gehaltseingang
-    salaryCapEur: 250, // max. 250 €/Monat
+    salaryMinEur: 2500, // Salary Match erst ab 2.500 € Gehaltseingang (Schwelle, keine Gleitrate)
+    salaryCapEur: 250, // max. 250 €/Monat bzw. 3.000 €/Jahr
+    salaryMaxCountedEur: 25000, // anrechenbar sind max. 25.000 € Gehalt pro Monat
     monthlyCap: null, // kein Cap veröffentlicht
     tokenLockPct: 0, // % des Portfolios
     tokenName: null,
@@ -1248,7 +1249,8 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   if (card.requiresSalary && salaryChecked && tier.salaryBonus) {
     const minSalary = card.salaryMinEur != null ? card.salaryMinEur : 2500;
     const capEur = card.salaryCapEur != null ? card.salaryCapEur : 250;
-    salaryMatchEur = salary >= minSalary ? Math.min(salary * tier.salaryBonus, capEur) : 0;
+    const counted = Math.min(salary, card.salaryMaxCountedEur != null ? card.salaryMaxCountedEur : Infinity);
+    salaryMatchEur = salary >= minSalary ? Math.min(counted * tier.salaryBonus, capEur) : 0;
     if (salaryMatchEur > 0) {
       cashbackRateDisplay += ` + Salary Match ${Math.round(salaryMatchEur)} €/Mon`;
     } else {
