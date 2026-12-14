@@ -53,7 +53,7 @@ Feld `funding` pro Karte, in der Hinweise-Spalte als „Einzahlung“-Block. Gep
 
 | Karte | Einzahlungsweg | Kosten |
 | --- | --- | --- |
-| Solid | SEPA/EUR-Konto · Krypto (Fuse, BNB, Polygon, Base, Arbitrum, Ethereum) | SEPA gratis · Fuse gratis · andere Chains 0,03–0,1 % |
+| Solid | SEPA/EUR-Konto (Wirex-IBAN, EURC 1:1) · Krypto | **Bank-Einzahlung 0,5 % (Core) / 0,25 % (Prime) / 0 % (Ultra)** — erste 3 SEPA-Einzahlungen gratis (Aktion bis 13.12.2026) · Krypto: Fuse gratis, andere Chains 0,03–0,1 % |
 | Trade Republic | SEPA aufs Verrechnungskonto | gratis |
 | eToro | SEPA/Echtzeit aufs Money-Konto | gratis |
 | Krak (Kraken) | SEPA/Instant · Karte & Apple/Google Pay · Krypto | SEPA gratis · Karte 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr |
