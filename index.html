@@ -469,6 +469,16 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   color: #9dbdea;
 }
 
+.earn-cell {
+  display: block;
+  font-size: 0.7rem;
+  color: #8392a4;
+  max-width: 190px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
+}
+
 .funding-cell {
   display: block;
   font-size: 0.7rem;
@@ -647,7 +657,8 @@ a:hover { text-decoration: underline; }
       <p><strong>Gebühren + FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread.</p>
       <p><strong>Token-Lock</strong> &amp; <strong>Reserve</strong> — Pflichtbestand im Börsen-Token; die Reserve ist Lock × Risikoabschlag und wird nur in Jahr 1 abgezogen (unterstellt einmaligen Wertverlust).</p>
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
-      <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital; <strong>Gesamt Jahr 1</strong> = Netto Jahr 1 + Zins.</p>
+      <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
+      <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
       <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
     </div>
@@ -664,6 +675,7 @@ a:hover { text-decoration: underline; }
         <th data-sort="tokenLockEur">Token-Lock</th>
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
+        <th title="Optionale Earn-/Staking-Produkte des Anbieters — bewusst NICHT in die Rechnung eingerechnet, weil das Guthaben dabei gebunden ist">Earn &amp; Co.<span class="th-sub">nicht eingerechnet</span></th>
         <th data-sort="totalY1" title="Netto Jahr 1 (unten als Unterzeile) plus Zinsen auf das geparkte Portfolio">Gesamt<span class="th-sub">Jahr 1 mit Zins</span></th>
         <th>Einzahlung</th>
         <th>Hinweise</th>
@@ -728,6 +740,7 @@ const cards = [
   {
     name: "Krak (Kraken)",
     url: "https://www.krak.app/de/card",
+    earn: "Krak Vaults: bis 8 % APY auf ausgesuchte Assets (EEA)",
     funding: "SEPA/Instant gratis · Karte & Apple/Google Pay 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // EUR-Guthaben bei Kraken möglich
     pricingUrl: "https://www.krak.app/de/pricing",
@@ -778,6 +791,7 @@ const cards = [
   {
     name: "Nexo",
     url: "https://nexo.com/card",
+    earn: "Nexo Earn: bis 13 % auf ungenutzte Mittel (Treuestufe-abhängig)",
     funding: "SEPA → EURx (Gebühr je Land, in der App angezeigt) · Krypto-Einzahlung nur Netzwerkgebühr",
     sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf
     pricingUrl: "https://support.nexo.com",
@@ -803,6 +817,7 @@ const cards = [
   {
     name: "ether.fi",
     url: "https://www.ether.fi/cash",
+    earn: "eETH-Staking ~3,5 % am Sicherheiten-Einsatz",
     funding: "SEPA → USDC 0,90 € + 0,15 % · Krypto nur Gas (Bridge 0,03 %) · Karte via MoonPay (Gebühr im Checkout)",
     sellsCrypto: false, // Kredit gegen eETH, kein Verkauf
     pricingUrl: "https://www.ether.fi/personal/compare",
@@ -857,6 +872,7 @@ const cards = [
   {
     name: "Solid",
     url: "https://www.solid.xyz/card",
+    earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
     // Cashback-Bänder in $ pro Monat, danach 1 % — kein Monats-Cap (seit 09.12.2026)
     bands: {
@@ -915,6 +931,7 @@ const cards = [
   {
     name: "Trade Republic",
     url: "https://traderepublic.com/de-de/card",
+    earn: "2,5 % aufs Verrechnungskonto — bereits eingerechnet",
     sellsCrypto: false, // Euro-Zahlung möglich
     pricingUrl: "https://support.traderepublic.com",
     // Saveback: 1 % (Euro-Zahlung, Cap 15 €/Mon) oder 2 % (Krypto-Zahlung, Cap 30 €/Mon)
@@ -958,6 +975,7 @@ const cards = [
   {
     name: "eToro Visa",
     url: "https://www.etoro.com/de/money/debit-card/",
+    earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
     sellsCrypto: false, // zahlt aus EUR
     pricingUrl: "https://www.etoro.com/de/money/debit-card/",
     // StockBack nach Club-Stufe; Zugang auch per "Unlocked"-Abo (~60 €/Jahr)
@@ -1043,6 +1061,7 @@ const cards = [
   {
     name: "Crypto.com",
     url: "https://crypto.com/de/cards/",
+    earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
     pricingUrl: "https://crypto.com/de/cards/",
     hasBands: true,
     bands: {
@@ -1233,6 +1252,8 @@ function calcBandCashband(tierBands, monthlySpendingEur, avgPurchaseEur, perPurc
   return cashbackUsd;
 }
 
+function r0(v) { return v > 0 ? v : 0; }
+
 function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, avgPurchase, salary) {
   const tier = variant || selectTier(card, portfolio);
   const tierName = variant ? variant.tier : tier.name;
@@ -1356,7 +1377,9 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   // annualFee in $ → €
   const annualFeeEur = annualFee / EUR_USD;
   const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur;
-  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur;
+  // Lock-Ertrag: wird im Token gezahlt -> mit demselben Risikoabschlag abwerten (bei 0 % Risiko voll, bei 100 % wertlos)
+  const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - riskPct / 100));
+  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur + lockYieldNetEur;
   const netY2Eur = cashbackBruttoYearEur - totalFeesEur;
 
   // Zins auf Portfolio — nur, wenn das verzinste Guthaben sofort mit der Karte ausgebbar ist
@@ -1382,6 +1405,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     lockAmount,
     lockSymbol: tokenName,
     lockYieldEur: tokenLockEur * lockYieldPct,
+    lockYieldNetEur,
     riskReserveEur,
     feesEur: totalFeesEur,
     fxFeePct,
@@ -1396,6 +1420,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     totalY2,
     notes: card.notes,
     funding: card.funding || null,
+    earn: card.earn || null,
     sellsCrypto: variant && variant.sellsCrypto != null ? variant.sellsCrypto : !!card.sellsCrypto,
     requiresCreditMode: card.requiresCreditMode,
   };
@@ -1501,6 +1526,7 @@ function render() {
       (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') + ` = ${eur(r.netY1)}`;
     const totalTitle = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
       (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') +
+      (r.lockYieldNetEur > 0 ? ` + ${eur(r.lockYieldNetEur)} Lock-Ertrag (nach Risikoabschlag)` : '') +
       ` + ${eur(r.interestEur)} Zins = ${eur(r.totalY1)}` +
       (r.riskReserveEur > 0 ? ' — ab Jahr 2 ohne Risiko-Reserve: ' + eur(r.netY2) : '');
     return `
@@ -1533,6 +1559,7 @@ function render() {
           <span class="sub nowrap">Netto ${eur(r.netY1)}</span>
           <span class="sub nowrap">ab Jahr 2 ${eur(r.netY2)}</span>
         </td>
+        <td><span class="earn-cell">${r.earn || '<span class="muted">—</span>'}</span></td>
         <td><span class="funding-cell">${r.funding || '<span class="muted">—</span>'}</span></td>
         <td>
           <span class="notes">${r.notes}</span>
