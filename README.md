@@ -33,7 +33,23 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 - **Instabank** — keine allgemeine Cashback-Rate, nur wechselnder Kategorie-Rabatt (max. 50 €/Monat, 300 €/Jahr); FX 2,49 %, Bargeld 2,69 %, 0 zinsfreie Tage (18,9 % ab Tag 1).
 
 ## Einzahlungswege
-Feld `funding` pro Karte, in der Hinweise-Spalte als „Einzahlung“-Block. Geprüft und hinterlegt bei **Solid** (SEPA gratis; Krypto gratis auf Fuse, 0,03–0,1 % auf anderen Chains), **Trade Republic** (SEPA gratis), **eToro** (SEPA/Echtzeit gratis), **Instabank** (kein Aufladen, Monatsrechnung per SEPA). Bei den übrigen Karten ist die Gebührenstruktur noch nicht verifiziert.
+Feld `funding` pro Karte, in der Hinweise-Spalte als „Einzahlung“-Block. Geprüft (Stand 13.12.2026):
+
+| Karte | Einzahlungsweg | Kosten |
+| --- | --- | --- |
+| Solid | SEPA/EUR-Konto · Krypto (Fuse, BNB, Polygon, Base, Arbitrum, Ethereum) | SEPA gratis · Fuse gratis · andere Chains 0,03–0,1 % |
+| Trade Republic | SEPA aufs Verrechnungskonto | gratis |
+| eToro | SEPA/Echtzeit aufs Money-Konto | gratis |
+| Krak (Kraken) | SEPA/Instant · Karte & Apple/Google Pay · Krypto | SEPA gratis · Karte 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr |
+| Bitpanda | SEPA · Karte/Apple Pay | 0 € (laut Anbieter) |
+| Wirex One | SEPA/Easy Bank Transfer · Karten-Aufladung · Krypto | SEPA gratis · Karte 0 %+ je Land · Krypto nur Netzwerkgebühr |
+| Nexo | SEPA → EURx · Krypto | Gebühr je Land im App · Krypto nur Netzwerkgebühr |
+| Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide gratis (SEPA bis 3 Werktage) |
+| Bleap | SEPA über eigene IBAN (Monerium) · Krypto-Transfer | gratis · Netzwerkgebühr |
+| Instabank | kein Aufladen, Monatsrechnung per SEPA | Auszahlung aus Kreditrahmen 2,69 % |
+| PAYBACK Amex / Amex Green / Gold | kein Aufladen, Monatsrechnung per Lastschrift | — |
+
+Noch offen: **Bybit** und **ether.fi** (Gebührenstruktur nicht verifiziert).
 
 FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpanda) immer.
 
