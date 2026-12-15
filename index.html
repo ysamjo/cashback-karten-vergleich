@@ -723,7 +723,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Zins nur auf kartenverfügbares Guthaben</strong> — Trade Republic zahlt 2,5 % aufs Verrechnungskonto, aber nur beim Euro-Saveback. Wer mit Krypto zahlt (2 % Saveback), hält sein Guthaben in Krypto und bekommt keinen Guthabenzins.</p>
       <p><strong>Curve: Cashback über Curve</strong> — Curve reicht Zahlungen an die hinterlegte Karte durch (nur Visa/Mastercard, kein Amex). Belegt <strong>ohne</strong> Cashback über Curve: Trade Republic (Saveback fällt weg), MiniPay, Magenta Pay (keine Coins) und ether.fi (Hinterlegung wird abgelehnt); Amex lässt sich gar nicht hinterlegen. Belegt <strong>mit</strong> Cashback: Nexo und Crypto.com. Mit Einschränkung: Bybit (Umbuchungen per ReFi/GBIT sind laut Bybit-FAQ ausgeschlossen) und Solid (keine Coins bei Curve + PayPal). Krak, Wirex, Bleap, Bitpanda, eToro und die klassischen Karten haben keine dokumentierte Sperre — dort hängt der Cashback an Guthaben bzw. Händlerkategorie (MCC), die Curve durchreicht. Quellen: <a class="deal-link" href="https://vestonaut.com/deal/curve" target="_blank" rel="noopener">Vestonaut-Curve-Seite</a> · <a class="deal-link" href="https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards" target="_blank" rel="noopener">Bybit-Help-Center 12/2026</a> · <a class="deal-link" href="https://support.solid.xyz/articles/how-does-solid-rewards-work" target="_blank" rel="noopener">Solid-Hilfe</a> · <a class="deal-link" href="https://frontrow-capital.club/cashback-karten-vergleich" target="_blank" rel="noopener">Frontrow-Test</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644" target="_blank" rel="noopener">mydealz: Trade Republic</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686" target="_blank" rel="noopener">mydealz: Magenta Pay</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/curve-2754995" target="_blank" rel="noopener">mydealz: Amex &amp; Curve</a>.
       </p>
-      <p><strong>Startbonus</strong> — einmalige Willkommensprämie, bewusst <strong>nicht</strong> in Cashback oder Gesamt eingerechnet, weil er nur Jahr 1 betrifft und oft Bedingungen hat (Mindestumsatz, KwK, Befristung).</p>
+      <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Sie zählt <strong>nur ins 1. Jahr</strong> und steht dort in Klammern („inkl. 50 € Startbonus"); ab Jahr 2 ist sie raus, weil sie an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
       <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
       <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
@@ -739,7 +739,7 @@ a:hover { text-decoration: underline; }
         <th data-sort="netY1" title="Sortiert nach Netto Jahr 1 = Cashback minus Kosten; der Zins steht als Unterzeile">Karte<span class="th-sub">Cashback − Kosten</span></th>
         <th>Bedingungen<span class="th-sub">wählbar</span></th>
         <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
-        <th title="Einmalige Willkommensprämie — bewusst NICHT in Cashback oder Gesamt eingerechnet">Startbonus<span class="th-sub">einmalig</span></th>
+        <th title="Einmalige Willkommensprämie — zählt ins 1. Jahr, nicht in die Dauerrate ab Jahr 2">Startbonus<span class="th-sub">nur Jahr 1</span></th>
         <th data-sort="tokenLockEur">Token-Lock</th>
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
@@ -1616,7 +1616,8 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur + fundingCostEur;
   // Lock-Ertrag: wird im Token gezahlt -> mit demselben Risikoabschlag abwerten (bei 0 % Risiko voll, bei 100 % wertlos)
   const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - riskPct / 100));
-  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur + lockYieldNetEur;
+  const bonusEur = card.bonusEur || 0;
+  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur + lockYieldNetEur + bonusEur;
   const netY2Eur = cashbackBruttoYearEur - totalFeesEur;
 
   // Zins auf Portfolio — nur, wenn das verzinste Guthaben sofort mit der Karte ausgebbar ist
@@ -1670,7 +1671,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     curve: card.curve != null ? card.curve : null,
     curveNote: card.curveNote || null,
     curveUrl: card.curveUrl || null,
-    bonusEur: card.bonusEur || 0,
+    bonusEur,
     bonusNote: card.bonusNote || null,
     bonusDealUrl: card.bonusDealUrl || null,
     sellsCrypto: variant && variant.sellsCrypto != null ? variant.sellsCrypto : !!card.sellsCrypto,
@@ -1862,7 +1863,9 @@ function render() {
     const feeSub = feeSubLabel(r);
     const eur = v => Math.round(v).toLocaleString('de-DE') + ' €';
     const net1Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
-      (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') + ` = ${eur(r.netY1)}`;
+      (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') +
+      (r.lockYieldNetEur > 0 ? ` + ${eur(r.lockYieldNetEur)} Lock-Ertrag` : '') +
+      (r.bonusEur > 0 ? ` + ${eur(r.bonusEur)} Startbonus (einmalig)` : '') + ` = ${eur(r.netY1)}`;
     const totalTitle = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
       (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') +
       (r.lockYieldNetEur > 0 ? ` + ${eur(r.lockYieldNetEur)} Lock-Ertrag (nach Risikoabschlag)` : '') +
@@ -1873,7 +1876,7 @@ function render() {
         <td>
           <span class="card-result" title="${net1Title}">${fmtEur(r.netY1, true)}</span>
           <span class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></span>
-          <span class="sub nowrap card-net">${r.interestEur > 0 ? `mit Zins ${eur(r.totalY1)} · ` : ''}ab Jahr 2 ${eur(r.netY2)}</span>
+          <span class="sub nowrap card-net">${r.bonusEur > 0 ? `(inkl. ${eur(r.bonusEur)} Startbonus) ` : ''}${r.interestEur > 0 ? `· mit Zins ${eur(r.totalY1)} ` : ''}· ab Jahr 2 ${eur(r.netY2)}</span>
           <span class="card-meta">${r.tierName}</span>
           ${r.depositNote ? `<span class="card-meta deposit">${r.depositNote}</span>` : ''}
           <span class="pill">${r.cashbackCurrency}</span>${isBest ? '<span class="pill pill-best">Beste Kombi</span>' : ''}
@@ -1889,7 +1892,7 @@ function render() {
           <span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>
         </td>
         <td>
-          ${r.bonusEur ? `<span class="num bonus" title="Einmalig, nicht in den Jahreswerten enthalten">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}</span>` : ''}` : '<span class="muted">—</span>'}
+          ${r.bonusEur ? `<span class="num bonus" title="Einmalig — zählt nur ins 1. Jahr">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}</span>` : ''}` : '<span class="muted">—</span>'}
         </td>
         <td>
           ${fmtTokenLock(r.tokenLockEur)}
