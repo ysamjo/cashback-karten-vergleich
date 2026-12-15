@@ -34,7 +34,7 @@ body {
   color: var(--text);
   line-height: 1.55;
   padding: 36px 28px 56px;
-  max-width: 1440px;
+  max-width: 1540px;
   margin: 0 auto;
   -webkit-font-smoothing: antialiased;
 }
@@ -324,7 +324,7 @@ h1 {
 
 .scroll-hint { display: none; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1460px) {
   .scroll-hint { display: block; }
 }
 
@@ -339,7 +339,7 @@ h1 {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.83rem;
+  font-size: 0.79rem;
   table-layout: auto;
 }
 
@@ -349,7 +349,7 @@ th {
   z-index: 1;
   background: var(--surface-2);
   color: var(--text-dim);
-  padding: 13px 9px;
+  padding: 13px 6px;
   text-align: right;
   font-size: 0.66rem;
   font-weight: 600;
@@ -389,7 +389,7 @@ th:first-child, td:first-child { text-align: left; padding-left: 16px; }
 th:last-child, td:last-child { padding-right: 16px; }
 
 td {
-  padding: 15px 9px;
+  padding: 15px 6px;
   border-bottom: 1px solid var(--line-soft);
   text-align: right;
   vertical-align: top;
@@ -431,23 +431,51 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   line-height: 1.4;
 }
 
-.card-name { font-weight: 600; font-size: 0.9rem; }
+.card-name { font-weight: 600; font-size: 0.86rem; max-width: 165px; display: inline-block; }
 .card-name a { color: var(--text-bright); text-decoration: none; }
 .card-name a:hover { color: var(--accent); }
+
+.cond-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-size: 0.72rem;
+  font-family: inherit;
+  width: 118px;
+  cursor: pointer;
+}
+
+.cond-select:focus { outline: 1px solid var(--accent); }
+
+.cond-label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text);
+  max-width: 110px;
+  white-space: normal;
+}
 
 .card-meta.deposit {
   font-size: 0.66rem;
   color: #a8b4c4;
-  max-width: 210px;
+  max-width: 150px;
   white-space: normal;
 }
 
 .card-meta {
   display: block;
+  max-width: 96px;
   margin-top: 3px;
   font-size: 0.72rem;
   color: var(--text);
   font-weight: 400;
+}
+
+td:nth-child(7) .sub {
+  max-width: 128px;
+  white-space: normal;
 }
 
 .pill {
@@ -493,7 +521,7 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   display: block;
   font-size: 0.7rem;
   color: #8392a4;
-  max-width: 170px;
+  max-width: 128px;
   white-space: normal;
   text-align: left;
   line-height: 1.5;
@@ -503,7 +531,7 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   display: block;
   font-size: 0.7rem;
   color: #8392a4;
-  max-width: 180px;
+  max-width: 92px;
   white-space: normal;
   text-align: left;
   line-height: 1.5;
@@ -512,7 +540,7 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .notes {
   font-size: 0.72rem;
   color: var(--text-dim);
-  max-width: 175px;
+  max-width: 128px;
   white-space: normal;
   text-align: left;
   display: block;
@@ -680,6 +708,8 @@ a:hover { text-decoration: underline; }
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
       <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
+      <p><strong>Bedingungen (Dropdown)</strong> — wo ein Anbieter mehrere Wege hat (Solid: Earn/FUSE-Lock/Abo, Trade Republic: Euro- oder Krypto-Saveback, eToro: gratis oder Abo, Crypto.com: Stake oder Abo, ether.fi: Einlage-Stufen), wählst du den Weg hier; die ganze Zeile rechnet sich neu. Nicht erreichbare Wege stehen ausgegraut mit „(nicht erreichbar)". Bei allen anderen Karten steht die automatische Bedingung (Guthaben-Stufe) als Text.</p>
+      <p><strong>Zins nur auf kartenverfügbares Guthaben</strong> — Trade Republic zahlt 2,5 % aufs Verrechnungskonto, aber nur beim Euro-Saveback. Wer mit Krypto zahlt (2 % Saveback), hält sein Guthaben in Krypto und bekommt keinen Guthabenzins.</p>
       <p><strong>Curve: Cashback über Curve</strong> — Curve reicht Zahlungen an die hinterlegte Karte durch (nur Visa/Mastercard, kein Amex). Belegt <strong>ohne</strong> Cashback über Curve: Trade Republic (Saveback fällt weg), MiniPay, Magenta Pay (keine Coins) und ether.fi (Hinterlegung wird abgelehnt); Amex lässt sich gar nicht hinterlegen. Belegt <strong>mit</strong> Cashback: Nexo und Crypto.com. Mit Einschränkung: Bybit (Umbuchungen per ReFi/GBIT sind laut Bybit-FAQ ausgeschlossen) und Solid (keine Coins bei Curve + PayPal). Krak, Wirex, Bleap, Bitpanda, eToro und die klassischen Karten haben keine dokumentierte Sperre — dort hängt der Cashback an Guthaben bzw. Händlerkategorie (MCC), die Curve durchreicht. Quellen: <a class="deal-link" href="https://vestonaut.com/deal/curve" target="_blank" rel="noopener">Vestonaut-Curve-Seite</a> · <a class="deal-link" href="https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards" target="_blank" rel="noopener">Bybit-Help-Center 12/2026</a> · <a class="deal-link" href="https://support.solid.xyz/articles/how-does-solid-rewards-work" target="_blank" rel="noopener">Solid-Hilfe</a> · <a class="deal-link" href="https://frontrow-capital.club/cashback-karten-vergleich" target="_blank" rel="noopener">Frontrow-Test</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644" target="_blank" rel="noopener">mydealz: Trade Republic</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686" target="_blank" rel="noopener">mydealz: Magenta Pay</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/curve-2754995" target="_blank" rel="noopener">mydealz: Amex &amp; Curve</a>.
       </p>
       <p><strong>Startbonus</strong> — einmalige Willkommensprämie, bewusst <strong>nicht</strong> in Cashback oder Gesamt eingerechnet, weil er nur Jahr 1 betrifft und oft Bedingungen hat (Mindestumsatz, KwK, Befristung).</p>
@@ -696,6 +726,7 @@ a:hover { text-decoration: underline; }
     <thead>
       <tr>
         <th data-sort="name">Karte</th>
+        <th>Bedingungen<span class="th-sub">wählbar</span></th>
         <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
         <th title="Einmalige Willkommensprämie — bewusst NICHT in Cashback oder Gesamt eingerechnet">Startbonus<span class="th-sub">einmalig</span></th>
         <th data-sort="tokenLockEur">Token-Lock</th>
@@ -932,6 +963,7 @@ const cards = [
     notes: "Einlage = Liquid-Vault im Cash-Konto (USD-Wert, verzinst, jederzeit abziehbar, kein Verbrauch); Luxe alternativ 5K Punkte, 30k ETHFI oder 199 $/Jahr, Pinnacle oder 999 $/Jahr",
     requiresSalary: false,
     hasBands: true,
+    tierChoice: true, // Core/Luxe/Pinnacle/VIP als Dropdown wählbar
   },
   {
     name: "Solid",
@@ -1003,13 +1035,15 @@ const cards = [
     curveNote: "Curve: kein Saveback über Curve (mydealz, Vestonaut)",
     curveUrl: "https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644",
     url: "https://traderepublic.com/de-de/card",
-    earn: "2,5 % aufs Verrechnungskonto — bereits eingerechnet",
+    earn: "2,5 % aufs Verrechnungskonto — zählt in der Zins-Spalte, aber nur beim Euro-Weg (bei Krypto-Zahlung liegt das Guthaben in Krypto)",
     sellsCrypto: false, // Euro-Zahlung möglich
     pricingUrl: "https://support.traderepublic.com",
     // Saveback: 1 % (Euro-Zahlung, Cap 15 €/Mon) oder 2 % (Krypto-Zahlung, Cap 30 €/Mon)
     variants: [
-      { tier: "1 %", path: "Saveback (Euro)", minBalanceEur: 0, rate: 0.01, capEur: 15, annualFeeUsd: 0 },
-      { tier: "2 %", path: "Saveback (Krypto)", minBalanceEur: 0, rate: 0.02, capEur: 30, annualFeeUsd: 0, sellsCrypto: true },
+      { tier: "1 %", path: "Saveback (Euro)", minBalanceEur: 0, rate: 0.01, capEur: 15, annualFeeUsd: 0,
+        interestAPY: 0.025, interestNote: "2,5 % aufs Verrechnungskonto (Cash)" },
+      { tier: "2 %", path: "Saveback (Krypto)", minBalanceEur: 0, rate: 0.02, capEur: 30, annualFeeUsd: 0, sellsCrypto: true,
+        interestAPY: 0, interestNote: "kein Zins — Guthaben liegt in Krypto" },
     ],
     cashbackCurrency: "Sparplan (Wertpapiere)",
     monthlyCap: null,
@@ -1020,7 +1054,7 @@ const cards = [
     interestAPY: 0.025, // 2,5 % p. a. aufs Guthaben
     interestNote: "2,5 % aufs Guthaben",
     funding: "SEPA aufs TR-Konto gratis",
-    notes: "Saveback nur mit ≥ 50 €/Monat Sparplan; Auszahlung als Sparplan, nicht bar. ATM frei ab 100 €",
+    notes: "Saveback nur mit ≥ 50 €/Monat Sparplan; Auszahlung als Sparplan, nicht bar. Krypto-Zahlung: 2 % statt 1 %, aber kein Guthabenzins (Kapital liegt in Krypto). ATM frei ab 100 €",
     requiresSalary: false,
   },
   {
@@ -1360,8 +1394,11 @@ function r0(v) { return v > 0 ? v : 0; }
 
 function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, avgPurchase, salary) {
   const tier = variant || selectTier(card, portfolio);
-  const tierName = variant ? variant.tier : tier.name;
-  const tierDisplay = variant ? `${variant.tier} · ${variant.path}` : tier.name;
+  // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
+  const tierName = variant ? (variant.tier || variant.name) : tier.name;
+  const tierDisplay = variant
+    ? (variant.tier ? `${variant.tier} · ${variant.path}` : variant.name)
+    : tier.name;
 
   // Annual fee (pro Variante/Tier oder Karte), in $
   let annualFee = tier.annualFee != null ? tier.annualFee : (card.annualFee || 0);
@@ -1487,9 +1524,12 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   const netY2Eur = cashbackBruttoYearEur - totalFeesEur;
 
   // Zins auf Portfolio — nur, wenn das verzinste Guthaben sofort mit der Karte ausgebbar ist
+  // Zins nur auf Guthaben, das wirklich kartenverfügbar ist — Variante kann den Zins überschreiben
+  const interestAPY = (variant && variant.interestAPY != null) ? variant.interestAPY : card.interestAPY;
+  const interestNote = (variant && variant.interestNote != null) ? variant.interestNote : card.interestNote;
   let interestEur = 0;
-  if (card.interestAPY > 0 && portfolio > 0) {
-    interestEur = portfolio * card.interestAPY;
+  if (interestAPY > 0 && portfolio > 0) {
+    interestEur = portfolio * interestAPY;
   }
 
   const totalY1 = netY1Eur + interestEur;
@@ -1520,7 +1560,8 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     netY1: netY1Eur,
     netY2: netY2Eur,
     interestEur,
-    interestNote: card.interestNote,
+    interestNote: interestNote,
+    interestAPY,
     totalY1,
     totalY2,
     notes: card.notes,
@@ -1578,6 +1619,37 @@ function feeSubLabel(r) {
 // === RENDERING ===
 
 let sortKey = 'totalY1';
+
+// Gewählte Bedingung je Karte (Index in den Optionen)
+const choiceByCard = Object.create(null);
+
+function optionLabel(card, opt) {
+  if (!opt.obj) return '';
+  return opt.label;
+}
+
+// Alle wählbaren Wege einer Karte: Varianten, Tarife oder "automatisch nach Guthaben"
+function optionsFor(card) {
+  if (card.variants) {
+    return card.variants.map(v => ({
+      obj: v,
+      label: `${v.tier} · ${v.path}`,
+      note: v.depositNote || null,
+      minEur: v.minBalanceEur != null ? v.minBalanceEur : 0,
+      maxEur: v.maxBalanceEur != null ? v.maxBalanceEur : null,
+    }));
+  }
+  if (card.tierChoice) {
+    return card.tiers.map(t => ({
+      obj: t,
+      label: t.name,
+      note: t.depositNote || null,
+      minEur: t.minBalance != null ? t.minBalance : 0,
+      maxEur: null,
+    }));
+  }
+  return [{ obj: null, label: '', note: null, minEur: 0, maxEur: null }];
+}
 let sortDir = -1; // -1 = absteigend
 
 // Fehlt ein Element im HTML, darf die Tabelle nicht still leer bleiben
@@ -1610,11 +1682,40 @@ function render() {
       .filter(v => v.maxBalanceEur != null && portfolio >= v.maxBalanceEur)
       .map(v => `${v.tier} · ${v.path} — erst unter ${Math.round(v.maxBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert nötig`);
 
-    const rows = card.variants
-      ? card.variants
-          .filter(v => portfolio >= v.minBalanceEur - 0.5 && (v.maxBalanceEur == null || portfolio < v.maxBalanceEur))
-          .map(v => calcCard(card, portfolio, risk, spending, salary, v, foreign, avgBuy, salaryAmount))
-      : [calcCard(card, portfolio, risk, spending, salary, null, foreign, avgBuy, salaryAmount)];
+    const opts = optionsFor(card);
+    const usable = opts.map((o, i) => ({ ...o, index: i }))
+      .filter(o => o.obj === null || (portfolio >= o.minEur - 0.5 && (o.maxEur == null || portfolio < o.maxEur)));
+    const pool = usable.length ? usable : [{ ...opts[0], index: 0 }];
+
+    let pick = choiceByCard[card.name];
+    if (!pool.some(o => o.index === pick)) pick = pool[0].index;
+    choiceByCard[card.name] = pick;
+
+    const chosen = pool.find(o => o.index === pick);
+    const rows = [calcCard(card, portfolio, risk, spending, salary, chosen.obj, foreign, avgBuy, salaryAmount)];
+    rows[0].condOptions = opts.map((o, i) => ({
+      index: i,
+      label: o.label || 'automatisch',
+      note: o.note,
+      disabled: o.obj !== null && !pool.some(p => p.index === i),
+      selected: i === pick,
+      minEur: o.minEur,
+    }));
+    rows[0].condChosen = chosen;
+    rows[0].cardName = card.name;
+    if (!chosen.obj) {
+      // Automatischer Tarif: Bedingung aus dem gewählten Tier ableiten
+      const auto = selectTier(card, portfolio);
+      rows[0].condLabel = auto.name;
+      rows[0].condReq = auto.depositNote || (auto.minBalance > 0
+        ? `ab ${Math.round(auto.minBalance * EUR_USD).toLocaleString('de-DE')} $ Guthaben`
+        : 'ohne Bedingung');
+    } else {
+      rows[0].condLabel = chosen.label;
+      rows[0].condReq = chosen.note || (chosen.minEur > 0
+        ? `ab ${Math.round(chosen.minEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert`
+        : (chosen.maxEur ? `nur unter ${Math.round(chosen.maxEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert` : 'ohne Bedingung'));
+    }
 
     for (const row of rows) {
       if (taxSimple && row.sellsCrypto) { hiddenTax++; continue; }
@@ -1657,6 +1758,12 @@ function render() {
           <span class="card-meta">${r.tierName}</span>
           ${r.depositNote ? `<span class="card-meta deposit">${r.depositNote}</span>` : ''}
           <span class="pill">${r.cashbackCurrency}</span>${isBest ? '<span class="pill pill-best">Beste Kombi</span>' : ''}
+        </td>
+        <td>
+          ${r.condOptions && r.condOptions.length > 1
+            ? `<select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Zeile wird neu gerechnet">${r.condOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>`
+            : `<span class="cond-label">${r.condLabel}</span>`}
+          ${r.condReq ? `<span class="sub">${r.condReq}</span>` : ''}
         </td>
         <td>
           ${fmtEur(r.cashbackBruttoEur)}
@@ -1747,6 +1854,14 @@ syncSalaryField();
 document.getElementById('taxSimple').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
+
+// Bedingung im Dropdown wechseln -> Zeile neu rechnen
+document.getElementById('tbody').addEventListener('change', (ev) => {
+  const sel = ev.target;
+  if (!sel || !sel.classList || !sel.classList.contains('cond-select')) return;
+  choiceByCard[sel.dataset.card] = parseInt(sel.value, 10);
+  safeRender();
+});
 
 // Sortierung
 document.querySelectorAll('th[data-sort]').forEach(th => {
