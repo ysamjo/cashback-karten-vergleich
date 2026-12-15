@@ -1030,17 +1030,23 @@ const cards = [
     hasBands: true,
     perPurchaseCapUsd: 500, // ab 26.12.2026: je Einkauf nur 500 $ cashback-fähig
     sellsCrypto: false, // zahlt aus USDC/EUR-Guthaben
-    // Drei Wege je Tier: Earn-Guthaben (30-Tage-Minimum), FUSE-Lock (12 Mon.), Abo
-    // Preise für Neumitglieder ab 14.12.2026 (vorher 199$/999$, 70k/600k FUSE, 7.500$/35.000$ Earn)
-    variants: [
-      { tier: "Ultra", path: "Earn (75k $)", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0 },
-      { tier: "Ultra", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10 } },
-      { tier: "Ultra", path: "Abo (1.199 $)", minBalanceEur: 0, annualFeeUsd: 1199 },
-      { tier: "Prime", path: "Earn (15k $)", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0 },
-      { tier: "Prime", path: "FUSE-Lock", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10 } },
-      { tier: "Prime", path: "Abo (299 $)", minBalanceEur: 0, annualFeeUsd: 299 },
-      { tier: "Core", path: "gratis", minBalanceEur: 0, annualFeeUsd: 0 },
+    // Ein Tarif = eine Zeile; der Weg dorthin per Dropdown:
+    // Earn-Guthaben (30-Tage-Minimum) / FUSE-Lock (12 Mon., ~10 % APY) / Abo
+    // Preise für Neumitglieder ab 14.12.2026
+    tiers: [
+      { name: "Ultra", minBalance: 0, rate: null, annualFee: 0, paths: [
+        { path: "Earn (75k $)", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0, req: "Earn-Guthaben 75.000 $ (30-Tage-Schnitt)" },
+        { path: "FUSE-Lock", annualFeeUsd: 0, req: "1.000.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10 } },
+        { path: "Abo 1.199 $/Jahr", annualFeeUsd: 1199 },
+      ]},
+      { name: "Prime", minBalance: 0, rate: null, annualFee: 0, paths: [
+        { path: "Earn (15k $)", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0, req: "Earn-Guthaben 15.000 $ (30-Tage-Schnitt)" },
+        { path: "FUSE-Lock", annualFeeUsd: 0, req: "250.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10 } },
+        { path: "Abo 299 $/Jahr", annualFeeUsd: 299 },
+      ]},
+      { name: "Core", minBalance: 0, rate: null, annualFee: 0 },
     ],
+    tierChoice: true,
     cashbackCurrency: "EURC (90 % Wert)",
     // Auszahlung in EURC (oder USDC/USDT/BTC): nur 90 % des Werts, 10 % gehen zwangsweise in FUSE
     cashbackFactor: 0.9,
@@ -1325,9 +1331,9 @@ const cards = [
   },
   {
     name: "Magenta Pay",
-    curve: false,
-    curveNote: "Curve: keine Coins über Curve (mydealz-Erfahrung)",
-    curveUrl: "https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686",
+    curve: "caveat",
+    curveNote: "Curve: funktioniert; keine Coins nur bei Curve + PayPal (Magenta-Pay-Hilfe)",
+    curveUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
     url: "https://www.telekom.de/hilfe/magenta-pay",
     fundingOptions: [
       { label: "Karten-Aufladung", pct: 0, note: "gratis (Visa/Mastercard)" },
@@ -1875,9 +1881,14 @@ function render() {
         : 'ohne Bedingung');
     } else if (pathPicked) {
       rows[0].condLabel = chosen.label;
-      rows[0].condReq = pathPicked.minBalanceEur
-        ? `Einlage ${Math.round(pathPicked.minBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
-        : (pathPicked.annualFeeUsd ? `Abo ${pathPicked.annualFeeUsd.toLocaleString('de-DE')} $/Jahr` : (pathPicked.lock ? `${pathPicked.lock.amount.toLocaleString('de-DE')} ${pathPicked.lock.symbol} gestakt (kein Lock-up)` : 'ohne Bedingung'));
+      rows[0].condReq = pathPicked.req
+        || (pathPicked.minBalanceEur
+          ? `Einlage ${Math.round(pathPicked.minBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
+          : (pathPicked.annualFeeUsd
+            ? `Abo ${pathPicked.annualFeeUsd.toLocaleString('de-DE')} $/Jahr`
+            : (pathPicked.lock
+              ? `${pathPicked.lock.amount.toLocaleString('de-DE')} ${pathPicked.lock.symbol} gestakt`
+              : 'ohne Bedingung')));
     } else {
       rows[0].condLabel = chosen.label;
       rows[0].condReq = chosen.note || (chosen.minEur > 0
