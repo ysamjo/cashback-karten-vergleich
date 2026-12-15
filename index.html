@@ -3,774 +3,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Krypto-Karten-Konfigurator</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%274%27 y=%2710%27 width=%2756%27 height=%2744%27 rx=%279%27 fill=%27%2311161f%27 stroke=%27%237cb0ff%27 stroke-width=%273%27/%3E%3Crect x=%274%27 y=%2720%27 width=%2756%27 height=%2710%27 fill=%27%237cb0ff%27/%3E%3Ccircle cx=%2745%27 cy=%2744%27 r=%2711%27 fill=%27%23ffd166%27/%3E%3Ctext x=%2745%27 y=%2749%27 font-size=%2714%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%230a0d12%27%3E%25%3C/text%3E%3C/svg%3E">
+<title>Krypto-Karten im Vergleich</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%274%27 y=%2710%27 width=%2756%27 height=%2744%27 rx=%279%27 fill=%27%23111161f%27 stroke=%27%237cb0ff%27 stroke-width=%273%27/%3E%3Crect x=%274%27 y=%2720%27 width=%2756%27 height=%2710%27 fill=%27%237cb0ff%27/%3E%3Ccircle cx=%2745%27 cy=%2744%27 r=%2711%27 fill=%27%23ffd166%27/%3E%3Ctext x=%2745%27 y=%2749%27 font-size=%2714%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%230a0d12%27%3E%25%3C/text%3E%3C/svg%3E">
 <style>
-:root {
-  --bg: #0a0d12;
-  --surface: #11161f;
-  --surface-2: #0f141c;
-  --line: #1e2733;
-  --line-soft: rgba(255, 255, 255, 0.055);
-  --text: #93a1b1;
-  --text-dim: #7d8c9e;
-  --text-bright: #e9eff7;
-  --accent: #7cb0ff;
-  --accent-soft: rgba(124, 176, 255, 0.12);
-  --green: #5ec98d;
-  --red: #ef6b6b;
-  --amber: #d7a45a;
-  --radius: 14px;
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#17202b; --muted:#68788c; --line:#dde4ee;
+  --accent:#2563eb; --accent-soft:#eaf1ff; --green:#15803d; --red:#dc2626; --amber:#b45309;
+  --radius:14px;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  font-size: 15px;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  padding: 36px 28px 56px;
-  max-width: 1540px;
-  margin: 0 auto;
-  -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  padding:28px 20px 56px; max-width:980px; margin:0 auto;
+  -webkit-font-smoothing:antialiased;
 }
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.subtitle{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:62ch}
+.stamp{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card);white-space:nowrap}
 
-/* Kopf */
-.masthead {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 26px;
+/* Eingaben */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
+.panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
+.inputs.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+.salary-field{display:none}
+.salary-field.visible{display:block}
+.input-group label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.value-row{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}
+.input-group input[type="number"]{
+  width:100%;max-width:170px;background:transparent;border:none;border-bottom:2px solid transparent;
+  padding:0 0 2px;color:var(--ink);font-size:1.5rem;font-weight:700;font-family:inherit;
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield;
 }
-
-h1 {
-  color: var(--text-bright);
-  font-size: 1.45rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.subtitle {
-  color: var(--text-dim);
-  font-size: 0.875rem;
-  margin-top: 6px;
-  max-width: 60ch;
-}
-
-.stamp {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 5px 11px;
-  white-space: nowrap;
-}
-
-/* Steuerleiste */
-.inputs {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.inputs.five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.salary-field { display: none; }
-.salary-field.visible { display: block; }
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  margin-bottom: 22px;
-  overflow: hidden;
-}
-
-@media (max-width: 820px) {
-  .inputs { grid-template-columns: 1fr; }
-  .input-group + .input-group { border-left: none !important; border-top: 1px solid var(--line-soft); }
-}
-
-.input-group {
-  padding: 18px 22px 20px;
-  min-width: 0;
-}
-
-.input-group + .input-group {
-  border-left: 1px solid var(--line-soft);
-}
-
-.input-group label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--text-dim);
-  font-weight: 600;
-}
-
-.value-row {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin: 5px 0 13px;
-}
-
-.input-group input[type="number"] {
-  width: 100%;
-  max-width: 190px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid transparent;
-  border-radius: 0;
-  padding: 0 0 2px;
-  color: var(--text-bright);
-  font-size: 1.7rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  font-family: inherit;
-  line-height: 1.15;
-  -moz-appearance: textfield;
-}
-
 .input-group input[type="number"]::-webkit-outer-spin-button,
-.input-group input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.input-group input[type="number"]:hover { border-bottom-color: var(--line); }
-
-.input-group input[type="number"]:focus {
-  outline: none;
-  border-bottom-color: var(--accent);
-}
-
-.unit {
-  font-size: 1.05rem;
-  font-weight: 650;
-  color: var(--text-dim);
-}
-
-.input-group input[type="range"] {
-  width: 100%;
-  height: 3px;
-  accent-color: var(--accent);
-  cursor: pointer;
-  background: var(--line);
-  border-radius: 999px;
-  appearance: none;
-}
-
-.input-group input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.input-group input[type="range"]::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.input-group .hint {
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  margin-top: 10px;
-  line-height: 1.45;
-}
-
-/* Schalter */
-.toggle-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 12px;
-  font-size: 0.75rem;
-  color: var(--text);
-}
-
-.toggle-row input[type="checkbox"] {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--accent);
-  cursor: pointer;
-  flex: none;
-}
-
-.toggle-row label {
-  margin: 0;
-  cursor: pointer;
-  font-size: 0.75rem;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--text);
-  font-weight: 400;
-}
-
-/* Filterleiste */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin: -8px 0 22px;
-}
-
-.filter {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: var(--text);
-  cursor: pointer;
-  padding: 7px 13px 7px 11px;
-  border: 1px solid var(--line-soft);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.02);
-  transition: border-color 0.12s ease, color 0.12s ease;
-}
-
-.filter:hover { border-color: var(--line); }
-
-.filter input { accent-color: var(--accent); cursor: pointer; margin: 0; }
-
-.filter span { color: var(--text-bright); font-weight: 500; white-space: nowrap; }
-
-.filter em {
-  font-style: normal;
-  color: var(--text-dim);
-  font-size: 0.72rem;
-}
-
-.filter:has(input:checked) {
-  border-color: rgba(124, 176, 255, 0.4);
-  background: rgba(124, 176, 255, 0.08);
-}
-
-.filter:has(input:checked) span { color: var(--accent); }
-
-/* Tabelle */
-.table-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 0.7rem;
-  color: var(--text-dim);
-  margin-bottom: 8px;
-}
-
-#row-count { color: var(--text); }
-
-.sort-hint { margin-left: 16px; margin-right: 0; }
-
-.legend { position: relative; }
-
-.legend > summary {
-  cursor: pointer;
-  list-style: none;
-  color: var(--text);
-  border-bottom: 1px dotted var(--line);
-  padding-bottom: 1px;
-}
-
-.legend > summary::-webkit-details-marker { display: none; }
-.legend > summary::after { content: " ▾"; opacity: 0.6; }
-.legend[open] > summary { color: var(--accent); border-bottom-color: transparent; }
-.legend[open] > summary::after { content: " ▴"; }
-
-.legend-body {
-  position: absolute;
-  z-index: 5;
-  top: 24px;
-  left: 0;
-  width: min(560px, 90vw);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
-.legend-body p {
-  margin-bottom: 8px;
-  line-height: 1.55;
-  color: var(--text-dim);
-}
-
-.legend-body p:last-child { margin-bottom: 0; }
-.legend-body strong { color: var(--text-bright); font-weight: 600; }
-
-.legend-example {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--line-soft);
-  color: var(--text) !important;
-}
-
-.scroll-hint { display: none; }
-
-@media (max-width: 1460px) {
-  .scroll-hint { display: block; }
-}
-
-.table-container {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.79rem;
-  table-layout: auto;
-}
-
-th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  padding: 13px 6px;
-  text-align: right;
-  font-size: 0.66rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  transition: color 0.12s ease;
-}
-
-th:hover { color: var(--text-bright); }
-
-.th-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.58rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  text-transform: none;
-  color: var(--text-dim);
-}
-
-th[data-sort]::after {
-  content: "↕";
-  font-size: 0.6rem;
-  margin-left: 5px;
-  opacity: 0.28;
-}
-
-th.sorted { color: var(--accent); }
-th.sorted::after { content: "↓"; opacity: 0.8; }
-th.sorted.asc::after { content: "↑"; }
-
-th:first-child, td:first-child { text-align: left; padding-left: 16px; }
-th:last-child, td:last-child { padding-right: 16px; }
-
-td {
-  padding: 15px 6px;
-  border-bottom: 1px solid var(--line-soft);
-  text-align: right;
-  vertical-align: top;
-  line-height: 1.4;
-}
-
-tbody tr:last-child td { border-bottom: none; }
-
-tr { transition: background 0.12s ease; }
-tr:hover { background: rgba(255, 255, 255, 0.022); }
-
-tr.best {
-  background: linear-gradient(90deg, rgba(124, 176, 255, 0.075), rgba(124, 176, 255, 0.015));
-}
-
-tr.best td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
-tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgba(124, 176, 255, 0.03)); }
-
-/* Zellen-Inhalte */
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.v { color: #c2cdda; }
-.v-strong { color: var(--text-bright); font-weight: 600; }
-.v-neg { color: var(--red); font-weight: 600; }
-.muted { color: var(--text-dim); }
-.token-lock { color: var(--amber); }
-.risk { color: #c98a5e; }
-.lock-yield { color: var(--green); }
-
-.sub.nowrap { white-space: nowrap; }
-
-.sub {
-  display: block;
-  max-width: 148px;
-  margin: 4px 0 0 auto;
-  font-size: 0.68rem;
-  font-weight: 400;
-  color: var(--text-dim);
-  letter-spacing: 0;
-  line-height: 1.4;
-}
-
-.card-result {
-  display: block;
-  font-size: 1.02rem;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
-
-.card-net { color: #7f8b9c; }
-
-.card-name { font-weight: 600; font-size: 0.86rem; max-width: 165px; display: inline-block; }
-.card-name a { color: var(--text-bright); text-decoration: none; }
-.card-name a:hover { color: var(--accent); }
-
-.cond-select {
-  display: block;
-  margin-bottom: 4px;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  padding: 5px 6px;
-  font-size: 0.72rem;
-  font-family: inherit;
-  width: 118px;
-  cursor: pointer;
-}
-
-.cond-select:focus { outline: 1px solid var(--accent); }
-
-.cond-label {
-  display: block;
-  font-size: 0.74rem;
-  color: var(--text);
-  max-width: 110px;
-  white-space: normal;
-}
-
-.card-meta.deposit {
-  font-size: 0.66rem;
-  color: #a8b4c4;
-  max-width: 150px;
-  white-space: normal;
-}
-
-.card-meta {
-  display: block;
-  max-width: 96px;
-  margin-top: 3px;
-  font-size: 0.72rem;
-  color: var(--text);
-  font-weight: 400;
-}
-
-td:nth-child(7) .sub {
-  max-width: 128px;
-  white-space: normal;
-}
-
-.pill {
-  display: inline-block;
-  margin-top: 7px;
-  font-size: 0.63rem;
-  letter-spacing: 0.03em;
-  color: var(--text-dim);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--line-soft);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.pill-best {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: rgba(124, 176, 255, 0.28);
-  margin-left: 6px;
-}
-
-.notes.variant-note {
-  display: block;
-  margin-top: 6px;
-  color: #9dbdea;
-}
-
-.bonus { color: var(--green); font-weight: 600; }
-
-.curve-note { color: #9aa8ba; }
-
-.funding-cost { color: #e0a86a; }
-
-.deal-link {
-  color: #9dbdea;
-  border-bottom: 1px dotted rgba(157, 189, 234, 0.5);
-  text-decoration: none;
-}
-
-.deal-link:hover { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
-
-.earn-cell {
-  display: block;
-  font-size: 0.7rem;
-  color: #8392a4;
-  max-width: 128px;
-  white-space: normal;
-  text-align: left;
-  line-height: 1.5;
-}
-
-.funding-cell {
-  display: block;
-  font-size: 0.7rem;
-  color: #8392a4;
-  max-width: 92px;
-  white-space: normal;
-  text-align: left;
-  line-height: 1.5;
-}
-
-.notes {
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  max-width: 128px;
-  white-space: normal;
-  text-align: left;
-  display: block;
-  line-height: 1.5;
-}
-
-.coin-link {
-  color: #9dbdea;
-  text-decoration: none;
-  border-bottom: 1px dotted rgba(157, 189, 234, 0.5);
-  transition: color 0.12s ease, border-color 0.12s ease;
-}
-
-.coin-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  text-decoration: none;
-}
-
-.live-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  margin: 0 2px 0 4px;
-  vertical-align: middle;
-}
-.alt-paths > div { margin-top: 5px; }
-.alt-lock { display: block; color: #9a8a6e; }
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Fuß */
-.footer {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line-soft);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  line-height: 1.65;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 32px;
-}
-
-@media (max-width: 820px) {
-  .footer-grid { grid-template-columns: 1fr; }
-}
-
-.footer p { margin-bottom: 8px; max-width: 68ch; }
-
-.footer strong { color: var(--text); font-weight: 600; }
-
-.disclaimer {
-  margin-top: 16px;
-  border-left: 2px solid var(--amber);
-  background: rgba(215, 164, 90, 0.055);
-  border-radius: 0 10px 10px 0;
-  padding: 13px 16px;
-  font-size: 0.72rem;
-  color: #c0a67c;
-  max-width: 110ch;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
+.input-group input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.input-group input[type="number"]:hover{border-bottom-color:var(--line)}
+.input-group input[type="number"]:focus{outline:none;border-bottom-color:var(--accent)}
+.unit{font-size:1rem;font-weight:600;color:var(--muted)}
+.input-group input[type="range"]{width:100%;height:4px;accent-color:var(--accent);cursor:pointer}
+.input-group .hint{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.45}
+@media(max-width:700px){.inputs,.inputs.five{grid-template-columns:1fr}}
+
+/* Filter + Suche + Sortierung */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.filter{display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fbfcfe}
+.filter input{accent-color:var(--accent);cursor:pointer;width:16px;height:16px}
+.filter span{font-weight:600}
+.filter em{font-style:normal;color:var(--muted);font-size:.8rem}
+.filter:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar .search{flex:1 1 220px}
+.toolbar input[type="search"]{
+  width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink)}
+.sort-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sort-btns .lbl{font-size:.8rem;color:var(--muted);font-weight:600}
+.sort-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:7px 13px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit}
+.sort-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.sort-btn:hover{border-color:var(--accent)}
+#row-count{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+
+/* Kartenliste */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px}
+.card.best{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.card-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.card-name{font-size:1.15rem;font-weight:700}
+.card-name a{color:var(--ink);text-decoration:none}
+.card-name a:hover{color:var(--accent);text-decoration:underline}
+.tier{color:var(--muted);font-size:.9rem;margin-top:2px}
+.net{text-align:right}
+.net-big{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.net-big.neg{color:var(--red)}
+.net-sub{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.badge{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid #c7dbff;border-radius:999px;padding:3px 10px}
+.pill{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--muted);
+  background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.breakdown{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding-top:12px;
+  border-top:1px solid #eef2f7;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.breakdown b{color:var(--ink);font-weight:600}
+.breakdown .neg{color:var(--red)}
+.selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:700px){.selects{grid-template-columns:1fr}.net{text-align:left}}
+.selects label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;display:block;margin-bottom:5px}
+.cond-select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+  font-size:.92rem;font-family:inherit;background:#fbfcfe;color:var(--ink);cursor:pointer}
+.cond-req{font-size:.82rem;color:var(--muted);margin-top:5px}
+details.more{margin-top:14px;border-top:1px solid #eef2f7;padding-top:10px}
+details.more summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--accent)}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:12px}
+@media(max-width:700px){.detail-grid{grid-template-columns:1fr}}
+.detail-grid .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.detail-grid .v{font-size:.92rem;margin-top:2px}
+.detail-grid .v .sub{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.full{grid-column:1/-1}
+.notes{font-size:.92rem;color:var(--ink)}
+.bonus{color:var(--green);font-weight:700}
+.coin-link{color:var(--accent);text-decoration:none;border-bottom:1px dotted #9dbdea}
+.coin-link:hover{border-bottom-color:var(--accent)}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin:0 3px;vertical-align:middle}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);background:var(--card)}
+.help{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-top:22px}
+.help summary{cursor:pointer;font-weight:700}
+.help .body{margin-top:12px;color:var(--muted);font-size:.92rem}
+.help p{margin-bottom:10px;max-width:75ch}
+.help strong{color:var(--ink)}
+.footer{margin-top:22px;font-size:.85rem;color:var(--muted);line-height:1.6}
+.footer p{margin-bottom:8px;max-width:80ch}
+.footer strong{color:var(--ink)}
+.disclaimer{margin-top:14px;border-left:3px solid var(--amber);background:#fdf6ec;
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:.88rem;color:#7c5410}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="masthead">
+<header>
   <div>
-    <h1>Krypto-Karten-Konfigurator</h1>
-    <p class="subtitle">Cashback, Gebühren und Token-Risiko im Vergleich — live gerechnet für dein Portfolio.</p>
+    <h1>Krypto-Karten im Vergleich</h1>
+    <p class="subtitle">Was bleibt am Ende übrig? Cashback, Gebühren und Risiko — live gerechnet für dein Portfolio. Die Karte mit dem höchsten Betrag steht oben.</p>
   </div>
   <span class="stamp">Stand 13.12.2026</span>
 </header>
 
-<!-- Inputs -->
-<div class="inputs">
-  <div class="input-group">
-    <label for="portfolio">Portfolio</label>
-    <div class="value-row">
-      <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
-      <span class="unit">€</span>
+<section class="panel" aria-label="Deine Angaben">
+  <h2>Deine Angaben</h2>
+  <div class="inputs">
+    <div class="input-group">
+      <label for="portfolio">Portfolio</label>
+      <div class="value-row">
+        <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
+        <span class="unit">€</span>
+      </div>
+      <input type="range" id="portfolio-range" value="15000" min="0" max="100000" step="500">
+      <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
     </div>
-    <input type="range" id="portfolio-range" value="15000" min="0" max="100000" step="500">
-    <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
-  </div>
-  <div class="input-group">
-    <label for="risk">Risikoabschlag</label>
-    <div class="value-row">
-      <input type="number" id="risk" value="50" min="0" max="100" step="5">
-      <span class="unit">%</span>
+    <div class="input-group">
+      <label for="risk">Risikoabschlag</label>
+      <div class="value-row">
+        <input type="number" id="risk" value="50" min="0" max="100" step="5">
+        <span class="unit">%</span>
+      </div>
+      <input type="range" id="risk-range" value="50" min="0" max="100" step="5">
+      <div class="hint">Wertverlustrisiko für Token-Locks (Coins der Börse)</div>
     </div>
-    <input type="range" id="risk-range" value="50" min="0" max="100" step="5">
-    <div class="hint">Wertverlustrisiko für Token-Locks (Coins der Börse)</div>
-  </div>
-  <div class="input-group">
-    <label for="spending">Ausgaben / Monat</label>
-    <div class="value-row">
-      <input type="number" id="spending" value="3000" min="0" max="20000" step="100">
-      <span class="unit">€</span>
+    <div class="input-group">
+      <label for="spending">Ausgaben / Monat</label>
+      <div class="value-row">
+        <input type="number" id="spending" value="3000" min="0" max="20000" step="100">
+        <span class="unit">€</span>
+      </div>
+      <input type="range" id="spending-range" value="3000" min="0" max="10000" step="100">
+      <div class="hint">Kartenumsatz pro Monat</div>
     </div>
-    <input type="range" id="spending-range" value="3000" min="0" max="10000" step="100">
-    <div class="hint">Kartenumsatz pro Monat</div>
-  </div>
-  <div class="input-group">
-    <label for="avgbuy">Ø Einkauf</label>
-    <div class="value-row">
-      <input type="number" id="avgbuy" value="40" min="5" max="2000" step="5">
-      <span class="unit">€</span>
+    <div class="input-group">
+      <label for="avgbuy">Ø Einkauf</label>
+      <div class="value-row">
+        <input type="number" id="avgbuy" value="40" min="5" max="2000" step="5">
+        <span class="unit">€</span>
+      </div>
+      <input type="range" id="avgbuy-range" value="40" min="5" max="1000" step="5">
+      <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
     </div>
-    <input type="range" id="avgbuy-range" value="40" min="5" max="1000" step="5">
-    <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
-  </div>
-  <div class="input-group salary-field">
-    <label for="salaryAmount">Gehalt / Monat</label>
-    <div class="value-row">
-      <input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100">
-      <span class="unit">€</span>
+    <div class="input-group salary-field">
+      <label for="salaryAmount">Gehalt / Monat</label>
+      <div class="value-row">
+        <input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100">
+        <span class="unit">€</span>
+      </div>
+      <input type="range" id="salaryAmount-range" value="3500" min="0" max="15000" step="100">
+      <div class="hint">Für Salary Match (Krak): 0,25–1 % des Gehalts, ab 2.500 €/Monat, max. 250 €/Monat (25.000 € anrechenbar)</div>
     </div>
-    <input type="range" id="salaryAmount-range" value="3500" min="0" max="15000" step="100">
-    <div class="hint">Für Salary Match (Krak): 0,25–1 % des Gehalts, ab 2.500 €/Monat, max. 250 €/Monat (25.000 € anrechenbar)</div>
+    <div class="input-group">
+      <label for="foreign">Auslandsanteil</label>
+      <div class="value-row">
+        <input type="number" id="foreign" value="10" min="0" max="100" step="5">
+        <span class="unit">%</span>
+      </div>
+      <input type="range" id="foreign-range" value="10" min="0" max="100" step="5">
+      <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
+    </div>
   </div>
 
-  <div class="input-group">
-    <label for="foreign">Auslandsanteil</label>
-    <div class="value-row">
-      <input type="number" id="foreign" value="10" min="0" max="100" step="5">
-      <span class="unit">%</span>
-    </div>
-    <input type="range" id="foreign-range" value="10" min="0" max="100" step="5">
-    <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
+  <div class="filters">
+    <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Verkauf</em></label>
+    <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr</em></label>
+    <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
+    <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><em>Gehalt auf Krak (Bonus)</em></label>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
+  <div class="sort-btns" role="group" aria-label="Sortieren">
+    <span class="lbl">Sortieren:</span>
+    <button type="button" class="sort-btn active" data-sort="netY1">Netto Jahr 1</button>
+    <button type="button" class="sort-btn" data-sort="totalY1">Mit Zinsen</button>
+    <button type="button" class="sort-btn" data-sort="netY2">Ab Jahr 2</button>
+    <button type="button" class="sort-btn" data-sort="cashbackBruttoEur">Cashback</button>
+    <button type="button" class="sort-btn" data-sort="feesEur">Gebühren</button>
+    <button type="button" class="sort-btn" data-sort="name">Name</button>
   </div>
 </div>
 
-<div class="filters">
-  <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>blendet Karten aus, bei denen Krypto verkauft wird</em></label>
-  <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo oder Jahresgebühr</em></label>
-  <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-kompatibel</span><em>belegt: Cashback kommt auch über Curve an — blendet Trade Republic, MiniPay, Magenta Pay, ether.fi und Amex aus</em></label>
-  <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><em>Gehalt per SEPA auf Krak (Bonus)</em></label>
-</div>
+<p id="row-count"></p>
+<main id="cards"></main>
 
-<!-- Table -->
-<div class="table-meta">
-  <span id="row-count"></span>
-  <details class="legend">
-    <summary>Spalten erklärt</summary>
-    <div class="legend-body">
-      <p><strong>Cashback / Jahr</strong> — was die Karte in 12 Monaten gutschreibt, vor Kosten.</p>
-      <p><strong>Gebühren + FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread.</p>
-      <p><strong>Token-Lock</strong> &amp; <strong>Reserve</strong> — Pflichtbestand im Börsen-Token; die Reserve ist Lock × Risikoabschlag und wird nur in Jahr 1 abgezogen (unterstellt einmaligen Wertverlust).</p>
-      <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
-      <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
-      <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
-      <p><strong>Bedingungen (Dropdown)</strong> — wo ein Anbieter mehrere Wege hat (Solid: Earn/FUSE-Lock/Abo, Trade Republic: Euro- oder Krypto-Saveback, eToro: gratis oder Abo, Crypto.com: Stake oder Abo, ether.fi: Einlage-Stufen), wählst du den Weg hier; die ganze Zeile rechnet sich neu. Nicht erreichbare Wege stehen ausgegraut mit „(nicht erreichbar)". Bei allen anderen Karten steht die automatische Bedingung (Guthaben-Stufe) als Text.</p>
-      <p><strong>Zins nur auf kartenverfügbares Guthaben</strong> — Trade Republic zahlt 2,5 % aufs Verrechnungskonto, aber nur beim Euro-Saveback. Wer mit Krypto zahlt (2 % Saveback), hält sein Guthaben in Krypto und bekommt keinen Guthabenzins.</p>
-      <p><strong>Curve: Cashback über Curve</strong> — Curve reicht Zahlungen an die hinterlegte Karte durch (nur Visa/Mastercard, kein Amex). Belegt <strong>ohne</strong> Cashback über Curve: Trade Republic (Saveback fällt weg), MiniPay, Magenta Pay (keine Coins) und ether.fi (Hinterlegung wird abgelehnt); Amex lässt sich gar nicht hinterlegen. Belegt <strong>mit</strong> Cashback: Nexo und Crypto.com. Mit Einschränkung: Bybit (Umbuchungen per ReFi/GBIT sind laut Bybit-FAQ ausgeschlossen) und Solid (keine Coins bei Curve + PayPal). Krak, Wirex, Bleap, Bitpanda, eToro und die klassischen Karten haben keine dokumentierte Sperre — dort hängt der Cashback an Guthaben bzw. Händlerkategorie (MCC), die Curve durchreicht. Quellen: <a class="deal-link" href="https://vestonaut.com/deal/curve" target="_blank" rel="noopener">Vestonaut-Curve-Seite</a> · <a class="deal-link" href="https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards" target="_blank" rel="noopener">Bybit-Help-Center 12/2026</a> · <a class="deal-link" href="https://support.solid.xyz/articles/how-does-solid-rewards-work" target="_blank" rel="noopener">Solid-Hilfe</a> · <a class="deal-link" href="https://frontrow-capital.club/cashback-karten-vergleich" target="_blank" rel="noopener">Frontrow-Test</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644" target="_blank" rel="noopener">mydealz: Trade Republic</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686" target="_blank" rel="noopener">mydealz: Magenta Pay</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/curve-2754995" target="_blank" rel="noopener">mydealz: Amex &amp; Curve</a>.
-      </p>
-      <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Sie zählt <strong>nur ins 1. Jahr</strong> und steht dort in Klammern („inkl. 50 € Startbonus"); ab Jahr 2 ist sie raus, weil sie an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
-      <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
-      <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
-      <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong> — weil der unterstellte Wertverlust nur einmal zählt.</p>
-    </div>
-  </details>
-  <span class="sort-hint">Spaltenkopf anklicken = sortieren</span>
-  <span class="scroll-hint">Tabelle lässt sich seitlich scrollen →</span>
-</div>
-<div class="table-container">
-  <table id="result-table">
-    <thead>
-      <tr>
-        <th data-sort="netY1" title="Sortiert nach Netto Jahr 1 = Cashback minus Kosten; der Zins steht als Unterzeile">Karte<span class="th-sub">Cashback − Kosten</span></th>
-        <th>Bedingungen<span class="th-sub">wählbar</span></th>
-        <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
-        <th title="Einmalige Willkommensprämie — zählt ins 1. Jahr, nicht in die Dauerrate ab Jahr 2">Startbonus<span class="th-sub">nur Jahr 1</span></th>
-        <th data-sort="tokenLockEur">Token-Lock</th>
-        <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
-        <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
-        <th title="Optionale Earn-/Staking-Produkte des Anbieters — bewusst NICHT in die Rechnung eingerechnet, weil das Guthaben dabei gebunden ist">Earn &amp; Co.<span class="th-sub">nicht eingerechnet</span></th>
-        <th>Einzahlung</th>
-        <th>Hinweise</th>
-      </tr>
-    </thead>
-    <tbody id="tbody"></tbody>
-  </table>
-</div>
+<details class="help">
+  <summary>So wird gerechnet — Begriffe erklärt</summary>
+  <div class="body">
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Risikoabschlag). <strong>Ab Jahr 2</strong> fällt die einmalige Risiko-Reserve weg. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist.</p>
+    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Risikoabschlag, nur einmal in Jahr 1 abgezogen (unterstellter Wertverlust).</p>
+    <p><strong>Gebühren/FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread + Kreditzins + Einzahlungsweg.</p>
+    <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
+    <p><strong>Zins Portfolio</strong> — Guthabenzins auf Geld, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen sind Geld, das gebunden ist, und zählen nicht mit.</p>
+    <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10 % APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20 %“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5 %) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
+    <p><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
+    <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong>.</p>
+    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, Magenta Pay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com. Mit Einschränkung: Bybit und Solid. Details stehen je Karte unter „Details &amp; Hinweise“.</p>
+  </div>
+</details>
 
 <div class="footer">
-  <div class="footer-grid">
-    <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ (Stand 12.12.2026, Live-Abfrage läuft)</p>
-    <p><strong>Token-Lock</strong> — Pflichtbestand im Token der Börse. <strong>Reserve</strong> — Lock × Risikoabschlag, einmalig in Jahr 1.</p>
-    <p><strong>Netto J1</strong> — Cashback − Gebühren − FX − Reserve. <strong>Netto ab J2</strong> — ohne erneute Reserve.</p>
-    <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (steuerpflichtige Veräußerung). Punkte/Coins/Token als Cashback sind kein Verkauf.</p>
-    <p><strong>Einzahlung</strong> — Wege, wie du Guthaben auf die Karte bringst, und deren Kosten; nur bei geprüften Karten hinterlegt.</p>
-    <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
-    <p><strong>FX / Auslandsanteil</strong> — Fremdwährungsgebühr wird nur auf den eingestellten Auslandsanteil gerechnet; ein Spread (z. B. Bitpanda) fällt auf jeden Umsatz an.</p>
-    <p><strong>Zins Portfolio</strong> — nur Ertrag auf Guthaben, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen zählen nicht, weil das Geld dabei gebunden ist.</p>
-    <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
-    <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $); Yield Boost nur bei Abo oder Lock. FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
-    <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
-  </div>
-  <div class="disclaimer">
-    ⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Zinssätze sind „bis zu"-Werte und variieren nach Tier. Prüfe immer die aktuelle Preisseite des Anbieters.
-  </div>
+  <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ (Stand 12.12.2026, Live-Abfrage läuft)</p>
+  <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird. Cashback als Punkte/Coins ist kein Verkauf.</p>
+  <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
+  <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
+  <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
+  <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
+  <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
 
 <script>
@@ -1735,21 +1205,18 @@ function feeSubLabel(r) {
   return parts.join(' · ');
 }
 
-// === RENDERING ===
+
+// === ANZEIGE: Kartenliste statt Tabelle ===
 
 let sortKey = 'netY1';
+let sortDir = -1; // -1 = absteigend
+let searchText = '';
+let openCards = new Set();
 
-// Gewählte Bedingung je Karte (Index in den Optionen)
 const choiceByCard = Object.create(null);
 const fundingChoice = Object.create(null);
 const pathChoice = Object.create(null);
 
-function optionLabel(card, opt) {
-  if (!opt.obj) return '';
-  return opt.label;
-}
-
-// Alle wählbaren Wege einer Karte: Varianten, Tarife oder "automatisch nach Guthaben"
 function optionsFor(card) {
   if (card.variants) {
     return card.variants.map(v => ({
@@ -1772,14 +1239,15 @@ function optionsFor(card) {
   }
   return [{ obj: null, label: '', note: null, minEur: 0, maxEur: null }];
 }
-let sortDir = -1; // -1 = absteigend
 
-// Fehlt ein Element im HTML, darf die Tabelle nicht still leer bleiben
 function isChecked(id) {
   const el = document.getElementById(id);
   if (!el) console.warn('Element fehlt: #' + id);
   return !!(el && el.checked);
 }
+
+const eur0 = v => Math.round(v).toLocaleString('de-DE') + ' €';
+const eurPlain = v => Math.round(v).toLocaleString('de-DE');
 
 function render() {
   const portfolio = parseFloat(document.getElementById('portfolio').value) || 0;
@@ -1793,13 +1261,9 @@ function render() {
   const freeOnly = isChecked('freeOnly');
   const curveOnly = isChecked('curveOnly');
 
-  // Jede Karte / jeder Weg wird eine eigene Zeile
   const results = [];
-  let hiddenTax = 0;
-  let hiddenFee = 0;
-  let hiddenCurve = 0;
+  let hiddenTax = 0, hiddenFee = 0, hiddenCurve = 0;
   for (const card of cards) {
-    // Wege, die erst unterhalb einer Depot-Schwelle gelten (z. B. eToro-Abo)
     const belowThreshold = (card.variants || [])
       .filter(v => v.maxBalanceEur != null && portfolio >= v.maxBalanceEur)
       .map(v => `${v.tier} · ${v.path} — erst unter ${Math.round(v.maxBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert nötig`);
@@ -1812,17 +1276,14 @@ function render() {
     let pick = choiceByCard[card.name];
     if (!pool.some(o => o.index === pick)) pick = pool[0].index;
     choiceByCard[card.name] = pick;
-
     const chosen = pool.find(o => o.index === pick);
 
-    // Einzahlungsweg wählen (Kosten werden von den Gebühren abgezogen)
     const fOpts = card.fundingOptions || null;
     let fIdx = fOpts ? (fundingChoice[card.name] | 0) : 0;
     if (fOpts && (fIdx < 0 || fIdx >= fOpts.length)) fIdx = 0;
     if (fOpts) fundingChoice[card.name] = fIdx;
     const fOpt = fOpts ? fOpts[fIdx] : null;
 
-    // Weg zum Tarif (z. B. Luxe über Einlage, Abo oder Staking)
     let variantObj = chosen.obj;
     let pathOpts = null;
     let pathPicked = null;
@@ -1837,51 +1298,38 @@ function render() {
       const picked = pool2.find(x => x.i === pIdx) || pool2[0];
       pathPicked = picked.p;
       pathOpts = chosen.obj.paths.map((p, i) => ({
-        index: i,
-        label: p.path,
-        selected: i === picked.i,
+        index: i, label: p.path, selected: i === picked.i,
         disabled: !pool2.some(x => x.i === i),
       }));
       variantObj = {
-        tier: chosen.obj.name,
-        path: picked.p.path,
-        annualFeeUsd: picked.p.annualFeeUsd,
-        lock: picked.p.lock,
-        interestAPY: picked.p.interestAPY,
-        interestNote: picked.p.interestNote,
+        tier: chosen.obj.name, path: picked.p.path,
+        annualFeeUsd: picked.p.annualFeeUsd, lock: picked.p.lock,
+        interestAPY: picked.p.interestAPY, interestNote: picked.p.interestNote,
       };
     }
 
-    const rows = [calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, avgBuy, salaryAmount, fOpt)];
-    rows[0].cardName2 = card.name;
-    rows[0].pathOptions = pathOpts;
-    rows[0].pathPicked = pathPicked;
-    rows[0].fundingOptions = fOpts ? fOpts.map((o, i) => ({
-      index: i,
-      label: o.label,
-      note: o.note || null,
-      selected: i === fIdx,
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, avgBuy, salaryAmount, fOpt);
+    r.cardName2 = card.name;
+    r.pathOptions = pathOpts;
+    r.pathPicked = pathPicked;
+    r.fundingOptions = fOpts ? fOpts.map((o, i) => ({
+      index: i, label: o.label, note: o.note || null, selected: i === fIdx,
     })) : null;
-    rows[0].condOptions = opts.map((o, i) => ({
-      index: i,
-      label: o.label || 'automatisch',
-      note: o.note,
-      disabled: o.obj !== null && !pool.some(p => p.index === i),
-      selected: i === pick,
-      minEur: o.minEur,
+    r.condOptions = opts.map((o, i) => ({
+      index: i, label: o.label || 'automatisch', note: o.note,
+      disabled: o.obj !== null && !pool.some(p => p.index === i), selected: i === pick, minEur: o.minEur,
     }));
-    rows[0].condChosen = chosen;
-    rows[0].cardName = card.name;
+    r.condChosen = chosen;
+    r.cardName = card.name;
     if (!chosen.obj) {
-      // Automatischer Tarif: Bedingung aus dem gewählten Tier ableiten
       const auto = selectTier(card, portfolio);
-      rows[0].condLabel = auto.name;
-      rows[0].condReq = auto.depositNote || (auto.minBalance > 0
+      r.condLabel = auto.name;
+      r.condReq = auto.depositNote || (auto.minBalance > 0
         ? `ab ${Math.round(auto.minBalance * EUR_USD).toLocaleString('de-DE')} $ Guthaben`
         : 'ohne Bedingung');
     } else if (pathPicked) {
-      rows[0].condLabel = chosen.label;
-      rows[0].condReq = pathPicked.req
+      r.condLabel = chosen.label;
+      r.condReq = pathPicked.req
         || (pathPicked.minBalanceEur
           ? `Einlage ${Math.round(pathPicked.minBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
           : (pathPicked.annualFeeUsd
@@ -1890,22 +1338,19 @@ function render() {
               ? `${pathPicked.lock.amount.toLocaleString('de-DE')} ${pathPicked.lock.symbol} gestakt`
               : 'ohne Bedingung')));
     } else {
-      rows[0].condLabel = chosen.label;
-      rows[0].condReq = chosen.note || (chosen.minEur > 0
+      r.condLabel = chosen.label;
+      r.condReq = chosen.note || (chosen.minEur > 0
         ? `ab ${Math.round(chosen.minEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert`
         : (chosen.maxEur ? `nur unter ${Math.round(chosen.maxEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert` : 'ohne Bedingung'));
     }
 
-    for (const row of rows) {
-      if (taxSimple && row.sellsCrypto) { hiddenTax++; continue; }
-      if (freeOnly && row.annualFeeEur > 0) { hiddenFee++; continue; }
-      if (curveOnly && row.curve !== true && row.curve !== 'caveat') { hiddenCurve++; continue; }
-      if (belowThreshold.length) row.variantNote = belowThreshold.join(' · ');
-      results.push(row);
-    }
+    if (taxSimple && r.sellsCrypto) { hiddenTax++; continue; }
+    if (freeOnly && r.annualFeeEur > 0) { hiddenFee++; continue; }
+    if (curveOnly && r.curve !== true && r.curve !== 'caveat') { hiddenCurve++; continue; }
+    if (belowThreshold.length) r.variantNote = belowThreshold.join(' · ');
+    results.push(r);
   }
 
-  // Sortieren
   results.sort((a, b) => {
     let av, bv;
     if (sortKey === 'name') { av = a.name; bv = b.name; }
@@ -1914,100 +1359,137 @@ function render() {
     return sortDir * (av - bv);
   });
 
-  // Beste Karte (höchster totalY1)
-  const bestRow = results.reduce((best, r) => (r.netY1 > best.netY1 ? r : best), results[0]);
+  const shown = searchText
+    ? results.filter(r => r.name.toLowerCase().includes(searchText))
+    : results;
 
-  // Tabelle rendern
-  const tbody = document.getElementById('tbody');
-  tbody.innerHTML = results.map(r => {
-    const isBest = r === bestRow && r.netY1 > 0;
-    const feeSub = feeSubLabel(r);
-    const eur = v => Math.round(v).toLocaleString('de-DE') + ' €';
-    const net1Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
-      (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') +
-      (r.lockYieldNetEur > 0 ? ` + ${eur(r.lockYieldNetEur)} Lock-Ertrag` : '') +
-      (r.bonusEur > 0 ? ` + ${eur(r.bonusEur)} Startbonus (einmalig)` : '') + ` = ${eur(r.netY1)}`;
-    const totalTitle = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
-      (r.riskReserveEur > 0 ? ` − ${eur(r.riskReserveEur)} Risiko-Reserve` : '') +
-      (r.lockYieldNetEur > 0 ? ` + ${eur(r.lockYieldNetEur)} Lock-Ertrag (nach Risikoabschlag)` : '') +
-      ` + ${eur(r.interestEur)} Zins = ${eur(r.totalY1)}` +
-      (r.riskReserveEur > 0 ? ' — ab Jahr 2 ohne Risiko-Reserve: ' + eur(r.netY2) : '');
-    return `
-      <tr class="${isBest ? 'best' : ''}">
-        <td>
-          <span class="card-result" title="${net1Title}">${fmtEur(r.netY1, true)}</span>
-          <span class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></span>
-          <span class="sub nowrap card-net">${r.bonusEur > 0 ? `(inkl. ${eur(r.bonusEur)} Startbonus) ` : ''}${r.interestEur > 0 ? `· mit Zins ${eur(r.totalY1)} ` : ''}· ab Jahr 2 ${eur(r.netY2)}</span>
-          <span class="card-meta">${r.tierName}</span>
-          ${r.depositNote ? `<span class="card-meta deposit">${r.depositNote}</span>` : ''}
-          <span class="pill">${r.cashbackCurrency}</span>${isBest ? '<span class="pill pill-best">Beste Kombi</span>' : ''}
-        </td>
-        <td>
-          ${r.pathOptions && r.pathOptions.length > 1
-            ? `<select class="cond-select" data-path="${r.cardName2}" title="Wie der Tarif erreicht wird — die Zeile wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>`
-            : ''}
-          ${r.condOptions && r.condOptions.length > 1
-            ? `<select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Zeile wird neu gerechnet">${r.condOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>`
-            : `<span class="cond-label">${r.condLabel}</span>`}
-          ${r.condReq ? `<span class="sub">${r.condReq}</span>` : ''}
-        </td>
-        <td>
-          ${fmtEur(r.cashbackBruttoEur)}
-          <span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>
-        </td>
-        <td>
-          ${r.bonusEur ? `<span class="num bonus" title="Einmalig — zählt nur ins 1. Jahr">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}</span>` : ''}` : '<span class="muted">—</span>'}
-        </td>
-        <td>
-          ${fmtTokenLock(r.tokenLockEur)}
-          ${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}
-          ${r.lockYieldEur > 0 ? `<span class="sub lock-yield" title="${r.lockSymbol === 'FUSE' ? 'Schätzung: aktueller soFUSE-APY nur in der App sichtbar (Solid nennt bis zu 20 %), variabel, im Token gezahlt' : 'Staking-Ertrag laut Crypto.com Level Up (variabel, im Token gezahlt)'} — nach Risikoabschlag im Netto Jahr 1">Ertrag +${Math.round(r.lockYieldEur).toLocaleString('de-DE')} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}</span>` : ''}
-          ${r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : ''}
-        </td>
-        <td>
-          ${fmtEur(r.feesEur)}
-          ${feeSub ? `<span class="sub">${feeSub}</span>` : ''}
-        </td>
-        <td>
-          ${fmtEur(r.interestEur)}
-          ${r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''}
-        </td>
-        <td><span class="earn-cell">${r.earn || '<span class="muted">—</span>'}</span></td>
-        <td>
-          ${r.fundingOptions && r.fundingOptions.length > 1
-            ? `<select class="cond-select" data-funding="${r.cardName2}" title="Einzahlungsweg wählen — Kosten werden abgezogen">${r.fundingOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>`
-            : `<span class="funding-cell">${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}</span>`}
-          ${r.fundingCostEur > 0
-            ? `<span class="sub funding-cost" title="Aufladekosten auf den Jahresumsatz gerechnet">− ${Math.round(r.fundingCostEur).toLocaleString('de-DE')} €/Jahr</span>`
-            : (r.fundingNote ? `<span class="sub">${r.fundingNote}</span>` : '')}
-        </td>
-        <td>
-          <span class="notes">${r.notes}</span>
-          ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
-          ${r.curveNote ? `<span class="notes curve-note">${r.curveUrl ? `<a class="deal-link" href="${r.curveUrl}" target="_blank" rel="noopener" title="Quelle zum Curve-Befund">${r.curveNote} ↗</a>` : r.curveNote}</span>` : ''}
-          ${r.bonusDealUrl ? `<span class="notes"><a class="deal-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener" title="mydealz-Deal zum Startbonus">mydealz-Deal ↗</a></span>` : ''}
-        </td>
-      </tr>
-    `;
-  }).join('');
+  const bestRow = results.reduce((best, r) => (!best || r.netY1 > best.netY1 ? r : best), null);
 
-  // Hinweis, wie viele Karten der Filter ausblendet
+  const main = document.getElementById('cards');
+  if (!shown.length) {
+    main.innerHTML = `<div class="empty">Keine Karte gefunden${searchText ? ` für „${searchText}“` : ''}.<br>Filter oder Suche anpassen?</div>`;
+  } else {
+    main.innerHTML = shown.map(r => cardHtml(r, r === bestRow)).join('');
+  }
+
   const counter = document.getElementById('row-count');
   if (counter) {
-    const parts = [`${results.length} Zeilen`];
+    const parts = [`${shown.length} von ${results.length} Karten`];
     if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
     if (hiddenFee) parts.push(`${hiddenFee} kostenpflichtig`);
     if (hiddenCurve) parts.push(`${hiddenCurve} ohne Cashback über Curve oder nicht hinterlegbar`);
+    if (searchText) parts.push(`Suche: „${searchText}“`);
     counter.textContent = parts.join(' · ');
   }
 
-  // Sortier-Indikator in den Spaltenköpfen
-  document.querySelectorAll('th[data-sort]').forEach(th => {
-    const active = th.dataset.sort === sortKey;
-    th.classList.toggle('sorted', active);
-    th.classList.toggle('asc', active && sortDir === 1);
+  document.querySelectorAll('.sort-btn').forEach(btn => {
+    const active = btn.dataset.sort === sortKey;
+    btn.classList.toggle('active', active);
+    btn.textContent = btn.dataset.label + (active ? (sortDir === -1 ? ' ↓' : ' ↑') : '');
+  });
+
+  // Offene Details wiederherstellen und Änderungen merken.
+  main.querySelectorAll('details.more').forEach(d => {
+    const name = d.dataset.card;
+    if (openCards.has(name)) d.open = true;
+    d.addEventListener('toggle', () => {
+      if (d.open) openCards.add(name); else openCards.delete(name);
+    });
   });
 }
+
+function cardHtml(r, isBest) {
+  const feeSub = feeSubLabel(r);
+  const neg = r.netY1 < 0;
+  const open = openCards.has(r.name) ? ' open' : '';
+
+  const selects = [];
+  if (r.pathOptions && r.pathOptions.length > 1) {
+    selects.push(`<div><label>Weg zum Tarif</label>
+      <select class="cond-select" data-path="${r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>
+      ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}</div>`);
+  }
+  if (r.condOptions && r.condOptions.length > 1) {
+    selects.push(`<div><label>Tarif / Variante</label>
+      <select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Karte wird neu gerechnet">${r.condOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>
+      ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}</div>`);
+  }
+  if (r.fundingOptions && r.fundingOptions.length > 1) {
+    selects.push(`<div><label>Einzahlungsweg</label>
+      <select class="cond-select" data-funding="${r.cardName2}" title="Einzahlungsweg wählen — Kosten werden abgezogen">${r.fundingOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
+      ${r.fundingCostEur > 0 ? `<div class="cond-req">− ${eurPlain(r.fundingCostEur)} €/Jahr</div>` : (r.fundingNote ? `<div class="cond-req">${r.fundingNote}</div>` : '')}</div>`);
+  }
+
+  const detail = (k, v) => v ? `<div><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
+
+  const lockHtml = r.tokenLockEur > 0
+    ? `${fmtEur(r.tokenLockEur)}${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}`
+    : null;
+  const reserveHtml = r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : '';
+
+  return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
+    <div class="card-top">
+      <div>
+        <div class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></div>
+        <div class="tier">${r.tierName}${r.depositNote ? ` · ${r.depositNote}` : ''}</div>
+        <div><span class="pill">${r.cashbackCurrency}</span>${isBest && r.netY1 > 0 ? '<span class="badge">Beste Kombi</span>' : ''}</div>
+      </div>
+      <div class="net">
+        <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
+        <div class="net-sub">Netto Jahr 1</div>
+        <div class="net-sub">ab Jahr 2: ${eur0(r.netY2)}${r.interestEur > 0 ? ` · mit Zins ${eur0(r.totalY1)} im Jahr 1` : ''}</div>
+        ${r.bonusEur > 0 ? `<div class="net-sub">inkl. ${eur0(r.bonusEur)} Startbonus (nur Jahr 1)</div>` : ''}
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <span>Cashback <b>${eur0(r.cashbackBruttoEur)}</b></span>
+      <span>Gebühren/FX <b class="${r.feesEur > 0 ? 'neg' : ''}">− ${eur0(r.feesEur)}</b></span>
+      ${r.riskReserveEur > 0 ? `<span>Risiko-Reserve <b class="neg">− ${eur0(r.riskReserveEur)}</b></span>` : ''}
+      ${r.lockYieldNetEur > 0 ? `<span>Lock-Ertrag <b>+ ${eur0(r.lockYieldNetEur)}</b></span>` : ''}
+      ${r.bonusEur > 0 ? `<span>Startbonus <b>+ ${eur0(r.bonusEur)}</b></span>` : ''}
+      ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
+    </div>
+
+    ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
+
+    <details class="more" data-card="${r.cardName2}"${open}>
+      <summary>Details &amp; Hinweise</summary>
+      <div class="detail-grid">
+        ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>`)}
+        ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
+        ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Risikoabschlag im Netto</span>` : '') : null)}
+        ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
+        ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
+        ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
+          ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">− ${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
+          : null)}
+        ${detail('Bedingung', !(r.pathOptions && r.pathOptions.length > 1) && !(r.condOptions && r.condOptions.length > 1)
+          ? `${r.condLabel}${r.condReq ? `<span class="sub">${r.condReq}</span>` : ''}` : null)}
+        ${r.earn ? `<div class="full"><div class="k">Earn &amp; Co. (nicht eingerechnet, Geld gebunden)</div><div class="v">${r.earn}</div></div>` : ''}
+        ${r.notes || r.variantNote || r.curveNote ? `<div class="full"><div class="k">Hinweise</div><div class="v notes">${r.notes || ''}${r.variantNote ? `<br>${r.variantNote}` : ''}${r.curveNote ? `<br>${r.curveUrl ? `<a class="coin-link" href="${r.curveUrl}" target="_blank" rel="noopener">${r.curveNote} ↗</a>` : r.curveNote}` : ''}</div></div>` : ''}
+      </div>
+    </details>
+  </article>`;
+}
+
+// === STEUERUNG: Suche + Sortier-Buttons ===
+
+const searchEl = document.getElementById('search');
+searchEl.addEventListener('input', () => {
+  searchText = searchEl.value.trim().toLowerCase();
+  render();
+});
+
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.dataset.label = btn.textContent.trim();
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.sort;
+    if (sortKey === key) sortDir *= -1;
+    else { sortKey = key; sortDir = (key === 'name') ? 1 : -1; }
+    render();
+  });
+});
 
 // === INPUT HANDLING ===
 
@@ -2044,7 +1526,7 @@ document.getElementById('freeOnly').addEventListener('change', render);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 
 // Bedingung im Dropdown wechseln -> Zeile neu rechnen
-document.getElementById('tbody').addEventListener('change', (ev) => {
+document.getElementById('cards').addEventListener('change', (ev) => {
   const sel = ev.target;
   if (!sel || !sel.classList || !sel.classList.contains('cond-select')) return;
   if (sel.dataset.path) {
@@ -2074,6 +1556,7 @@ document.querySelectorAll('th[data-sort]').forEach(th => {
     render();
   });
 });
+
 
 // === LIVE-TOKEN-KURSE (CoinGecko) ===
 
@@ -2192,16 +1675,12 @@ async function loadTokenPrices() {
   }
 }
 
+
 // Init
 function safeRender() {
-  try {
-    render();
-  } catch (err) {
-    const body = document.getElementById('tbody');
-    if (body) {
-      body.innerHTML = `<tr><td colspan="10" style="text-align:left;color:#ff8f8f;padding:20px">
-        Fehler beim Aufbau der Tabelle: ${err && err.message ? err.message : err}</td></tr>`;
-    }
+  try { render(); } catch (err) {
+    const el = document.getElementById('cards');
+    if (el) el.innerHTML = `<div class="empty" style="color:var(--red)">Fehler beim Aufbau: ${err && err.message ? err.message : err}</div>`;
     console.error(err);
   }
 }
@@ -2209,7 +1688,7 @@ function safeRender() {
 applyTokenPrices();
 safeRender();
 loadTokenPrices();
-</script>
 
+</script>
 </body>
 </html>

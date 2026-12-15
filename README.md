@@ -11,7 +11,7 @@ Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühre
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt)
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
-- **Sortierung** — jede Spalte sortiert per Klick auf den Kopf (z. B. „Cashback / Jahr" = Gesamt-Cashback), erneuter Klick dreht die Richtung
+- **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro Karte Netto Jahr 1 groß, ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Kartenname.
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz)
 
 ## Karten (Stand 13.12.2026)
@@ -48,8 +48,8 @@ Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €), s
 - **DKB Visa** — 29,88 €/Jahr, kein Cashback (nur Aktionsbonus).
 - **Amex Platinum** — Reise-/Versicherungskarte, im Cashback-Vergleich chancenlos.
 
-## Einzahlungswege (Spalte mit Dropdown)
-Feld `fundingOptions` pro Karte: Liste aus Weg, Prozentsatz und Fixgebuehr je Einzahlung. Auswahl im Dropdown der Spalte „Einzahlung“; die Kosten werden **von den Gebühren abgezogen**: Prozentsatz x Jahresumsatz + Fixgebühr x 12 (monatliche Einzahlung angenommen). Beispiele bei 3.000 EUR/Monat: Solid SEPA 0,5 % (Core) = 180 EUR/Jahr, Krak Karten-Aufladung 3,75 % = 1.353 EUR/Jahr. Bei Solid haengt der SEPA-Satz am Tarif (`pctByTier`: 0,5 % Core, 0,25 % Prime, 0 % Ultra).
+## Einzahlungswege (Auswahl an der Karte)
+Feld `fundingOptions` pro Karte: Liste aus Weg, Prozentsatz und Fixgebuehr je Einzahlung. Auswahl im Dropdown „Einzahlungsweg“ an der Karte (erscheint nur bei mehreren Wegen); die Kosten werden **von den Gebühren abgezogen**: Prozentsatz x Jahresumsatz + Fixgebühr x 12 (monatliche Einzahlung angenommen). Beispiele bei 3.000 EUR/Monat: Solid SEPA 0,5 % (Core) = 180 EUR/Jahr, Krak Karten-Aufladung 3,75 % = 1.353 EUR/Jahr. Bei Solid haengt der SEPA-Satz am Tarif (`pctByTier`: 0,5 % Core, 0,25 % Prime, 0 % Ultra).
 
 Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
 
@@ -77,7 +77,7 @@ FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpa
 Der Rechner geht von **EURC** als Cashback-Asset aus: 90 % des Werts, weil 10 % zwangsweise in FUSE gekauft werden (`cashbackFactor: 0.9`). Wer FUSE wählt, bekommt 100 % — dann wären die Solid-Werte um ~11 % höher.
 
 ## Solid: drei Wege pro Tier
-Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Jeder erreichbare Weg wird als **eigene Tabellenzeile** geführt (jede Karte kann also mehrfach erscheinen); sortiert wird über alle Zeilen. Token-Locks stehen in Euro in der Lock-Spalte, die Token-Menge als Unterzeile (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).
+Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Der Weg wird an der Karte per Auswahlfeld („Weg zum Tarif“) gewählt und die Karte rechnet sich neu; sortiert wird über alle Karten. Token-Locks stehen in Euro unter „Details & Hinweise“, die Token-Menge als Unterzeile (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).
 
 Kurse: Die Seite lädt `fuse-network-token`, `ether-fi`, `wpay` und `nexo` in einem Aufruf von der CoinGecko-API, cached das Ergebnis 15 Minuten in `localStorage` (Rate-Limit-Schutz) und rechnet die Locks damit in Euro um. Bei fehlgeschlagener Abfrage gilt der Cache, sonst die Fallback-Kurse in `TOKEN_PRICES` (Stand 12.12.2026); die Fußzeile nennt Quelle und Zeitpunkt.
 
