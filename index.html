@@ -431,6 +431,15 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
   line-height: 1.4;
 }
 
+.card-result {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.card-net { color: #7f8b9c; }
+
 .card-name { font-weight: 600; font-size: 0.86rem; max-width: 165px; display: inline-block; }
 .card-name a { color: var(--text-bright); text-decoration: none; }
 .card-name a:hover { color: var(--accent); }
@@ -508,6 +517,8 @@ td:nth-child(7) .sub {
 .bonus { color: var(--green); font-weight: 600; }
 
 .curve-note { color: #9aa8ba; }
+
+.funding-cost { color: #e0a86a; }
 
 .deal-link {
   color: #9dbdea;
@@ -725,7 +736,7 @@ a:hover { text-decoration: underline; }
   <table id="result-table">
     <thead>
       <tr>
-        <th data-sort="name">Karte</th>
+        <th data-sort="netY1" title="Sortiert nach Netto Jahr 1 = Cashback minus Kosten; der Zins steht als Unterzeile">Karte<span class="th-sub">Cashback − Kosten</span></th>
         <th>Bedingungen<span class="th-sub">wählbar</span></th>
         <th data-sort="cashbackBruttoEur" title="Cashback über 12 Monate, vor Gebühren und Risiko">Cashback / Jahr</th>
         <th title="Einmalige Willkommensprämie — bewusst NICHT in Cashback oder Gesamt eingerechnet">Startbonus<span class="th-sub">einmalig</span></th>
@@ -733,7 +744,6 @@ a:hover { text-decoration: underline; }
         <th data-sort="feesEur" title="Jahresgebühr/Abo, FX-Gebühren (nur auf den Auslandsanteil), Spread und Kreditzins">Gebühren + FX</th>
         <th data-sort="interestEur" title="Zinsen, die du auf das geparkte Kapital bekommst — kommt zum Netto dazu">Zins Portfolio</th>
         <th title="Optionale Earn-/Staking-Produkte des Anbieters — bewusst NICHT in die Rechnung eingerechnet, weil das Guthaben dabei gebunden ist">Earn &amp; Co.<span class="th-sub">nicht eingerechnet</span></th>
-        <th data-sort="totalY1" title="Netto Jahr 1 (unten als Unterzeile) plus Zinsen auf das geparkte Portfolio">Gesamt<span class="th-sub">Jahr 1 mit Zins</span></th>
         <th>Einzahlung</th>
         <th>Hinweise</th>
       </tr>
@@ -798,6 +808,11 @@ const cards = [
     name: "Krak (Kraken)",
     curve: true,
     url: "https://www.krak.app/de/card",
+    fundingOptions: [
+      { label: "SEPA / Instant", pct: 0, note: "gratis" },
+      { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75 %" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+    ],
     bonusEur: 10,
     bonusNote: "KwK-Aktion (Werber + Geworbener), befristet",
     earn: "Krak Vaults: bis 8 % APY auf ausgesuchte Assets (EEA)",
@@ -832,6 +847,10 @@ const cards = [
     curveNote: "Curve: kein Cashback über Curve (Frontrow)",
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.minipay.com",
+    fundingOptions: [
+      { label: "Krypto (Wallet)", pct: 0, note: "gratis (Netzwerkgebühr)" },
+      { label: "Fiat (extern)", pct: 0, note: "Gebühr je Anbieter, nicht bei MiniPay" },
+    ],
     funding: "Krypto aus Wallet gratis (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
     sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
     tiers: [
@@ -851,6 +870,11 @@ const cards = [
     name: "Wirex One",
     curve: true,
     url: "https://wirexapp.com/cards",
+    fundingOptions: [
+      { label: "SEPA / Easy", pct: 0, note: "gratis" },
+      { label: "Karten-Aufladung", pct: 0, note: "0 %+ (je Land)" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+    ],
     funding: "SEPA/Easy Bank Transfer gratis · Karten-Aufladung 0 %+ (je Land) · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft automatisch Krypto
     pricingUrl: "https://wirexone.freshdesk.com",
@@ -876,6 +900,10 @@ const cards = [
     curveNote: "Curve: Cashback bleibt über Curve (Vestonaut)",
     curveUrl: "https://vestonaut.com/deal/curve",
     url: "https://nexo.com/card",
+    fundingOptions: [
+      { label: "SEPA → EURx", pct: 0, note: "Gebühr je Land, in der App angezeigt" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+    ],
     earn: "Nexo Earn: bis 13 % auf ungenutzte Mittel (Treuestufe-abhängig)",
     funding: "SEPA → EURx (Gebühr je Land, in der App angezeigt) · Krypto-Einzahlung nur Netzwerkgebühr",
     sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf
@@ -905,6 +933,11 @@ const cards = [
     curveNote: "Curve: Hinterlegung nicht möglich (Frontrow)",
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.ether.fi/cash",
+    fundingOptions: [
+      { label: "SEPA → USDC", pct: 0.0015, fixedEur: 0.90, note: "0,90 € + 0,15 % je Einzahlung" },
+      { label: "Krypto-Bridge", pct: 0.0003, note: "0,03 %" },
+      { label: "Karte via MoonPay", pct: 0, note: "Gebühr im Checkout" },
+    ],
     earn: "eETH-Staking ~3,5 % am Sicherheiten-Einsatz",
     funding: "SEPA → USDC 0,90 € + 0,15 % · Krypto nur Gas (Bridge 0,03 %) · Karte via MoonPay (Gebühr im Checkout)",
     sellsCrypto: false, // Kredit gegen eETH, kein Verkauf
@@ -970,6 +1003,11 @@ const cards = [
     curve: true,
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.solid.xyz/card",
+    fundingOptions: [
+      { label: "SEPA / Bank", pctByTier: true, note: "0,5 % Core · 0,25 % Prime · 0 % Ultra" },
+      { label: "Krypto (Fuse)", pct: 0, note: "gratis" },
+      { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1 %" },
+    ],
     earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
     // Cashback-Bänder in $ pro Monat, danach 1 % — kein Monats-Cap (seit 09.12.2026)
@@ -1012,6 +1050,12 @@ const cards = [
     curveNote: "Curve: ReFi/GBIT-Umbuchungen ohne Cashback (Bybit-FAQ)",
     curveUrl: "https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards",
     url: "https://www.bybit.eu/de-EU/cards",
+    fundingOptions: [
+      { label: "SEPA (Bybit EU)", pct: 0, note: "gratis" },
+      { label: "Karte", pct: 0.011, note: "1,1 %" },
+      { label: "Apple / Google Pay", pct: 0.018, fixedEur: 0.24, note: "1,8 % + 0,24 €" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+    ],
     funding: "SEPA gratis (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft Krypto beim Bezahlen
     pricingUrl: "https://www.bybit.eu/de-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
@@ -1035,6 +1079,9 @@ const cards = [
     curveNote: "Curve: kein Saveback über Curve (mydealz, Vestonaut)",
     curveUrl: "https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644",
     url: "https://traderepublic.com/de-de/card",
+    fundingOptions: [
+      { label: "SEPA aufs TR-Konto", pct: 0, note: "gratis" },
+    ],
     earn: "2,5 % aufs Verrechnungskonto — zählt in der Zins-Spalte, aber nur beim Euro-Weg (bei Krypto-Zahlung liegt das Guthaben in Krypto)",
     sellsCrypto: false, // Euro-Zahlung möglich
     pricingUrl: "https://support.traderepublic.com",
@@ -1061,6 +1108,10 @@ const cards = [
     name: "Bitpanda Card",
     curve: true,
     url: "https://www.bitpanda.com/de/card",
+    fundingOptions: [
+      { label: "SEPA-Einzahlung", pct: 0, note: "gratis" },
+      { label: "Karte / ApplePay", pct: 0, note: "laut Anbieter ohne Zusatzgebühr" },
+    ],
     funding: "SEPA-Einzahlung 0 € · Karte/Apple Pay laut Anbieter ohne Zusatzgebühr",
     sellsCrypto: true, // Cashback nur bei Krypto-Zahlung
     pricingUrl: "https://support.bitpanda.com",
@@ -1085,6 +1136,9 @@ const cards = [
     curveNote: "Curve: Hinterlegung möglich (Frontrow)",
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.etoro.com/de/money/debit-card/",
+    fundingOptions: [
+      { label: "SEPA / Echtzeit", pct: 0, note: "gratis aufs Money-Konto" },
+    ],
     earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
     sellsCrypto: false, // zahlt aus EUR
     pricingUrl: "https://www.etoro.com/de/money/debit-card/",
@@ -1111,6 +1165,9 @@ const cards = [
     name: "Amazon Visa",
     curve: true,
     url: "https://www.openbankpay.com/de-de/amazon/",
+    fundingOptions: [
+      { label: "Monatsrechnung per Lastschrift", pct: 0, note: "kein Aufladen nötig" },
+    ],
     bonusEur: 50,
     bonusNote: "zuletzt 50 € Startgutschrift (Aktion endete 09.12.2026)",
     bonusDealUrl: "https://www.mydealz.de/deals/50-eur-startgutschrift-mit-der-amazon-visa-kreditkarte-0-eur-jahresgebuhr-cashback-personalisiert-2874484",
@@ -1136,6 +1193,9 @@ const cards = [
     name: "PAYBACK Visa",
     curve: true,
     url: "https://www.payback.de/info/payback-karte",
+    fundingOptions: [
+      { label: "Monatsrechnung per Lastschrift", pct: 0, note: "kein Aufladen nötig" },
+    ],
     bonusEur: 49.44,
     bonusNote: "4.944 Punkte (4.444 + 500 für Online-Legitimation)",
     bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
@@ -1162,6 +1222,9 @@ const cards = [
     curveNote: "Curve: nicht unterstützt (Amex)",
     curveUrl: "https://www.mydealz.de/diskussion/curve-2754995",
     url: "https://www.payback.de/info/american-express",
+    fundingOptions: [
+      { label: "Monatsrechnung per Lastschrift", pct: 0, note: "kein Aufladen nötig" },
+    ],
     bonusEur: 50,
     bonusNote: "5.000 Punkte: 3.000 nach Ausstellung + 2.000 bei 500 € Umsatz in 2 Monaten",
     bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
@@ -1188,6 +1251,10 @@ const cards = [
     curveNote: "Curve: Cashback bleibt über Curve (Vestonaut)",
     curveUrl: "https://vestonaut.com/deal/curve",
     url: "https://crypto.com/de/cards/",
+    fundingOptions: [
+      { label: "SEPA über Monerium", pct: 0, note: "gratis" },
+      { label: "Krypto-Transfer", pct: 0, note: "nur Netzwerkgebühr" },
+    ],
     earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
     pricingUrl: "https://crypto.com/de/cards/",
     hasBands: true,
@@ -1225,6 +1292,9 @@ const cards = [
     name: "Bleap",
     curve: true,
     url: "https://www.bleap.finance/de-de/card",
+    fundingOptions: [
+      { label: "Stablecoin aus eigener Wallet", pct: 0, note: "nur Netzwerkgebühr" },
+    ],
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
     sellsCrypto: false, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
     tiers: [
@@ -1248,6 +1318,10 @@ const cards = [
     curveNote: "Curve: keine Coins über Curve (mydealz-Erfahrung)",
     curveUrl: "https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686",
     url: "https://www.telekom.de/hilfe/magenta-pay",
+    fundingOptions: [
+      { label: "Karten-Aufladung", pct: 0, note: "gratis (Visa/Mastercard)" },
+      { label: "SEPA", pct: 0, note: "gratis, bis 3 Werktage" },
+    ],
     funding: "Karten-Aufladung (Visa/Mastercard) gratis · SEPA gratis, bis 3 Werktage",
     sellsCrypto: false, // reine Fiat-Karte
     pricingUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
@@ -1271,6 +1345,9 @@ const cards = [
     curveNote: "Curve: nicht unterstützt (Amex)",
     curveUrl: "https://kreditkartenheld.com/ratgeber/curve-karte-erfahrungen/",
     url: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
+    fundingOptions: [
+      { label: "Monatsrechnung per Lastschrift", pct: 0, note: "kein Aufladen nötig" },
+    ],
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
     tiers: [
@@ -1291,6 +1368,9 @@ const cards = [
     name: "Instabank",
     curve: true,
     url: "https://instabank.de/kreditkarte",
+    fundingOptions: [
+      { label: "Monatsrechnung per SEPA", pct: 0, note: "kein Aufladen nötig" },
+    ],
     pricingUrl: "https://instabank.de/vollstandige-preisliste",
     tiers: [
       { name: "Standard", minBalance: 0, rate: 0 }, // nur wechselnder Kategorie-Rabatt
@@ -1313,6 +1393,9 @@ const cards = [
     curveNote: "Curve: nicht unterstützt (Amex)",
     curveUrl: "https://kreditkartenheld.com/ratgeber/curve-karte-erfahrungen/",
     url: "https://www.americanexpress.com/de/kreditkarten/green-card/",
+    fundingOptions: [
+      { label: "Monatsrechnung per Lastschrift", pct: 0, note: "kein Aufladen nötig" },
+    ],
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     sellsCrypto: false,
     pricingUrl: "https://www.americanexpress.com/de/kreditkarten/green-card/",
@@ -1392,7 +1475,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, avgPurchaseEur, perPurc
 
 function r0(v) { return v > 0 ? v : 0; }
 
-function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, avgPurchase, salary) {
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, avgPurchase, salary, fundingOpt) {
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
@@ -1515,9 +1598,22 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   const factor = typeof rawFactor === 'function' ? rawFactor() : (rawFactor != null ? rawFactor : 1);
   const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD * factor + salaryMatchEur * 12;
 
+  // Einzahlungs-/Aufladekosten: Prozent auf den Jahresumsatz + Fixgebühr je Monatseinzahlung
+  const annualSpendEur = monthlySpending * 12;
+  let fundingPct = fundingOpt ? (fundingOpt.pct || 0) : 0;
+  if (fundingOpt && fundingOpt.pctByTier) {
+    const t = String(tierName);
+    fundingPct = /Ultra/.test(t) ? 0 : (/Prime/.test(t) ? 0.0025 : 0.005);
+  }
+  const fundingFixedYearEur = fundingOpt && fundingOpt.fixedEur ? fundingOpt.fixedEur * 12 : 0;
+  const fundingCostEur = annualSpendEur * fundingPct + fundingFixedYearEur;
+  const fundingLabel = fundingOpt
+    ? fundingOpt.label + (fundingPct > 0 ? ` (${(fundingPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })} %)` : '')
+    : null;
+
   // annualFee in $ → €
   const annualFeeEur = annualFee / EUR_USD;
-  const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur;
+  const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur + fundingCostEur;
   // Lock-Ertrag: wird im Token gezahlt -> mit demselben Risikoabschlag abwerten (bei 0 % Risiko voll, bei 100 % wertlos)
   const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - riskPct / 100));
   const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur + lockYieldNetEur;
@@ -1566,6 +1662,10 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     totalY2,
     notes: card.notes,
     funding: card.funding || null,
+    fundingCostEur,
+    fundingLabel,
+    fundingPct,
+    fundingNote: fundingOpt ? fundingOpt.note || null : null,
     earn: card.earn || null,
     curve: card.curve != null ? card.curve : null,
     curveNote: card.curveNote || null,
@@ -1612,16 +1712,18 @@ function feeSubLabel(r) {
   if (r.fxFeePct > 0) parts.push('FX ' + pct(r.fxFeePct) + ' (Ausland)');
   if (r.spreadPct > 0) parts.push('Spread ' + pct(r.spreadPct));
   if (r.annualFeeEur > 0) parts.push('Abo ' + Math.round(r.annualFeeEur) + ' €');
+  if (r.fundingCostEur > 0) parts.push('Einzahlung ' + Math.round(r.fundingCostEur) + ' €');
   if (r.creditInterestEur > 0) parts.push('Kreditzins');
   return parts.join(' · ');
 }
 
 // === RENDERING ===
 
-let sortKey = 'totalY1';
+let sortKey = 'netY1';
 
 // Gewählte Bedingung je Karte (Index in den Optionen)
 const choiceByCard = Object.create(null);
+const fundingChoice = Object.create(null);
 
 function optionLabel(card, opt) {
   if (!opt.obj) return '';
@@ -1692,7 +1794,22 @@ function render() {
     choiceByCard[card.name] = pick;
 
     const chosen = pool.find(o => o.index === pick);
-    const rows = [calcCard(card, portfolio, risk, spending, salary, chosen.obj, foreign, avgBuy, salaryAmount)];
+
+    // Einzahlungsweg wählen (Kosten werden von den Gebühren abgezogen)
+    const fOpts = card.fundingOptions || null;
+    let fIdx = fOpts ? (fundingChoice[card.name] | 0) : 0;
+    if (fOpts && (fIdx < 0 || fIdx >= fOpts.length)) fIdx = 0;
+    if (fOpts) fundingChoice[card.name] = fIdx;
+    const fOpt = fOpts ? fOpts[fIdx] : null;
+
+    const rows = [calcCard(card, portfolio, risk, spending, salary, chosen.obj, foreign, avgBuy, salaryAmount, fOpt)];
+    rows[0].cardName2 = card.name;
+    rows[0].fundingOptions = fOpts ? fOpts.map((o, i) => ({
+      index: i,
+      label: o.label,
+      note: o.note || null,
+      selected: i === fIdx,
+    })) : null;
     rows[0].condOptions = opts.map((o, i) => ({
       index: i,
       label: o.label || 'automatisch',
@@ -1736,12 +1853,12 @@ function render() {
   });
 
   // Beste Karte (höchster totalY1)
-  const bestRow = results.reduce((best, r) => (r.totalY1 > best.totalY1 ? r : best), results[0]);
+  const bestRow = results.reduce((best, r) => (r.netY1 > best.netY1 ? r : best), results[0]);
 
   // Tabelle rendern
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = results.map(r => {
-    const isBest = r === bestRow && r.totalY1 > 0;
+    const isBest = r === bestRow && r.netY1 > 0;
     const feeSub = feeSubLabel(r);
     const eur = v => Math.round(v).toLocaleString('de-DE') + ' €';
     const net1Title = `${eur(r.cashbackBruttoEur)} Cashback − ${eur(r.feesEur)} Gebühren/FX` +
@@ -1754,7 +1871,9 @@ function render() {
     return `
       <tr class="${isBest ? 'best' : ''}">
         <td>
+          <span class="card-result" title="${net1Title}">${fmtEur(r.netY1, true)}</span>
           <span class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></span>
+          <span class="sub nowrap card-net">${r.interestEur > 0 ? `mit Zins ${eur(r.totalY1)} · ` : ''}ab Jahr 2 ${eur(r.netY2)}</span>
           <span class="card-meta">${r.tierName}</span>
           ${r.depositNote ? `<span class="card-meta deposit">${r.depositNote}</span>` : ''}
           <span class="pill">${r.cashbackCurrency}</span>${isBest ? '<span class="pill pill-best">Beste Kombi</span>' : ''}
@@ -1786,13 +1905,15 @@ function render() {
           ${fmtEur(r.interestEur)}
           ${r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''}
         </td>
-        <td title="${totalTitle}">
-          ${fmtEur(r.totalY1, true)}
-          <span class="sub nowrap">Netto ${eur(r.netY1)}</span>
-          <span class="sub nowrap">ab Jahr 2 ${eur(r.netY2)}</span>
-        </td>
         <td><span class="earn-cell">${r.earn || '<span class="muted">—</span>'}</span></td>
-        <td><span class="funding-cell">${r.funding || '<span class="muted">—</span>'}</span></td>
+        <td>
+          ${r.fundingOptions && r.fundingOptions.length > 1
+            ? `<select class="cond-select" data-funding="${r.cardName2}" title="Einzahlungsweg wählen — Kosten werden abgezogen">${r.fundingOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>`
+            : `<span class="funding-cell">${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}</span>`}
+          ${r.fundingCostEur > 0
+            ? `<span class="sub funding-cost" title="Aufladekosten auf den Jahresumsatz gerechnet">− ${Math.round(r.fundingCostEur).toLocaleString('de-DE')} €/Jahr</span>`
+            : (r.fundingNote ? `<span class="sub">${r.fundingNote}</span>` : '')}
+        </td>
         <td>
           <span class="notes">${r.notes}</span>
           ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
@@ -1859,6 +1980,11 @@ document.getElementById('curveOnly').addEventListener('change', safeRender);
 document.getElementById('tbody').addEventListener('change', (ev) => {
   const sel = ev.target;
   if (!sel || !sel.classList || !sel.classList.contains('cond-select')) return;
+  if (sel.dataset.funding) {
+    fundingChoice[sel.dataset.funding] = parseInt(sel.value, 10);
+    safeRender();
+    return;
+  }
   choiceByCard[sel.dataset.card] = parseInt(sel.value, 10);
   safeRender();
 });
