@@ -657,6 +657,7 @@ a:hover { text-decoration: underline; }
 <div class="filters">
   <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>blendet Karten aus, bei denen Krypto verkauft wird</em></label>
   <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo oder Jahresgebühr</em></label>
+  <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-kompatibel</span><em>Visa/MC Debit+Kredit; keine Amex-/Prepaid-Karten — Cashback dahinter teils ungeklärt</em></label>
   <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><em>Gehalt per SEPA auf Krak (Bonus)</em></label>
 </div>
 
@@ -1545,17 +1546,24 @@ function feeSubLabel(r) {
 let sortKey = 'totalY1';
 let sortDir = -1; // -1 = absteigend
 
+// Fehlt ein Element im HTML, darf die Tabelle nicht still leer bleiben
+function isChecked(id) {
+  const el = document.getElementById(id);
+  if (!el) console.warn('Element fehlt: #' + id);
+  return !!(el && el.checked);
+}
+
 function render() {
   const portfolio = parseFloat(document.getElementById('portfolio').value) || 0;
   const risk = parseFloat(document.getElementById('risk').value) || 0;
   const spending = parseFloat(document.getElementById('spending').value) || 0;
-  const salary = document.getElementById('salary').checked;
+  const salary = isChecked('salary');
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const avgBuy = parseFloat(document.getElementById('avgbuy').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
-  const taxSimple = document.getElementById('taxSimple').checked;
-  const freeOnly = document.getElementById('freeOnly').checked;
-  const curveOnly = document.getElementById('curveOnly').checked;
+  const taxSimple = isChecked('taxSimple');
+  const freeOnly = isChecked('freeOnly');
+  const curveOnly = isChecked('curveOnly');
 
   // Jede Karte / jeder Weg wird eine eigene Zeile
   const results = [];
@@ -1694,7 +1702,7 @@ syncInputs('foreign', 'foreign-range');
 syncInputs('salaryAmount', 'salaryAmount-range');
 
 function syncSalaryField() {
-  const on = document.getElementById('salary').checked;
+  const on = isChecked('salary');
   document.querySelector('.salary-field').classList.toggle('visible', on);
   document.querySelector('.inputs').classList.toggle('five', !on);
 }
@@ -1703,7 +1711,7 @@ document.getElementById('salary').addEventListener('change', () => { syncSalaryF
 syncSalaryField();
 document.getElementById('taxSimple').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
-document.getElementById('curveOnly').addEventListener('change', render);
+document.getElementById('curveOnly').addEventListener('change', safeRender);
 
 // Sortierung
 document.querySelectorAll('th[data-sort]').forEach(th => {
@@ -1837,8 +1845,21 @@ async function loadTokenPrices() {
 }
 
 // Init
+function safeRender() {
+  try {
+    render();
+  } catch (err) {
+    const body = document.getElementById('tbody');
+    if (body) {
+      body.innerHTML = `<tr><td colspan="10" style="text-align:left;color:#ff8f8f;padding:20px">
+        Fehler beim Aufbau der Tabelle: ${err && err.message ? err.message : err}</td></tr>`;
+    }
+    console.error(err);
+  }
+}
+
 applyTokenPrices();
-render();
+safeRender();
 loadTokenPrices();
 </script>
 
