@@ -786,10 +786,29 @@ const cards = [
     requiresSalary: true, // Salary Match ist optionaler Bonus
   },
   {
+    name: "MiniPay",
+    url: "https://www.minipay.com",
+    curve: false, // Hinterlegbar, aber kein Cashback hinter Curve (Frontrow-Test)
+    curveNote: "Curve: kein Cashback bei Hinterlegung (Frontrow)",
+    funding: "Krypto aus Wallet gratis (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
+    sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0.02 },
+    ],
+    cashbackCurrency: "USDC (EWR)",
+    monthlyCap: 100, // $/Monat Cashback-Cap
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0, // keine FX-Gebühr laut MiniPay; Zahlungen laufen über USD-Stablecoins (Kursrisiko beim Halten)
+    interestAPY: 0,
+    notes: "5 % nur auf Reisen & KI-/Dev-Tools (seit 26.11.2026), sonst 2 %; Cashback nach 30–60 Tagen; nur virtuelle Karte (Monavate/Gnosis-Pay-Infrastruktur)",
+    requiresSalary: false,
+  },
+  {
     name: "Wirex One",
     url: "https://wirexapp.com/cards",
-    curve: "caveat", // Debit, aber Coins bei Curve+PayPal nicht gutgeschrieben
-    curveNote: "Curve: keine Coins bei Curve + PayPal (Solid-Hilfe)",
+    curve: true, // Hinterlegung möglich (Frontrow-Test)
     funding: "SEPA/Easy Bank Transfer gratis · Karten-Aufladung 0 %+ (je Land) · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft automatisch Krypto
     pricingUrl: "https://wirexone.freshdesk.com",
@@ -896,7 +915,8 @@ const cards = [
   {
     name: "Solid",
     url: "https://www.solid.xyz/card",
-    curve: true, // Debit — Cashback-Verrechnung hinter Curve ungeklärt
+    curve: "caveat", // Hinterlegung möglich, aber Coins bei Curve+PayPal nicht gutgeschrieben (Solid-Hilfe)
+    curveNote: "Curve: keine Coins bei Curve + PayPal (Solid-Hilfe)",
     earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
     // Cashback-Bänder in $ pro Monat, danach 1 % — kein Monats-Cap (seit 09.12.2026)
@@ -1613,7 +1633,7 @@ function render() {
         </td>
         <td>
           ${fmtEur(r.interestEur)}
-          <span class="sub">${r.interestNote}</span>
+          ${r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''}
         </td>
         <td title="${totalTitle}">
           ${fmtEur(r.totalY1, true)}
