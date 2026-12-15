@@ -48,8 +48,10 @@ Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €), s
 - **DKB Visa** — 29,88 €/Jahr, kein Cashback (nur Aktionsbonus).
 - **Amex Platinum** — Reise-/Versicherungskarte, im Cashback-Vergleich chancenlos.
 
-## Einzahlungswege
-Feld `funding` pro Karte, in der Hinweise-Spalte als „Einzahlung“-Block. Geprüft (Stand 13.12.2026):
+## Einzahlungswege (Spalte mit Dropdown)
+Feld `fundingOptions` pro Karte: Liste aus Weg, Prozentsatz und Fixgebuehr je Einzahlung. Auswahl im Dropdown der Spalte „Einzahlung“; die Kosten werden **von den Gebühren abgezogen**: Prozentsatz x Jahresumsatz + Fixgebühr x 12 (monatliche Einzahlung angenommen). Beispiele bei 3.000 EUR/Monat: Solid SEPA 0,5 % (Core) = 180 EUR/Jahr, Krak Karten-Aufladung 3,75 % = 1.353 EUR/Jahr. Bei Solid haengt der SEPA-Satz am Tarif (`pctByTier`: 0,5 % Core, 0,25 % Prime, 0 % Ultra).
+
+Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
 
 | Karte | Einzahlungsweg | Kosten |
 | --- | --- | --- |
