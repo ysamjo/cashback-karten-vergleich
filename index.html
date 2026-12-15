@@ -671,7 +671,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
       <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
-      <p><strong>Curve-kompatibel</strong> — Curve bündelt Visa-/Mastercard-Debit- und Kreditkarten, kein Amex und keine Prepaid-Karten (Amex-Partnerschaft beendet). Die Krypto-Karten hier sind Debit-Karten und technisch kompatibel. Die offene Frage ist, ob der Cashback hinter Curve korrekt verrechnet wird: verifiziert nur bei Solid (keine Coins bei Curve + PayPal) und Magenta Pay (Coins können entfallen) — bei den übrigen ungeklärt, Zahlungserfahrungen via Curve fehlen.</p>
+      <p><strong>Curve-kompatibel</strong> — Curve bündelt Visa-/Mastercard-Debit- und Kreditkarten, kein Amex und keine Prepaid-Karten (Amex-Partnerschaft beendet). Die Krypto-Karten hier sind Debit-Karten und technisch kompatibel. Die Cashback-Verrechnung hinter Curve ist der Knackpunkt — recherchiert (Frontrow-Capital-Vergleich, Dez 2026): MiniPay zahlt **kein** Cashback bei Hinterlegung in Curve, ether.fi lässt Hinterlegung **nicht** zu; Solid hinterlegt sich, zahlt aber keine Coins bei Curve + PayPal, und bei Magenta Pay können Coins über zwischengeschaltete Wallets entfallen. Bei Wirex, eToro, Krak, Bleap, Bybit, Nexo und den klassischen Karten ist die Verrechnung hinter Curve nicht verifiziert.</p>
       <p><strong>Startbonus</strong> — einmalige Willkommensprämie, bewusst <strong>nicht</strong> in Cashback oder Gesamt eingerechnet, weil er nur Jahr 1 betrifft und oft Bedingungen hat (Mindestumsatz, KwK, Befristung).</p>
       <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
       <p class="legend-example"><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
@@ -839,7 +839,8 @@ const cards = [
   {
     name: "ether.fi",
     url: "https://www.ether.fi/cash",
-    curve: true, // Debit — Cashback-Verrechnung hinter Curve ungeklärt
+    curve: false, // Hinterlegung in Curve nicht möglich (Frontrow-Test)
+    curveNote: "Curve: Hinterlegung nicht möglich (Frontrow-Test)",
     earn: "eETH-Staking ~3,5 % am Sicherheiten-Einsatz",
     funding: "SEPA → USDC 0,90 € + 0,15 % · Krypto nur Gas (Bridge 0,03 %) · Karte via MoonPay (Gebühr im Checkout)",
     sellsCrypto: false, // Kredit gegen eETH, kein Verkauf
