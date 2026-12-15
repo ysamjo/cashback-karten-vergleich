@@ -29,6 +29,29 @@ prices = prices.replace("document.getElementById('tbody')", "document.getElement
 inputs = inputs.replace("document.getElementById('tbody').addEventListener",
                         "document.getElementById('cards').addEventListener")
 
+# Keine Regler mehr: nur die Zahlenfelder rechnen neu. Gehalt steht an der Checkbox;
+# wer dort tippt, aktiviert Salary Match gleich mit.
+inputs = re.sub(r"function syncInputs\(numberId, rangeId\) \{.*?\n\}\n\n(?:syncInputs[^\n]*\n){5}", """function syncNumber(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    if (id === 'salaryAmount') {
+      const box = document.getElementById('salary');
+      if (box && !box.checked) box.checked = true;
+    }
+    render();
+  });
+}
+['portfolio', 'risk', 'spending', 'avgbuy', 'foreign', 'salaryAmount'].forEach(syncNumber);
+""", inputs, flags=re.S)
+inputs = re.sub(r"function syncSalaryField\(\) \{.*?\n\}\n\n", "", inputs, flags=re.S)
+inputs = inputs.replace("document.getElementById('salary').addEventListener('change', () => { syncSalaryField(); render(); });\n",
+                        "document.getElementById('salary').addEventListener('change', render);\n")
+inputs = inputs.replace("syncSalaryField();\n", "")
+# Alter Spaltenkopf-Sortierer: in der neuen Karteansicht gibt es keine th[data-sort] mehr
+inputs = re.sub(r"\n// Sortierung\ndocument\.querySelectorAll\('th\[data-sort\]'\).*\Z", "\n", inputs, flags=re.S)
+inputs += "\ndocument.querySelectorAll('.salary-amount').forEach(el => el.addEventListener('click', ev => ev.stopPropagation()));\n"
+
 HEAD = r"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -59,24 +82,20 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
 .panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
 .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
-.inputs.five{grid-template-columns:repeat(2,minmax(0,1fr))}
-.salary-field{display:none}
-.salary-field.visible{display:block}
 .input-group label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
 .value-row{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}
 .input-group input[type="number"]{
-  width:100%;max-width:170px;background:transparent;border:none;border-bottom:2px solid transparent;
-  padding:0 0 2px;color:var(--ink);font-size:1.5rem;font-weight:700;font-family:inherit;
+  width:100%;max-width:190px;background:#fbfcfe;border:1px solid var(--line);border-radius:9px;
+  padding:8px 11px;color:var(--ink);font-size:1.25rem;font-weight:700;font-family:inherit;
   font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield;
 }
 .input-group input[type="number"]::-webkit-outer-spin-button,
 .input-group input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.input-group input[type="number"]:hover{border-bottom-color:var(--line)}
-.input-group input[type="number"]:focus{outline:none;border-bottom-color:var(--accent)}
+.input-group input[type="number"]:hover{border-color:#c3d2e8}
+.input-group input[type="number"]:focus{outline:none;border-color:var(--accent);background:#fff}
 .unit{font-size:1rem;font-weight:600;color:var(--muted)}
-.input-group input[type="range"]{width:100%;height:4px;accent-color:var(--accent);cursor:pointer}
 .input-group .hint{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.45}
-@media(max-width:700px){.inputs,.inputs.five{grid-template-columns:1fr}}
+@media(max-width:700px){.inputs{grid-template-columns:1fr}}
 
 /* Filter + Suche + Sortierung */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -86,6 +105,15 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .filter span{font-weight:600}
 .filter em{font-style:normal;color:var(--muted);font-size:.8rem}
 .filter:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.salary-amount{display:inline-flex;align-items:center;gap:5px}
+.salary-amount input[type="number"]{
+  width:92px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  font-size:.95rem;font-weight:700;font-family:inherit;color:var(--ink);
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.salary-amount input[type="number"]::-webkit-outer-spin-button,
+.salary-amount input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.salary-amount input[type="number"]:focus{outline:none;border-color:var(--accent)}
+.salary-amount .unit{font-size:.85rem}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .toolbar .search{flex:1 1 220px}
 .toolbar input[type="search"]{
@@ -174,7 +202,6 @@ a{color:var(--accent)}
         <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
         <span class="unit">€</span>
       </div>
-      <input type="range" id="portfolio-range" value="15000" min="0" max="100000" step="500">
       <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
     </div>
     <div class="input-group">
@@ -183,7 +210,6 @@ a{color:var(--accent)}
         <input type="number" id="risk" value="50" min="0" max="100" step="5">
         <span class="unit">%</span>
       </div>
-      <input type="range" id="risk-range" value="50" min="0" max="100" step="5">
       <div class="hint">Wertverlustrisiko für Token-Locks (Coins der Börse)</div>
     </div>
     <div class="input-group">
@@ -192,7 +218,6 @@ a{color:var(--accent)}
         <input type="number" id="spending" value="3000" min="0" max="20000" step="100">
         <span class="unit">€</span>
       </div>
-      <input type="range" id="spending-range" value="3000" min="0" max="10000" step="100">
       <div class="hint">Kartenumsatz pro Monat</div>
     </div>
     <div class="input-group">
@@ -201,17 +226,7 @@ a{color:var(--accent)}
         <input type="number" id="avgbuy" value="40" min="5" max="2000" step="5">
         <span class="unit">€</span>
       </div>
-      <input type="range" id="avgbuy-range" value="40" min="5" max="1000" step="5">
       <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
-    </div>
-    <div class="input-group salary-field">
-      <label for="salaryAmount">Gehalt / Monat</label>
-      <div class="value-row">
-        <input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100">
-        <span class="unit">€</span>
-      </div>
-      <input type="range" id="salaryAmount-range" value="3500" min="0" max="15000" step="100">
-      <div class="hint">Für Salary Match (Krak): 0,25–1 % des Gehalts, ab 2.500 €/Monat, max. 250 €/Monat (25.000 € anrechenbar)</div>
     </div>
     <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
@@ -219,7 +234,6 @@ a{color:var(--accent)}
         <input type="number" id="foreign" value="10" min="0" max="100" step="5">
         <span class="unit">%</span>
       </div>
-      <input type="range" id="foreign-range" value="10" min="0" max="100" step="5">
       <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
     </div>
   </div>
@@ -228,7 +242,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Verkauf</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
-    <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><em>Gehalt auf Krak (Bonus)</em></label>
+    <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
   </div>
 </section>
 
