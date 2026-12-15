@@ -445,6 +445,8 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .card-name a:hover { color: var(--accent); }
 
 .cond-select {
+  display: block;
+  margin-bottom: 4px;
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -943,13 +945,22 @@ const cards = [
     sellsCrypto: false, // Kredit gegen eETH, kein Verkauf
     pricingUrl: "https://www.ether.fi/personal/compare",
     // Tier-Auswahl: Luxe via 15.000$ Deposit erreichbar, oder 199$/J
+    // Ein Tarif = eine Zeile; der Weg dorthin (Einlage / Abo / Staking) ist ein zweites Dropdown
     tiers: [
-      { name: "VIP", minBalance: 500000 / EUR_USD, rate: null, annualFee: 0, lock: { symbol: "ETHFI", amount: 500000 },
-        depositNote: "Einlage 500.000 $ Liquid-Vault · oder 500k ETHFI gestakt (unser Weg)" },
-      { name: "Pinnacle (Einlage)", minBalance: 100000 / EUR_USD, rate: null, annualFee: 0, viaDeposit: true, pinnacle: true,
-        depositNote: "Einlage 100.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
-      { name: "Luxe (Einlage)", minBalance: 15000 / EUR_USD, rate: null, annualFee: 0, viaDeposit: true,
-        depositNote: "Einlage 15.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
+      { name: "Luxe", minBalance: 0, rate: null, annualFee: 0, paths: [
+        { path: "Einlage 15.000 $", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0 },
+        { path: "Abo 199 $/Jahr", annualFeeUsd: 199 },
+        { path: "Staking 30k ETHFI", annualFeeUsd: 0, lock: { symbol: "ETHFI", amount: 30000 } },
+      ]},
+      { name: "Pinnacle", minBalance: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
+        { path: "Einlage 100.000 $", minBalanceEur: 100000 / EUR_USD, annualFeeUsd: 0 },
+        { path: "Abo 999 $/Jahr", annualFeeUsd: 999 },
+        { path: "Staking 150k ETHFI", annualFeeUsd: 0, lock: { symbol: "ETHFI", amount: 150000 } },
+      ]},
+      { name: "VIP", minBalance: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
+        { path: "Einlage 500.000 $", minBalanceEur: 500000 / EUR_USD, annualFeeUsd: 0 },
+        { path: "Staking 500k ETHFI", annualFeeUsd: 0, lock: { symbol: "ETHFI", amount: 500000 } },
+      ]},
       { name: "Core", minBalance: 0, rate: null, annualFee: 0 },
     ],
     cashbackCurrency: "ETHFI",
@@ -1725,6 +1736,7 @@ let sortKey = 'netY1';
 // Gewählte Bedingung je Karte (Index in den Optionen)
 const choiceByCard = Object.create(null);
 const fundingChoice = Object.create(null);
+const pathChoice = Object.create(null);
 
 function optionLabel(card, opt) {
   if (!opt.obj) return '';
@@ -1749,6 +1761,7 @@ function optionsFor(card) {
       note: t.depositNote || null,
       minEur: t.minBalance != null ? t.minBalance : 0,
       maxEur: null,
+      paths: t.paths || null,
     }));
   }
   return [{ obj: null, label: '', note: null, minEur: 0, maxEur: null }];
@@ -1803,8 +1816,40 @@ function render() {
     if (fOpts) fundingChoice[card.name] = fIdx;
     const fOpt = fOpts ? fOpts[fIdx] : null;
 
-    const rows = [calcCard(card, portfolio, risk, spending, salary, chosen.obj, foreign, avgBuy, salaryAmount, fOpt)];
+    // Weg zum Tarif (z. B. Luxe über Einlage, Abo oder Staking)
+    let variantObj = chosen.obj;
+    let pathOpts = null;
+    let pathPicked = null;
+    if (chosen.obj && chosen.obj.paths && chosen.obj.paths.length) {
+      const usablePaths = chosen.obj.paths
+        .map((p, i) => ({ p, i }))
+        .filter(x => x.p.minBalanceEur == null || portfolio >= x.p.minBalanceEur - 0.5);
+      const pool2 = usablePaths.length ? usablePaths : [{ p: chosen.obj.paths[0], i: 0 }];
+      let pIdx = pathChoice[card.name];
+      if (!pool2.some(x => x.i === pIdx)) pIdx = pool2[0].i;
+      pathChoice[card.name] = pIdx;
+      const picked = pool2.find(x => x.i === pIdx) || pool2[0];
+      pathPicked = picked.p;
+      pathOpts = chosen.obj.paths.map((p, i) => ({
+        index: i,
+        label: p.path,
+        selected: i === picked.i,
+        disabled: !pool2.some(x => x.i === i),
+      }));
+      variantObj = {
+        tier: chosen.obj.name,
+        path: picked.p.path,
+        annualFeeUsd: picked.p.annualFeeUsd,
+        lock: picked.p.lock,
+        interestAPY: picked.p.interestAPY,
+        interestNote: picked.p.interestNote,
+      };
+    }
+
+    const rows = [calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, avgBuy, salaryAmount, fOpt)];
     rows[0].cardName2 = card.name;
+    rows[0].pathOptions = pathOpts;
+    rows[0].pathPicked = pathPicked;
     rows[0].fundingOptions = fOpts ? fOpts.map((o, i) => ({
       index: i,
       label: o.label,
@@ -1828,6 +1873,11 @@ function render() {
       rows[0].condReq = auto.depositNote || (auto.minBalance > 0
         ? `ab ${Math.round(auto.minBalance * EUR_USD).toLocaleString('de-DE')} $ Guthaben`
         : 'ohne Bedingung');
+    } else if (pathPicked) {
+      rows[0].condLabel = chosen.label;
+      rows[0].condReq = pathPicked.minBalanceEur
+        ? `Einlage ${Math.round(pathPicked.minBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
+        : (pathPicked.annualFeeUsd ? `Abo ${pathPicked.annualFeeUsd.toLocaleString('de-DE')} $/Jahr` : (pathPicked.lock ? `${pathPicked.lock.amount.toLocaleString('de-DE')} ${pathPicked.lock.symbol} gestakt (kein Lock-up)` : 'ohne Bedingung'));
     } else {
       rows[0].condLabel = chosen.label;
       rows[0].condReq = chosen.note || (chosen.minEur > 0
@@ -1882,6 +1932,9 @@ function render() {
           <span class="pill">${r.cashbackCurrency}</span>${isBest ? '<span class="pill pill-best">Beste Kombi</span>' : ''}
         </td>
         <td>
+          ${r.pathOptions && r.pathOptions.length > 1
+            ? `<select class="cond-select" data-path="${r.cardName2}" title="Wie der Tarif erreicht wird — die Zeile wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>`
+            : ''}
           ${r.condOptions && r.condOptions.length > 1
             ? `<select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Zeile wird neu gerechnet">${r.condOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>`
             : `<span class="cond-label">${r.condLabel}</span>`}
@@ -1983,6 +2036,11 @@ document.getElementById('curveOnly').addEventListener('change', safeRender);
 document.getElementById('tbody').addEventListener('change', (ev) => {
   const sel = ev.target;
   if (!sel || !sel.classList || !sel.classList.contains('cond-select')) return;
+  if (sel.dataset.path) {
+    pathChoice[sel.dataset.path] = parseInt(sel.value, 10);
+    safeRender();
+    return;
+  }
   if (sel.dataset.funding) {
     fundingChoice[sel.dataset.funding] = parseInt(sel.value, 10);
     safeRender();
