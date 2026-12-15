@@ -435,6 +435,13 @@ tr.best:hover { background: linear-gradient(90deg, rgba(124, 176, 255, 0.1), rgb
 .card-name a { color: var(--text-bright); text-decoration: none; }
 .card-name a:hover { color: var(--accent); }
 
+.card-meta.deposit {
+  font-size: 0.66rem;
+  color: #a8b4c4;
+  max-width: 210px;
+  white-space: normal;
+}
+
 .card-meta {
   display: block;
   margin-top: 3px;
@@ -673,7 +680,7 @@ a:hover { text-decoration: underline; }
       <p><strong>Gesamt</strong> — Netto Jahr 1 (Cashback − Gebühren − Reserve) + Zins; die Netto-Beträge stehen als Unterzeile in der Spalte. <strong>Ab Jahr 2</strong> fällt die Risiko-Reserve weg.</p>
       <p><strong>Zins Portfolio</strong> — Guthabenzins auf dein geparktes Kapital, sofern kartenverfügbar.</p>
       <p><strong>Lock-Ertrag ist eine Schätzung</strong> — der FUSE-Satz (~10 % APY) ist nicht offiziell veröffentlicht; Solid nennt nur „bis zu 20 %" für den soFUSE-Vault, der aktuelle Wert steht nur in der App. Die CRO-Sätze (8,5/9,5 %) stammen von der Crypto.com-Level-Up-Seite. Beide sind variabel und im Token gezahlt.</p>
-      <p><strong>Curve: Cashback über Curve</strong> — Curve reicht Zahlungen an die hinterlegte Karte durch (nur Visa/Mastercard, kein Amex). Belegt <strong>ohne</strong> Cashback über Curve: Trade Republic (Saveback fällt weg), MiniPay, Magenta Pay (keine Coins) und ether.fi (Hinterlegung wird abgelehnt); Amex lässt sich gar nicht hinterlegen. Belegt <strong>mit</strong> Cashback: Nexo und Crypto.com. Mit Einschränkung: Bybit (Umbuchungen per ReFi/GBIT sind laut Bybit-FAQ ausgeschlossen) und Solid (keine Coins bei Curve + PayPal). Krak, Wirex, Bleap, Bitpanda, eToro und die klassischen Karten haben keine dokumentierte Sperre — dort hängt der Cashback an Guthaben bzw. Händlerkategorie (MCC), die Curve durchreicht. Quellen: Vestonaut-Curve-Seite, Bybit-Help-Center 12/2026, Solid-Hilfe, Frontrow-Test, mydealz-Erfahrungen.
+      <p><strong>Curve: Cashback über Curve</strong> — Curve reicht Zahlungen an die hinterlegte Karte durch (nur Visa/Mastercard, kein Amex). Belegt <strong>ohne</strong> Cashback über Curve: Trade Republic (Saveback fällt weg), MiniPay, Magenta Pay (keine Coins) und ether.fi (Hinterlegung wird abgelehnt); Amex lässt sich gar nicht hinterlegen. Belegt <strong>mit</strong> Cashback: Nexo und Crypto.com. Mit Einschränkung: Bybit (Umbuchungen per ReFi/GBIT sind laut Bybit-FAQ ausgeschlossen) und Solid (keine Coins bei Curve + PayPal). Krak, Wirex, Bleap, Bitpanda, eToro und die klassischen Karten haben keine dokumentierte Sperre — dort hängt der Cashback an Guthaben bzw. Händlerkategorie (MCC), die Curve durchreicht. Quellen: <a class="deal-link" href="https://vestonaut.com/deal/curve" target="_blank" rel="noopener">Vestonaut-Curve-Seite</a> · <a class="deal-link" href="https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards" target="_blank" rel="noopener">Bybit-Help-Center 12/2026</a> · <a class="deal-link" href="https://support.solid.xyz/articles/how-does-solid-rewards-work" target="_blank" rel="noopener">Solid-Hilfe</a> · <a class="deal-link" href="https://frontrow-capital.club/cashback-karten-vergleich" target="_blank" rel="noopener">Frontrow-Test</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644" target="_blank" rel="noopener">mydealz: Trade Republic</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686" target="_blank" rel="noopener">mydealz: Magenta Pay</a> · <a class="deal-link" href="https://www.mydealz.de/diskussion/curve-2754995" target="_blank" rel="noopener">mydealz: Amex &amp; Curve</a>.
       </p>
       <p><strong>Startbonus</strong> — einmalige Willkommensprämie, bewusst <strong>nicht</strong> in Cashback oder Gesamt eingerechnet, weil er nur Jahr 1 betrifft und oft Bedingungen hat (Mindestumsatz, KwK, Befristung).</p>
       <p><strong>Earn &amp; Co.</strong> — optionale Earn-/Staking-Produkte des Anbieters, bewusst <strong>nicht eingerechnet</strong> (Guthaben ist gebunden). Der Ertrag aus Token-Locks wird dagegen ins Netto Jahr 1 gerechnet — mit demselben Risikoabschlag, weil er im Token gezahlt wird.</p>
@@ -792,6 +799,7 @@ const cards = [
     name: "MiniPay",
     curve: false,
     curveNote: "Curve: kein Cashback über Curve (Frontrow)",
+    curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.minipay.com",
     funding: "Krypto aus Wallet gratis (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
     sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
@@ -835,6 +843,7 @@ const cards = [
     name: "Nexo",
     curve: true,
     curveNote: "Curve: Cashback bleibt über Curve (Vestonaut)",
+    curveUrl: "https://vestonaut.com/deal/curve",
     url: "https://nexo.com/card",
     earn: "Nexo Earn: bis 13 % auf ungenutzte Mittel (Treuestufe-abhängig)",
     funding: "SEPA → EURx (Gebühr je Land, in der App angezeigt) · Krypto-Einzahlung nur Netzwerkgebühr",
@@ -863,6 +872,7 @@ const cards = [
     name: "ether.fi",
     curve: false,
     curveNote: "Curve: Hinterlegung nicht möglich (Frontrow)",
+    curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.ether.fi/cash",
     earn: "eETH-Staking ~3,5 % am Sicherheiten-Einsatz",
     funding: "SEPA → USDC 0,90 € + 0,15 % · Krypto nur Gas (Bridge 0,03 %) · Karte via MoonPay (Gebühr im Checkout)",
@@ -870,10 +880,12 @@ const cards = [
     pricingUrl: "https://www.ether.fi/personal/compare",
     // Tier-Auswahl: Luxe via 15.000$ Deposit erreichbar, oder 199$/J
     tiers: [
-      { name: "VIP", minBalance: 500000 / EUR_USD, rate: null, annualFee: 0, lock: { symbol: "ETHFI", amount: 500000 } },
-      { name: "Luxe (Deposit)", minBalance: 15000 / EUR_USD, rate: null, annualFee: 0, viaDeposit: true },
-      { name: "Pinnacle", minBalance: 15000 / EUR_USD, rate: null, annualFee: 999, pinnacle: true },
-      { name: "Luxe (199$/J)", minBalance: 0, rate: null, annualFee: 199 },
+      { name: "VIP", minBalance: 500000 / EUR_USD, rate: null, annualFee: 0, lock: { symbol: "ETHFI", amount: 500000 },
+        depositNote: "Einlage 500.000 $ Liquid-Vault · oder 500k ETHFI gestakt (unser Weg)" },
+      { name: "Pinnacle (Einlage)", minBalance: 100000 / EUR_USD, rate: null, annualFee: 0, viaDeposit: true, pinnacle: true,
+        depositNote: "Einlage 100.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
+      { name: "Luxe (Einlage)", minBalance: 15000 / EUR_USD, rate: null, annualFee: 0, viaDeposit: true,
+        depositNote: "Einlage 15.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
       { name: "Core", minBalance: 0, rate: null, annualFee: 0 },
     ],
     cashbackCurrency: "ETHFI",
@@ -891,17 +903,22 @@ const cards = [
         { upto: 1500, rate: 0.01 },
         { upto: Infinity, rate: 0.001 },
       ],
-      "Luxe (199$/J)": [
+      "Luxe (199 $/J)": [
         { upto: 3000, rate: 0.03 },
         { upto: 6000, rate: 0.01 },
         { upto: Infinity, rate: 0.001 },
       ],
-      "Luxe (Deposit)": [
+      "Luxe (Einlage)": [
         { upto: 3000, rate: 0.03 },
         { upto: 6000, rate: 0.01 },
         { upto: Infinity, rate: 0.001 },
       ],
-      "Pinnacle": [
+      "Pinnacle (Einlage)": [
+        { upto: 6000, rate: 0.03 },
+        { upto: 12000, rate: 0.01 },
+        { upto: Infinity, rate: 0.001 },
+      ],
+      "Pinnacle (999 $/J)": [
         { upto: 6000, rate: 0.03 },
         { upto: 12000, rate: 0.01 },
         { upto: Infinity, rate: 0.001 },
@@ -912,14 +929,14 @@ const cards = [
         { upto: Infinity, rate: 0.005 },
       ],
     },
-    notes: "EUR-Bänder: hohe Raten nur bis 800$ (Core) bzw. 3.000$ (Luxe)",
+    notes: "Einlage = Liquid-Vault im Cash-Konto (USD-Wert, verzinst, jederzeit abziehbar, kein Verbrauch); Luxe alternativ 5K Punkte, 30k ETHFI oder 199 $/Jahr, Pinnacle oder 999 $/Jahr",
     requiresSalary: false,
     hasBands: true,
   },
   {
     name: "Solid",
-    curve: "caveat",
-    curveNote: "Curve: keine Coins bei Curve + PayPal (Solid-Hilfe)",
+    curve: true,
+    curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.solid.xyz/card",
     earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
@@ -961,6 +978,7 @@ const cards = [
     name: "Bybit",
     curve: "caveat",
     curveNote: "Curve: ReFi/GBIT-Umbuchungen ohne Cashback (Bybit-FAQ)",
+    curveUrl: "https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards",
     url: "https://www.bybit.eu/de-EU/cards",
     funding: "SEPA gratis (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft Krypto beim Bezahlen
@@ -983,6 +1001,7 @@ const cards = [
     name: "Trade Republic",
     curve: false,
     curveNote: "Curve: kein Saveback über Curve (mydealz, Vestonaut)",
+    curveUrl: "https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644",
     url: "https://traderepublic.com/de-de/card",
     earn: "2,5 % aufs Verrechnungskonto — bereits eingerechnet",
     sellsCrypto: false, // Euro-Zahlung möglich
@@ -1029,7 +1048,8 @@ const cards = [
   {
     name: "eToro Visa",
     curve: true,
-    curveNote: "Curve: Hinterlegung möglich (Vestonaut)",
+    curveNote: "Curve: Hinterlegung möglich (Frontrow)",
+    curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.etoro.com/de/money/debit-card/",
     earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
     sellsCrypto: false, // zahlt aus EUR
@@ -1106,6 +1126,7 @@ const cards = [
     name: "PAYBACK Amex",
     curve: false,
     curveNote: "Curve: nicht unterstützt (Amex)",
+    curveUrl: "https://www.mydealz.de/diskussion/curve-2754995",
     url: "https://www.payback.de/info/american-express",
     bonusEur: 50,
     bonusNote: "5.000 Punkte: 3.000 nach Ausstellung + 2.000 bei 500 € Umsatz in 2 Monaten",
@@ -1131,6 +1152,7 @@ const cards = [
     name: "Crypto.com",
     curve: true,
     curveNote: "Curve: Cashback bleibt über Curve (Vestonaut)",
+    curveUrl: "https://vestonaut.com/deal/curve",
     url: "https://crypto.com/de/cards/",
     earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
     pricingUrl: "https://crypto.com/de/cards/",
@@ -1190,6 +1212,7 @@ const cards = [
     name: "Magenta Pay",
     curve: false,
     curveNote: "Curve: keine Coins über Curve (mydealz-Erfahrung)",
+    curveUrl: "https://www.mydealz.de/diskussion/fehlende-ruckerstattungen-bei-magenta-pay-mit-curve-gbit-2891686",
     url: "https://www.telekom.de/hilfe/magenta-pay",
     funding: "Karten-Aufladung (Visa/Mastercard) gratis · SEPA gratis, bis 3 Werktage",
     sellsCrypto: false, // reine Fiat-Karte
@@ -1212,6 +1235,7 @@ const cards = [
     name: "Amex Gold",
     curve: false,
     curveNote: "Curve: nicht unterstützt (Amex)",
+    curveUrl: "https://kreditkartenheld.com/ratgeber/curve-karte-erfahrungen/",
     url: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
@@ -1253,6 +1277,7 @@ const cards = [
     name: "Amex Green",
     curve: false,
     curveNote: "Curve: nicht unterstützt (Amex)",
+    curveUrl: "https://kreditkartenheld.com/ratgeber/curve-karte-erfahrungen/",
     url: "https://www.americanexpress.com/de/kreditkarten/green-card/",
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     sellsCrypto: false,
@@ -1474,6 +1499,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     name: card.name,
     url: card.url,
     tierName: tierDisplay,
+    depositNote: tier.depositNote || null,
     tier,
     cashbackCurrency: card.cashbackCurrency,
     cashbackFactorPct: typeof rawFactor === 'number' ? rawFactor : (typeof rawFactor === 'function' ? factor : null),
@@ -1502,6 +1528,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     earn: card.earn || null,
     curve: card.curve != null ? card.curve : null,
     curveNote: card.curveNote || null,
+    curveUrl: card.curveUrl || null,
     bonusEur: card.bonusEur || 0,
     bonusNote: card.bonusNote || null,
     bonusDealUrl: card.bonusDealUrl || null,
@@ -1628,6 +1655,7 @@ function render() {
         <td>
           <span class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></span>
           <span class="card-meta">${r.tierName}</span>
+          ${r.depositNote ? `<span class="card-meta deposit">${r.depositNote}</span>` : ''}
           <span class="pill">${r.cashbackCurrency}</span>${isBest ? '<span class="pill pill-best">Beste Kombi</span>' : ''}
         </td>
         <td>
@@ -1661,7 +1689,7 @@ function render() {
         <td>
           <span class="notes">${r.notes}</span>
           ${r.variantNote ? `<span class="notes variant-note">${r.variantNote}</span>` : ''}
-          ${r.curveNote ? `<span class="notes curve-note">${r.curveNote}</span>` : ''}
+          ${r.curveNote ? `<span class="notes curve-note">${r.curveUrl ? `<a class="deal-link" href="${r.curveUrl}" target="_blank" rel="noopener" title="Quelle zum Curve-Befund">${r.curveNote} ↗</a>` : r.curveNote}</span>` : ''}
           ${r.bonusDealUrl ? `<span class="notes"><a class="deal-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener" title="mydealz-Deal zum Startbonus">mydealz-Deal ↗</a></span>` : ''}
         </td>
       </tr>
