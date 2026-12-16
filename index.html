@@ -1194,8 +1194,11 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   const totalY2 = netY2Eur + interestEur;
 
   // Return Monats-/Jahresbasis: Monatsrate aufs Portfolio, Jahreswert mit
-  // Zinseszins ((1+Rate)^12 - 1) — Monats-Netto wird wiederangelegt gerechnet
-  const monthlyNetEur = netY1Eur / 12;
+  // Zinseszins ((1+Rate)^12 - 1) — Monats-Netto wird wiederangelegt gerechnet.
+  // Basis ist das laufende Ergebnis OHNE Startbonus (netY2), damit der
+  // einmalige Bonus die Prozent-Returns nicht künstlich erhöht.
+  const returnBaseEur = netY2Eur;
+  const monthlyNetEur = returnBaseEur / 12;
   const monthlyRate = portfolio > 0 ? monthlyNetEur / portfolio : null;
   const annualEffRate = (monthlyRate != null && monthlyRate > -1) ? Math.pow(1 + monthlyRate, 12) - 1 : null;
 
@@ -1232,8 +1235,8 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     totalY1,
     totalY2,
     // Netto-Return Jahr 1 in %: aufs geparkte Portfolio bzw. auf den Jahresumsatz
-    returnPortfolioPct: portfolio > 0 ? (netY1Eur / portfolio) * 100 : null,
-    returnSpendingPct: monthlySpending > 0 ? (netY1Eur / (monthlySpending * 12)) * 100 : null,
+    returnPortfolioPct: portfolio > 0 ? (returnBaseEur / portfolio) * 100 : null,
+    returnSpendingPct: monthlySpending > 0 ? (returnBaseEur / (monthlySpending * 12)) * 100 : null,
     returnMonthlyEur: monthlyNetEur,
     returnMonthlyPct: monthlyRate != null ? monthlyRate * 100 : null,
     returnAnnualEffPct: annualEffRate != null ? annualEffRate * 100 : null,
