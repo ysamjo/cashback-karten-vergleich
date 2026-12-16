@@ -22,7 +22,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 13.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -41,6 +41,10 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 - **Magenta Pay** (Telekom, ehem. payzy) — 1 % in Coins (100 Coins = 1 €), kein Cap, FX 2,5 % (max. 7,50 € je Zahlung), nur virtuelle Visa Debit.
 - **Bybit (EU)** — Cashback als Punkte mit EUR-Wert (5 Punkte/€; Auto-Cashback 0,002 €/Punkt = 1 %, Einlösung im Rewards Market: 13.000 Punkte = 30 € ⇒ effektiv ~1,15 %, hier gerechnet). Komplett in EUR führbar (SEPA, Zahlung aus EUR-Guthaben, kein Krypto-Verkauf), 0,5 % FX nur fremdwährungsseitig.
 - **SumUp Privatkonto** (seit Juli 2026, E-Geld ohne Einlagensicherung) — 0,5 % auf sonstige Kartenzahlungen, bis 5 % bei teilnehmenden SumUp-Händlern (Supermärkte 2 %, `categoryRate` über Anteil Bonus-Kategorien), max. 10 € Cashback/30 Tage (`monthlyCapEur`), kostenlos, kein FX-Entgelt.
+- **C24** (Smart/Plus/Max) — 0,05 % / 0,5 % bis 12 €/Monat / 1 % bis 24 €/Monat Basis-Cashback (danach 0,1/0,2 % — hier nur bis Cap), 0 / 5,90 / 9,90 € Monatsgebühr, 1 % Zinsen aufs Girokonto (alle Modelle, in „Mit Zinsen“), Reise-Cashback 3 % (Max 10 % einmal jährlich) nicht eingerechnet.
+- **Tria** (Lite/Pro/Max, self-custodial Visa via Rain) — Bänder: Lite 1,5 % bis $1.000/Monat dann 0,5 %, Pro 4,5 % bis $1.000 dann 1 %, Max 6 % bis $2.000 dann 1 % (USDT); Mitgliedschaft $20/$109/$250 pro Jahr; dazu 0,5 % Kaufgebühr auf jeden Umsatz (`spendFeePct`, in Gebühren) und 1 % FX fremdwährungsseitig.
+- **Plasma One** (Standard/Premium/Platinum, XPL-Cashback) — Bänder: Standard 1 % bis $500 dann 0,1 % (frei), Premium 2 % bis $1.000 / 1 % bis $2.000 / 0,25 % danach ($600/Jahr oder XPL-Lock), Platinum 3 % bis $3.000 / 2 % bis $10.000 / 1 % danach ($2.500/Jahr oder XPL-Lock); zeitlich begrenzte Boosts (eBay 10 %, Apple/Reisen bis 20 %) nicht eingerechnet.
+- **Invity** (Basis/Regelmäßig/Häufig/Extra) — Cashback in BTC: ohne Investition 0 % + 4 €/Monat; ab 240 €/Monat Auto-Investment 1,5 % auf Ausgaben bis 500 €/Monat (Häufig ab 480 € bis 1.000 €, Extra ab 960 € bis 2.000 €), keine Gebühr. 1,5 % nur bei Qualifikation bis 30.11.2026, danach 1 %.
 - **Amazon Visa** (Openbank Pay) — 1 Amazon-Punkt je 1 € bei Amazon.de (1 %), 1 Punkt je 2 € sonst (0,5 %), 0 € Jahresgebühr, 1,5 % FX, Teilzahlung voreingestellt (18,25 % eff.).
 - **PAYBACK Visa** — 1 Punkt je 5 € (0,2 %), 29 €/Jahr, dafür 0 % FX und weltweit kostenlos Bargeld.
 - **PAYBACK Amex** — 1 Punkt je 3 € ≈ 0,33 %, 0 € Gebühr, 2 % FX; Referenz für klassische Punktekarten.
