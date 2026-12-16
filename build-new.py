@@ -266,6 +266,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit</em></label>
+    <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr oder Staking</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
@@ -282,7 +283,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz), monatlich wie jährlich identisch; Zinseszins gilt nur aufs geparkte Portfolio.</p>
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz (mit „Cashback wieder ausgeben“ inkl. Re-Spending-Effekt r/(1−r) bis zum Monats-Cap, außer bei Lock/Sparplan/Punkte-Karten — aus 8 % werden so z. B. ~8,7 %).</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Tokenrisiko, in jedem Jahr abgezogen (unterstellter wiederkehrender Wertverlust).</p>
     <p><strong>Gebühren/FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread + Kreditzins + Einzahlungsweg.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
@@ -375,6 +376,7 @@ function render() {
   const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Checkbox (Default an): 25 % Abgeltungsteuer + Soli
   const supShare = parseFloat(document.getElementById('supshare').value) || 0;
   const includeBonus = isChecked('startbonus');
+  const reSpend = isChecked('reSpend');
   const slippage = parseFloat(document.getElementById('slippage').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
@@ -445,7 +447,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt, reSpend);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -584,7 +586,7 @@ function cardHtml(r, isBest) {
   const logoHtml = r.logoUrl ? `<img class="card-logo" src="${r.logoUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
   const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
   const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
-  const monthlyPctHtml = r.returnMonthlyPct != null ? ` · ${pct2(r.returnMonthlyPct)} aufs Portfolio` : (r.returnSpendingPct != null ? ` · ${pct2(r.returnSpendingPct)} vom Umsatz` : '');
+  const monthlyPctHtml = r.returnMonthlyPct != null ? ` · ${pct2(r.returnMonthlyPct)} aufs Portfolio` : '';
   const monthlyHtml = r.returnMonthlyEur != null ? `<div class="net-sub">≈ ${eur0(r.returnMonthlyEur)} pro Monat${monthlyPctHtml}</div>` : '';
   const returnParts = [];
   if (r.returnMonthlyPct != null && r.returnAnnualEffPct != null) returnParts.push(`${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio · ${pct1(r.returnAnnualEffPct)}/Jahr (Zinseszins)`);

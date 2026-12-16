@@ -213,6 +213,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit</em></label>
+    <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr oder Staking</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
@@ -229,7 +230,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz), monatlich wie jährlich identisch; Zinseszins gilt nur aufs geparkte Portfolio.</p>
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %.</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Tokenrisiko, in jedem Jahr abgezogen (unterstellter wiederkehrender Wertverlust).</p>
     <p><strong>Gebühren/FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread + Kreditzins + Einzahlungsweg.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
@@ -586,9 +587,9 @@ const cards = [
     // Cashback-Auszahlung wählbar: Rewards Market (13.000 P. = 30 €, ~1,15 %)
     // oder Auto-Cashback in USDC/BTC (0,002 €/Punkt = 1,0 %)
     payouts: [
-      { label: "Rewards Market", factor: 1, currency: "Punkte (Rewards Market)", note: "13.000 Punkte = 30 EUR (~1,15 %)" },
-      { label: "Auto-Cashback USDC", factor: 13000 / 15000, currency: "USDC", note: "Automatisch als USDC (0,002 EUR/Punkt = 1,0 %)" },
-      { label: "Auto-Cashback BTC", factor: 13000 / 15000, currency: "BTC", note: "Automatisch als BTC (0,002 EUR/Punkt = 1,0 %)" },
+      { label: "Rewards Market", factor: 1, currency: "Punkte (Rewards Market)", canRespend: false, note: "13.000 Punkte = 30 EUR (~1,15 %)" },
+      { label: "Auto-Cashback USDC", factor: 13000 / 15000, currency: "USDC", canRespend: true, note: "Automatisch als USDC (0,002 EUR/Punkt = 1,0 %)" },
+      { label: "Auto-Cashback BTC", factor: 13000 / 15000, currency: "BTC", canRespend: true, note: "Automatisch als BTC (0,002 EUR/Punkt = 1,0 %)" },
     ],
     monthlyCap: null,
     tokenLockPct: 0,
@@ -621,6 +622,7 @@ const cards = [
         interestAPY: 0, interestNote: "kein Zins — Guthaben liegt in Krypto" },
     ],
     cashbackCurrency: "Sparplan (Wertpapiere)",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -679,6 +681,7 @@ const cards = [
       { tier: "Unlocked", path: "3 % StockBack", minBalanceEur: 0, maxBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 59.88 * EUR_USD }, // Zugang unter 25k $ Depotwert per Abo (Gebühr in Aufschlüsselung/Details, nicht im Titel)
     ],
     cashbackCurrency: "Aktien (StockBack)",
+    canRespend: false,
     monthlyCap: null, // Cap pro Stufe
     tokenLockPct: 0,
     tokenName: null,
@@ -708,6 +711,7 @@ const cards = [
     ],
     sellsCrypto: false,
     cashbackCurrency: "Amazon-Punkte",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -735,6 +739,7 @@ const cards = [
     ],
     sellsCrypto: false,
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -765,6 +770,7 @@ const cards = [
       { name: "Standard", minBalance: 0, rate: 1 / 3 / 100 }, // 1 Punkt je 3 € = 1 Cent je 3 €
     ],
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -899,6 +905,7 @@ const cards = [
     ],
     fxPerTier: { Standard: 0.01, Plus: 0.005, Premium: 0.005, Metal: 0, Ultra: 0 },
     cashbackCurrency: "RevPoints",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -1072,6 +1079,7 @@ const cards = [
       { name: "Standard", minBalance: 0, rate: 0.01 }, // 1 Coin je 1 €, 100 Coins = 1 €
     ],
     cashbackCurrency: "Coins (100 = 1 €)",
+    canRespend: false,
     monthlyCap: null, // kein Cap, nur Monatslimit 15.000 €
     tokenLockPct: 0,
     tokenName: null,
@@ -1097,6 +1105,7 @@ const cards = [
       { name: "Gold", minBalance: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -1119,6 +1128,7 @@ const cards = [
       { name: "Standard", minBalance: 0, rate: 0 }, // nur wechselnder Kategorie-Rabatt
     ],
     cashbackCurrency: "Rechnungsrabatt (Kategorie)",
+    canRespend: false,
     monthlyCap: 50, // max. 50 €/Monat, zusätzlich 300 €/Jahr
     tokenLockPct: 0,
     tokenName: null,
@@ -1146,6 +1156,7 @@ const cards = [
       { name: "Green", minBalance: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
+    canRespend: false,
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -1291,7 +1302,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurcha
 
 function r0(v) { return v > 0 ? v : 0; }
 
-function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct, supermarketSharePct, includeBonus, slippagePct, payoutOpt) {
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct, supermarketSharePct, includeBonus, slippagePct, payoutOpt, reSpend = false) {
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
@@ -1306,12 +1317,20 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   // Cashback berechnen
   let cashbackPerMonthUsd = 0;
   let cashbackRateDisplay = "";
+  let reSpendBoostEur = 0;
+  const rawFactor = payoutOpt && payoutOpt.factor != null ? payoutOpt.factor : card.cashbackFactor;
+  const factor = typeof rawFactor === 'function' ? rawFactor() : (rawFactor != null ? rawFactor : 1);
+  const cardCanRespend = (payoutOpt && payoutOpt.canRespend != null) ? !!payoutOpt.canRespend : (card.canRespend !== false);
+
+  let rawMonthCashback = () => 0;
+  let activeCap = null;
+  let activeCapIsEur = false;
 
   if (card.hasBands) {
-    // ether.fi: Bänder
+    // ether.fi / Tria / Plasma One: Bänder
     const bands = card.bands[tierName];
     if (bands) {
-      cashbackPerMonthUsd = calcBandCashband(bands, monthlySpending, highSharePct, card.perPurchaseCapUsd);
+      rawMonthCashback = (spendEur) => calcBandCashband(bands, spendEur, highSharePct, card.perPurchaseCapUsd);
       cashbackRateDisplay = bands
         .map(b => b.upto === Infinity
           ? pct(b.rate) + ' darüber'
@@ -1342,20 +1361,38 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
       cashbackRateDisplay = parts.join(' · ');
     }
 
-    let cashbackUsd = monthlySpending * EUR_USD * effRate;
-
     // Cap (pro Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
-    let cap = null;
-    let capIsEur = false;
-    if (tier.capEur != null) { cap = tier.capEur * EUR_USD; capIsEur = true; }
-    else if (tier.cap != null) cap = tier.cap;
-    else if (card.monthlyCapEur != null) { cap = card.monthlyCapEur * EUR_USD; capIsEur = true; }
-    else cap = card.monthlyCap;
-    if (cap != null && cashbackUsd > cap) {
-      cashbackUsd = cap;
-      cashbackRateDisplay += ` · Cap ${Math.round(capIsEur ? cap / EUR_USD : cap)} ${capIsEur ? '€' : '$'}/Monat`;
+    if (tier.capEur != null) { activeCap = tier.capEur * EUR_USD; activeCapIsEur = true; }
+    else if (tier.cap != null) activeCap = tier.cap;
+    else if (card.monthlyCapEur != null) { activeCap = card.monthlyCapEur * EUR_USD; activeCapIsEur = true; }
+    else activeCap = card.monthlyCap;
+
+    rawMonthCashback = (spendEur) => {
+      let c = spendEur * EUR_USD * effRate;
+      if (activeCap != null && c > activeCap) c = activeCap;
+      return c;
+    };
+  }
+
+  const baseCashbackMonthUsd = rawMonthCashback(monthlySpending);
+  if (reSpend && cardCanRespend && baseCashbackMonthUsd > 0 && factor > 0) {
+    // Re-Spending-Fixpunkt: erhaltenes Cashback wird wieder über die Karte ausgegeben (c = f(S + c))
+    let cNetEur = baseCashbackMonthUsd * factor / EUR_USD;
+    for (let i = 0; i < 20; i++) {
+      const nextEur = rawMonthCashback(monthlySpending + cNetEur) * factor / EUR_USD;
+      if (Math.abs(nextEur - cNetEur) < 1e-6) { cNetEur = nextEur; break; }
+      cNetEur = nextEur;
     }
-    cashbackPerMonthUsd = cashbackUsd;
+    cashbackPerMonthUsd = cNetEur * EUR_USD / factor;
+    reSpendBoostEur = Math.max(0, (cNetEur - baseCashbackMonthUsd * factor / EUR_USD) * 12);
+  } else {
+    cashbackPerMonthUsd = baseCashbackMonthUsd;
+  }
+  if (activeCap != null && cashbackPerMonthUsd >= activeCap - 1e-6 && baseCashbackMonthUsd > 0) {
+    cashbackRateDisplay += ` · Cap ${Math.round(activeCapIsEur ? activeCap / EUR_USD : activeCap)} ${activeCapIsEur ? '€' : '$'}/Monat`;
+  }
+  if (reSpendBoostEur >= 0.5) {
+    cashbackRateDisplay += ` · inkl. +${Math.round(reSpendBoostEur).toLocaleString('de-DE')} €/J Re-Spending`;
   }
 
   // Salary Match (Krak): Prozent des Gehalts, nicht des Umsatzes — Cap pro Monat, Mindestgehalt
@@ -1429,8 +1466,6 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   }
 
   // Cashback in EUR umrechnen (für Vergleich)
-  const rawFactor = payoutOpt && payoutOpt.factor != null ? payoutOpt.factor : card.cashbackFactor;
-  const factor = typeof rawFactor === 'function' ? rawFactor() : (rawFactor != null ? rawFactor : 1);
   const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD * factor + salaryMatchEur * 12;
 
   // Einzahlungs-/Aufladekosten: Prozent auf den Jahresumsatz + Fixgebühr je Monatseinzahlung
@@ -1672,6 +1707,7 @@ function render() {
   const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Checkbox (Default an): 25 % Abgeltungsteuer + Soli
   const supShare = parseFloat(document.getElementById('supshare').value) || 0;
   const includeBonus = isChecked('startbonus');
+  const reSpend = isChecked('reSpend');
   const slippage = parseFloat(document.getElementById('slippage').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
@@ -1742,7 +1778,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt, reSpend);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -1881,7 +1917,7 @@ function cardHtml(r, isBest) {
   const logoHtml = r.logoUrl ? `<img class="card-logo" src="${r.logoUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
   const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
   const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
-  const monthlyPctHtml = r.returnMonthlyPct != null ? ` · ${pct2(r.returnMonthlyPct)} aufs Portfolio` : (r.returnSpendingPct != null ? ` · ${pct2(r.returnSpendingPct)} vom Umsatz` : '');
+  const monthlyPctHtml = r.returnMonthlyPct != null ? ` · ${pct2(r.returnMonthlyPct)} aufs Portfolio` : '';
   const monthlyHtml = r.returnMonthlyEur != null ? `<div class="net-sub">≈ ${eur0(r.returnMonthlyEur)} pro Monat${monthlyPctHtml}</div>` : '';
   const returnParts = [];
   if (r.returnMonthlyPct != null && r.returnAnnualEffPct != null) returnParts.push(`${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio · ${pct1(r.returnAnnualEffPct)}/Jahr (Zinseszins)`);
@@ -1979,6 +2015,7 @@ document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);
 document.getElementById('cashtax').addEventListener('change', render);
 document.getElementById('startbonus').addEventListener('change', render);
+document.getElementById('reSpend').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 
