@@ -340,6 +340,14 @@ function optionsFor(card) {
       paths: t.paths || null,
     }));
   }
+  if (card.tiers && card.tiers.length > 1) {
+    // Auto-Staffeln (Krak/Wirex/Nexo): alle Stufen als Optionen, Auswahl per
+    // Dropdown auf der Karte; unerreichbare Stufen sind ausgegraut (disabled)
+    return card.tiers.map(t => ({
+      obj: t, label: t.name, note: t.depositNote || null,
+      minEur: t.minBalance != null ? t.minBalance : 0, maxEur: null, autoTier: true,
+    }));
+  }
   return [{ obj: null, label: '', note: null, minEur: 0, maxEur: null }];
 }
 
@@ -382,7 +390,17 @@ function render() {
     // Tarifvarianten separat darstellen: eine eigene Karte je erreichbarer
     // Variante/Tarif (statt Auswahl per Dropdown). Die Wege zum Tarif
     // (paths, z. B. Solid/ether.fi) bleiben Auswahl an der jeweiligen Karte.
-    for (const chosen of pool) {
+    // Ausnahme Auto-Staffeln (Krak/Wirex/Nexo): eine Karte, Stufe per Dropdown
+    // wählbar, unerreichbare Stufen ausgegraut.
+    const isAutoTier = opts.length > 1 && !!opts[0].autoTier;
+    let expansions = pool;
+    if (isAutoTier) {
+      let pick = choiceByCard[card.name];
+      if (!pool.some(o => o.index === pick)) pick = pool[0].index;
+      choiceByCard[card.name] = pick;
+      expansions = [pool.find(o => o.index === pick)];
+    }
+    for (const chosen of expansions) {
 
     const fOpts = card.fundingOptions || null;
     let fIdx = fOpts ? (fundingChoice[card.name] | 0) : 0;
@@ -424,7 +442,12 @@ function render() {
     r.fundingOptions = fOpts ? fOpts.map((o, i) => ({
       index: i, label: o.label, note: o.note || null, selected: i === fIdx,
     })) : null;
-    r.condOptions = [{ index: 0, label: chosen.label || 'automatisch', note: chosen.note || null, selected: true, minEur: chosen.minEur }];
+    r.condOptions = isAutoTier
+      ? opts.map((o, i) => ({
+          index: i, label: o.label, note: o.note,
+          disabled: !pool.some(p => p.index === i), selected: i === chosen.index, minEur: o.minEur,
+        }))
+      : [{ index: 0, label: chosen.label || 'automatisch', note: chosen.note || null, selected: true, minEur: chosen.minEur }];
     r.condChosen = chosen;
     r.cardName = card.name;
     if (!chosen.obj) {
@@ -433,6 +456,9 @@ function render() {
       r.condReq = auto.depositNote || (auto.minBalance > 0
         ? `ab ${Math.round(auto.minBalance * EUR_USD).toLocaleString('de-DE')} $ Guthaben`
         : 'ohne Bedingung');
+    } else if (chosen.autoTier) {
+      r.condLabel = chosen.label;
+      r.condReq = chosen.note || (chosen.minEur > 0 ? `ab ${eur0(chosen.minEur)} Guthaben` : 'ohne Bedingung');
     } else if (pathPicked) {
       r.condLabel = chosen.label;
       r.condReq = pathPicked.req
