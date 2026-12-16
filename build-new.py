@@ -74,7 +74,6 @@ body{
 }
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
-.subtitle{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:62ch}
 .stamp{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
   border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card);white-space:nowrap}
 
@@ -188,7 +187,6 @@ a{color:var(--accent)}
 <header>
   <div>
     <h1>Cashback-Karten im Vergleich</h1>
-    <p class="subtitle">Was bleibt am Ende übrig? Cashback, Gebühren und Risiko — live gerechnet für dein Portfolio. Krypto- und klassische Cashback-Karten im selben Vergleich. Die Karte mit dem höchsten Betrag steht oben.</p>
   </div>
   <span class="stamp">Stand 13.12.2026</span>
 </header>
