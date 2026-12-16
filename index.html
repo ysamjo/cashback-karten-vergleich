@@ -80,6 +80,7 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .card-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
 .card-name{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700}
 .card-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px;background:#fff}
+.tier-name{color:var(--accent)}
 .card-name a{color:var(--ink);text-decoration:none}
 .card-name a:hover{color:var(--accent);text-decoration:underline}
 .tier{color:var(--muted);font-size:.9rem;margin-top:2px}
@@ -197,6 +198,14 @@ a{color:var(--accent)}
       </div>
       <div class="hint">Abschlag pro Jahr auf USD-Cashback (Wirex): EUR/USD 2025 1,02–1,18 (Spanne 16 %, Volatilität ~8 %)</div>
     </div>
+    <div class="input-group">
+      <label for="cashtax">Steuerabzug Cashback</label>
+      <div class="value-row">
+        <input type="number" id="cashtax" value="0" min="0" max="100" step="1">
+        <span class="unit">%</span>
+      </div>
+      <div class="hint">Nur TR-Saveback: Abzug bei Gutschrift wie Kapitalertrag; beim Verkauf nur Gewinn versteuert. Mit freiem Sparerpauschbetrag 0 %</div>
+    </div>
   </div>
 
   <div class="filters">
@@ -247,7 +256,7 @@ a{color:var(--accent)}
   <p><strong>Währungsrisiko USD</strong> — Karten mit komplettem USD-Cashback (Wirex) verlieren in Euro, wenn EUR/USD steigt. EUR/USD 2025 (ECB-Referenz): Tief 1,0198 (13.1.), Hoch 1,1837 (17.9.) — Spanne 16 %, USD in Euro −12 % über das Jahr, annualisierte Volatilität ~8 %. Abzug jedes Jahr vom Brutto-Cashback (Parameter oben, Default 8 %).</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
-  <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
+  <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic: Der Saveback wird als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf des Sparplans wird nur der Kursgewinn über diesem Investitionsbetrag versteuert, nicht der Cashback noch einmal. Parameter „Steuerabzug Cashback“ oben (Default 0 %, mit ungenutztem Sparerpauschbetrag faktisch 0). Keine Steuerberatung.</p>
   <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
 
@@ -582,6 +591,7 @@ const cards = [
     ],
     earn: "2,5 % aufs Verrechnungskonto — zählt in der Zins-Spalte, aber nur beim Euro-Weg (bei Krypto-Zahlung liegt das Guthaben in Krypto)",
     sellsCrypto: false, // Euro-Zahlung möglich
+    taxableCashback: true, // Saveback wird als Kapitalertrag versteuert (Abzug bei Gutschrift, nur Netto investiert)
     pricingUrl: "https://support.traderepublic.com",
     // Saveback: 1 % (Euro-Zahlung, Cap 15 €/Mon) oder 2 % (Krypto-Zahlung, Cap 30 €/Mon)
     variants: [
@@ -965,7 +975,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurcha
 
 function r0(v) { return v > 0 ? v : 0; }
 
-function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct) {
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct) {
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
@@ -1121,10 +1131,16 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
   // verliert in Euro, wenn EUR/USD steigt — Abschlag in % vom Brutto-Cashback, jedes Jahr
   const fxRiskPctEff = Math.min(100, Math.max(0, fxRiskPct || 0));
   const fxRiskEur = card.usdDenominated ? cashbackBruttoYearEur * fxRiskPctEff / 100 : 0;
-  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur - fxRiskEur + lockYieldNetEur + bonusEur;
+  // Steuerabzug auf Cashback (nur Karten mit taxableCashback, z. B. TR-Saveback):
+  // Abzug bei Gutschrift wie Kapitalertrag (Parameter, Default 0).
+  // Beim späteren Verkauf des Sparplans wird nur der Kursgewinn über dem
+  // investierten Netto-Betrag versteuert — der Cashback selbst nicht noch einmal.
+  const cashbackTaxPctEff = Math.min(100, Math.max(0, cashbackTaxPct || 0));
+  const cashbackTaxEur = card.taxableCashback ? cashbackBruttoYearEur * cashbackTaxPctEff / 100 : 0;
+  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur - fxRiskEur - cashbackTaxEur + lockYieldNetEur + bonusEur;
   // Ab Jahr 2: gleiche wiederkehrenden Posten (inkl. Risiko-Reserve und
   // Währungsrisiko in jedem Jahr), nur der einmalige Startbonus entfällt
-  const netY2Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur - fxRiskEur + lockYieldNetEur;
+  const netY2Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur - fxRiskEur - cashbackTaxEur + lockYieldNetEur;
 
   // Zins auf Portfolio — nur, wenn das verzinste Guthaben sofort mit der Karte ausgebbar ist
   // Zins nur auf Guthaben, das wirklich kartenverfügbar ist — Variante kann den Zins überschreiben
@@ -1188,6 +1204,9 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     usdDenominated: !!card.usdDenominated,
     fxRiskPct: fxRiskPctEff,
     fxRiskEur,
+    taxableCashback: !!card.taxableCashback,
+    cashbackTaxPct: cashbackTaxPctEff,
+    cashbackTaxEur,
     notes: card.notes,
     funding: card.funding || null,
     fundingCostEur,
@@ -1298,6 +1317,7 @@ function render() {
   const highShare = parseFloat(document.getElementById('highshare').value) || 0;
   const catShare = parseFloat(document.getElementById('catshare').value) || 0;
   const fxRisk = parseFloat(document.getElementById('fxrisk').value) || 0;
+  const cashbackTax = parseFloat(document.getElementById('cashtax').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -1315,10 +1335,10 @@ function render() {
       .filter(o => o.obj === null || (portfolio >= o.minEur - 0.5 && (o.maxEur == null || portfolio < o.maxEur)));
     const pool = usable.length ? usable : [{ ...opts[0], index: 0 }];
 
-    let pick = choiceByCard[card.name];
-    if (!pool.some(o => o.index === pick)) pick = pool[0].index;
-    choiceByCard[card.name] = pick;
-    const chosen = pool.find(o => o.index === pick);
+    // Tarifvarianten separat darstellen: eine eigene Karte je erreichbarer
+    // Variante/Tarif (statt Auswahl per Dropdown). Die Wege zum Tarif
+    // (paths, z. B. Solid/ether.fi) bleiben Auswahl an der jeweiligen Karte.
+    for (const chosen of pool) {
 
     const fOpts = card.fundingOptions || null;
     let fIdx = fOpts ? (fundingChoice[card.name] | 0) : 0;
@@ -1326,6 +1346,7 @@ function render() {
     if (fOpts) fundingChoice[card.name] = fIdx;
     const fOpt = fOpts ? fOpts[fIdx] : null;
 
+    const pathKey = card.name + '|' + (chosen.obj ? (chosen.obj.name || chosen.obj.tier || '') : '');
     let variantObj = chosen.obj;
     let pathOpts = null;
     let pathPicked = null;
@@ -1334,9 +1355,9 @@ function render() {
         .map((p, i) => ({ p, i }))
         .filter(x => x.p.minBalanceEur == null || portfolio >= x.p.minBalanceEur - 0.5);
       const pool2 = usablePaths.length ? usablePaths : [{ p: chosen.obj.paths[0], i: 0 }];
-      let pIdx = pathChoice[card.name];
+      let pIdx = pathChoice[pathKey];
       if (!pool2.some(x => x.i === pIdx)) pIdx = pool2[0].i;
-      pathChoice[card.name] = pIdx;
+      pathChoice[pathKey] = pIdx;
       const picked = pool2.find(x => x.i === pIdx) || pool2[0];
       pathPicked = picked.p;
       pathOpts = chosen.obj.paths.map((p, i) => ({
@@ -1350,17 +1371,16 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax);
     r.cardName2 = card.name;
+    r.pathKey = pathKey;
+    r.entryId = card.name + '|' + r.tierName;
     r.pathOptions = pathOpts;
     r.pathPicked = pathPicked;
     r.fundingOptions = fOpts ? fOpts.map((o, i) => ({
       index: i, label: o.label, note: o.note || null, selected: i === fIdx,
     })) : null;
-    r.condOptions = opts.map((o, i) => ({
-      index: i, label: o.label || 'automatisch', note: o.note,
-      disabled: o.obj !== null && !pool.some(p => p.index === i), selected: i === pick, minEur: o.minEur,
-    }));
+    r.condOptions = [{ index: 0, label: chosen.label || 'automatisch', note: chosen.note || null, selected: true, minEur: chosen.minEur }];
     r.condChosen = chosen;
     r.cardName = card.name;
     if (!chosen.obj) {
@@ -1391,18 +1411,19 @@ function render() {
     if (curveOnly && r.curve !== true && r.curve !== 'caveat') { hiddenCurve++; continue; }
     if (belowThreshold.length) r.variantNote = belowThreshold.join(' · ');
     results.push(r);
+    }
   }
 
   results.sort((a, b) => {
     let av, bv;
-    if (sortKey === 'name') { av = a.name; bv = b.name; }
+    if (sortKey === 'name') { av = a.name + ' ' + a.tierName; bv = b.name + ' ' + b.tierName; }
     else { av = a[sortKey] || 0; bv = b[sortKey] || 0; }
     if (typeof av === 'string') return sortDir * av.localeCompare(bv);
     return sortDir * (av - bv);
   });
 
   const shown = searchText
-    ? results.filter(r => r.name.toLowerCase().includes(searchText))
+    ? results.filter(r => (r.name + ' ' + r.tierName).toLowerCase().includes(searchText))
     : results;
 
   const bestRow = results.reduce((best, r) => (!best || r.netY1 > best.netY1 ? r : best), null);
@@ -1416,7 +1437,7 @@ function render() {
 
   const counter = document.getElementById('row-count');
   if (counter) {
-    const parts = [`${shown.length} von ${results.length} Karten`];
+    const parts = [`${shown.length} von ${results.length} Tarifen`];
     if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
     if (hiddenFee) parts.push(`${hiddenFee} kostenpflichtig`);
     if (hiddenCurve) parts.push(`${hiddenCurve} ohne Cashback über Curve oder nicht hinterlegbar`);
@@ -1443,12 +1464,12 @@ function render() {
 function cardHtml(r, isBest) {
   const feeSub = feeSubLabel(r);
   const neg = r.netY1 < 0;
-  const open = openCards.has(r.name) ? ' open' : '';
+  const open = openCards.has(r.entryId || r.name) ? ' open' : '';
 
   const selects = [];
   if (r.pathOptions && r.pathOptions.length > 1) {
     selects.push(`<div><label>Weg zum Tarif</label>
-      <select class="cond-select" data-path="${r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>
+      <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>
       ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}</div>`);
   }
   if (r.condOptions && r.condOptions.length > 1) {
@@ -1480,8 +1501,8 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></div>
-        <div class="tier">${r.tierName}${r.depositNote ? ` · ${r.depositNote}` : ''}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}</div>
+        ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
         <div><span class="pill">${r.cashbackCurrency}</span></div>
       </div>
       <div class="net">
@@ -1499,6 +1520,7 @@ function cardHtml(r, isBest) {
       <span>Gebühren/FX <b class="${r.feesEur > 0 ? 'neg' : ''}">− ${eur0(r.feesEur)}</b></span>
       ${r.riskReserveEur > 0 ? `<span>Risiko-Reserve <b class="neg">− ${eur0(r.riskReserveEur)}</b></span>` : ''}
       ${r.fxRiskEur > 0 ? `<span>Währungsrisiko <b class="neg">− ${eur0(r.fxRiskEur)}</b></span>` : ''}
+      ${r.cashbackTaxEur > 0 ? `<span>Steuer Cashback <b class="neg">− ${eur0(r.cashbackTaxEur)}</b></span>` : ''}
       ${r.lockYieldNetEur > 0 ? `<span>Lock-Ertrag <b>+ ${eur0(r.lockYieldNetEur)}</b></span>` : ''}
       ${r.bonusEur > 0 ? `<span>Startbonus <b>+ ${eur0(r.bonusEur)}</b></span>` : ''}
       ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
@@ -1506,13 +1528,14 @@ function cardHtml(r, isBest) {
 
     ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
 
-    <details class="more" data-card="${r.cardName2}"${open}>
+    <details class="more" data-card="${r.entryId || r.cardName2}"${open}>
       <summary>Details &amp; Hinweise</summary>
       <div class="detail-grid">
         ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>`)}
         ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
         ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Risikoabschlag im Netto</span>` : '') : null)}
         ${r.usdDenominated ? detail('Währungsrisiko USD', `− ${eur0(r.fxRiskEur)}<span class="sub">${pct1(r.fxRiskPct)}/Jahr auf USD-Cashback (EUR/USD-Schwankung, Parameter oben)</span>`) : ''}
+        ${r.taxableCashback ? detail('Steuerabzug Cashback', `− ${eur0(r.cashbackTaxEur)}<span class="sub">${pct1(r.cashbackTaxPct)}/Jahr auf Saveback — Verkauf des Sparplans später nur auf den Gewinn, nicht auf den Cashback-Betrag</span>`) : ''}
         ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
         ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio</span>` : ''}` : null)}
@@ -1561,7 +1584,7 @@ function syncNumber(id) {
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'fxrisk', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'fxrisk', 'cashtax', 'salaryAmount'].forEach(syncNumber);
 
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);
@@ -1593,7 +1616,7 @@ document.querySelectorAll('.salary-amount').forEach(el => el.addEventListener('c
 // === LIVE-TOKEN-KURSE (CoinGecko) ===
 
 const PRICE_CACHE_KEY = 'cashback-karten-vergleich.prices.v1';
-const PRICE_TTL_MS = 15 * 60 * 1000; // Kurse 15 Minuten wiederverwenden (CoinGecko-Rate-Limit)
+const PRICE_TTL_MS = 12 * 60 * 60 * 1000; // Kurse 12 Stunden wiederverwenden (CoinGecko-Rate-Limit-Schutz reicht)
 
 function fmtUsdPrice(v) {
   const digits = v < 0.01 ? 6 : 3;

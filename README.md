@@ -3,7 +3,7 @@
 Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassische Karten in einem Rechner (Cashback, Gebühren, Token-Risiko).
 
 ## Eingaben
-- **Portfolio (€)** — Kapital, das bei einer Börse geparkt werden kann
+- **Portfolio (€)** — Kapital, das bei einer Börse geparkt werden kann (Default 0 €; nur erreichbare Tarife/Varianten werden als eigene Karten gezeigt)
 - **Risikoabschlag (%)** — Wertverlustrisiko für Token-Locks (Default 50%)
 - **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
 - **Gehalt / Monat (€)** — Feld direkt an der „Salary Match“-Checkbox, nur für Krak Salary Match, geprüft am 13.12.2026 gegen die Krak-Support-Seite: Satz 0,25/0,5/0,75/1 % je Guthaben-Tier, **Mindestgehalt 2.500 €/Monat** (harte Schwelle, darunter null), **max. 25.000 € anrechenbar**, Cap **250 €/Monat bzw. 3.000 €/Jahr**. Gilt u. a. in Deutschland (nicht in FR/IE/IT/NL/ES/LI); P2P- und Eigenüberweisungen zählen nicht.
@@ -12,9 +12,10 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Risiko-Reserve** — Lock × Risikoabschlag wird in **jedem Jahr** abgezogen (auch ab Jahr 2); nur der Startbonus ist einmalig. **Return-Anzeige** pro Karte: Netto pro Monat (€ und % aufs Portfolio) und pro Jahr — Jahres-% aufs Portfolio mit Zinseszins ((1+Monatsrate)^12 − 1), dazu Jahres-% vom Umsatz
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 0 %)
 - **Währungsrisiko USD (%)** — Abschlag pro Jahr auf das Brutto-Cashback von Karten mit komplettem USD-Cashback (`usdDenominated`, aktuell nur Wirex), Default 8 %. EUR/USD 2025 (ECB-Referenzkurse): Tief 1,0198 (13.1.2025), Hoch 1,1837 (17.9.2025) — Spanne 16,1 %, USD in Euro −12,2 % über das Jahr, annualisierte Volatilität ~7,8 % (2024: Spanne 7,8 %, Volatilität ~6 %)
+- **Steuerabzug Cashback (%)** — Abzug pro Jahr auf das Brutto-Cashback nur bei `taxableCashback` (Trade Republic Saveback), Default 0 %. Der Saveback wird bei Gutschrift als Kapitalertrag versteuert (Abzug, nur Netto wird investiert; mit ungenutztem Sparerpauschbetrag faktisch 0 %, sonst z. B. 26,375 % mit Soli). Beim späteren Verkauf des Saveback-Sparplans wird nur der Kursgewinn über dem investierten Netto-Betrag versteuert — nicht der Cashback-Betrag noch einmal
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt; potenzielle steuerliche Implikationen)
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
-- **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro Karte Netto Jahr 1 groß, daneben der Return pro Monat (Netto ÷ 12 in € und % aufs Portfolio) und pro Jahr (aufs Portfolio mit Zinseszins, dazu % vom Jahresumsatz), ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Kartenname.
+- **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro erreichbarem Tarif/einer Variante eine eigene Karte mit Tarifname prominent im Titel (z. B. „Solid · Ultra“), Netto Jahr 1 groß, daneben der Return pro Monat (Netto ÷ 12 in € und % aufs Portfolio) und pro Jahr (aufs Portfolio mit Zinseszins, dazu % vom Jahresumsatz), ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Karten- und Tarifname; die Wege zum Tarif (z. B. Solid/ether.fi: Einlage/Abo/Lock) bleiben Auswahl an der jeweiligen Karte.
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 13.12.2026)
@@ -82,7 +83,7 @@ Der Rechner geht von **EURC** als Cashback-Asset aus: 90 % des Werts, weil 10 % 
 ## Solid: drei Wege pro Tier
 Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Der Weg wird an der Karte per Auswahlfeld („Weg zum Tarif“) gewählt und die Karte rechnet sich neu; sortiert wird über alle Karten. Token-Locks stehen in Euro unter „Details & Hinweise“, die Token-Menge als Unterzeile (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).
 
-Kurse: Die Seite lädt `fuse-network-token`, `ether-fi`, `wpay` und `nexo` in einem Aufruf von der CoinGecko-API, cached das Ergebnis 15 Minuten in `localStorage` (Rate-Limit-Schutz) und rechnet die Locks damit in Euro um. Bei fehlgeschlagener Abfrage gilt der Cache, sonst die Fallback-Kurse in `TOKEN_PRICES` (Stand 12.12.2026); die Fußzeile nennt Quelle und Zeitpunkt.
+Kurse: Die Seite lädt `fuse-network-token`, `ether-fi`, `wpay` und `nexo` in einem Aufruf von der CoinGecko-API, cached das Ergebnis 12 Stunden in `localStorage` (Rate-Limit-Schutz; 12-Stunden-Intervall reicht) und rechnet die Locks damit in Euro um. Bei fehlgeschlagener Abfrage gilt der Cache, sonst die Fallback-Kurse in `TOKEN_PRICES` (Stand 12.12.2026); die Fußzeile nennt Quelle und Zeitpunkt.
 
 ## Daten aktualisieren
 Alle Kartenbedingungen sind als JavaScript-Objekte im `<script>`-Block von `index.html` (Array `cards`). Quellen sind in jedem Objekt unter `url`/`pricingUrl` hinterlegt.
