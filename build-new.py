@@ -237,7 +237,7 @@ a{color:var(--accent)}
     <div class="input-group">
       <label for="supshare">Anteil Supermärkte</label>
       <div class="value-row">
-        <input type="number" id="supshare" value="100" min="0" max="100" step="5">
+        <input type="number" id="supshare" value="20" min="0" max="100" step="5">
         <span class="unit">%</span>
       </div>
       <div class="hint">Anteil deines Umsatzes in Supermärkten (SumUp: 2 % statt 0,5 % Basis)</div>
