@@ -555,7 +555,7 @@ const cards = [
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
     ],
     funding: "SEPA kostenlos (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
-    sellsCrypto: true, // Karte verkauft Krypto beim Bezahlen
+    sellsCrypto: false, // komplett in EUR führbar: SEPA aufs Funding-Konto, Zahlung direkt aus EUR-Guthaben (Krypto wird nur bei zu niedrigem EUR-Saldo verkauft)
     pricingUrl: "https://www.bybit.eu/de-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
     tiers: [
       { name: "Standard", minBalance: 0, rate: 0.01 },
@@ -565,10 +565,10 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.005, // 0,5%
+    fxFee: 0.005, // 0,5 % nur bei Fremdwährungs-Zahlung; EUR aus EUR-Guthaben ohne FX
     interestAPY: 0, // Auto-Interest, niedrig/unklar
     interestNote: "~0% (niedrig)",
-    notes: "1% ohne Cap, 0,9% Krypto-Konversion → in EUR aufladen",
+    notes: "1 % ohne Cap; komplett in EUR führbar (SEPA auf Bybit EU, Zahlung direkt aus EUR-Guthaben, kein Krypto-Verkauf); Cashback in USDC",
     requiresSalary: false,
   },
   {
