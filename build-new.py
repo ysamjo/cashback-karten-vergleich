@@ -42,7 +42,7 @@ inputs = re.sub(r"function syncInputs\(numberId, rangeId\) \{.*?\n\}\n\n(?:syncI
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'avgbuy', 'foreign', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'foreign', 'salaryAmount'].forEach(syncNumber);
 """, inputs, flags=re.S)
 inputs = re.sub(r"function syncSalaryField\(\) \{.*?\n\}\n\n", "", inputs, flags=re.S)
 inputs = inputs.replace("document.getElementById('salary').addEventListener('change', () => { syncSalaryField(); render(); });\n",
@@ -221,12 +221,12 @@ a{color:var(--accent)}
       <div class="hint">Kartenumsatz pro Monat</div>
     </div>
     <div class="input-group">
-      <label for="avgbuy">Ø Einkauf</label>
+      <label for="highshare">Anteil hohe Einkäufe</label>
       <div class="value-row">
-        <input type="number" id="avgbuy" value="40" min="5" max="2000" step="5">
-        <span class="unit">€</span>
+        <input type="number" id="highshare" value="0" min="0" max="100" step="5">
+        <span class="unit">%</span>
       </div>
-      <div class="hint">Für Karten mit Cashback-Deckel je Einkauf (z. B. Solid)</div>
+      <div class="hint">Anteil deiner Transaktionen über 500 € — nur für Karten mit Deckel je Einkauf (z. B. Solid)</div>
     </div>
     <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
@@ -239,7 +239,7 @@ a{color:var(--accent)}
   </div>
 
   <div class="filters">
-    <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Verkauf</em></label>
+    <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
@@ -279,9 +279,9 @@ a{color:var(--accent)}
 
 <div class="footer">
   <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ (Stand 12.12.2026, Live-Abfrage läuft)</p>
-  <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird. Cashback als Punkte/Coins ist kein Verkauf.</p>
+  <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (potenzielle steuerliche Implikationen). Cashback als Punkte/Coins ist kein Kauf/Verkauf.</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
-  <p><strong>Ø Einkauf</strong> — nur für Karten mit Deckel je Transaktion (Solid: 500 $ ab 26.12.2026); größere Einzelkäufe verlieren Cashback oberhalb des Deckels.</p>
+  <p><strong>Anteil hohe Einkäufe</strong> — Anteil deiner Transaktionen über 500 €. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen. Der Prozentwert wird als Anteil am Umsatz gewichtet.</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
@@ -341,7 +341,7 @@ function render() {
   const spending = parseFloat(document.getElementById('spending').value) || 0;
   const salary = isChecked('salary');
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
-  const avgBuy = parseFloat(document.getElementById('avgbuy').value) || 0;
+  const highShare = parseFloat(document.getElementById('highshare').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -394,7 +394,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, avgBuy, salaryAmount, fOpt);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt);
     r.cardName2 = card.name;
     r.pathOptions = pathOpts;
     r.pathPicked = pathPicked;

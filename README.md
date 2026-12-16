@@ -7,9 +7,9 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Risikoabschlag (%)** — Wertverlustrisiko für Token-Locks (Default 50%)
 - **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
 - **Gehalt / Monat (€)** — Feld direkt an der „Salary Match“-Checkbox, nur für Krak Salary Match, geprüft am 13.12.2026 gegen die Krak-Support-Seite: Satz 0,25/0,5/0,75/1 % je Guthaben-Tier, **Mindestgehalt 2.500 €/Monat** (harte Schwelle, darunter null), **max. 25.000 € anrechenbar**, Cap **250 €/Monat bzw. 3.000 €/Jahr**. Gilt u. a. in Deutschland (nicht in FR/IE/IT/NL/ES/LI); P2P- und Eigenüberweisungen zählen nicht.
-- **Ø Einkauf (€)** — durchschnittlicher Einkaufswert; nur für Karten mit Deckel je Transaktion (Solid: 500 $)
+- **Anteil hohe Einkäufe (%)** — Anteil der Transaktionen über 500 € (Default 0); nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € je Einkauf). Hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet (nur erste 500 $ cashback-fähig), der Prozentwert als Anteil am Umsatz gewichtet
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
-- **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt)
+- **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt; potenzielle steuerliche Implikationen)
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
 - **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro Karte Netto Jahr 1 groß, ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Kartenname.
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
