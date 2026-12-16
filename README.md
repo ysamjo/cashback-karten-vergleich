@@ -79,7 +79,7 @@ Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €, OK
 - **Ethena Pay** — aktuell **nicht in DE/EU/UK/USA verfügbar** (Stand Dez 2026, MiCAR/BaFin-Regulierung; EU-Launch laut Roadmap geplant, bisher live in 48 Ländern v. a. Asien/LatAm/MENA). Virtuelle Self-Custody-Visa-Kreditkarte (USDe-Collateral, ~1 % Visa-FX bei EUR-Umsätzen, Cashback in AVAX: Standard 4 % bis $2.500 / Pro 4,5 % bis $8.000 / VIP 5 % bis $20.000, bis 5–6 % APY auf USDe). Sobald ein EU-Launch erfolgt, ggf. neu prüfen.
 
 ## Einzahlungswege (Auswahl an der Karte)
-Feld `fundingOptions` pro Karte: Liste aus Weg, Prozentsatz und Fixgebuehr je Einzahlung. Auswahl im Dropdown „Einzahlungsweg“ an der Karte (erscheint nur bei mehreren Wegen); die Kosten werden **von den Gebühren abgezogen**: Prozentsatz x Jahresumsatz + Fixgebühr x 12 (monatliche Einzahlung angenommen). Beispiele bei 3.000 EUR/Monat: Solid SEPA 0,5 % (Core) = 180 EUR/Jahr, Krak Karten-Aufladung 3,75 % = 1.353 EUR/Jahr. Bei Solid haengt der SEPA-Satz am Tarif (`pctByTier`: 0,5 % Core, 0,25 % Prime, 0 % Ultra).
+Feld `fundingOptions` pro Karte: Liste aus Weg, Prozentsatz und Fixgebuehr je Einzahlung. Auswahl im Dropdown „Einzahlungsweg“ an der Karte (erscheint nur bei mehreren Wegen; **SEPA ist überall vorausgewählt**, sofern die Karte SEPA anbietet); die Kosten werden **von den Gebühren abgezogen**: Prozentsatz x Jahresumsatz + Fixgebühr x 12 (monatliche Einzahlung angenommen). Beispiele bei 3.000 EUR/Monat: Solid SEPA 0,5 % (Core) = 180 EUR/Jahr, Krak Karten-Aufladung 3,75 % = 1.353 EUR/Jahr. Bei Solid haengt der SEPA-Satz am Tarif (`pctByTier`: 0,5 % Core, 0,25 % Prime, 0 % Ultra).
 
 Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
 
@@ -94,6 +94,8 @@ Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
 | Nexo | SEPA → EURx · Krypto | Gebühr je Land im App · Krypto nur Netzwerkgebühr |
 | Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide kostenlos (SEPA bis 3 Werktage) |
 | Bleap | SEPA über eigene IBAN (Monerium) · Krypto-Transfer | kostenlos · Netzwerkgebühr |
+| MiniPay | SEPA → virtuelles EUR-Konto (Noah, landet als USDC/USDT) · Krypto aus Wallet | 1 € + 1 % je Einzahlung (laut MiniPay-FAQ) · Netzwerkgebühr |
+| Tria | SEPA → EUR-Konto (Noah) · Krypto (Tria Wallet) | 1 € + 0,25 % je Einzahlung · Netzwerk/Swap |
 | Instabank | kein Aufladen, Monatsrechnung per SEPA | Auszahlung aus Kreditrahmen 2,69 % |
 | Bybit | SEPA · Karte/Apple-Google Pay · Krypto | SEPA kostenlos · Karte 1,1 %, Apple/Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr |
 | ether.fi Cash | SEPA → USDC · Krypto (Bridge) · MoonPay | 0,90 € + 0,15 % · nur Gas, Bridge 0,03 % · MoonPay-Gebühr im Checkout |
