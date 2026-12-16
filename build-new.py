@@ -263,6 +263,7 @@ a{color:var(--accent)}
   <div class="filters">
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
+    <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
@@ -379,6 +380,7 @@ function render() {
   const fxRisk = parseFloat(document.getElementById('fxrisk').value) || 0;
   const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Checkbox (Default an): 25 % Abgeltungsteuer + Soli
   const supShare = parseFloat(document.getElementById('supshare').value) || 0;
+  const includeBonus = isChecked('startbonus');
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -442,7 +444,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -587,11 +589,8 @@ function cardHtml(r, isBest) {
       </div>
       <div class="net">
         <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
-        <div class="net-sub">Netto Jahr 1</div>
         ${monthlyHtml}
         ${returnHtml}
-        <div class="net-sub">ab Jahr 2: ${eur0(r.netY2)}${r.interestEur > 0 ? ` · mit Zins ${eur0(r.totalY1)} im Jahr 1` : ''}</div>
-        ${r.bonusEur > 0 ? `<div class="net-sub">inkl. ${eur0(r.bonusEur)} Startbonus (nur Jahr 1)</div>` : ''}
       </div>
     </div>
 
