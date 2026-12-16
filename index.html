@@ -247,7 +247,7 @@ a{color:var(--accent)}
   <p><strong>Anteil hohe Einkäufe</strong> — Anteil deiner Transaktionen über 500 €. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen. Der Prozentwert wird als Anteil am Umsatz gewichtet.</p>
   <p><strong>Bonus-Kategorien</strong> — Anteil deines Umsatzes in Kategorien mit Sonderrate (MiniPay: 5 % auf Reisen &amp; KI-/Dev-Tools; Bleap: 3 % auf Fahrten/Lieferdienste). Ohne Angabe (0 %) zählt nur die Basisrate. Weitere Sonderregeln (z. B. Bleap 20 % auf ausgewählte Abos, Instabank wechselnde Kategorie) bleiben Hinweis, weil nicht als feste Rate planbar. Supermärkte laufen bei SumUp separat über „Anteil Supermärkte“ (2 %).</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit komplettem USD-Cashback (Wirex) verlieren in Euro, wenn EUR/USD steigt. EUR/USD 2025 (ECB-Referenz): Tief 1,0198 (13.1.), Hoch 1,1837 (17.9.) — Spanne 16 %, USD in Euro −12 % über das Jahr, annualisierte Volatilität ~8 %. Abzug jedes Jahr vom Brutto-Cashback (Parameter oben, Default 8 %).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic &amp; eToro: Saveback/StockBack werden als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf wird nur der Kursgewinn über diesem Betrag versteuert, nicht der Cashback noch einmal. Checkbox „Steuerabzug auf Cashback“ oben (per Default an, 26,375 % mit Soli; abschalten, wenn der Sparerpauschbetrag noch frei ist). Keine Steuerberatung.</p>
   <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
@@ -827,6 +827,66 @@ const cards = [
     requiresSalary: false,
   },
   {
+    name: "COCA",
+    url: "https://coca.xyz/",
+    fundingOptions: [
+      { label: "SEPA (EUR-IBAN)", pct: 0, note: "kostenlos" },
+      { label: "Krypto (USDT/USDC/EURC)", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
+    ],
+    funding: "SEPA auf EUR-IBAN kostenlos · Krypto-Aufladung (USDT/USDC/EURC u. a.) nur Netzwerkgebühr",
+    sellsCrypto: false, // USD/EUR-Self-Custody-Balance, Zahlung daraus ohne Verkauf
+    pricingUrl: "https://help.coca.xyz/support/solutions/articles/205000042710-tier-system-terms-conditions",
+    curve: true,
+    curveNote: "Curve: Cashback in Tierrate nur Premium+/Elite, sonst 1 % (COCA-Terms ab 1.4.2026)",
+    curveUrl: "https://help.coca.xyz/support/solutions/articles/205000042710-tier-system-terms-conditions",
+    variants: [
+      { tier: "Starter", path: "1 % (Claim bis $15/Monat)", minBalanceEur: 0, rate: 0.01, cap: 15, annualFeeUsd: 0 },
+      { tier: "Standard", path: "3 % (Claim bis $25/Monat)", minBalanceEur: 0, rate: 0.03, cap: 25, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 300, priceUsd: 1.55 }, depositNote: "300 COCA gestakt (~470 $)" },
+      { tier: "Standard+", path: "4 % (Claim bis $35/Monat)", minBalanceEur: 0, rate: 0.04, cap: 35, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 1000, priceUsd: 1.55 }, depositNote: "1.000 COCA gestakt (~1.500 $)" },
+      { tier: "Premium", path: "5 % (Claim bis $60/Monat)", minBalanceEur: 0, rate: 0.05, cap: 60, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 3000, priceUsd: 1.55 }, depositNote: "3.000 COCA gestakt (~4.700 $)" },
+      { tier: "Premium+", path: "6 % (Claim bis $140/Monat)", minBalanceEur: 0, rate: 0.06, cap: 140, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 10000, priceUsd: 1.55 }, depositNote: "10.000 COCA gestakt (~15.000 $)" },
+      { tier: "Elite", path: "8 % (Claim bis $350/Monat)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
+    ],
+    cashbackCurrency: "Stablecoins (USD/EUR)",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.019, // beobachteter FX-Markup ~1,9 % (Test) auf Fremdwährungsumsatz
+    interestAPY: 0.05,
+    interestNote: "5 % APY auf USD-Balance (variabel, EUR ohne APY)",
+    notes: "Cashback unbegrenzt verdient, aber Claim-Capacity je Monat gedeckelt (Basis hier; Booster durch Umsatz/Tenure/Extra-Stake möglich, Unbezahltes verfällt nach 12 Monaten); Stake-Lock ohne Yield, Freigabe erst nach Kündigung + 30 Tage Cooldown — Reserve über Tokenrisiko; 50-%-Abo-Rebate je Kategorie (bis $70) nicht eingerechnet; APY nur auf USD-Balance",
+    requiresSalary: false,
+  },
+  {
+    name: "Revolut",
+    url: "https://revolut.com/de-DE/our-pricing-plans",
+    fundingOptions: [
+      { label: "SEPA auf Revolut-Konto", pct: 0, note: "kostenlos" },
+    ],
+    funding: "SEPA auf Revolut-Konto kostenlos",
+    sellsCrypto: false,
+    pricingUrl: "https://revolut.com/de-DE/our-pricing-plans",
+    variants: [
+      { tier: "Standard", path: "1 Punkt pro 10 €", minBalanceEur: 0, rate: 0.001, annualFeeUsd: 0 },
+      { tier: "Plus", path: "1 Punkt pro 10 €", minBalanceEur: 0, rate: 0.001, annualFeeUsd: 29.99 * EUR_USD },
+      { tier: "Premium", path: "1 Punkt pro 4 €", minBalanceEur: 0, rate: 0.0025, annualFeeUsd: 89 * EUR_USD },
+      { tier: "Metal", path: "1 Punkt pro 2 €", minBalanceEur: 0, rate: 0.005, annualFeeUsd: 155 * EUR_USD },
+      { tier: "Ultra", path: "1 Punkt pro 1 €", minBalanceEur: 0, rate: 0.01, annualFeeUsd: 650 * EUR_USD },
+    ],
+    fxPerTier: { Standard: 0.01, Plus: 0.005, Premium: 0.005, Metal: 0, Ultra: 0 },
+    cashbackCurrency: "RevPoints",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.01,
+    interestAPY: 0,
+    interestNote: "Tagesgeld/Geldmarktfonds separat (nicht eingerechnet)",
+    notes: "RevPoints ohne festen Euro-Wert — hier mit 1 Cent/Punkt gerechnet (Einlösung v. a. Meilen/Reisen, Wert je nach Weg höher oder niedriger); Abo-Preise bei Jahreszahlung (Ultra Einführungsangebot); FX-/Wochenend-Gebühren je nach Plan pauschal in fxPerTier",
+    requiresSalary: false,
+  },
+  {
     name: "C24",
     url: "https://www.c24.de/preise",
     fundingOptions: [
@@ -1218,7 +1278,7 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     lockYieldPct = tier.lockYieldPct || 0;
   } else if (tier.lock) {
     // Fester Token-Betrag (Solid FUSE, ether.fi VIP ETHFI)
-    const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || 0;
+    const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || tier.lock.priceUsd || 0;
     tokenLockEur = tier.lock.amount * price / EUR_USD;
     tokenName = tier.lock.symbol;
     lockAmount = tier.lock.amount;

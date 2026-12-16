@@ -22,7 +22,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 13.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -45,6 +45,8 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 - **Tria** (Lite/Pro/Max, self-custodial Visa via Rain) — Bänder: Lite 1,5 % bis $1.000/Monat dann 0,5 %, Pro 4,5 % bis $1.000 dann 1 %, Max 6 % bis $2.000 dann 1 % (USDT); Mitgliedschaft $20/$109/$250 pro Jahr; dazu 0,5 % Kaufgebühr auf jeden Umsatz (`spendFeePct`, in Gebühren) und 1 % FX fremdwährungsseitig.
 - **Plasma One** (Standard/Premium/Platinum, XPL-Cashback) — Bänder: Standard 1 % bis $500 dann 0,1 % (frei), Premium 2 % bis $1.000 / 1 % bis $2.000 / 0,25 % danach ($600/Jahr oder XPL-Lock), Platinum 3 % bis $3.000 / 2 % bis $10.000 / 1 % danach ($2.500/Jahr oder XPL-Lock); zeitlich begrenzte Boosts (eBay 10 %, Apple/Reisen bis 20 %) nicht eingerechnet.
 - **Invity** (Basis/Regelmäßig/Häufig/Extra) — Cashback in BTC: ohne Investition 0 % + 4 €/Monat; ab 240 €/Monat Auto-Investment 1,5 % auf Ausgaben bis 500 €/Monat (Häufig ab 480 € bis 1.000 €, Extra ab 960 € bis 2.000 €), keine Gebühr. 1,5 % nur bei Qualifikation bis 30.11.2026, danach 1 %.
+- **COCA** (Starter bis Elite) — Cashback 1/3/4/5/6/8 % unbegrenzt verdient, aber Claim-Capacity $15/$25/$35/$60/$140/$350 pro Monat gedeckelt (hier als `cap` gerechnet; Booster möglich); höhere Stufen nur mit gestakten COCA (300 bis 30.000, Lock-Reserve über Tokenrisiko, Kurs ~1,55 $ angesetzt); 5 % APY nur auf USD-Balance; FX-Markup beobachtet ~1,9 %.
+- **Revolut** (Standard/Plus/Premium/Metal/Ultra) — RevPoints: 1 Punkt pro 10/10/4/2/1 €; ohne festen Euro-Wert, hier mit 1 Cent/Punkt gerechnet (0,1/0,1/0,25/0,5/1 %); Abo-Jahrespreise 0/29,99/89/155/650 € (Ultra Einführungspreis).
 - **Amazon Visa** (Openbank Pay) — 1 Amazon-Punkt je 1 € bei Amazon.de (1 %), 1 Punkt je 2 € sonst (0,5 %), 0 € Jahresgebühr, 1,5 % FX, Teilzahlung voreingestellt (18,25 % eff.).
 - **PAYBACK Visa** — 1 Punkt je 5 € (0,2 %), 29 €/Jahr, dafür 0 % FX und weltweit kostenlos Bargeld.
 - **PAYBACK Amex** — 1 Punkt je 3 € ≈ 0,33 %, 0 € Gebühr, 2 % FX; Referenz für klassische Punktekarten.
