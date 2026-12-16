@@ -140,8 +140,6 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .net-big{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .net-big.neg{color:var(--red)}
 .net-sub{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.badge{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:700;color:var(--accent);
-  background:var(--accent-soft);border:1px solid #c7dbff;border-radius:999px;padding:3px 10px}
 .pill{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--muted);
   background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .breakdown{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding-top:12px;
@@ -535,7 +533,7 @@ function cardHtml(r, isBest) {
       <div>
         <div class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></div>
         <div class="tier">${r.tierName}${r.depositNote ? ` · ${r.depositNote}` : ''}</div>
-        <div><span class="pill">${r.cashbackCurrency}</span>${isBest && r.netY1 > 0 ? '<span class="badge">Beste Kombi</span>' : ''}</div>
+        <div><span class="pill">${r.cashbackCurrency}</span></div>
       </div>
       <div class="net">
         <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
