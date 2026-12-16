@@ -532,12 +532,12 @@ const cards = [
     ],
     tierChoice: true,
     cashbackCurrency: "EURC (90 % Wert)",
-    // Auszahlung in EURC (oder USDC/USDT/BTC): nur 90 % des Werts, 10 % gehen zwangsweise in FUSE
+    // Auszahlung in EURC (oder USDC/USDT/BTC): man bekommt nur 90 % ausgezahlt
     cashbackFactor: 0.9,
-    // Cashback-Auszahlung wählbar: EURC (90 % Wert, 10 % zwangsweise FUSE) oder
+    // Cashback-Auszahlung wählbar: EURC (man bekommt nur 90 %) oder
     // FUSE (100 % Wert, dafür Tokenrisiko-Abschlag auf das FUSE-Cashback)
     payouts: [
-      { label: "EURC (90 % Wert)", factor: 0.9, currency: "EURC (90 % Wert)", note: "10 % des Cashbacks zwangsweise in FUSE, Wertfaktor 90 %" },
+      { label: "EURC (90 % Wert)", factor: 0.9, currency: "EURC (90 % Wert)", note: "man bekommt nur 90 % des Cashbacks ausgezahlt" },
       { label: "FUSE (100 %)", factor: 1, currency: "FUSE", tokenRisk: true, note: "100 % Wert in FUSE, dafür Tokenrisiko-Abschlag aufs Cashback" },
     ],
     monthlyCap: null, // kein Cap
@@ -548,7 +548,7 @@ const cards = [
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
     interestNote: "Earn ~4,5 %, aber nicht kartenverfügbar",
     funding: "SEPA/Bank 0,5 % (Core), 0,25 % (Prime), 0 % (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 %",
-    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig; 10 % des Cashbacks gehen zwangsweise in FUSE (in FUSE wären es 100 %)",
+    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig; bei EURC-Auszahlung bekommt man nur 90 % des Cashbacks (in FUSE 100 %)",
     requiresSalary: false,
   },
   {

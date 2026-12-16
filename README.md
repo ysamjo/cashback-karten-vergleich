@@ -83,7 +83,7 @@ Damit sind alle 15 Karten abgedeckt.
 FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpanda) immer.
 
 ## Solid: Cashback-Auszahlung EURC oder FUSE
-Per Dropdown („Cashback-Auszahlung") an der Solid-Karte wählbar (`payouts` an der Karte): **EURC** = 90 % Wert (`factor: 0.9`), weil 10 % zwangsweise in FUSE gekauft werden — Default. **FUSE** = 100 % Wert (`factor: 1`), dafür wird der Tokenrisiko-Abschlag (Parameter oben) auf das FUSE-Cashback in jedem Jahr abgezogen (Aufschlüsselung „Tokenrisiko Cashback"). Währungspill und % -Wert-Anzeige folgen der Auswahl.
+Per Dropdown („Cashback-Auszahlung") an der Solid-Karte wählbar (`payouts` an der Karte): **EURC** = 90 % Wert (`factor: 0.9`), man bekommt nur 90 % des Cashbacks ausgezahlt — Default. **FUSE** = 100 % Wert (`factor: 1`), dafür wird der Tokenrisiko-Abschlag (Parameter oben) auf das FUSE-Cashback in jedem Jahr abgezogen (Aufschlüsselung „Tokenrisiko Cashback"). Währungspill und % -Wert-Anzeige folgen der Auswahl.
 
 ## Solid: drei Wege pro Tier
 Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Der Weg wird an der Karte per Auswahlfeld („Weg zum Tarif“) gewählt und die Karte rechnet sich neu; sortiert wird über alle Karten. Token-Locks stehen in Euro unter „Details & Hinweise“, die Token-Menge als Unterzeile (Solid FUSE, ether.fi ETHFI, Wirex WPAY, Nexo NEXO).
