@@ -199,7 +199,7 @@ a{color:var(--accent)}
     <div class="input-group">
       <label for="portfolio">Portfolio</label>
       <div class="value-row">
-        <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
+        <input type="number" id="portfolio" value="0" min="0" max="500000" step="500">
         <span class="unit">€</span>
       </div>
       <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
@@ -239,7 +239,7 @@ a{color:var(--accent)}
     <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
-        <input type="number" id="foreign" value="10" min="0" max="100" step="5">
+        <input type="number" id="foreign" value="0" min="0" max="100" step="5">
         <span class="unit">%</span>
       </div>
       <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>

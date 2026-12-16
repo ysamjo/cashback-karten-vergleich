@@ -145,7 +145,7 @@ a{color:var(--accent)}
     <div class="input-group">
       <label for="portfolio">Portfolio</label>
       <div class="value-row">
-        <input type="number" id="portfolio" value="15000" min="0" max="500000" step="500">
+        <input type="number" id="portfolio" value="0" min="0" max="500000" step="500">
         <span class="unit">€</span>
       </div>
       <div class="hint">Kapital, das bei einer Börse geparkt werden kann</div>
@@ -185,7 +185,7 @@ a{color:var(--accent)}
     <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
-        <input type="number" id="foreign" value="10" min="0" max="100" step="5">
+        <input type="number" id="foreign" value="0" min="0" max="100" step="5">
         <span class="unit">%</span>
       </div>
       <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
@@ -281,14 +281,14 @@ const cards = [
     curve: true,
     url: "https://www.krak.app/de/card",
     fundingOptions: [
-      { label: "SEPA / Instant", pct: 0, note: "gratis" },
+      { label: "SEPA / Instant", pct: 0, note: "kostenlos" },
       { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75 %" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
     ],
     bonusEur: 10,
     bonusNote: "KwK-Aktion (Werber + Geworbener), befristet",
     earn: "Krak Vaults: bis 8 % APY auf ausgesuchte Assets (EEA)",
-    funding: "SEPA/Instant gratis · Karte & Apple/Google Pay 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr",
+    funding: "SEPA/Instant kostenlos · Karte & Apple/Google Pay 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // EUR-Guthaben bei Kraken möglich
     pricingUrl: "https://www.krak.app/de/pricing",
     // Tiers mit Schwellen in EUR
@@ -320,10 +320,10 @@ const cards = [
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.minipay.com",
     fundingOptions: [
-      { label: "Krypto (Wallet)", pct: 0, note: "gratis (Netzwerkgebühr)" },
+      { label: "Krypto (Wallet)", pct: 0, note: "kostenlos (Netzwerkgebühr)" },
       { label: "Fiat (extern)", pct: 0, note: "Gebühr je Anbieter, nicht bei MiniPay" },
     ],
-    funding: "Krypto aus Wallet gratis (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
+    funding: "Krypto aus Wallet kostenlos (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
     sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
     tiers: [
       { name: "Standard", minBalance: 0, rate: 0.02 },
@@ -345,11 +345,11 @@ const cards = [
     curve: true,
     url: "https://wirexapp.com/cards",
     fundingOptions: [
-      { label: "SEPA / Easy", pct: 0, note: "gratis" },
+      { label: "SEPA / Easy", pct: 0, note: "kostenlos" },
       { label: "Karten-Aufladung", pct: 0, note: "0 %+ (je Land)" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
     ],
-    funding: "SEPA/Easy Bank Transfer gratis · Karten-Aufladung 0 %+ (je Land) · Krypto nur Netzwerkgebühr",
+    funding: "SEPA/Easy Bank Transfer kostenlos · Karten-Aufladung 0 %+ (je Land) · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft automatisch Krypto
     pricingUrl: "https://wirexone.freshdesk.com",
     tiers: [
@@ -488,7 +488,7 @@ const cards = [
     url: "https://www.solid.xyz/card",
     fundingOptions: [
       { label: "SEPA / Bank", pctByTier: true, note: "0,5 % Core · 0,25 % Prime · 0 % Ultra" },
-      { label: "Krypto (Fuse)", pct: 0, note: "gratis" },
+      { label: "Krypto (Fuse)", pct: 0, note: "kostenlos" },
       { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1 %" },
     ],
     earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
@@ -529,7 +529,7 @@ const cards = [
     fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0 %
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
     interestNote: "Earn ~4,5 %, aber nicht kartenverfügbar",
-    funding: "SEPA/Bank 0,5 % (Core), 0,25 % (Prime), 0 % (Ultra) · Krypto: Fuse gratis, andere Chains 0,03–0,1 %",
+    funding: "SEPA/Bank 0,5 % (Core), 0,25 % (Prime), 0 % (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 %",
     notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig; 10 % des Cashbacks gehen zwangsweise in FUSE (in FUSE wären es 100 %)",
     requiresSalary: false,
   },
@@ -540,12 +540,12 @@ const cards = [
     curveUrl: "https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards",
     url: "https://www.bybit.eu/de-EU/cards",
     fundingOptions: [
-      { label: "SEPA (Bybit EU)", pct: 0, note: "gratis" },
+      { label: "SEPA (Bybit EU)", pct: 0, note: "kostenlos" },
       { label: "Karte", pct: 0.011, note: "1,1 %" },
       { label: "Apple / Google Pay", pct: 0.018, fixedEur: 0.24, note: "1,8 % + 0,24 €" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
     ],
-    funding: "SEPA gratis (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
+    funding: "SEPA kostenlos (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft Krypto beim Bezahlen
     pricingUrl: "https://www.bybit.eu/de-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
     tiers: [
@@ -569,7 +569,7 @@ const cards = [
     curveUrl: "https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644",
     url: "https://traderepublic.com/de-de/card",
     fundingOptions: [
-      { label: "SEPA aufs TR-Konto", pct: 0, note: "gratis" },
+      { label: "SEPA aufs TR-Konto", pct: 0, note: "kostenlos" },
     ],
     earn: "2,5 % aufs Verrechnungskonto — zählt in der Zins-Spalte, aber nur beim Euro-Weg (bei Krypto-Zahlung liegt das Guthaben in Krypto)",
     sellsCrypto: false, // Euro-Zahlung möglich
@@ -589,7 +589,7 @@ const cards = [
     fxFee: 0, // keine Fremdwährungsgebühr
     interestAPY: 0.025, // 2,5 % p. a. aufs Guthaben
     interestNote: "2,5 % aufs Guthaben",
-    funding: "SEPA aufs TR-Konto gratis",
+    funding: "SEPA aufs TR-Konto kostenlos",
     notes: "Saveback nur mit ≥ 50 €/Monat Sparplan; Auszahlung als Sparplan, nicht bar. Krypto-Zahlung: 2 % statt 1 %, aber kein Guthabenzins (Kapital liegt in Krypto). ATM frei ab 100 €",
     requiresSalary: false,
   },
@@ -598,7 +598,7 @@ const cards = [
     curve: true,
     url: "https://www.bitpanda.com/de/card",
     fundingOptions: [
-      { label: "SEPA-Einzahlung", pct: 0, note: "gratis" },
+      { label: "SEPA-Einzahlung", pct: 0, note: "kostenlos" },
       { label: "Karte / ApplePay", pct: 0, note: "laut Anbieter ohne Zusatzgebühr" },
     ],
     funding: "SEPA-Einzahlung 0 € · Karte/Apple Pay laut Anbieter ohne Zusatzgebühr",
@@ -626,7 +626,7 @@ const cards = [
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.etoro.com/de/money/debit-card/",
     fundingOptions: [
-      { label: "SEPA / Echtzeit", pct: 0, note: "gratis aufs Money-Konto" },
+      { label: "SEPA / Echtzeit", pct: 0, note: "kostenlos aufs Money-Konto" },
     ],
     earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
     sellsCrypto: false, // zahlt aus EUR
@@ -646,7 +646,7 @@ const cards = [
     fxFee: 0, // keine Fremdwährungsgebühr
     interestAPY: 0, // Zins gilt aufs Trading-Guthaben, nicht auf das Karten-Konto
     interestNote: "Zins nicht kartenverfügbar",
-    funding: "SEPA/Echtzeit aufs eToro-Money-Konto gratis",
+    funding: "SEPA/Echtzeit aufs eToro-Money-Konto kostenlos",
     notes: "Auszahlung in Aktien, 12 Mon. Sperre; Aktion bis 31.12.2026; Zugang ab ~25k $ Club oder Abo",
     requiresSalary: false,
   },
@@ -741,7 +741,7 @@ const cards = [
     curveUrl: "https://vestonaut.com/deal/curve",
     url: "https://crypto.com/de/cards/",
     fundingOptions: [
-      { label: "SEPA über Monerium", pct: 0, note: "gratis" },
+      { label: "SEPA über Monerium", pct: 0, note: "kostenlos" },
       { label: "Krypto-Transfer", pct: 0, note: "nur Netzwerkgebühr" },
     ],
     earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
@@ -799,7 +799,7 @@ const cards = [
     fxFee: 0, // 0 % FX und 0 % Umwandlung
     interestAPY: 0,
     interestNote: "kein Guthabenzins",
-    funding: "SEPA über eigene IBAN (Monerium) gratis · Krypto-Transfer (Netzwerkgebühr)",
+    funding: "SEPA über eigene IBAN (Monerium) kostenlos · Krypto-Transfer (Netzwerkgebühr)",
     notes: "1 % bis 3.000 €/Monat; 3 % Fahrten/Lieferdienste, 20 % auf Abos; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage; ATM frei bis 400 €/Mon., dann 2 %",
     requiresSalary: false,
   },
@@ -810,10 +810,10 @@ const cards = [
     curveUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
     url: "https://www.telekom.de/hilfe/magenta-pay",
     fundingOptions: [
-      { label: "Karten-Aufladung", pct: 0, note: "gratis (Visa/Mastercard)" },
-      { label: "SEPA", pct: 0, note: "gratis, bis 3 Werktage" },
+      { label: "Karten-Aufladung", pct: 0, note: "kostenlos (Visa/Mastercard)" },
+      { label: "SEPA", pct: 0, note: "kostenlos, bis 3 Werktage" },
     ],
-    funding: "Karten-Aufladung (Visa/Mastercard) gratis · SEPA gratis, bis 3 Werktage",
+    funding: "Karten-Aufladung (Visa/Mastercard) kostenlos · SEPA kostenlos, bis 3 Werktage",
     sellsCrypto: false, // reine Fiat-Karte
     pricingUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
     tiers: [

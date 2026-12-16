@@ -10,7 +10,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Anteil hohe Einkäufe (%)** — Anteil der Transaktionen über 500 € (Default 0); nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € je Einkauf). Hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet (nur erste 500 $ cashback-fähig), der Prozentwert als Anteil am Umsatz gewichtet
 - **Anteil Bonus-Kategorien (%)** — Anteil des Umsatzes in Sonderkategorien mit höherer Rate (Default 0 % = nur Basisrate). Pro Karte über `categoryRate`/`categoryLabel` hinterlegt (MiniPay: 5 % Reisen & KI-/Dev-Tools; Bleap: 3 % Fahrten/Lieferdienste); der Prozentwert wird als Anteil am Umsatz gewichtet, danach greift der Monats-Cap. Weitere Sonderregeln (Bleap 20 % auf ausgewählte Abos, Instabank wechselnde Kategorie) bleiben Hinweis, weil nicht als feste Rate planbar
 - **Risiko-Reserve** — Lock × Risikoabschlag wird in **jedem Jahr** abgezogen (auch ab Jahr 2); nur der Startbonus ist einmalig. **Return-Anzeige** pro Karte: Netto pro Monat (€ und % aufs Portfolio) und pro Jahr — Jahres-% aufs Portfolio mit Zinseszins ((1+Monatsrate)^12 − 1), dazu Jahres-% vom Umsatz
-- **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
+- **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 0 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt; potenzielle steuerliche Implikationen)
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
 - **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro Karte Netto Jahr 1 groß, daneben der Return pro Monat (Netto ÷ 12 in € und % aufs Portfolio) und pro Jahr (aufs Portfolio mit Zinseszins, dazu % vom Jahresumsatz), ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Kartenname.
@@ -57,17 +57,17 @@ Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
 
 | Karte | Einzahlungsweg | Kosten |
 | --- | --- | --- |
-| Solid | SEPA/EUR-Konto (Wirex-IBAN, EURC 1:1) · Krypto | **Bank-Einzahlung 0,5 % (Core) / 0,25 % (Prime) / 0 % (Ultra)** — erste 3 SEPA-Einzahlungen gratis (Aktion bis 13.12.2026) · Krypto: Fuse gratis, andere Chains 0,03–0,1 % |
-| Trade Republic | SEPA aufs Verrechnungskonto | gratis |
-| eToro | SEPA/Echtzeit aufs Money-Konto | gratis |
-| Krak (Kraken) | SEPA/Instant · Karte & Apple/Google Pay · Krypto | SEPA gratis · Karte 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr |
+| Solid | SEPA/EUR-Konto (Wirex-IBAN, EURC 1:1) · Krypto | **Bank-Einzahlung 0,5 % (Core) / 0,25 % (Prime) / 0 % (Ultra)** — erste 3 SEPA-Einzahlungen kostenlos (Aktion bis 13.12.2026) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 % |
+| Trade Republic | SEPA aufs Verrechnungskonto | kostenlos |
+| eToro | SEPA/Echtzeit aufs Money-Konto | kostenlos |
+| Krak (Kraken) | SEPA/Instant · Karte & Apple/Google Pay · Krypto | SEPA kostenlos · Karte 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr |
 | Bitpanda | SEPA · Karte/Apple Pay | 0 € (laut Anbieter) |
-| Wirex One | SEPA/Easy Bank Transfer · Karten-Aufladung · Krypto | SEPA gratis · Karte 0 %+ je Land · Krypto nur Netzwerkgebühr |
+| Wirex One | SEPA/Easy Bank Transfer · Karten-Aufladung · Krypto | SEPA kostenlos · Karte 0 %+ je Land · Krypto nur Netzwerkgebühr |
 | Nexo | SEPA → EURx · Krypto | Gebühr je Land im App · Krypto nur Netzwerkgebühr |
-| Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide gratis (SEPA bis 3 Werktage) |
-| Bleap | SEPA über eigene IBAN (Monerium) · Krypto-Transfer | gratis · Netzwerkgebühr |
+| Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide kostenlos (SEPA bis 3 Werktage) |
+| Bleap | SEPA über eigene IBAN (Monerium) · Krypto-Transfer | kostenlos · Netzwerkgebühr |
 | Instabank | kein Aufladen, Monatsrechnung per SEPA | Auszahlung aus Kreditrahmen 2,69 % |
-| Bybit | SEPA · Karte/Apple-Google Pay · Krypto | SEPA gratis · Karte 1,1 %, Apple/Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr |
+| Bybit | SEPA · Karte/Apple-Google Pay · Krypto | SEPA kostenlos · Karte 1,1 %, Apple/Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr |
 | ether.fi Cash | SEPA → USDC · Krypto (Bridge) · MoonPay | 0,90 € + 0,15 % · nur Gas, Bridge 0,03 % · MoonPay-Gebühr im Checkout |
 | PAYBACK Amex / Amex Green / Gold | kein Aufladen, Monatsrechnung per Lastschrift | — |
 
