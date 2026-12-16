@@ -245,7 +245,7 @@ a{color:var(--accent)}
   <p><strong>Anteil hohe Einkäufe</strong> — Anteil deiner Transaktionen über 500 €. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen. Der Prozentwert wird als Anteil am Umsatz gewichtet.</p>
   <p><strong>Bonus-Kategorien</strong> — Anteil deines Umsatzes in Kategorien mit Sonderrate (MiniPay: 5 % auf Reisen &amp; KI-/Dev-Tools; Bleap: 3 % auf Fahrten/Lieferdienste). Ohne Angabe (0 %) zählt nur die Basisrate. Weitere Sonderregeln (z. B. Bleap 20 % auf ausgewählte Abos, Instabank wechselnde Kategorie) bleiben Hinweis, weil nicht als feste Rate planbar.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit komplettem USD-Cashback (Wirex) verlieren in Euro, wenn EUR/USD steigt. EUR/USD 2025 (ECB-Referenz): Tief 1,0198 (13.1.), Hoch 1,1837 (17.9.) — Spanne 16 %, USD in Euro −12 % über das Jahr, annualisierte Volatilität ~8 %. Abzug jedes Jahr vom Brutto-Cashback (Parameter oben, Default 8 %).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte/USDC · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic &amp; eToro: Saveback/StockBack werden als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf wird nur der Kursgewinn über diesem Betrag versteuert, nicht der Cashback noch einmal. Checkbox „Steuerabzug auf Cashback“ oben (per Default an, 26,375 % mit Soli; abschalten, wenn der Sparerpauschbetrag noch frei ist). Keine Steuerberatung.</p>
   <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
@@ -558,9 +558,11 @@ const cards = [
     sellsCrypto: false, // komplett in EUR führbar: SEPA aufs Funding-Konto, Zahlung direkt aus EUR-Guthaben (Krypto wird nur bei zu niedrigem EUR-Saldo verkauft)
     pricingUrl: "https://www.bybit.eu/de-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.01 },
+      // EU-Karte: 5 Punkte je € Umsatz; Auto-Cashback 0,002 €/Punkt = 1 %,
+      // Einlösung im Rewards Market: 13.000 Punkte = 30 € -> 5*30/13000 = 1,1538 %
+      { name: "Standard", minBalance: 0, rate: 5 * 30 / 13000 },
     ],
-    cashbackCurrency: "USDC",
+    cashbackCurrency: "Punkte/USDC",
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -568,7 +570,7 @@ const cards = [
     fxFee: 0.005, // 0,5 % nur bei Fremdwährungs-Zahlung; EUR aus EUR-Guthaben ohne FX
     interestAPY: 0, // Auto-Interest, niedrig/unklar
     interestNote: "~0% (niedrig)",
-    notes: "1 % ohne Cap; komplett in EUR führbar (SEPA auf Bybit EU, Zahlung direkt aus EUR-Guthaben, kein Krypto-Verkauf); Cashback in USDC",
+    notes: "1% ohne Cap; komplett in EUR führbar (SEPA auf Bybit EU, Zahlung direkt aus EUR-Guthaben, kein Krypto-Verkauf); Cashback als Punkte (5 Punkte/€) — Auto-Cashback 1 % in USDC, Einlösung im Rewards Market 13.000 Punkte = 30 € (≈1,15 %, hier gerechnet)",
     requiresSalary: false,
   },
   {
@@ -813,6 +815,31 @@ const cards = [
     interestNote: "kein Guthabenzins",
     funding: "SEPA über eigene IBAN (Monerium) kostenlos · Krypto-Transfer (Netzwerkgebühr)",
     notes: "1 % bis 3.000 €/Monat; 3 % Fahrten/Lieferdienste, 20 % auf Abos; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage; ATM frei bis 400 €/Mon., dann 2 %",
+    requiresSalary: false,
+  },
+  {
+    name: "SumUp",
+    url: "https://www.sumup.com/de-de/privat/",
+    fundingOptions: [
+      { label: "SEPA aufs SumUp-Konto", pct: 0, note: "kostenlos" },
+    ],
+    funding: "SEPA aufs SumUp-E-Geld-Konto kostenlos",
+    sellsCrypto: false,
+    pricingUrl: "https://www.sumup.com/de-de/preise/",
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0.005 },
+    ],
+    categoryRate: 0.05, // bis 5 % bei teilnehmenden SumUp-Händlern (Supermärkte 2 %)
+    categoryLabel: "teilnehmende SumUp-Händler (Supermärkte 2 %)",
+    cashbackCurrency: "EUR (Cashback)",
+    monthlyCapEur: 10, // max. 10 € Cashback je 30 Tage
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0, // kein eigenes FX-Entgelt laut Preisverzeichnis
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "0,5 % sonstige Kartenzahlungen; bis 5 % bei teilnehmenden SumUp-Händlern (Supermärkte 2 %), Raten in App variabel; max. 10 € Cashback/30 Tage; kostenloses E-Geld-Konto (SumUp EU Payments UAB) ohne Einlagensicherung; 3× ATM/Monat kostenlos, Fremdwährungs-ATM danach 2 %",
     requiresSalary: false,
   },
   {

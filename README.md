@@ -19,7 +19,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 13.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -36,6 +36,8 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 - **Crypto.com** — Cashback in CRO mit Monatsband: Ruby 1,5 % bis 750 $, Jade 2,5 % bis 1.500 $, Icy 3,5 % bis 3.000 $ (+0,5 %), Obsidian 4,5 % bis 5.000 $ (+1 %); Stufe per Abo (39,90 / 249,90 €/Jahr) oder 12-Monats-CRO-Lock (`lockEurValue`: 450 / 4.500 / 45.000 / 450.000 €), FX 0,2 % (Icy/Obsidian 0 %). Midnight ist gratis ohne Cashback.
 - **Bleap** — 1 % in USDC bis 3.000 €/Monat (Cap 30 €/Monat), 3 % Fahrten/Lieferdienste, 20 % auf ausgewählte Abos; 0 % FX und 0 % Umwandlung; ATM frei bis 400 €/Monat; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage. Self-Custody, SEPA über eigene IBAN (Monerium).
 - **Magenta Pay** (Telekom, ehem. payzy) — 1 % in Coins (100 Coins = 1 €), kein Cap, FX 2,5 % (max. 7,50 € je Zahlung), nur virtuelle Visa Debit.
+- **Bybit (EU)** — 1 % als Punkte (5 Punkte/€, Auto-Cashback 0,002 €/Punkt in USDC); Einlösung im Rewards Market: 13.000 Punkte = 30 € ⇒ effektiv ~1,15 % (hier gerechnet). Komplett in EUR führbar (SEPA, Zahlung aus EUR-Guthaben, kein Krypto-Verkauf), 0,5 % FX nur fremdwährungsseitig.
+- **SumUp Privatkonto** (seit Juli 2026, E-Geld ohne Einlagensicherung) — 0,5 % auf sonstige Kartenzahlungen, bis 5 % bei teilnehmenden SumUp-Händlern (Supermärkte 2 %, `categoryRate` über Anteil Bonus-Kategorien), max. 10 € Cashback/30 Tage (`monthlyCapEur`), kostenlos, kein FX-Entgelt.
 - **Amazon Visa** (Openbank Pay) — 1 Amazon-Punkt je 1 € bei Amazon.de (1 %), 1 Punkt je 2 € sonst (0,5 %), 0 € Jahresgebühr, 1,5 % FX, Teilzahlung voreingestellt (18,25 % eff.).
 - **PAYBACK Visa** — 1 Punkt je 5 € (0,2 %), 29 €/Jahr, dafür 0 % FX und weltweit kostenlos Bargeld.
 - **PAYBACK Amex** — 1 Punkt je 3 € ≈ 0,33 %, 0 € Gebühr, 2 % FX; Referenz für klassische Punktekarten.
