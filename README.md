@@ -13,16 +13,16 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Slippage Krypto-Einzahlung (%)** — Spread beim Kryptokauf für die Einzahlung (Default 0,2 %); greift nur, wenn an der Karte der Einzahlungsweg Krypto gewählt ist (`crypto: true` am Funding-Eintrag) und wird auf den Jahresumsatz als Einzahlungspreis gerechnet. Wer vorhandene Coins überweist statt zu kaufen: 0 %. Beispiel Stablecoin-Weg (SEPA zu Coinbase, dort in EURC/USDC tauschen, schicken): SEPA kostenlos, EUR→EURC/USDC im Orderbuch quasi ohne Spread (Simple Convert teurer), nur kleine Netzwerkgebühr — zusammen ~0,1–0,3 % statt pauschal 1 %
 - **Risiko-Reserve** — Lock × Tokenrisiko wird in **jedem Jahr** abgezogen (auch ab Jahr 2); nur der Startbonus ist einmalig. **Return-Anzeige** pro Karte: Netto pro Monat (€ und % aufs Portfolio) und pro Jahr — Jahres-% aufs Portfolio mit Zinseszins ((1+Monatsrate)^12 − 1), dazu Jahres-% vom Umsatz
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 0 %)
-- **Währungsrisiko USD (%)** — Abschlag pro Jahr auf das Brutto-Cashback von Karten mit komplettem USD-Cashback (`usdDenominated`, aktuell nur Wirex), Default 8 %. EUR/USD 2025 (ECB-Referenzkurse): Tief 1,0198 (13.1.2025), Hoch 1,1837 (17.9.2025) — Spanne 16,1 %, USD in Euro −12,2 % über das Jahr, annualisierte Volatilität ~7,8 % (2024: Spanne 7,8 %, Volatilität ~6 %)
+- **Währungsrisiko USD (%)** — Abschlag pro Jahr auf das Brutto-Cashback von Karten mit komplettem USD-Cashback (`usdDenominated`, z. B. Wirex, Tria, OKX, BitMart), Default 8 %. EUR/USD 2025 (ECB-Referenzkurse): Tief 1,0198 (13.1.2025), Hoch 1,1837 (17.9.2025) — Spanne 16,1 %, USD in Euro −12,2 % über das Jahr, annualisierte Volatilität ~7,8 % (2024: Spanne 7,8 %, Volatilität ~6 %)
 - **Checkbox „Steuerabzug auf Cashback"** (Default an) — zieht 26,375 % (25 % Abgeltungsteuer + Soli) vom Brutto-Cashback pro Jahr ab, nur bei `taxableCashback` (Trade Republic Saveback und eToro StockBack). Diese Cashbacks werden bei Gutschrift als Kapitalertrag versteuert (Abzug, nur Netto wird investiert); beim späteren Verkauf wird nur der Kursgewinn über dem investierten Netto-Betrag versteuert — nicht der Cashback-Betrag noch einmal. Checkbox abschalten, wenn der Sparerpauschbetrag noch frei ist (dann faktisch 0 %)
 - **Checkbox „Startboni einrechnen"** (Default an) — einmalige Willkommensprämien (Startbonus) zählen im Netto mit; ausgeschaltet zählen sie nicht mit (Netto = wiederkehrendes Ergebnis)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt; potenzielle steuerliche Implikationen)
-- **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
+- **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr oder Token-Lock/Staking aus
 - **Sortierung** — fest nach Netto Jahr 1 (höchster Wert zuerst). Die Anzeige ist eine Kartenliste (keine Tabelle): pro erreichbarem Tarif/einer Variante eine eigene Karte mit Tarifname prominent im Titel (z. B. „Solid · Ultra“), Netto Jahr 1 groß, daneben der Return pro Monat (Netto ÷ 12 in € und % aufs Portfolio) und pro Jahr (aufs Portfolio mit Zinseszins, dazu % vom Jahresumsatz), ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Karten- und Tarifname; die Wege zum Tarif (z. B. Solid/ether.fi: Einlage/Abo/Lock) bleiben Auswahl an der jeweiligen Karte.
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 13.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Instabank, OKX, BitMart, Coinbase
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -52,9 +52,22 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 - **PAYBACK Amex** — 1 Punkt je 3 € ≈ 0,33 %, 0 € Gebühr, 2 % FX; Referenz für klassische Punktekarten.
 - **Amex Green / Gold** — 1 MR-Punkt je € ≈ 0,5 %, 2 % FX; Green 55 €/Jahr, Gold 240 €/Jahr (trägt sich nur über die ~450 € Reise-/Shopping-Guthaben).
 - **Instabank** — keine allgemeine Cashback-Rate, nur wechselnder Kategorie-Rabatt (max. 50 €/Monat, 300 €/Jahr); FX 2,49 %, Bargeld 2,69 %, 0 zinsfreie Tage (18,9 % ab Tag 1).
+- **OKX Card** (EEA, Mastercard Debit via Monavate) — Cashback in USDG nur auf USDG-Zahlungen, Auszahlung innerhalb 72h: Standard 2 % bis 50 €/Monat, VIP 1 (ab ~100k € Guthaben) 4 % bis 300 €, VIP 2 (200k €) 4,5 % bis 450 €, VIP 3 (2 Mio. €) 5 % bis 1.000 €, VIP 4+ (5 Mio. €) 10 % bis 1.000 €; 0 € Gebühr, kein FX-Aufschlag; Einzahlung SEPA kostenlos (~0,1 % Spread EUR→USDG) oder Krypto (nur Netzwerkgebühr). Kein Krypto-Verkauf je Zahlung — Zahlung erfolgt aus dem OKX-Pay-Guthaben.
+- **BitMart Card** (EEA, Visa Debit) — Cashback in USDT (Gutschrift am 15. des Folgemonats ins Spot-Konto): Regular 1 % bis 20 $/Monat, VIP 1 (ab 8.000 $) 2 % bis 200 $, VIP 2 (20.000 $) 2,5 % bis 200 $, VIP 3 (50.000 $) 3,5 % bis 750 $; virtuelle Karte kostenlos (physisch ~70 $), FX 1,3 %; Einzahlung nur Krypto (USDT/USDC, nur Netzwerkgebühr). Promo-Kategorien bis 5–5,5 % nicht eingerechnet; Zahlung in BTC/ETH verkauft Coins (steuerlich relevant), Zahlung in USDT/USDC nicht.
+- **Coinbase Card** (EU/DE) — **aktuell kein Cashback** in der EU/Deutschland (1–4 % Rewards nur für US-Kunden), daher als Referenz mit 0 % geführt; 0 € Jahresgebühr, EUR/USDC-Zahlung gebührenfrei (kein Krypto-Verkauf), Krypto-Verkauf ~2,49 % Spread, SEPA-Einzahlung kostenlos.
+
+## Cashback-Auszahlung (Dropdown)
+Bei Karten mit wählbarer Auszahlungswährung erscheint direkt an der Karte das Dropdown „Cashback-Auszahlung“ (Feld `payouts`):
+- **Krak**: EUR oder BTC (beide Faktor 1)
+- **Nexo**: NEXO (volle Rate mit Tokenrisiko-Abschlag) oder BTC (~1/4 Rate, ohne Tokenrisiko)
+- **Solid**: EURC (90 % Wert) oder FUSE (100 % Wert mit Tokenrisiko-Abschlag)
+- **Bybit**: Rewards Market (13.000 Punkte = 30 € ≈ 1,15 %) oder Auto-Cashback in USDC/BTC (0,002 €/Punkt = 1,0 %)
+- **COCA**: EURC oder USDC (beide Faktor 1)
+
+Ändert ein Dropdown an einer Karte die Rangfolge, animiert die Liste die Verschiebung (FLIP) und führt Viewport-Scroll sowie Fokus automatisch mit der bearbeiteten Karte mit.
 
 ## Caps in Euro vs. Dollar
-Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €), stehen als `capEur`/`monthlyCapEur` und werden intern korrekt umgerechnet; Dollar-Caps (eToro, Crypto.com, Wirex, Nexo) als `cap`/`monthlyCap`.
+Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €, OKX 50–1.000 €), stehen als `capEur`/`monthlyCapEur` und werden intern korrekt umgerechnet; Dollar-Caps (eToro, Crypto.com, Wirex, Nexo, BitMart) als `cap`/`monthlyCap`.
 
 ## Bewusst nicht aufgenommen (Stand 13.12.2026, u. a. via mydealz geprüft)
 - **Advanzia Mastercard Gold / Cashback** — 0 €, aber Cashback nur als Händler-Aktionen in der App (bis 4 %, zeitlich begrenzt), keine feste Rate.

@@ -68,8 +68,9 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 
 /* Kartenliste */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;margin-bottom:14px}
+  padding:20px 22px;margin-bottom:14px;transition:box-shadow .35s ease,border-color .35s ease}
 .card.best{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.card.card-moved{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 12px 30px rgba(37,99,235,.18),0 0 0 2px var(--accent)}
 .card-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
 .card-name{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700}
 .card-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px;background:#fff}
@@ -212,7 +213,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit</em></label>
-    <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr</em></label>
+    <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr oder Staking</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
   </div>
@@ -247,7 +248,7 @@ a{color:var(--accent)}
   <p><strong>Anteil hohe Einkäufe</strong> — Anteil deiner Transaktionen über 500 €. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen. Der Prozentwert wird als Anteil am Umsatz gewichtet.</p>
   <p><strong>Bonus-Kategorien</strong> — Anteil deines Umsatzes in Kategorien mit Sonderrate (MiniPay: 5 % auf Reisen &amp; KI-/Dev-Tools; Bleap: 3 % auf Fahrten/Lieferdienste). Ohne Angabe (0 %) zählt nur die Basisrate. Weitere Sonderregeln (z. B. Bleap 20 % auf ausgewählte Abos, Instabank wechselnde Kategorie) bleiben Hinweis, weil nicht als feste Rate planbar. Supermärkte laufen bei SumUp separat über „Anteil Supermärkte“ (2 %).</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit komplettem USD-Cashback (Wirex) verlieren in Euro, wenn EUR/USD steigt. EUR/USD 2025 (ECB-Referenz): Tief 1,0198 (13.1.), Hoch 1,1837 (17.9.) — Spanne 16 %, USD in Euro −12 % über das Jahr, annualisierte Volatilität ~8 %. Abzug jedes Jahr vom Brutto-Cashback (Parameter oben, Default 8 %).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Coinbase: kein Cashback (EU).</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic &amp; eToro: Saveback/StockBack werden als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf wird nur der Kursgewinn über diesem Betrag versteuert, nicht der Cashback noch einmal. Checkbox „Steuerabzug auf Cashback“ oben (per Default an, 26,375 % mit Soli; abschalten, wenn der Sparerpauschbetrag noch frei ist). Keine Steuerberatung.</p>
   <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
@@ -310,6 +311,11 @@ const cards = [
       { name: "Starter", minBalance: 0, rate: 0, salaryBonus: 0 },
     ],
     cashbackCurrency: "EUR/BTC",
+    // Cashback-Auszahlung wählbar: Euro (kein Kursrisiko) oder Bitcoin
+    payouts: [
+      { label: "EUR", factor: 1, currency: "EUR", note: "Auszahlung in Euro (kein Kursrisiko)" },
+      { label: "BTC", factor: 1, currency: "BTC", note: "Auszahlung in Bitcoin (BTC-Kursschwankung)" },
+    ],
     salaryMinEur: 2500, // Salary Match erst ab 2.500 € Gehaltseingang (Schwelle, keine Gleitrate)
     salaryCapEur: 250, // max. 250 €/Monat bzw. 3.000 €/Jahr
     salaryMaxCountedEur: 25000, // anrechenbar sind max. 25.000 € Gehalt pro Monat
@@ -401,6 +407,11 @@ const cards = [
       { name: "Base", minBalance: 0, rate: 0, nexoPct: 0 },
     ],
     cashbackCurrency: "NEXO",
+    // Cashback-Auszahlung wählbar: volle Rate in NEXO (Tokenrisiko) oder ~1/4 in BTC
+    payouts: [
+      { label: "NEXO", factor: 1, currency: "NEXO", tokenRisk: true, note: "Volle Cashback-Rate in NEXO (Tokenrisiko-Abschlag)" },
+      { label: "BTC (~1/4 Rate)", factor: 0.25, currency: "BTC", note: "Auszahlung in BTC (~1/4 der NEXO-Rate, ohne Tokenrisiko)" },
+    ],
     monthlyCap: 200, // $/Monat
     tokenLockPct: null, // pro Tier aus nexoPct
     tokenName: "NEXO",
@@ -572,6 +583,13 @@ const cards = [
       { name: "Standard", minBalance: 0, rate: 5 * 30 / 13000 },
     ],
     cashbackCurrency: "Punkte (EUR)",
+    // Cashback-Auszahlung wählbar: Rewards Market (13.000 P. = 30 €, ~1,15 %)
+    // oder Auto-Cashback in USDC/BTC (0,002 €/Punkt = 1,0 %)
+    payouts: [
+      { label: "Rewards Market", factor: 1, currency: "Punkte (Rewards Market)", note: "13.000 Punkte = 30 EUR (~1,15 %)" },
+      { label: "Auto-Cashback USDC", factor: 13000 / 15000, currency: "USDC", note: "Automatisch als USDC (0,002 EUR/Punkt = 1,0 %)" },
+      { label: "Auto-Cashback BTC", factor: 13000 / 15000, currency: "BTC", note: "Automatisch als BTC (0,002 EUR/Punkt = 1,0 %)" },
+    ],
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -848,6 +866,11 @@ const cards = [
       { tier: "Elite", path: "8 % (Claim bis $350/Monat)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
     ],
     cashbackCurrency: "Stablecoins (USD/EUR)",
+    // Cashback-Auszahlung wählbar: EURC (Euro-Stablecoin) oder USDC (USD-Stablecoin)
+    payouts: [
+      { label: "EURC", factor: 1, currency: "EURC", note: "Auszahlung als Euro-Stablecoin (EURC)" },
+      { label: "USDC", factor: 1, currency: "USDC", note: "Auszahlung als USD-Stablecoin (USDC)" },
+    ],
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -933,6 +956,7 @@ const cards = [
       { tier: "Max", path: "6 % bis $2.000/Monat", minBalanceEur: 0, annualFeeUsd: 250 },
     ],
     cashbackCurrency: "USDT",
+    usdDenominated: true, // Cashback in USDT (USD) -> Währungsrisiko gegen Euro
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -1130,6 +1154,91 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     notes: "1 MR-Punkt je € (~0,5 %); 55 €/Jahr; 2 % nur bei Fremdwährung",
+    requiresSalary: false,
+  },
+  {
+    name: "OKX",
+    curve: true,
+    url: "https://www.okx.com/card",
+    fundingOptions: [
+      { label: "SEPA auf OKX", pct: 0.001, note: "SEPA kostenlos, ~0,1 % Spread EUR→USDG" },
+      { label: "Krypto-Einzahlung", pct: 0, note: "Nur Netzwerkgebühr", crypto: true },
+    ],
+    funding: "SEPA auf OKX kostenlos, ~0,1 % Spread EUR→USDG · Krypto-Einzahlung nur Netzwerkgebühr",
+    sellsCrypto: false, // Zahlung in USDG/USDC direkt vom OKX-Pay-Konto (kein Verkauf je Zahlung)
+    pricingUrl: "https://www.okx.com/help/okx-card-fees-and-limits",
+    // Tiers nach Guthaben in EUR (VIP-Level des OKX-Kontos)
+    tiers: [
+      { name: "VIP 4+", minBalance: 5000000, rate: 0.10, capEur: 1000 },
+      { name: "VIP 3", minBalance: 2000000, rate: 0.05, capEur: 1000 },
+      { name: "VIP 2", minBalance: 200000, rate: 0.045, capEur: 450 },
+      { name: "VIP 1", minBalance: 100000, rate: 0.04, capEur: 300 },
+      { name: "Standard (Non-VIP)", minBalance: 0, rate: 0.02, capEur: 50 }, // 2 % bis 50 €/Monat
+    ],
+    cashbackCurrency: "USDG",
+    usdDenominated: true, // Cashback in USDG (USD-Stablecoin) -> Währungsrisiko gegen Euro
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0,
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "Mastercard Debit (EEA via Monavate), Cashback nur auf USDG-Zahlungen, Auszahlung in USDG innerhalb 72h. Kein FX-Aufschlag, ~0,1 % Stablecoin-Spread.",
+    requiresSalary: false,
+  },
+  {
+    name: "BitMart",
+    curve: true,
+    url: "https://www.bitmart.com/card",
+    fundingOptions: [
+      { label: "Krypto-Einzahlung auf Spot", pct: 0, note: "Nur Netzwerkgebühr (USDT/USDC)", crypto: true },
+    ],
+    funding: "Krypto-Einzahlung aufs Spot-Konto nur Netzwerkgebühr (USDT/USDC)",
+    sellsCrypto: false, // bei USDT/USDC-Zahlung direkt aus dem Spot-Konto; BTC/ETH-Zahlung verkauft Coins (siehe Hinweise)
+    pricingUrl: "https://www.bitmart.com/card",
+    // Tiers nach Guthaben in USD (minBalance intern in EUR umgerechnet)
+    tiers: [
+      { name: "VIP 3", minBalance: 50000 / EUR_USD, rate: 0.035, cap: 750 },
+      { name: "VIP 2", minBalance: 20000 / EUR_USD, rate: 0.025, cap: 200 },
+      { name: "VIP 1", minBalance: 8000 / EUR_USD, rate: 0.02, cap: 200 },
+      { name: "Regular", minBalance: 0, rate: 0.01, cap: 20 }, // 1 % bis 20 $/Monat
+    ],
+    cashbackCurrency: "USDT",
+    usdDenominated: true, // Guthaben-Tiers & Cashback in USDT (USD) -> Währungsrisiko gegen Euro
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.013, // 1,3 % FX
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "Visa Debit (EEA), virtuelle Karte kostenlos (physisch ~70 $), Cashback in USDT am 15. des Folgemonats ins Spot-Konto. Promo-Kategorien bis 5–5,5 % nicht eingerechnet. Zahlung in BTC/ETH verkauft Coins (steuerlich relevant), Zahlung in USDT/USDC nicht.",
+    requiresSalary: false,
+  },
+  {
+    name: "Coinbase",
+    curve: true,
+    url: "https://www.coinbase.com/card",
+    fundingOptions: [
+      { label: "SEPA kostenlos (EUR/USDC)", pct: 0, note: "SEPA-Einzahlung kostenlos" },
+      { label: "Krypto-Verkauf", pct: 0.0249, note: "~2,49 % Spread bei Krypto-Verkauf", crypto: true },
+    ],
+    funding: "SEPA (EUR/USDC) kostenlos · Krypto-Verkauf ~2,49 % Spread",
+    sellsCrypto: false, // bei EUR/USDC-Zahlung kein Verkauf je Zahlung
+    pricingUrl: "https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-card/coinbase-card-for-the-eu-and-uk",
+    tiers: [
+      { name: "Standard (EU)", minBalance: 0, rate: 0 },
+    ],
+    cashbackCurrency: "Kein Cashback (EU)",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0,
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "In der EU/Deutschland aktuell KEIN Cashback (1–4 % Rewards nur für US-Kunden). 0 € Jahresgebühr, EUR/USDC-Zahlung gebührenfrei, Krypto-Verkauf mit ~2,49 % Spread.",
     requiresSalary: false,
   },
 ];
@@ -1551,6 +1660,7 @@ const eur0 = v => Math.round(v).toLocaleString('de-DE') + ' €';
 const eurPlain = v => Math.round(v).toLocaleString('de-DE');
 
 function render() {
+  if (typeof cancelFollowAnim === 'function') cancelFollowAnim();
   const portfolio = parseFloat(document.getElementById('portfolio').value) || 0;
   const risk = parseFloat(document.getElementById('risk').value) || 0;
   const spending = parseFloat(document.getElementById('spending').value) || 0;
@@ -1679,7 +1789,7 @@ function render() {
     }
 
     if (taxSimple && r.sellsCrypto) { hiddenTax++; continue; }
-    if (freeOnly && r.annualFeeEur > 0) { hiddenFee++; continue; }
+    if (freeOnly && (r.annualFeeEur > 0 || r.tokenLockEur > 0)) { hiddenFee++; continue; }
     if (curveOnly && r.curve !== true && r.curve !== 'caveat') { hiddenCurve++; continue; }
     if (belowThreshold.length) r.variantNote = belowThreshold.join(' · ');
     results.push(r);
@@ -1711,7 +1821,7 @@ function render() {
   if (counter) {
     const parts = [`${shown.length} von ${results.length} Tarifen`];
     if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
-    if (hiddenFee) parts.push(`${hiddenFee} kostenpflichtig`);
+    if (hiddenFee) parts.push(`${hiddenFee} mit Gebühr/Staking`);
     if (hiddenCurve) parts.push(`${hiddenCurve} ohne Cashback über Curve oder nicht hinterlegbar`);
     if (searchText) parts.push(`Suche: „${searchText}“`);
     counter.textContent = parts.join(' · ');
@@ -1778,7 +1888,7 @@ function cardHtml(r, isBest) {
   if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)}/Jahr vom Umsatz`);
   const returnHtml = returnParts.length ? `<div class="net-sub">Return: ${returnParts.join(' · ')}</div>` : '';
 
-  return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
+  return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
         <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}</div>
@@ -1872,27 +1982,148 @@ document.getElementById('startbonus').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 
-// Bedingung im Dropdown wechseln -> Zeile neu rechnen
+// Bedingung im Dropdown wechseln -> Zeile neu rechnen, Umsortierung animieren & Fokus/Viewport mitführen
+let activeFollowAnim = null;
+let stopFollowScrollListeners = null;
+function cancelFollowAnim() {
+  if (activeFollowAnim) {
+    cancelAnimationFrame(activeFollowAnim);
+    activeFollowAnim = null;
+  }
+  if (stopFollowScrollListeners) {
+    stopFollowScrollListeners();
+    stopFollowScrollListeners = null;
+  }
+}
+function renderWithFollow(sel) {
+  const main = document.getElementById('cards');
+  const cardEl = sel ? sel.closest('.card') : null;
+  if (!main || !cardEl) { safeRender(); return; }
+
+  // Positionen VOR dem Abbruch/Neuaufbau erfassen (inkl. laufender FLIP-Transforms)
+  const oldEntry = cardEl.dataset.entry || '';
+  const oldCardName = cardEl.dataset.cardName || '';
+  const selAttr = sel.dataset.path ? 'path'
+    : sel.dataset.payout ? 'payout'
+    : sel.dataset.funding ? 'funding'
+    : 'card';
+  const oldSelViewportTop = sel.getBoundingClientRect().top;
+  const startScrollY = window.scrollY;
+
+  const oldTopsByEntry = new Map();
+  const oldTopsByCard = new Map();
+  main.querySelectorAll('.card').forEach(el => {
+    const docTop = el.getBoundingClientRect().top + startScrollY;
+    if (el.dataset.entry) oldTopsByEntry.set(el.dataset.entry, docTop);
+    if (el.dataset.cardName && !oldTopsByCard.has(el.dataset.cardName)) {
+      oldTopsByCard.set(el.dataset.cardName, docTop);
+    }
+  });
+
+  cancelFollowAnim();
+  safeRender();
+
+  const newCards = Array.from(main.querySelectorAll('.card'));
+  const targetCard = newCards.find(el => el.dataset.entry === oldEntry)
+    || newCards.find(el => el.dataset.cardName === oldCardName);
+  const newSel = targetCard ? targetCard.querySelector(`.cond-select[data-${selAttr}]`) : null;
+  if (newSel) {
+    newSel.focus({ preventScroll: true });
+  } else if (targetCard) {
+    targetCard.setAttribute('tabindex', '-1');
+    targetCard.focus({ preventScroll: true });
+  }
+  if (!targetCard) return;
+
+  const newAnchor = newSel || targetCard;
+  const newAnchorDocTop = newAnchor.getBoundingClientRect().top + window.scrollY;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const targetScrollY = Math.min(maxScroll, Math.max(0, newAnchorDocTop - oldSelViewportTop));
+  const scrollDelta = targetScrollY - startScrollY;
+
+  const movedCards = [];
+  newCards.forEach(el => {
+    const prevTop = oldTopsByEntry.has(el.dataset.entry)
+      ? oldTopsByEntry.get(el.dataset.entry)
+      : (el === targetCard && oldTopsByCard.has(oldCardName) ? oldTopsByCard.get(oldCardName) : null);
+    if (prevTop == null) return;
+    const nextTop = el.getBoundingClientRect().top + window.scrollY;
+    const dy = prevTop - nextTop;
+    if (Math.abs(dy) > 1) movedCards.push({ el, dy });
+  });
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion || (!movedCards.length && Math.abs(scrollDelta) <= 2)) {
+    if (Math.abs(scrollDelta) > 2) window.scrollTo(0, targetScrollY);
+    return;
+  }
+
+  targetCard.classList.add('card-moved');
+  movedCards.forEach(({ el, dy }) => {
+    el.style.transition = 'none';
+    el.style.transform = `translateY(${dy}px)`;
+  });
+  main.offsetHeight;
+
+  let scrollInterrupted = false;
+  const onUserScroll = () => { scrollInterrupted = true; };
+  window.addEventListener('wheel', onUserScroll, { passive: true });
+  window.addEventListener('touchstart', onUserScroll, { passive: true });
+  window.addEventListener('keydown', onUserScroll, { passive: true });
+  stopFollowScrollListeners = () => {
+    window.removeEventListener('wheel', onUserScroll);
+    window.removeEventListener('touchstart', onUserScroll);
+    window.removeEventListener('keydown', onUserScroll);
+  };
+
+  const duration = 450;
+  const startTime = performance.now();
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+  function step(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    const e = easeOutCubic(p);
+    const inv = 1 - e;
+    movedCards.forEach(({ el, dy }) => {
+      el.style.transform = p < 1 ? `translateY(${(dy * inv).toFixed(2)}px)` : '';
+    });
+    if (!scrollInterrupted && Math.abs(scrollDelta) > 1) {
+      window.scrollTo(0, startScrollY + scrollDelta * e);
+    }
+    if (p < 1) {
+      activeFollowAnim = requestAnimationFrame(step);
+    } else {
+      cancelFollowAnim();
+      movedCards.forEach(({ el }) => {
+        el.style.transition = '';
+        el.style.transform = '';
+      });
+      setTimeout(() => targetCard.classList.remove('card-moved'), 550);
+    }
+  }
+  activeFollowAnim = requestAnimationFrame(step);
+}
+
 document.getElementById('cards').addEventListener('change', (ev) => {
   const sel = ev.target;
   if (!sel || !sel.classList || !sel.classList.contains('cond-select')) return;
   if (sel.dataset.path) {
     pathChoice[sel.dataset.path] = parseInt(sel.value, 10);
-    safeRender();
+    renderWithFollow(sel);
     return;
   }
   if (sel.dataset.payout) {
     payoutChoice[sel.dataset.payout] = parseInt(sel.value, 10);
-    safeRender();
+    renderWithFollow(sel);
     return;
   }
   if (sel.dataset.funding) {
     fundingChoice[sel.dataset.funding] = parseInt(sel.value, 10);
-    safeRender();
+    renderWithFollow(sel);
     return;
   }
   choiceByCard[sel.dataset.card] = parseInt(sel.value, 10);
-  safeRender();
+  renderWithFollow(sel);
 });
 
 
