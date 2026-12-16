@@ -231,7 +231,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — das Tokenrisiko wird in <strong>jedem Jahr</strong> abgezogen, aber auf den jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %.</p>
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — das Tokenrisiko wird in <strong>jedem Jahr</strong> abgezogen, aber auf den jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread und Kaufgebühr (und den Return vom Umsatz).</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Tokenrisiko</strong> — mit „Tokenrisiko gemessen“ (Default an) gilt je Coin ein gemessener Abschlag: annualisierte Volatilität der letzten 365 Tage × 0,5 (FUSE 49 %, ETHFI 47 %, WPAY 53 %, NEXO 25 %, CRO 28 %, BTC 24 %, XPL 63 %, COCA 50 % Fallback ohne Kurs). Ohne Häkchen gilt der Wert im Feld oben für alle Coins. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift nur auf den oben eingestellten Auslandsanteil in Nicht-Euro; bei 0 % Auslandsanteil ist die FX-Gebühr 0 €) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49 %) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5 %) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht je Karte unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
@@ -1512,8 +1512,9 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
   }
   const foreignShare = (foreignPct != null ? foreignPct : 10) / 100;
   const spreadPct = card.spreadPct || 0;
-  // FX-Gebühr nur auf den Auslandsanteil, Spread (z. B. Bitpanda) immer
-  const fxFeeYearEur = monthlySpending * 12 * (fxFeePct * foreignShare + spreadPct);
+  // FX-Gebühr nur auf den Auslandsanteil, Spread (z. B. Bitpanda) immer;
+  // bei Re-Spending fließt der Re-Spend-Umsatz (respendBoostEur) zusätzlich in die Basis ein
+  const fxFeeYearEur = (monthlySpending * 12 + reSpendBoostEur) * (fxFeePct * foreignShare + spreadPct);
 
   // Kreditzins (Nexo: auf ~50% des Umsatzes als durchschnittlichen Kreditstand)
   let creditInterestEur = 0;
@@ -1544,7 +1545,7 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
 
   // annualFee in $ → €
   const annualFeeEur = annualFee / EUR_USD;
-  const spendFeeYearEur = annualSpendEur * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5 %)
+  const spendFeeYearEur = (annualSpendEur + reSpendBoostEur) * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5 %), inkl. Re-Spend-Umsatz
   const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur + fundingCostEur + spendFeeYearEur;
   // Lock-Ertrag: wird im Token gezahlt -> mit demselben Tokenrisiko abwerten (bei 0 % Risiko voll, bei 100 % wertlos)
   const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - lockRiskPct));
@@ -1640,7 +1641,7 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
     totalY2,
     // Netto-Return Jahr 1 in %: aufs geparkte Portfolio bzw. auf den Jahresumsatz
     returnPortfolioPct: portfolio > 0 ? (returnBaseEur / portfolio) * 100 : null,
-    returnSpendingPct: monthlySpending > 0 ? (returnBaseEur / (monthlySpending * 12)) * 100 : null,
+    returnSpendingPct: monthlySpending > 0 ? (returnBaseEur / (monthlySpending * 12 + reSpendBoostEur)) * 100 : null,
     returnMonthlyEur: monthlyNetEur,
     returnMonthlyPct: monthlyRate != null ? monthlyRate * 100 : null,
     returnAnnualEffPct: annualEffRate != null ? annualEffRate * 100 : null,
