@@ -282,7 +282,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Jahres-Return vom Umsatz (Ausgaben × 12).</p>
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz), monatlich wie jährlich identisch; Zinseszins gilt nur aufs geparkte Portfolio.</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Tokenrisiko, in jedem Jahr abgezogen (unterstellter wiederkehrender Wertverlust).</p>
     <p><strong>Gebühren/FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread + Kreditzins + Einzahlungsweg.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
@@ -584,11 +584,11 @@ function cardHtml(r, isBest) {
   const logoHtml = r.logoUrl ? `<img class="card-logo" src="${r.logoUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
   const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
   const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
-  const monthlyPctHtml = r.returnMonthlyPct != null ? ` · ${pct2(r.returnMonthlyPct)} aufs Portfolio` : (r.returnSpendingPct != null ? ` · ${pct2(r.returnSpendingPct / 12)} vom Umsatz` : '');
+  const monthlyPctHtml = r.returnMonthlyPct != null ? ` · ${pct2(r.returnMonthlyPct)} aufs Portfolio` : (r.returnSpendingPct != null ? ` · ${pct2(r.returnSpendingPct)} vom Umsatz` : '');
   const monthlyHtml = r.returnMonthlyEur != null ? `<div class="net-sub">≈ ${eur0(r.returnMonthlyEur)} pro Monat${monthlyPctHtml}</div>` : '';
   const returnParts = [];
   if (r.returnMonthlyPct != null && r.returnAnnualEffPct != null) returnParts.push(`${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio · ${pct1(r.returnAnnualEffPct)}/Jahr (Zinseszins)`);
-  if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)}/Jahr vom Umsatz`);
+  if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Umsatz`);
   const returnHtml = returnParts.length ? `<div class="net-sub">Return: ${returnParts.join(' · ')}</div>` : '';
 
   return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
