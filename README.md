@@ -1,6 +1,6 @@
-# crypto-card-configurator
+# cashback-karten-vergleich
 
-Statische HTML-Seite zum Vergleichen von Krypto-Kreditkarten (Cashback, Gebühren, Token-Risiko).
+Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassische Karten in einem Rechner (Cashback, Gebühren, Token-Risiko).
 
 ## Eingaben
 - **Portfolio (€)** — Kapital, das bei einer Börse geparkt werden kann
@@ -23,7 +23,7 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 ## Auf GitHub Pages veröffentlichen
 1. Repo nach GitHub pushen
 2. Settings → Pages → Source: `main` / root
-3. URL: `https://<user>.github.io/crypto-card-configurator/`
+3. URL: `https://ysamjo.github.io/cashback-karten-vergleich/`
 
 ## Weitere Karten (13.12.2026)
 - **Trade Republic** — 1 % Saveback (Cap 15 €/Monat) bzw. 2 % bei Krypto-Zahlung (Cap 30 €/Monat), Pflicht: ≥ 50 €/Monat Sparplan, 2,5 % Zins aufs Guthaben.
