@@ -164,10 +164,10 @@ details.more summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(-
 .help{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-top:22px}
 .help summary{cursor:pointer;font-weight:700}
 .help .body{margin-top:12px;color:var(--muted);font-size:.92rem}
-.help p{margin-bottom:10px;max-width:80ch}
+.help p{margin-bottom:10px}
 .help strong{color:var(--ink)}
 .footer{margin-top:22px;font-size:.85rem;color:var(--muted);line-height:1.6}
-.footer p{margin-bottom:8px;max-width:80ch}
+.footer p{margin-bottom:8px}
 .footer strong{color:var(--ink)}
 .disclaimer{margin-top:14px;border-left:3px solid var(--amber);background:#fdf6ec;
   border-radius:0 10px 10px 0;padding:12px 16px;font-size:.88rem;color:#7c5410}
