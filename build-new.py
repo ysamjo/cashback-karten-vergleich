@@ -245,7 +245,7 @@ a{color:var(--accent)}
     <div class="input-group">
       <label for="slippage">Slippage Krypto-Einzahlung</label>
       <div class="value-row">
-        <input type="number" id="slippage" value="1" min="0" max="100" step="0.5">
+        <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
         <span class="unit">%</span>
       </div>
       <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
@@ -336,6 +336,7 @@ let openCards = new Set();
 const choiceByCard = Object.create(null);
 const fundingChoice = Object.create(null);
 const pathChoice = Object.create(null);
+const payoutChoice = Object.create(null);
 
 function optionsFor(card) {
   if (card.variants) {
@@ -428,6 +429,12 @@ function render() {
     if (fOpts) fundingChoice[card.name] = fIdx;
     const fOpt = fOpts ? fOpts[fIdx] : null;
 
+    const pOpts = card.payouts || null;
+    let pIdx2 = pOpts ? (payoutChoice[card.name] | 0) : 0;
+    if (pOpts && (pIdx2 < 0 || pIdx2 >= pOpts.length)) pIdx2 = 0;
+    if (pOpts) payoutChoice[card.name] = pIdx2;
+    const payoutOpt = pOpts ? pOpts[pIdx2] : null;
+
     const pathKey = card.name + '|' + (chosen.obj ? (chosen.obj.name || chosen.obj.tier || '') : '');
     let variantObj = chosen.obj;
     let pathOpts = null;
@@ -453,7 +460,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -461,6 +468,9 @@ function render() {
     r.pathPicked = pathPicked;
     r.fundingOptions = fOpts ? fOpts.map((o, i) => ({
       index: i, label: o.label, note: o.note || null, selected: i === fIdx,
+    })) : null;
+    r.payoutOptions = pOpts ? pOpts.map((o, i) => ({
+      index: i, label: o.label, note: o.note || null, selected: i === pIdx2,
     })) : null;
     r.condOptions = isAutoTier
       ? opts.map((o, i) => ({
@@ -573,6 +583,13 @@ function cardHtml(r, isBest) {
       ${r.fundingCostEur > 0 ? `<div class="cond-req">− ${eurPlain(r.fundingCostEur)} €/Jahr</div>` : (r.fundingNote ? `<div class="cond-req">${r.fundingNote}</div>` : '')}</div>`);
   }
 
+  if (r.payoutOptions && r.payoutOptions.length > 1) {
+    const selNote = (r.payoutOptions.find(o => o.selected) || {}).note || '';
+    selects.push(`<div><label>Cashback-Auszahlung</label>
+      <select class="cond-select" data-payout="${r.cardName2}" title="Auszahlungswährung wählen — die Karte wird neu gerechnet">${r.payoutOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
+      ${selNote ? `<div class="cond-req">${selNote}</div>` : ''}</div>`);
+  }
+
   const detail = (k, v) => v ? `<div><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
 
   const lockHtml = r.tokenLockEur > 0
@@ -609,6 +626,7 @@ function cardHtml(r, isBest) {
       ${r.riskReserveEur > 0 ? `<span>Risiko-Reserve <b class="neg">− ${eur0(r.riskReserveEur)}</b></span>` : ''}
       ${r.fxRiskEur > 0 ? `<span>Währungsrisiko <b class="neg">− ${eur0(r.fxRiskEur)}</b></span>` : ''}
       ${r.cashbackTaxEur > 0 ? `<span>Steuer Cashback <b class="neg">− ${eur0(r.cashbackTaxEur)}</b></span>` : ''}
+      ${r.payoutRiskEur > 0 ? `<span>Tokenrisiko Cashback <b class="neg">− ${eur0(r.payoutRiskEur)}</b></span>` : ''}
       ${r.lockYieldNetEur > 0 ? `<span>Lock-Ertrag <b>+ ${eur0(r.lockYieldNetEur)}</b></span>` : ''}
       ${r.bonusEur > 0 ? `<span>Startbonus <b>+ ${eur0(r.bonusEur)}</b></span>` : ''}
       ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
