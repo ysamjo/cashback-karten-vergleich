@@ -42,7 +42,7 @@ inputs = re.sub(r"function syncInputs\(numberId, rangeId\) \{.*?\n\}\n\n(?:syncI
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'fxrisk', 'salaryAmount'].forEach(syncNumber);
 """, inputs, flags=re.S)
 inputs = re.sub(r"function syncSalaryField\(\) \{.*?\n\}\n\n", "", inputs, flags=re.S)
 inputs = inputs.replace("document.getElementById('salary').addEventListener('change', () => { syncSalaryField(); render(); });\n",
@@ -243,6 +243,14 @@ a{color:var(--accent)}
       </div>
       <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
     </div>
+    <div class="input-group">
+      <label for="fxrisk">Währungsrisiko USD</label>
+      <div class="value-row">
+        <input type="number" id="fxrisk" value="8" min="0" max="100" step="1">
+        <span class="unit">%</span>
+      </div>
+      <div class="hint">Abschlag pro Jahr auf USD-Cashback (Wirex): EUR/USD 2025 1,02–1,18 (Spanne 16 %, Volatilität ~8 %)</div>
+    </div>
   </div>
 
   <div class="filters">
@@ -290,6 +298,7 @@ a{color:var(--accent)}
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe</strong> — Anteil deiner Transaktionen über 500 €. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen. Der Prozentwert wird als Anteil am Umsatz gewichtet.</p>
   <p><strong>Bonus-Kategorien</strong> — Anteil deines Umsatzes in Kategorien mit Sonderrate (MiniPay: 5 % auf Reisen &amp; KI-/Dev-Tools; Bleap: 3 % auf Fahrten/Lieferdienste). Ohne Angabe (0 %) zählt nur die Basisrate. Weitere Sonderregeln (z. B. Bleap 20 % auf ausgewählte Abos, Instabank wechselnde Kategorie) bleiben Hinweis, weil nicht als feste Rate planbar.</p>
+  <p><strong>Währungsrisiko USD</strong> — Karten mit komplettem USD-Cashback (Wirex) verlieren in Euro, wenn EUR/USD steigt. EUR/USD 2025 (ECB-Referenz): Tief 1,0198 (13.1.), Hoch 1,1837 (17.9.) — Spanne 16 %, USD in Euro −12 % über das Jahr, annualisierte Volatilität ~8 %. Abzug jedes Jahr vom Brutto-Cashback (Parameter oben, Default 8 %).</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
@@ -351,6 +360,7 @@ function render() {
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const highShare = parseFloat(document.getElementById('highshare').value) || 0;
   const catShare = parseFloat(document.getElementById('catshare').value) || 0;
+  const fxRisk = parseFloat(document.getElementById('fxrisk').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -403,7 +413,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk);
     r.cardName2 = card.name;
     r.pathOptions = pathOpts;
     r.pathPicked = pathPicked;
@@ -551,6 +561,7 @@ function cardHtml(r, isBest) {
       <span>Cashback <b>${eur0(r.cashbackBruttoEur)}</b></span>
       <span>Gebühren/FX <b class="${r.feesEur > 0 ? 'neg' : ''}">− ${eur0(r.feesEur)}</b></span>
       ${r.riskReserveEur > 0 ? `<span>Risiko-Reserve <b class="neg">− ${eur0(r.riskReserveEur)}</b></span>` : ''}
+      ${r.fxRiskEur > 0 ? `<span>Währungsrisiko <b class="neg">− ${eur0(r.fxRiskEur)}</b></span>` : ''}
       ${r.lockYieldNetEur > 0 ? `<span>Lock-Ertrag <b>+ ${eur0(r.lockYieldNetEur)}</b></span>` : ''}
       ${r.bonusEur > 0 ? `<span>Startbonus <b>+ ${eur0(r.bonusEur)}</b></span>` : ''}
       ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
@@ -564,6 +575,7 @@ function cardHtml(r, isBest) {
         ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>`)}
         ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
         ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Risikoabschlag im Netto</span>` : '') : null)}
+        ${r.usdDenominated ? detail('Währungsrisiko USD', `− ${eur0(r.fxRiskEur)}<span class="sub">${pct1(r.fxRiskPct)}/Jahr auf USD-Cashback (EUR/USD-Schwankung, Parameter oben)</span>`) : ''}
         ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
         ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio</span>` : ''}` : null)}
