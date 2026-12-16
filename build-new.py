@@ -42,7 +42,7 @@ inputs = re.sub(r"function syncInputs\(numberId, rangeId\) \{.*?\n\}\n\n(?:syncI
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'highshare', 'foreign', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'salaryAmount'].forEach(syncNumber);
 """, inputs, flags=re.S)
 inputs = re.sub(r"function syncSalaryField\(\) \{.*?\n\}\n\n", "", inputs, flags=re.S)
 inputs = inputs.replace("document.getElementById('salary').addEventListener('change', () => { syncSalaryField(); render(); });\n",
@@ -229,6 +229,14 @@ a{color:var(--accent)}
       <div class="hint">Anteil deiner Transaktionen über 500 € — nur für Karten mit Deckel je Einkauf (z. B. Solid)</div>
     </div>
     <div class="input-group">
+      <label for="catshare">Anteil Bonus-Kategorien</label>
+      <div class="value-row">
+        <input type="number" id="catshare" value="0" min="0" max="100" step="5">
+        <span class="unit">%</span>
+      </div>
+      <div class="hint">Anteil deines Umsatzes in Sonderkategorien mit höherer Rate (z. B. KI-Tools, Fahrten)</div>
+    </div>
+    <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
         <input type="number" id="foreign" value="10" min="0" max="100" step="5">
@@ -265,14 +273,14 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Risikoabschlag). <strong>Ab Jahr 2</strong> fällt die einmalige Risiko-Reserve weg. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return Jahr 1</strong>: Netto Jahr 1 in Prozent — aufs geparkte Portfolio (dein Eingabewert) und auf den Jahresumsatz (Ausgaben × 12).</p>
-    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Risikoabschlag, nur einmal in Jahr 1 abgezogen (unterstellter Wertverlust).</p>
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Risikoabschlag). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — die Risiko-Reserve wird in <strong>jedem Jahr</strong> abgezogen; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Jahres-Return vom Umsatz (Ausgaben × 12).</p>
+    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Risikoabschlag, in jedem Jahr abgezogen (unterstellter wiederkehrender Wertverlust).</p>
     <p><strong>Gebühren/FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread + Kreditzins + Einzahlungsweg.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
     <p><strong>Zins Portfolio</strong> — Guthabenzins auf Geld, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen sind Geld, das gebunden ist, und zählen nicht mit.</p>
     <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10 % APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20 %“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5 %) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
-    <p><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € Netto Jahr 1</strong>; ab Jahr 2 ohne Reserve = <strong>1.080 €</strong>.<br>
-    <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 €</strong> in Jahr 1, ab Jahr 2 <strong>1.620 €</strong>.</p>
+    <p><strong>Beispiel Wirex One:</strong> 1.080 € Cashback − 0 € Gebühren − 225 € Reserve = <strong>855 € pro Jahr</strong> (Reserve wirkt jedes Jahr, also auch ab Jahr 2).<br>
+    <strong>Beispiel Solid (FUSE-Lock):</strong> 1.620 € Cashback − 2.914 € Reserve (5.828 € Lock × 50 %) = <strong>−1.294 € pro Jahr</strong>.</p>
     <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, Magenta Pay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com. Mit Einschränkung: Bybit und Solid. Details stehen je Karte unter „Details &amp; Hinweise“.</p>
   </div>
 </details>
@@ -282,6 +290,7 @@ a{color:var(--accent)}
   <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (potenzielle steuerliche Implikationen). Cashback als Punkte/Coins ist kein Kauf/Verkauf.</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe</strong> — Anteil deiner Transaktionen über 500 €. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen. Der Prozentwert wird als Anteil am Umsatz gewichtet.</p>
+  <p><strong>Bonus-Kategorien</strong> — Anteil deines Umsatzes in Kategorien mit Sonderrate (MiniPay: 5 % auf Reisen &amp; KI-/Dev-Tools; Bleap: 3 % auf Fahrten/Lieferdienste). Ohne Angabe (0 %) zählt nur die Basisrate. Weitere Sonderregeln (z. B. Bleap 20 % auf ausgewählte Abos, Instabank wechselnde Kategorie) bleiben Hinweis, weil nicht als feste Rate planbar.</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Keine Steuerberatung.</p>
@@ -342,6 +351,7 @@ function render() {
   const salary = isChecked('salary');
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const highShare = parseFloat(document.getElementById('highshare').value) || 0;
+  const catShare = parseFloat(document.getElementById('catshare').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -394,7 +404,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare);
     r.cardName2 = card.name;
     r.pathOptions = pathOpts;
     r.pathPicked = pathPicked;
@@ -513,10 +523,12 @@ function cardHtml(r, isBest) {
     : null;
   const reserveHtml = r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : '';
   const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+  const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
+  const monthlyHtml = r.returnMonthlyEur != null ? `<div class="net-sub">≈ ${eur0(r.returnMonthlyEur)} pro Monat</div>` : '';
   const returnParts = [];
-  if (r.returnPortfolioPct != null) returnParts.push(`${pct1(r.returnPortfolioPct)} aufs Portfolio`);
-  if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Jahresumsatz`);
-  const returnHtml = returnParts.length ? `<div class="net-sub">Return Jahr 1: ${returnParts.join(' · ')}</div>` : '';
+  if (r.returnMonthlyPct != null && r.returnAnnualEffPct != null) returnParts.push(`${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio · ${pct1(r.returnAnnualEffPct)}/Jahr (Zinseszins)`);
+  if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)}/Jahr vom Umsatz`);
+  const returnHtml = returnParts.length ? `<div class="net-sub">Return: ${returnParts.join(' · ')}</div>` : '';
 
   return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
     <div class="card-top">
@@ -528,6 +540,7 @@ function cardHtml(r, isBest) {
       <div class="net">
         <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
         <div class="net-sub">Netto Jahr 1</div>
+        ${monthlyHtml}
         ${returnHtml}
         <div class="net-sub">ab Jahr 2: ${eur0(r.netY2)}${r.interestEur > 0 ? ` · mit Zins ${eur0(r.totalY1)} im Jahr 1` : ''}</div>
         ${r.bonusEur > 0 ? `<div class="net-sub">inkl. ${eur0(r.bonusEur)} Startbonus (nur Jahr 1)</div>` : ''}
@@ -553,6 +566,9 @@ function cardHtml(r, isBest) {
         ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Risikoabschlag im Netto</span>` : '') : null)}
         ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
+        ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Portfolio</span>` : ''}` : null)}
+        ${detail('Return Jahr (Zinseszins)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Portfolio (Monats-Netto wiederangelegt)</span>` : null)}
+        ${r.categoryRate != null ? detail('Bonus-Kategorie', `${pct1(r.categoryRate * 100)} auf ${r.categoryLabel || '—'}<span class="sub">Anteil Bonus-Kategorien: ${r.categorySharePct} % deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
           ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">− ${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
           : null)}
