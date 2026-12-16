@@ -198,18 +198,11 @@ a{color:var(--accent)}
       </div>
       <div class="hint">Abschlag pro Jahr auf USD-Cashback (Wirex): EUR/USD 2025 1,02–1,18 (Spanne 16 %, Volatilität ~8 %)</div>
     </div>
-    <div class="input-group">
-      <label for="cashtax">Steuerabzug Cashback</label>
-      <div class="value-row">
-        <input type="number" id="cashtax" value="0" min="0" max="100" step="1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Nur TR-Saveback: Abzug bei Gutschrift wie Kapitalertrag; beim Verkauf nur Gewinn versteuert. Mit freiem Sparerpauschbetrag 0 %</div>
-    </div>
   </div>
 
   <div class="filters">
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
+    <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary"> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="3500" min="0" max="20000" step="100" aria-label="Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
@@ -256,7 +249,7 @@ a{color:var(--accent)}
   <p><strong>Währungsrisiko USD</strong> — Karten mit komplettem USD-Cashback (Wirex) verlieren in Euro, wenn EUR/USD steigt. EUR/USD 2025 (ECB-Referenz): Tief 1,0198 (13.1.), Hoch 1,1837 (17.9.) — Spanne 16 %, USD in Euro −12 % über das Jahr, annualisierte Volatilität ~8 %. Abzug jedes Jahr vom Brutto-Cashback (Parameter oben, Default 8 %).</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: USDC · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte.</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
-  <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic: Der Saveback wird als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf des Sparplans wird nur der Kursgewinn über diesem Investitionsbetrag versteuert, nicht der Cashback noch einmal. Parameter „Steuerabzug Cashback“ oben (Default 0 %, mit ungenutztem Sparerpauschbetrag faktisch 0). Keine Steuerberatung.</p>
+  <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic &amp; eToro: Saveback/StockBack werden als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf wird nur der Kursgewinn über diesem Betrag versteuert, nicht der Cashback noch einmal. Checkbox „Steuerabzug auf Cashback“ oben (per Default an, 26,375 % mit Soli; abschalten, wenn der Sparerpauschbetrag noch frei ist). Keine Steuerberatung.</p>
   <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
 
@@ -648,6 +641,7 @@ const cards = [
       { label: "SEPA / Echtzeit", pct: 0, note: "kostenlos aufs Money-Konto" },
     ],
     earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
+    taxableCashback: true, // StockBack-Aktien: Zufluss wird als Kapitalertrag versteuert (Abzug bei Gutschrift)
     sellsCrypto: false, // zahlt aus EUR
     pricingUrl: "https://www.etoro.com/de/money/debit-card/",
     // StockBack nach Club-Stufe; Zugang auch per "Unlocked"-Abo (~60 €/Jahr)
@@ -1317,7 +1311,7 @@ function render() {
   const highShare = parseFloat(document.getElementById('highshare').value) || 0;
   const catShare = parseFloat(document.getElementById('catshare').value) || 0;
   const fxRisk = parseFloat(document.getElementById('fxrisk').value) || 0;
-  const cashbackTax = parseFloat(document.getElementById('cashtax').value) || 0;
+  const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Checkbox (Default an): 25 % Abgeltungsteuer + Soli
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -1584,10 +1578,11 @@ function syncNumber(id) {
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'fxrisk', 'cashtax', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'foreign', 'fxrisk', 'salaryAmount'].forEach(syncNumber);
 
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);
+document.getElementById('cashtax').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 
