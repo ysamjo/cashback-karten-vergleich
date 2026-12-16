@@ -132,7 +132,8 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
   padding:20px 22px;margin-bottom:14px}
 .card.best{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .card-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.card-name{font-size:1.15rem;font-weight:700}
+.card-name{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700}
+.card-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px;background:#fff}
 .card-name a{color:var(--ink);text-decoration:none}
 .card-name a:hover{color:var(--accent);text-decoration:underline}
 .tier{color:var(--muted);font-size:.9rem;margin-top:2px}
@@ -520,6 +521,7 @@ function cardHtml(r, isBest) {
     ? `${fmtEur(r.tokenLockEur)}${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}`
     : null;
   const reserveHtml = r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : '';
+  const logoHtml = r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
   const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
   const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
   const monthlyHtml = r.returnMonthlyEur != null ? `<div class="net-sub">≈ ${eur0(r.returnMonthlyEur)} pro Monat</div>` : '';
@@ -531,7 +533,7 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
     <div class="card-top">
       <div>
-        <div class="card-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></div>
         <div class="tier">${r.tierName}${r.depositNote ? ` · ${r.depositNote}` : ''}</div>
         <div><span class="pill">${r.cashbackCurrency}</span></div>
       </div>
