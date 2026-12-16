@@ -118,12 +118,6 @@ h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .toolbar input[type="search"]{
   width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
   font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink)}
-.sort-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sort-btns .lbl{font-size:.8rem;color:var(--muted);font-weight:600}
-.sort-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-  padding:7px 13px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit}
-.sort-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.sort-btn:hover{border-color:var(--accent)}
 #row-count{font-size:.85rem;color:var(--muted);margin-bottom:12px}
 
 /* Kartenliste */
@@ -280,15 +274,6 @@ a{color:var(--accent)}
 
 <div class="toolbar">
   <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
-  <div class="sort-btns" role="group" aria-label="Sortieren">
-    <span class="lbl">Sortieren:</span>
-    <button type="button" class="sort-btn active" data-sort="netY1">Netto Jahr 1</button>
-    <button type="button" class="sort-btn" data-sort="totalY1">Mit Zinsen</button>
-    <button type="button" class="sort-btn" data-sort="netY2">Ab Jahr 2</button>
-    <button type="button" class="sort-btn" data-sort="cashbackBruttoEur">Cashback</button>
-    <button type="button" class="sort-btn" data-sort="feesEur">Gebühren</button>
-    <button type="button" class="sort-btn" data-sort="name">Name</button>
-  </div>
 </div>
 
 <p id="row-count"></p>
