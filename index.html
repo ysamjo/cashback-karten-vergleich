@@ -1588,9 +1588,11 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
   if (interestAPY > 0 && portfolio > 0) {
     interestEur = portfolio * interestAPY;
   }
-
-  const totalY1 = netY1Eur + interestEur;
-  const totalY2 = netY2Eur + interestEur;
+  // Zins bleibt bewusst getrennt vom Cashback-Netto: interestEur geht nicht in
+  // netY1/netY2 und damit weder in die Return-Kennzahlen (returnMonthlyPct,
+  // returnAnnualEffPct) noch in Sortierung/Best-Row (sortKey='netY1') ein.
+  // Ausgewiesen wird er separat in der Aufschluesselung und der Detail-Zeile
+  // „Zins Portfolio“. (totalY1/totalY2 = netY + Zins wurden entfernt — toter Code.)
 
   // Return Monats-/Jahresbasis: Monatsrate aufs Portfolio, Jahreswert mit
   // Zinseszins ((1+Rate)^12 - 1) — Monats-Netto wird wiederangelegt gerechnet.
@@ -1637,8 +1639,6 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
     interestEur,
     interestNote: interestNote,
     interestAPY,
-    totalY1,
-    totalY2,
     // Netto-Return Jahr 1 in %: aufs geparkte Portfolio bzw. auf den Jahresumsatz
     returnPortfolioPct: portfolio > 0 ? (returnBaseEur / portfolio) * 100 : null,
     returnSpendingPct: monthlySpending > 0 ? (returnBaseEur / (monthlySpending * 12 + reSpendBoostEur)) * 100 : null,
