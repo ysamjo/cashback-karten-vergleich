@@ -85,17 +85,17 @@ Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
 
 | Karte | Einzahlungsweg | Kosten |
 | --- | --- | --- |
-| Solid | SEPA/EUR-Konto (Wirex-IBAN, EURC 1:1) · Krypto | **Bank-Einzahlung 0,5 % (Core) / 0,25 % (Prime) / 0 % (Ultra)** — erste 3 SEPA-Einzahlungen kostenlos (Aktion bis 13.12.2026) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 % |
+| Solid | SEPA (Wirex-IBAN, EURC 1:1) · Krypto | **Bank-Einzahlung 0,5 % (Core) / 0,25 % (Prime) / 0 % (Ultra)** — erste 3 SEPA-Einzahlungen kostenlos (Aktion bis 13.12.2026) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 % |
 | Trade Republic | SEPA aufs Verrechnungskonto | kostenlos |
 | eToro | SEPA/Echtzeit aufs Money-Konto | kostenlos |
 | Krak (Kraken) | SEPA/Instant · Karte & Apple/Google Pay · Krypto | SEPA kostenlos · Karte 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr |
 | Bitpanda | SEPA · Karte/Apple Pay | 0 € (laut Anbieter) |
-| Wirex One | SEPA/Easy Bank Transfer · Karten-Aufladung · Krypto | SEPA kostenlos · Karte 0 %+ je Land · Krypto nur Netzwerkgebühr |
+| Wirex One | SEPA (Easy Bank Transfer) · Karten-Aufladung · Krypto | SEPA kostenlos · Karte 0 %+ je Land · Krypto nur Netzwerkgebühr |
 | Nexo | SEPA → EURx · Krypto | Gebühr je Land im App · Krypto nur Netzwerkgebühr |
 | Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide kostenlos (SEPA bis 3 Werktage) |
-| Bleap | SEPA über eigene IBAN (Monerium) · Krypto-Transfer | kostenlos · Netzwerkgebühr |
-| MiniPay | SEPA → virtuelles EUR-Konto (Noah, landet als USDC/USDT) · Krypto aus Wallet | 1 € + 1 % je Einzahlung (laut MiniPay-FAQ) · Netzwerkgebühr |
-| Tria | SEPA → EUR-Konto (Noah) · Krypto (Tria Wallet) | 1 € + 0,25 % je Einzahlung · Netzwerk/Swap |
+| Bleap | SEPA (Monerium) · Krypto-Transfer | kostenlos · Netzwerkgebühr |
+| MiniPay | SEPA (Noah, landet als USDC/USDT) · Krypto aus Wallet | 1 € + 1 % je Einzahlung (laut MiniPay-FAQ) · Netzwerkgebühr |
+| Tria | SEPA (Noah) · Krypto (Tria Wallet) | 1 € + 0,25 % je Einzahlung · Netzwerk/Swap |
 | Instabank | kein Aufladen, Monatsrechnung per SEPA | Auszahlung aus Kreditrahmen 2,69 % |
 | Bybit | SEPA · Karte/Apple-Google Pay · Krypto | SEPA kostenlos · Karte 1,1 %, Apple/Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr |
 | ether.fi Cash | SEPA → USDC · Krypto (Bridge) · MoonPay | 0,90 € + 0,15 % · nur Gas, Bridge 0,03 % · MoonPay-Gebühr im Checkout |
