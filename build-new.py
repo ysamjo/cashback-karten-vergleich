@@ -24,6 +24,25 @@ calc = rng(1435, 1737)
 inputs = rng(2012, 2077)
 prices = rng(2078, 2194)
 
+# Toten Code aus dem alten Berechnungsblock entfernen: totalY1/totalY2
+# (= netY + Guthabenzins) werden in der neuen Kartenansicht nirgends genutzt.
+# Der Guthabenzins bleibt bewusst getrennt (Aufschluesselung + Detail-Zeile
+# "Zins Portfolio"); Netto-/Return-Kennzahlen und Sortierung laufen ueber
+# netY1/netY2 (sortKey='netY1'). Entspricht dem Stand von index.html.
+calc_prev = calc
+calc = calc.replace(
+    "  let interestEur = 0;\n  if (interestAPY > 0 && portfolio > 0) {\n"
+    "    interestEur = portfolio * interestAPY;\n  }\n\n"
+    "  const totalY1 = netY1Eur + interestEur;\n"
+    "  const totalY2 = netY2Eur + interestEur;\n\n  return {",
+    "  let interestEur = 0;\n  if (interestAPY > 0 && portfolio > 0) {\n"
+    "    interestEur = portfolio * interestAPY;\n  }\n\n  return {")
+calc = calc.replace(
+    "    interestAPY,\n    totalY1,\n    totalY2,\n    notes: card.notes,",
+    "    interestAPY,\n    notes: card.notes,")
+if calc == calc_prev:
+    raise SystemExit("FEHLER: totalY1/totalY2-Deadcode im calc-Block nicht gefunden — /tmp/crypto-old.html geaendert?")
+
 # In alten Bloecken: tbody-Fallback gibt es in der neuen Seite nicht mehr
 prices = prices.replace("document.getElementById('tbody')", "document.getElementById('cards')")
 inputs = inputs.replace("document.getElementById('tbody').addEventListener",
