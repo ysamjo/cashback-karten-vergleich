@@ -1310,20 +1310,29 @@ function selectTier(card, portfolio) {
   return card.tiers[card.tiers.length - 1]; // letzter = niedrigster
 }
 
-function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurchaseCapUsd) {
+// Cashback-fähiger Umsatzanteil bei einem Deckel je Einkauf (z. B. Solid
+// ab 26.12.2026, 500 $ je Einkauf): hohe Einkäufe (> 500 €) werden als
+// 1.000-€-Einkäufe angenommen — nur die ersten perPurchaseCapUsd davon zählen.
+// highSharePct wird als Umsatzanteil gewichtet. Ohne Deckel bleibt der volle
+// Monatsumsatz cashback-fähig. Gilt für Bänder-Karten (calcBandCashband) wie
+// für Festrate-Karten ohne Bänder gleichermaßen, damit perPurchaseCapUsd und
+// highSharePct nie ignoriert werden.
+function capEligibleUsd(monthlySpendingEur, highSharePct, perPurchaseCapUsd) {
   const spendingUsd = monthlySpendingEur * EUR_USD;
   if (!(spendingUsd > 0)) return 0;
-
-  // Cashback-fähiger Umsatz: ohne Deckel je Einkauf der volle Monatsumsatz.
-  // Mit Deckel (z. B. Solid ab 26.12.2026, 500 $ je Einkauf): hohe Einkäufe
-  // (> 500 €) werden als 1.000-€-Einkäufe angenommen — nur die ersten
-  // perPurchaseCapUsd davon zählen. highSharePct wird als Umsatzanteil gewichtet.
   let eligibleUsd = spendingUsd;
   if (perPurchaseCapUsd) {
     const share = Math.min(100, Math.max(0, highSharePct || 0)) / 100;
     const highTxUsd = 1000 * EUR_USD;
     eligibleUsd = spendingUsd * (1 - share) + spendingUsd * share * (perPurchaseCapUsd / highTxUsd);
   }
+  return eligibleUsd;
+}
+
+function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurchaseCapUsd) {
+  const spendingUsd = monthlySpendingEur * EUR_USD;
+  if (!(spendingUsd > 0)) return 0;
+  const eligibleUsd = capEligibleUsd(monthlySpendingEur, highSharePct, perPurchaseCapUsd);
 
   // Monatsumsatz (cashback-fähig) läuft durch die Bänder
   let remaining = eligibleUsd;
@@ -1408,7 +1417,7 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
     else activeCap = card.monthlyCap;
 
     rawMonthCashback = (spendEur) => {
-      let c = spendEur * EUR_USD * effRate;
+      let c = capEligibleUsd(spendEur, highSharePct, card.perPurchaseCapUsd) * effRate;
       if (activeCap != null && c > activeCap) c = activeCap;
       return c;
     };
