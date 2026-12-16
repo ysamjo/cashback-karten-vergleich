@@ -1745,9 +1745,8 @@ function render() {
     const isAutoTier = opts.length > 1 && !!opts[0].autoTier;
     let expansions = pool;
     if (isAutoTier) {
-      let pick = choiceByCard[card.name];
-      if (!pool.some(o => o.index === pick)) pick = pool[0].index;
-      choiceByCard[card.name] = pick;
+      const manualPick = choiceByCard[card.name];
+      const pick = pool.some(o => o.index === manualPick) ? manualPick : pool[0].index;
       expansions = [pool.find(o => o.index === pick)];
     }
     for (const chosen of expansions) {
@@ -1773,9 +1772,8 @@ function render() {
         .map((p, i) => ({ p, i }))
         .filter(x => x.p.minBalanceEur == null || portfolio >= x.p.minBalanceEur - 0.5);
       const pool2 = usablePaths.length ? usablePaths : [{ p: chosen.obj.paths[0], i: 0 }];
-      let pIdx = pathChoice[pathKey];
-      if (!pool2.some(x => x.i === pIdx)) pIdx = pool2[0].i;
-      pathChoice[pathKey] = pIdx;
+      const manualPath = pathChoice[pathKey];
+      const pIdx = pool2.some(x => x.i === manualPath) ? manualPath : pool2[0].i;
       const picked = pool2.find(x => x.i === pIdx) || pool2[0];
       pathPicked = picked.p;
       pathOpts = chosen.obj.paths.map((p, i) => ({
@@ -2014,6 +2012,10 @@ function syncNumber(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.addEventListener('input', () => {
+    if (id === 'portfolio') {
+      Object.keys(choiceByCard).forEach(k => delete choiceByCard[k]);
+      Object.keys(pathChoice).forEach(k => delete pathChoice[k]);
+    }
     if (id === 'salaryAmount') {
       const box = document.getElementById('salary');
       if (box && !box.checked) box.checked = true;
