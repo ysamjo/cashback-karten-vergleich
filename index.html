@@ -189,6 +189,14 @@ a{color:var(--accent)}
       <div class="hint">Anteil deines Umsatzes in Supermärkten (SumUp: 2 % statt 0,5 % Basis)</div>
     </div>
     <div class="input-group">
+      <label for="slippage">Slippage Krypto-Einzahlung</label>
+      <div class="value-row">
+        <input type="number" id="slippage" value="1" min="0" max="100" step="0.5">
+        <span class="unit">%</span>
+      </div>
+      <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
+    </div>
+    <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
         <input type="number" id="foreign" value="0" min="0" max="100" step="5">
@@ -300,7 +308,7 @@ const cards = [
     fundingOptions: [
       { label: "SEPA / Instant", pct: 0, note: "kostenlos" },
       { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75 %" },
-      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     bonusEur: 10,
     bonusNote: "KwK-Aktion (Werber + Geworbener), befristet",
@@ -338,7 +346,7 @@ const cards = [
     url: "https://www.minipay.com",
     logoUrl: "https://cdn.prod.website-files.com/67a18fbe6a1b30b8c753f370/67d24d44ef3146d410dd59f1_Logo%20Deform.svg", // Logo direkt (MiniPay-Favicon liefert 404)
     fundingOptions: [
-      { label: "Krypto (Wallet)", pct: 0, note: "kostenlos (Netzwerkgebühr)" },
+      { label: "Krypto (Wallet)", pct: 0, note: "kostenlos (Netzwerkgebühr)", crypto: true },
       { label: "Fiat (extern)", pct: 0, note: "Gebühr je Anbieter, nicht bei MiniPay" },
     ],
     funding: "Krypto aus Wallet kostenlos (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
@@ -365,7 +373,7 @@ const cards = [
     fundingOptions: [
       { label: "SEPA / Easy", pct: 0, note: "kostenlos" },
       { label: "Karten-Aufladung", pct: 0, note: "0 %+ (je Land)" },
-      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     funding: "SEPA/Easy Bank Transfer kostenlos · Karten-Aufladung 0 %+ (je Land) · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft automatisch Krypto
@@ -395,7 +403,7 @@ const cards = [
     url: "https://nexo.com/card",
     fundingOptions: [
       { label: "SEPA → EURx", pct: 0, note: "Gebühr je Land, in der App angezeigt" },
-      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     earn: "Nexo Earn: bis 13 % auf ungenutzte Mittel (Treuestufe-abhängig)",
     funding: "SEPA → EURx (Gebühr je Land, in der App angezeigt) · Krypto-Einzahlung nur Netzwerkgebühr",
@@ -428,7 +436,7 @@ const cards = [
     url: "https://www.ether.fi/cash",
     fundingOptions: [
       { label: "SEPA → USDC", pct: 0.0015, fixedEur: 0.90, note: "0,90 € + 0,15 % je Einzahlung" },
-      { label: "Krypto-Bridge", pct: 0.0003, note: "0,03 %" },
+      { label: "Krypto-Bridge", pct: 0.0003, note: "0,03 %", crypto: true },
       { label: "Karte via MoonPay", pct: 0, note: "Gebühr im Checkout" },
     ],
     earn: "eETH-Staking ~3,5 % am Sicherheiten-Einsatz",
@@ -507,8 +515,8 @@ const cards = [
     url: "https://www.solid.xyz/card",
     fundingOptions: [
       { label: "SEPA / Bank", pctByTier: true, note: "0,5 % Core · 0,25 % Prime · 0 % Ultra" },
-      { label: "Krypto (Fuse)", pct: 0, note: "kostenlos" },
-      { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1 %" },
+      { label: "Krypto (Fuse)", pct: 0, note: "kostenlos", crypto: true },
+      { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1 %", crypto: true },
     ],
     earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
@@ -562,7 +570,7 @@ const cards = [
       { label: "SEPA (Bybit EU)", pct: 0, note: "kostenlos" },
       { label: "Karte", pct: 0.011, note: "1,1 %" },
       { label: "Apple / Google Pay", pct: 0.018, fixedEur: 0.24, note: "1,8 % + 0,24 €" },
-      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr" },
+      { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     funding: "SEPA kostenlos (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // komplett in EUR führbar: SEPA aufs Funding-Konto, Zahlung direkt aus EUR-Guthaben (Krypto wird nur bei zu niedrigem EUR-Saldo verkauft)
@@ -766,7 +774,7 @@ const cards = [
     url: "https://crypto.com/de/cards/",
     fundingOptions: [
       { label: "SEPA über Monerium", pct: 0, note: "kostenlos" },
-      { label: "Krypto-Transfer", pct: 0, note: "nur Netzwerkgebühr" },
+      { label: "Krypto-Transfer", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
     pricingUrl: "https://crypto.com/de/cards/",
@@ -806,7 +814,7 @@ const cards = [
     curve: true,
     url: "https://www.bleap.finance/de-de/card",
     fundingOptions: [
-      { label: "Stablecoin aus eigener Wallet", pct: 0, note: "nur Netzwerkgebühr" },
+      { label: "Stablecoin aus eigener Wallet", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
     sellsCrypto: false, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
@@ -1005,7 +1013,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurcha
 
 function r0(v) { return v > 0 ? v : 0; }
 
-function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct, supermarketSharePct, includeBonus) {
+function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct, supermarketSharePct, includeBonus, slippagePct) {
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
@@ -1155,7 +1163,11 @@ function calcCard(card, portfolio, riskPct, monthlySpending, salaryChecked, vari
     fundingPct = /Ultra/.test(t) ? 0 : (/Prime/.test(t) ? 0.0025 : 0.005);
   }
   const fundingFixedYearEur = fundingOpt && fundingOpt.fixedEur ? fundingOpt.fixedEur * 12 : 0;
-  const fundingCostEur = annualSpendEur * fundingPct + fundingFixedYearEur;
+  let fundingCostEur = annualSpendEur * fundingPct + fundingFixedYearEur;
+  // Slippage: Kryptokauf für die Einzahlung (nur bei fundingOpt.crypto, z. B. Einzahlungsweg Krypto)
+  if (fundingOpt && fundingOpt.crypto) {
+    fundingCostEur += annualSpendEur * Math.min(100, Math.max(0, slippagePct || 0)) / 100;
+  }
   const fundingLabel = fundingOpt
     ? fundingOpt.label + (fundingPct > 0 ? ` (${(fundingPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })} %)` : '')
     : null;
@@ -1373,6 +1385,7 @@ function render() {
   const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Checkbox (Default an): 25 % Abgeltungsteuer + Soli
   const supShare = parseFloat(document.getElementById('supshare').value) || 0;
   const includeBonus = isChecked('startbonus');
+  const slippage = parseFloat(document.getElementById('slippage').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -1436,7 +1449,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -1656,7 +1669,7 @@ function syncNumber(id) {
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'supshare', 'foreign', 'fxrisk', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'supshare', 'foreign', 'fxrisk', 'slippage', 'salaryAmount'].forEach(syncNumber);
 
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);

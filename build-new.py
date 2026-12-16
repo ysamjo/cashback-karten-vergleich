@@ -42,7 +42,7 @@ inputs = re.sub(r"function syncInputs\(numberId, rangeId\) \{.*?\n\}\n\n(?:syncI
     render();
   });
 }
-['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'supshare', 'foreign', 'fxrisk', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'risk', 'spending', 'highshare', 'catshare', 'supshare', 'foreign', 'fxrisk', 'slippage', 'salaryAmount'].forEach(syncNumber);
 """, inputs, flags=re.S)
 inputs = re.sub(r"function syncSalaryField\(\) \{.*?\n\}\n\n", "", inputs, flags=re.S)
 inputs = inputs.replace("document.getElementById('salary').addEventListener('change', () => { syncSalaryField(); render(); });\n",
@@ -243,6 +243,14 @@ a{color:var(--accent)}
       <div class="hint">Anteil deines Umsatzes in Supermärkten (SumUp: 2 % statt 0,5 % Basis)</div>
     </div>
     <div class="input-group">
+      <label for="slippage">Slippage Krypto-Einzahlung</label>
+      <div class="value-row">
+        <input type="number" id="slippage" value="1" min="0" max="100" step="0.5">
+        <span class="unit">%</span>
+      </div>
+      <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
+    </div>
+    <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
         <input type="number" id="foreign" value="0" min="0" max="100" step="5">
@@ -381,6 +389,7 @@ function render() {
   const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Checkbox (Default an): 25 % Abgeltungsteuer + Soli
   const supShare = parseFloat(document.getElementById('supshare').value) || 0;
   const includeBonus = isChecked('startbonus');
+  const slippage = parseFloat(document.getElementById('slippage').value) || 0;
   const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 0;
   const taxSimple = isChecked('taxSimple');
   const freeOnly = isChecked('freeOnly');
@@ -444,7 +453,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus);
+    const r = calcCard(card, portfolio, risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
