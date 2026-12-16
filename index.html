@@ -339,10 +339,10 @@ const cards = [
     url: "https://www.minipay.com",
     logoUrl: "https://cdn.prod.website-files.com/67a18fbe6a1b30b8c753f370/67d24d44ef3146d410dd59f1_Logo%20Deform.svg", // Logo direkt (MiniPay-Favicon liefert 404)
     fundingOptions: [
+      { label: "SEPA → EUR-Konto (Noah)", pct: 0.01, fixedEur: 1, note: "1 € + 1 % je Einzahlung (virtuelles EUR-Konto, landet als USDC/USDT)" },
       { label: "Krypto (Wallet)", pct: 0, note: "kostenlos (Netzwerkgebühr)", crypto: true },
-      { label: "Fiat (extern)", pct: 0, note: "Gebühr je Anbieter, nicht bei MiniPay" },
     ],
-    funding: "Krypto aus Wallet kostenlos (USDC/USDT/mUSD) · Fiat via Drittanbieter (deren Gebühren)",
+    funding: "SEPA via virtuelles EUR-Konto (Noah): 1 € + 1 % je Einzahlung · Krypto aus Wallet kostenlos (USDC/USDT/mUSD)",
     sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
     tiers: [
       { name: "Standard", minBalance: 0, rate: 0.02 },
@@ -831,6 +831,7 @@ const cards = [
     curve: true,
     url: "https://www.bleap.finance/de-de/card",
     fundingOptions: [
+      { label: "SEPA über eigene IBAN (Monerium)", pct: 0, note: "kostenlos" },
       { label: "Stablecoin aus eigener Wallet", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
@@ -947,8 +948,8 @@ const cards = [
     name: "Tria",
     url: "https://www.tria.so/",
     fundingOptions: [
-      { label: "Krypto (Tria Wallet)", pct: 0, note: "kostenlos zzgl. Netzwerk/Swap", crypto: true },
       { label: "SEPA → EUR-Konto (Noah)", pct: 0.0025, fixedEur: 1, note: "1 € + 0,25 % je Einzahlung" },
+      { label: "Krypto (Tria Wallet)", pct: 0, note: "kostenlos zzgl. Netzwerk/Swap", crypto: true },
     ],
     funding: "Self-custodiale Tria Wallet (Aufladung ohne Tria-Gebühr, Netzwerk/Swap des Providers möglich) · EUR-Konto via Noah: 1 € + 0,25 % je SEPA-Einzahlung",
     sellsCrypto: false, // zahlt aus Stablecoin-Balance der Self-Custody-Wallet
@@ -1071,8 +1072,8 @@ const cards = [
     url: "https://www.telekom.de/hilfe/magenta-pay",
     logoDomain: "magenta.pay", // Favicon: Magenta Pay statt Telekom-Hauptseite
     fundingOptions: [
-      { label: "Karten-Aufladung", pct: 0, note: "kostenlos (Visa/Mastercard)" },
       { label: "SEPA", pct: 0, note: "kostenlos, bis 3 Werktage" },
+      { label: "Karten-Aufladung", pct: 0, note: "kostenlos (Visa/Mastercard)" },
     ],
     funding: "Karten-Aufladung (Visa/Mastercard) kostenlos · SEPA kostenlos, bis 3 Werktage",
     sellsCrypto: false, // reine Fiat-Karte
