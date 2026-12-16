@@ -265,7 +265,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Risikoabschlag). <strong>Ab Jahr 2</strong> fällt die einmalige Risiko-Reserve weg. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist.</p>
+    <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Risikoabschlag). <strong>Ab Jahr 2</strong> fällt die einmalige Risiko-Reserve weg. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return Jahr 1</strong>: Netto Jahr 1 in Prozent — aufs geparkte Portfolio (dein Eingabewert) und auf den Jahresumsatz (Ausgaben × 12).</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Reserve</strong> — Lock × dein Risikoabschlag, nur einmal in Jahr 1 abgezogen (unterstellter Wertverlust).</p>
     <p><strong>Gebühren/FX</strong> — Abo/Jahresgebühr + Fremdwährungsgebühr (nur auf den Auslandsanteil) + Spread + Kreditzins + Einzahlungsweg.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
@@ -512,6 +512,11 @@ function cardHtml(r, isBest) {
     ? `${fmtEur(r.tokenLockEur)}${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}`
     : null;
   const reserveHtml = r.riskReserveEur > 0 ? `<span class="sub">Reserve ${fmtRisk(r.riskReserveEur)}</span>` : '';
+  const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+  const returnParts = [];
+  if (r.returnPortfolioPct != null) returnParts.push(`${pct1(r.returnPortfolioPct)} aufs Portfolio`);
+  if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Jahresumsatz`);
+  const returnHtml = returnParts.length ? `<div class="net-sub">Return Jahr 1: ${returnParts.join(' · ')}</div>` : '';
 
   return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}">
     <div class="card-top">
@@ -523,6 +528,7 @@ function cardHtml(r, isBest) {
       <div class="net">
         <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
         <div class="net-sub">Netto Jahr 1</div>
+        ${returnHtml}
         <div class="net-sub">ab Jahr 2: ${eur0(r.netY2)}${r.interestEur > 0 ? ` · mit Zins ${eur0(r.totalY1)} im Jahr 1` : ''}</div>
         ${r.bonusEur > 0 ? `<div class="net-sub">inkl. ${eur0(r.bonusEur)} Startbonus (nur Jahr 1)</div>` : ''}
       </div>

@@ -11,7 +11,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die FX-Gebühr (Default 10 %)
 - **Filter „Nur steuer-einfach"** — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (`sellsCrypto` am Karten- oder Variantenobjekt; potenzielle steuerliche Implikationen)
 - **Filter „Nur kostenlose"** — blendet Zeilen mit Abo/Jahresgebühr aus (Token-Locks gelten nicht als Gebühr)
-- **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro Karte Netto Jahr 1 groß, ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Kartenname.
+- **Sortierung** — per Button über der Liste (Netto Jahr 1, Mit Zinsen, Ab Jahr 2, Cashback, Gebühren, Name); erneuter Klick dreht die Richtung. Die Anzeige ist eine Kartenliste (keine Tabelle): pro Karte Netto Jahr 1 groß, daneben der Return Jahr 1 in % (aufs Portfolio und vom Jahresumsatz), ab Jahr 2 und Aufschlüsselung darunter, alle Details (Token-Lock, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Kartenname.
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das Gehalt, nicht auf den Umsatz); Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 13.12.2026)
