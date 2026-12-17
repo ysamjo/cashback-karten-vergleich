@@ -18,10 +18,33 @@ body{
   padding:28px 20px 56px; max-width:980px; margin:0 auto;
   -webkit-font-smoothing:antialiased;
 }
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
-.stamp{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card);white-space:nowrap}
+header.hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;
+  gap:18px 24px;flex-wrap:wrap;padding:26px 28px;margin-bottom:20px;border-radius:18px;
+  background:linear-gradient(135deg,#e9f1ff 0%,#f5f8ff 46%,#ffffff 100%);
+  border:1px solid #d6e2fa;box-shadow:0 10px 28px rgba(37,99,235,.08)}
+header.hero::after{content:"";position:absolute;right:-70px;top:-110px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.16),rgba(37,99,235,0) 70%);pointer-events:none}
+.hero-main{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.hero-badge{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(135deg,#2563eb,#4f8df7);box-shadow:0 6px 16px rgba(37,99,235,.32)}
+.hero-eyebrow{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
+h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.hero-sub{font-size:.92rem;color:var(--muted);margin-top:5px;max-width:56ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:1}
+.stamp,.chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.85);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.stamp{text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--muted)}
+.stamp b{color:var(--ink);font-weight:700}
+.stamp svg,.chip svg{color:var(--accent);flex:none}
+.chip{font-weight:600;background:#fff}
+.chip-muted{font-weight:500;color:var(--muted)}
+@media(max-width:640px){
+  header.hero{padding:20px 18px;align-items:flex-start}
+  .hero-main{gap:12px}
+  .hero-badge{width:44px;height:44px;border-radius:12px}
+  h1{font-size:1.42rem}
+}
 
 /* Eingaben */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
@@ -125,11 +148,25 @@ a{color:var(--accent)}
 </head>
 <body>
 
-<header>
-  <div>
-    <h1>Cashback-Karten im Vergleich</h1>
+<header class="hero">
+  <div class="hero-main">
+    <div class="hero-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19"/><path d="M6.5 14.5h4"/></svg>
+    </div>
+    <div>
+      <div class="hero-eyebrow">Krypto- &amp; klassische Karten</div>
+      <h1>Cashback-Karten im Vergleich</h1>
+      <p class="hero-sub">Cashback, Gebühren, Token- und Währungsrisiko — live gerechnet für dein Portfolio.</p>
+    </div>
   </div>
-  <span class="stamp">Stand 13.12.2026</span>
+  <div class="hero-meta">
+    <span class="stamp">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      Stand <b data-stand>17.12.2026</b>
+    </span>
+    <span class="chip" id="hero-count"></span>
+    <span class="chip chip-muted" id="hero-risk"></span>
+  </div>
 </header>
 
 <section class="panel" aria-label="Deine Angaben">
@@ -257,11 +294,11 @@ a{color:var(--accent)}
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Coinbase: kein Cashback (EU).</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Cashback ist allgemein kein steuerpflichtiger Zufluss; Krypto-Verkäufe nach 1 Jahr Haltefrist steuerfrei (§ 23 EStG). Ausnahme Trade Republic &amp; eToro: Saveback/StockBack werden als Kapitalertrag versteuert (Abzug bei Gutschrift, nur der Netto-Betrag wird investiert) — beim späteren Verkauf wird nur der Kursgewinn über diesem Betrag versteuert, nicht der Cashback noch einmal. Checkbox „Steuerabzug auf Cashback“ oben (per Default an, 26,375 % mit Soli; abschalten, wenn der Sparerpauschbetrag noch frei ist). Keine Steuerberatung.</p>
-  <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand 13.12.2026, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
+  <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand <span data-stand>17.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
 
 <script>
-// === KARTEN-DATEN (Stand 13.12.2026) ===
+// === KARTEN-DATEN (Stand 17.12.2026) ===
 const EUR_USD = 1.16; // Umrechnungskurs für $-Caps und $-Schwellen
 // Token-Kurse: Fallback-Werte vom 12.12.2026, werden live von CoinGecko überschrieben
 globalThis.TOKEN_PRICES = {
@@ -2392,6 +2429,27 @@ async function loadTokenPrices() {
 
 
 // Init
+// "Stand"-Datum automatisch aus dem letzten Änderungszeitpunkt der Seite:
+// GitHub Pages liefert Last-Modified = letzter Deploy-Commit, lokal die Datei-mtime.
+// DATA_ASOF ist nur der Fallback, falls der Browser kein plausibles Datum liefert.
+const DATA_ASOF = "17.12.2026";
+function applyStandDate() {
+  const parseDe = s => { const [d, m, y] = s.split('.').map(Number); return new Date(y, m - 1, d); };
+  let d = new Date(document.lastModified);
+  const now = new Date();
+  const plausible = !isNaN(d) && d.getFullYear() >= 2026 && d.getTime() <= now.getTime() + 86400000;
+  if (!plausible) d = parseDe(DATA_ASOF);
+  const txt = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  document.querySelectorAll('[data-stand]').forEach(el => { el.textContent = txt; });
+}
+function applyHeaderMeta() {
+  const tiers = cards.reduce((n, c) => n + ((c.variants && c.variants.length) || 1), 0);
+  const countEl = document.getElementById('hero-count');
+  if (countEl) countEl.textContent = `${cards.length} Karten · ${tiers} Tarife`;
+  const riskEl = document.getElementById('hero-risk');
+  if (riskEl) riskEl.textContent = `Tokenrisiko: ${Object.keys(globalThis.TOKEN_RISK).length} Coins gemessen (${TOKEN_RISK_ASOF})`;
+}
+
 function safeRender() {
   try { render(); } catch (err) {
     const el = document.getElementById('cards');
@@ -2400,6 +2458,8 @@ function safeRender() {
   }
 }
 
+applyStandDate();
+applyHeaderMeta();
 applyTokenPrices();
 safeRender();
 loadTokenPrices();
