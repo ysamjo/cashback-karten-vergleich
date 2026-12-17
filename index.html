@@ -1787,11 +1787,6 @@ function fmtTokenLock(val) {
   return `<span class="token-lock num">${Math.round(val).toLocaleString('de-DE')} €</span>`;
 }
 
-function fmtRisk(val) {
-  if (val === 0) return '<span class="muted">—</span>';
-  return `<span class="num" style="color:#b08d6a">${Math.round(val).toLocaleString('de-DE')} €</span>`;
-}
-
 function pct(val) {
   return (val * 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
 }
@@ -2517,7 +2512,7 @@ function applyStandDate() {
 }
 function applyHeaderMeta() {
   const riskEl = document.getElementById('hero-risk');
-  if (riskEl) riskEl.textContent = `Tokenrisiko: ${Object.keys(globalThis.TOKEN_RISK).length} Coins gemessen (${TOKEN_RISK_ASOF})`;
+  if (riskEl) riskEl.textContent = `Risikoabschlag je Coin: Vol ÷ 2 (${Object.keys(globalThis.TOKEN_RISK).length} Coins gemessen, ${TOKEN_RISK_ASOF})`;
 }
 
 function safeRender() {
