@@ -29,16 +29,16 @@ header.hero::after{content:"";position:absolute;right:-70px;top:-110px;width:260
   color:#fff;background:linear-gradient(135deg,#2563eb,#4f8df7);box-shadow:0 6px 16px rgba(37,99,235,.32)}
 .hero-eyebrow{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
 h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
-.hero-sub{font-size:.92rem;color:var(--muted);margin-top:5px;max-width:56ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:1}
+.hero-sub{font-size:.92rem;color:var(--muted);margin-top:5px;max-width:80ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:1;min-width:0;max-width:100%}
 .stamp,.chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;color:var(--ink);
   border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.85);
-  white-space:nowrap;font-variant-numeric:tabular-nums}
+  white-space:nowrap;font-variant-numeric:tabular-nums;max-width:100%}
 .stamp{text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--muted)}
 .stamp b{color:var(--ink);font-weight:700}
 .stamp svg,.chip svg{color:var(--accent);flex:none}
 .chip{font-weight:600;background:#fff}
-.chip-muted{font-weight:500;color:var(--muted)}
+.chip-muted{font-weight:500;color:var(--muted);white-space:normal}
 @media(max-width:640px){
   header.hero{padding:20px 18px;align-items:flex-start}
   .hero-main{gap:12px}
@@ -73,6 +73,12 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .filter span{font-weight:600}
 .filter em{font-style:normal;color:var(--muted);font-size:.8rem}
 .filter:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+@media(max-width:700px){
+  .filters{flex-direction:column;align-items:stretch}
+  .filter{width:100%;border-radius:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 12px}
+  .filter input{margin-top:3px}
+  .filter em{flex-basis:100%;padding-left:24px}
+}
 .salary-amount{display:inline-flex;align-items:center;gap:5px}
 .salary-amount input[type="number"]{
   width:92px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;
@@ -99,7 +105,8 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .unavailable-badge{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8a2f2f;background:#fbe9e9;border:1px solid #f0c2c2;border-radius:999px;padding:2px 9px;vertical-align:middle}
 .card.card-moved{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 12px 30px rgba(37,99,235,.18),0 0 0 2px var(--accent)}
 .card-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.card-name{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700}
+.card-top>*{min-width:0}
+.card-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:1.15rem;font-weight:700}
 .card-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px;background:#fff}
 .tier-name{color:var(--accent)}
 .card-name a{color:var(--ink);text-decoration:none}
