@@ -2409,7 +2409,11 @@ function applyTokenPrices() {
   for (const card of cards) {
     if (!card.variants) continue;
     for (const v of card.variants) {
-      if (v.lock) v.lock.priceUsd = (TOKEN_PRICES[v.lock.symbol] || {}).usd || 0;
+      if (!v.lock) continue;
+      const live = (TOKEN_PRICES[v.lock.symbol] || {}).usd;
+      // Nur ueberschreiben, wenn ein Kurs bekannt ist — sonst bleibt der statisch
+      // hinterlegte Preis (COCA, nicht gelistet) erhalten.
+      if (typeof live === 'number' && live > 0) v.lock.priceUsd = live;
     }
   }
 }
