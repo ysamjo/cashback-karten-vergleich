@@ -114,6 +114,11 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
   border-top:1px solid #eef2f7;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .breakdown b{color:var(--ink);font-weight:600}
 .breakdown .neg{color:var(--red)}
+.breakdown-risk{margin-top:8px;padding-top:10px;border-top:1px dashed #ecdcbf;color:#8a6a2a}
+.breakdown-risk .risk-tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#9a7420}
+.breakdown-risk b{color:#8a5a00}
+.breakdown-risk .neg{color:#b45309}
+.breakdown-risk .sub{color:#a98b52;font-size:.78rem;margin-left:4px}
 .selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 @media(max-width:700px){.selects{grid-template-columns:1fr}.net{text-align:left}}
 .selects label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;display:block;margin-bottom:5px}
@@ -271,7 +276,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Cashback / Jahr</strong> (rechts oben) — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko), also <strong>inkl. Willkommensprämien und nach allen Kosten</strong>. <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — Tokenrisiko <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist (separat ausgewiesen, nicht im Netto). <strong>Darunter: % pro Monat und % pro Jahr</strong> — dasselbe Netto inkl. Willkommensprämien und nach allen Kosten ÷ 12 aufs <strong>eingesetzte Kapital</strong>: Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt (feste Token-Stakes, z. B. COCA/CRO/FUSE/ETHFI); Prozent-Locks (Wirex/Nexo) stecken schon im Portfolio. Der Jahreswert ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread und Kaufgebühr (und den Return vom Umsatz).</p>
+    <p><strong>Cashback / Jahr</strong> (rechts oben, <strong>risikobereinigt</strong>) — zwei getrennte Blöcke: <em>Kostenblock (sichere Posten)</em>: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. <em>Risikoblock (erwartet, kein Kostenposten)</em>: Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD, Abschlag = Vol × 0,5 → Netto nach Kosten − Risiko = <strong>risikobereinigtes Netto</strong> inkl. Willkommensprämien. <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — Tokenrisiko <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist (separat ausgewiesen, nicht im Netto). <strong>Darunter: % pro Monat und % pro Jahr (risikobereinigt)</strong> — dasselbe risikobereinigte Netto inkl. Willkommensprämien ÷ 12 aufs <strong>eingesetzte Kapital</strong>: Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt (feste Token-Stakes, z. B. COCA/CRO/FUSE/ETHFI); Prozent-Locks (Wirex/Nexo) stecken schon im Portfolio. Der Jahreswert ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread und Kaufgebühr (und den Return vom Umsatz).</p>
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar. Default ist die gemessene annualisierte Volatilität der letzten 365 Tage ÷ 2: FUSE 99 % → 49 %, ETHFI 94 % → 47 %, WPAY 107 % → 53 %, NEXO 50 % → 25 %, CRO 56 % → 28 %, BTC 49 % → 24 %, XPL 125 % → 63 %. COCA hat keinen Kurs (nicht gelistet) → 50 % Standard. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Token-Cashback ohne Lock</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1 %) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
@@ -1686,12 +1691,19 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
   const cryptoCashbackToken = cashbackToken && cashbackToken !== "AKTIEN";
   const cashbackTokenConvEur = cryptoCashbackToken ? cashbackBruttoYearEur * tokenConvPctEff / 100 : 0;
   const cashbackTokenTaxEur = cryptoCashbackToken ? cashbackBruttoYearEur * tokenTaxPctEff / 100 : 0;
-  const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur - fxRiskEur - cashbackTaxEur - payoutRiskEur - cashbackTokenConvEur - cashbackTokenTaxEur + lockYieldNetEur + bonusEur;
+  // Zwei getrennte Blöcke: sichere Kosten vs. erwartetes Risiko (kein Kostenposten).
+  // Netto nach Kosten = Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus.
+  // Risiko-Abschlag = Token-Lock + Token-Cashback + Währungsrisiko USD (Vol × 0,5).
+  const riskTotalY1Eur = riskReserveEur + fxRiskEur + payoutRiskEur;
+  const netAfterCostsY1Eur = cashbackBruttoYearEur - totalFeesEur - cashbackTaxEur - cashbackTokenConvEur - cashbackTokenTaxEur + lockYieldNetEur + bonusEur;
+  const netY1Eur = netAfterCostsY1Eur - riskTotalY1Eur;
   // Ab Jahr 2: gleiche wiederkehrenden Posten, nur der einmalige Startbonus
   // entfällt. Reserve und Lock-Ertrag laufen auf dem Restwert des Locks (er
   // schrumpft mit dem Abschlag), das Token-Cashback-Risiko bleibt konstant.
   const riskReserveY2Eur = lockResidualEur * lockRiskPct;
-  const netY2Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveY2Eur - fxRiskEur - cashbackTaxEur - payoutRiskEur - cashbackTokenConvEur - cashbackTokenTaxEur + lockYieldNetY2Eur;
+  const riskTotalY2Eur = riskReserveY2Eur + fxRiskEur + payoutRiskEur;
+  const netAfterCostsY2Eur = cashbackBruttoYearEur - totalFeesEur - cashbackTaxEur - cashbackTokenConvEur - cashbackTokenTaxEur + lockYieldNetY2Eur;
+  const netY2Eur = netAfterCostsY2Eur - riskTotalY2Eur;
 
   // Zins auf Portfolio — nur, wenn das verzinste Guthaben sofort mit der Karte ausgebbar ist
   // Zins nur auf Guthaben, das wirklich kartenverfügbar ist — Variante kann den Zins überschreiben
@@ -1772,6 +1784,10 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     creditInterestEur,
     netY1: netY1Eur,
     netY2: netY2Eur,
+    netAfterCostsY1: netAfterCostsY1Eur,
+    netAfterCostsY2: netAfterCostsY2Eur,
+    riskTotalEur: riskTotalY1Eur,
+    riskTotalY2Eur,
     interestEur,
     interestNote: interestNote,
     interestAPY,
@@ -2164,10 +2180,11 @@ function cardHtml(r, isBest) {
   const logoHtml = r.logoUrl ? `<img class="card-logo" src="${r.logoUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
   const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
   const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
+  const signed0 = v => `${v < 0 ? '− ' : ''}${eur0(Math.abs(v))}`;
   const monthlyPctHtml = r.returnMonthlyPct != null
-    ? `<div class="net-sub">${pct2(r.returnMonthlyPct)} pro Monat <span class="muted">(nach allen Kosten)</span></div>` : '';
+    ? `<div class="net-sub">${pct2(r.returnMonthlyPct)} pro Monat <span class="muted">(risikobereinigt, nach allen Kosten)</span></div>` : '';
   const returnParts = [];
-  if (r.returnAnnualEffPct != null) returnParts.push(`${pct1(r.returnAnnualEffPct)} pro Jahr (Zinseszins)`);
+  if (r.returnAnnualEffPct != null) returnParts.push(`${pct1(r.returnAnnualEffPct)} pro Jahr (Zinseszins, risikobereinigt)`);
   if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Umsatz`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
@@ -2179,7 +2196,7 @@ function cardHtml(r, isBest) {
         <div><span class="pill">${r.cashbackCurrency}</span></div>
       </div>
       <div class="net">
-        <div class="net-label">Cashback / Jahr <span>inkl. Willkommensprämien</span></div>
+        <div class="net-label">Cashback / Jahr <span>risikobereinigt · inkl. Willkommensprämien</span></div>
         <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
         ${monthlyPctHtml}
         ${returnHtml}
@@ -2189,16 +2206,21 @@ function cardHtml(r, isBest) {
     <div class="breakdown">
       <span>Cashback <b>${eur0(r.cashbackBruttoEur)}</b></span>
       <span>Gebühren/FX <b class="${r.feesEur > 0 ? 'neg' : ''}">− ${eur0(r.feesEur)}</b></span>
-      ${r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b class="neg">− ${eur0(r.riskReserveEur)}</b> <span class="sub">${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? ` (Vol ${Math.round(r.lockVolPct * 100)} %)` : ''}</span></span>` : ''}
-      ${r.fxRiskEur > 0 ? `<span>Währungsrisiko <b class="neg">− ${eur0(r.fxRiskEur)}</b></span>` : ''}
       ${r.cashbackTaxEur > 0 ? `<span>Steuer Cashback <b class="neg">− ${eur0(r.cashbackTaxEur)}</b></span>` : ''}
-      ${r.payoutRiskEur > 0 ? `<span>Tokenrisiko Cashback <b class="neg">− ${eur0(r.payoutRiskEur)}</b> <span class="sub">${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` (${r.cashbackToken})` : ''}</span></span>` : ''}
       ${r.cashbackTokenConvEur > 0 ? `<span>Umwandlung Token→EUR <b class="neg">− ${eur0(r.cashbackTokenConvEur)}</b> <span class="sub">${pct1(r.tokenConvPct)}${r.cashbackToken ? ` (${r.cashbackToken})` : ''}</span></span>` : ''}
       ${r.cashbackTokenTaxEur > 0 ? `<span>Steuer Token-Cashback <b class="neg">− ${eur0(r.cashbackTokenTaxEur)}</b> <span class="sub">${pct1(r.tokenTaxPct)}</span></span>` : ''}
       ${r.lockYieldNetEur > 0 ? `<span>Lock-Ertrag <b>+ ${eur0(r.lockYieldNetEur)}</b></span>` : ''}
       ${r.bonusEur > 0 ? `<span>Startbonus <b>+ ${eur0(r.bonusEur)}</b></span>` : ''}
       ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
+      <span>Netto nach Kosten <b class="${r.netAfterCostsY1 < 0 ? 'neg' : ''}">${signed0(r.netAfterCostsY1)}</b></span>
     </div>
+    ${r.riskTotalEur > 0 ? `<div class="breakdown breakdown-risk">
+      <span class="risk-tag">Risiko · erwartet, kein Kostenposten</span>
+      ${r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> <span class="sub">${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? ` (Vol ${Math.round(r.lockVolPct * 100)} %)` : ''}</span></span>` : ''}
+      ${r.payoutRiskEur > 0 ? `<span>${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko Cashback' : 'Tokenrisiko Cashback'} <b>− ${eur0(r.payoutRiskEur)}</b> <span class="sub">${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` (${r.cashbackToken})` : ''}</span></span>` : ''}
+      ${r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></span>` : ''}
+      <span>Risikobereinigtes Netto <b>${signed0(r.netY1)}</b></span>
+    </div>` : ''}
 
     ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
 
@@ -2212,10 +2234,12 @@ function cardHtml(r, isBest) {
         ${r.taxableCashback ? detail('Steuerabzug Cashback', `− ${eur0(r.cashbackTaxEur)}<span class="sub">${pct1(r.cashbackTaxPct)}/Jahr auf Saveback — Verkauf des Sparplans später nur auf den Gewinn, nicht auf den Cashback-Betrag</span>`) : ''}
         ${r.cashbackToken ? detail('Token-Cashback Umwandlung', `− ${eur0(r.cashbackTokenConvEur)}<span class="sub">${pct1(r.tokenConvPct)} Spread beim Verkauf ${r.cashbackToken} → EUR; Steuer ${pct1(r.tokenTaxPct)} (0 % = Kaufpreisminderung, § 23 EStG nur auf den Gewinn)</span>`) : ''}
         ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
+        ${detail('Netto nach Kosten', `${signed0(r.netAfterCostsY1)}<span class="sub">sichere Posten: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus (ohne Risikoabschlag)</span>`)}
+        ${r.riskTotalEur > 0 ? detail('Risiko-Abschlag (erwartet)', `− ${eur0(r.riskTotalEur)}<span class="sub">kein Kostenposten — erwarteter Wertverlust: Token-Lock + Token-Cashback + Währungsrisiko; Netto nach Kosten − Risiko = risikobereinigtes Netto</span>`) : ''}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
-        ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ''}</span>` : ''}` : null)}
-        ${detail('Return Jahr (Zinseszins)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital (Monats-Netto wiederangelegt)</span>` : null)}
-        ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">Netto ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
+        ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ''} · risikobereinigt</span>` : ''}` : null)}
+        ${detail('Return Jahr (Zinseszins)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital (Monats-Netto wiederangelegt) · risikobereinigt</span>` : null)}
+        ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">risikobereinigtes Netto ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
         ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct} % deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
           ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">− ${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
