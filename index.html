@@ -214,7 +214,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
     <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
-    <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr oder Staking</em></label>
+    <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr und ohne Token-Lock (Staking bindet Kapital, kostet aber keine Gebühr)</em></label>
     <label class="filter"><input type="checkbox" id="riskMeasured" checked> <span>Tokenrisiko gemessen</span><em>je Coin aus 365-Tage-Kursen (Vol × 0,5); aus = Wert oben gilt für alle; Coins ohne Messwert (COCA) nutzen immer den Wert oben</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
@@ -1945,7 +1945,7 @@ function render() {
   if (counter) {
     const parts = [`${shown.length} von ${results.length} Tarifen`];
     if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
-    if (hiddenFee) parts.push(`${hiddenFee} mit Gebühr/Staking`);
+    if (hiddenFee) parts.push(`${hiddenFee} mit Abo/Jahresgebühr oder Token-Lock`);
     if (hiddenCurve) parts.push(`${hiddenCurve} ohne Cashback über Curve oder nicht hinterlegbar`);
     if (searchText) parts.push(`Suche: „${searchText}“`);
     counter.textContent = parts.join(' · ');
