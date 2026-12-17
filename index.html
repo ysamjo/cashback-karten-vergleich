@@ -149,7 +149,7 @@ a{color:var(--accent)}
         <input type="number" id="risk" value="50" min="0" max="100" step="5">
         <span class="unit">%</span>
       </div>
-      <div class="hint">Wertverlustrisiko für Token-Locks. Mit „Tokenrisiko gemessen“ unten gilt der gemessene Wert je Coin.</div>
+      <div class="hint">Wertverlustrisiko für Token-Locks. Mit „Tokenrisiko gemessen“ unten gilt der gemessene Wert je Coin; dieser Wert hier gilt für Coins ohne Messwert (COCA).</div>
     </div>
     <div class="input-group">
       <label for="spending">Ausgaben / Monat</label>
@@ -215,7 +215,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit</em></label>
     <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
     <label class="filter"><input type="checkbox" id="freeOnly"> <span>Nur kostenlose</span><em>ohne Abo/Jahresgebühr oder Staking</em></label>
-    <label class="filter"><input type="checkbox" id="riskMeasured" checked> <span>Tokenrisiko gemessen</span><em>je Coin aus 365-Tage-Kursen (Vol × 0,5); aus = Wert oben gilt für alle</em></label>
+    <label class="filter"><input type="checkbox" id="riskMeasured" checked> <span>Tokenrisiko gemessen</span><em>je Coin aus 365-Tage-Kursen (Vol × 0,5); aus = Wert oben gilt für alle; Coins ohne Messwert (COCA) nutzen immer den Wert oben</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
   </div>
@@ -233,7 +233,7 @@ a{color:var(--accent)}
   <div class="body">
     <p><strong>Netto Jahr 1</strong> — Cashback − Gebühren/FX − Risiko-Reserve + Startbonus + Lock-Ertrag (nach Tokenrisiko). <strong>Ab Jahr 2</strong> gelten dieselben wiederkehrenden Posten — das Tokenrisiko wird in <strong>jedem Jahr</strong> abgezogen, aber auf den jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt. <strong>Mit Zinsen</strong> kommt der Guthabenzins auf das geparkte Portfolio dazu, sofern das Geld sofort mit der Karte ausgebbar ist. Daneben steht der <strong>Return</strong>: pro Monat (Netto ÷ 12, in € und % aufs Portfolio) und pro Jahr — der Jahreswert aufs Portfolio ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — das ist der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread und Kaufgebühr (und den Return vom Umsatz).</p>
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
-    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Tokenrisiko</strong> — mit „Tokenrisiko gemessen“ (Default an) gilt je Coin ein gemessener Abschlag: annualisierte Volatilität der letzten 365 Tage × 0,5 (FUSE 49 %, ETHFI 47 %, WPAY 53 %, NEXO 25 %, CRO 28 %, BTC 24 %, XPL 63 %, COCA 50 % Fallback ohne Kurs). Ohne Häkchen gilt der Wert im Feld oben für alle Coins. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
+    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Tokenrisiko</strong> — mit „Tokenrisiko gemessen“ (Default an) gilt je Coin ein gemessener Abschlag: annualisierte Volatilität der letzten 365 Tage × 0,5 (FUSE 49 %, ETHFI 47 %, WPAY 53 %, NEXO 25 %, CRO 28 %, BTC 24 %, XPL 63 %). COCA hat keinen Kurs (nicht gelistet) und nimmt immer den Wert im Feld oben (Default 50 %). Ohne Häkchen gilt der Feldwert für alle Coins. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift nur auf den oben eingestellten Auslandsanteil in Nicht-Euro; bei 0 % Auslandsanteil ist die FX-Gebühr 0 €) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49 %) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5 %) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht je Karte unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
     <p><strong>Zins Portfolio</strong> — Guthabenzins auf Geld, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen sind Geld, das gebunden ist, und zählen nicht mit.</p>
@@ -290,10 +290,14 @@ const TOKEN_RISK_ASOF = "16.12.2026";
 const TOKEN_RISK_FALLBACK = 0.5;
 
 // Abschlag (0..1) fuer einen Coin: gemessen (vol * Risikoaversion) oder Override in %.
-function tokenRiskDiscount(symbol, overridePct) {
+// Gibt es fuer den Coin keinen Messwert (COCA), gilt fallbackPct aus dem Feld oben.
+function tokenRiskDiscount(symbol, overridePct, fallbackPct) {
   if (overridePct != null) return Math.min(1, Math.max(0, overridePct / 100));
   const r = globalThis.TOKEN_RISK[symbol];
-  if (!r) return TOKEN_RISK_FALLBACK;
+  if (!r) {
+    const fb = fallbackPct != null ? fallbackPct : TOKEN_RISK_FALLBACK * 100;
+    return Math.min(1, Math.max(0, fb / 100));
+  }
   return Math.min(1, Math.max(0, r.vol * TOKEN_RISK_AVERSION));
 }
 
@@ -1352,7 +1356,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurcha
 
 function r0(v) { return v > 0 ? v : 0; }
 
-function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct, supermarketSharePct, includeBonus, slippagePct, payoutOpt, reSpend = false) {
+function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, categorySharePct, fxRiskPct, cashbackTaxPct, supermarketSharePct, includeBonus, slippagePct, payoutOpt, reSpend = false, riskFallbackPct = null) {
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
@@ -1502,7 +1506,7 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
   // Risiko-Reserve: gemessener Token-Abschlag (Vol * Risikoaversion) oder Override.
   // Der Lock ist eine gehaltene Position - der Abschlag ist der erwartete
   // Wertverlust pro Jahr, gerechnet auf den jeweils verbleibenden Restwert.
-  const lockRiskPct = tokenRiskDiscount(tokenName, riskOverridePct);
+  const lockRiskPct = tokenRiskDiscount(tokenName, riskOverridePct, riskFallbackPct);
   const riskReserveEur = tokenLockEur * lockRiskPct;
   const lockResidualEur = tokenLockEur * (1 - lockRiskPct);
 
@@ -1571,8 +1575,10 @@ function calcCard(card, portfolio, riskOverridePct, monthlySpending, salaryCheck
   const cashbackToken = cashbackTokenFromCurrency(
     payoutOpt && payoutOpt.currency ? payoutOpt.currency : card.cashbackCurrency);
   const cashbackRiskPct = cashbackToken
-    ? tokenRiskDiscount(cashbackToken, riskOverridePct)
-    : (payoutOpt && payoutOpt.tokenRisk ? (riskOverridePct != null ? riskOverridePct / 100 : TOKEN_RISK_FALLBACK) : 0);
+    ? tokenRiskDiscount(cashbackToken, riskOverridePct, riskFallbackPct)
+    : (payoutOpt && payoutOpt.tokenRisk
+        ? (riskOverridePct != null ? riskOverridePct / 100 : (riskFallbackPct != null ? riskFallbackPct / 100 : TOKEN_RISK_FALLBACK))
+        : 0);
   const payoutRiskEur = cashbackBruttoYearEur * cashbackRiskPct;
   const netY1Eur = cashbackBruttoYearEur - totalFeesEur - riskReserveEur - fxRiskEur - cashbackTaxEur - payoutRiskEur + lockYieldNetEur + bonusEur;
   // Ab Jahr 2: gleiche wiederkehrenden Posten, nur der einmalige Startbonus
@@ -1860,7 +1866,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, riskMeasured ? null : risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt, reSpend);
+    const r = calcCard(card, portfolio, riskMeasured ? null : risk, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, catShare, fxRisk, cashbackTax, supShare, includeBonus, slippage, payoutOpt, reSpend, risk);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -2106,11 +2112,7 @@ document.getElementById('startbonus').addEventListener('change', render);
 document.getElementById('reSpend').addEventListener('change', render);
 document.getElementById('freeOnly').addEventListener('change', render);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
-document.getElementById('riskMeasured').addEventListener('change', () => {
-  const el = document.getElementById('risk');
-  if (el) el.disabled = document.getElementById('riskMeasured').checked;
-  render();
-});
+document.getElementById('riskMeasured').addEventListener('change', render);
 
 // Bedingung im Dropdown wechseln -> Zeile neu rechnen, Umsortierung animieren & Fokus/Viewport mitführen
 let activeFollowAnim = null;
@@ -2387,7 +2389,6 @@ function safeRender() {
   }
 }
 
-document.getElementById('risk').disabled = document.getElementById('riskMeasured').checked;
 applyTokenPrices();
 safeRender();
 loadTokenPrices();
