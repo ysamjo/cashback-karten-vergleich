@@ -1818,7 +1818,9 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
   const spreadPct = card.spreadPct || 0;
   // FX-Gebühr nur auf den Auslandsanteil, Spread (z. B. Bitpanda) immer;
   // bei Re-Spending fließt der Re-Spend-Umsatz (respendBoostEur) zusätzlich in die Basis ein
-  const fxFeeYearEur = (monthlySpending * 12 + reSpendBoostEur) * (fxFeePct * foreignShare + spreadPct);
+  const fxOnlyYearEur = (monthlySpending * 12 + reSpendBoostEur) * (fxFeePct * foreignShare);
+  const spreadYearEur = (monthlySpending * 12 + reSpendBoostEur) * spreadPct;
+  const fxFeeYearEur = fxOnlyYearEur + spreadYearEur;
   // Zusätzlicher Kartenumsatz durch Re-Spending (in Euro pro Monat, nach Faktor).
   // Er wird wie normaler Umsatz behandelt: FX, Spread, Kaufgebühr, Einzahlung und Float.
   const reSpendSpendMonthEur = reSpendBoostEur / 12;
@@ -1982,7 +1984,10 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     })(),
     feesEur: totalFeesEur,
     fxFeePct,
+    fxOnlyYearEur,
     spreadPct,
+    spreadYearEur,
+    spendFeeYearEur,
     annualFeeEur,
     creditInterestEur,
     netY1: netY1Eur,
@@ -2441,7 +2446,14 @@ function cardHtml(r, isBest) {
 
     <div class="breakdown">
       <span>Cashback <b>${eur0(r.cashbackBruttoEur)}</b></span>
-      <span>Gebühren/FX <b class="${r.feesEur > 0 ? 'neg' : ''}">− ${eur0(r.feesEur)}</b></span>
+      ${r.feesEur <= 0 ? `<span>Gebühren/FX <b>− 0 €</b></span>` : [
+        r.annualFeeEur > 0 ? `<span>Abo <b class="neg">− ${eur0(r.annualFeeEur)}</b></span>` : '',
+        r.spendFeeYearEur > 0 ? `<span>Kaufgebühr <b class="neg">− ${eur0(r.spendFeeYearEur)}</b> <span class="sub">${pct(r.spendFeePct)}</span></span>` : '',
+        r.fxOnlyYearEur > 0 ? `<span>FX <b class="neg">− ${eur0(r.fxOnlyYearEur)}</b> <span class="sub">${pct(r.fxFeePct)}</span></span>` : '',
+        r.spreadYearEur > 0 ? `<span>Spread <b class="neg">− ${eur0(r.spreadYearEur)}</b> <span class="sub">${pct(r.spreadPct)}</span></span>` : '',
+        r.fundingCostEur > 0 ? `<span>Einzahlung <b class="neg">− ${eur0(r.fundingCostEur)}</b></span>` : '',
+        r.creditInterestEur > 0 ? `<span>Kreditzins <b class="neg">− ${eur0(r.creditInterestEur)}</b></span>` : '',
+      ].filter(Boolean).join('')}
       ${r.cashbackTaxEur > 0 ? `<span>Steuer Cashback <b class="neg">− ${eur0(r.cashbackTaxEur)}</b></span>` : ''}
       ${r.cashbackTokenConvEur > 0 ? `<span>Umwandlung Token→EUR <b class="neg">− ${eur0(r.cashbackTokenConvEur)}</b> <span class="sub">${pct1(r.tokenConvPct)}${r.cashbackToken ? ` (${r.cashbackToken})` : ''}</span></span>` : ''}
       ${r.cashbackTokenTaxEur > 0 ? `<span>Steuer Token-Cashback <b class="neg">− ${eur0(r.cashbackTokenTaxEur)}</b> <span class="sub">${pct1(r.tokenTaxPct)}</span></span>` : ''}
