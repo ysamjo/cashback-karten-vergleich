@@ -2398,7 +2398,7 @@ function cardHtml(r, isBest) {
     if (showLockRiskHere) shownLockRisk = true;
     selects.push(`<div><label>Tarif / Variante</label>
       <select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Karte wird neu gerechnet">${r.condOptions.map(o => {
-        const reqSuffix = o.disabled ? (o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : (o.note ? ` (${o.note})` : ' (nicht erreichbar)')) : '';
+        const reqSuffix = o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : (o.disabled ? (o.note ? ` (${o.note})` : ' (nicht erreichbar)') : '');
         return `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${reqSuffix}</option>`;
       }).join('')}</select>
       ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
