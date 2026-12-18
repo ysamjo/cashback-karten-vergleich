@@ -337,7 +337,7 @@ a{color:var(--accent)}
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
   <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5 %) und <code>amazonRate</code> (Amazon Visa: 1 % statt 0,5 % auf Amazon.de, sonst Basisrate). Ohne Angabe (0 %) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3 % Fahrten/Lieferdienste und 20 % auf ausgewählte Abos, SumUp bis 5 % bei teilnehmenden Händlern (Supermärkte 2 %), MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
-  <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0 % Auslandsanteil fällt keine FX-Gebühr an). Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5 %), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
+  <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0 % Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (Tria 1 %, BitMart 1,3 %) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5 %), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7 % → ÷ 2 = 3,3 %, Default 3 % (2025 lag die Volatilität bei 9,4 %). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Coinbase: kein Cashback (EU).</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
@@ -1157,10 +1157,11 @@ const cards = [
     tokenName: null,
     annualFee: 0,
     fxFee: 0.01, // 1 % Visa-FX auf Nicht-USD-Käufe
+    fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Käufe an (EUR→USD)
     spendFeePct: 0.005, // 0,5 % Tria-Kaufgebühr auf jeden Umsatz (in Gebühren)
     interestAPY: 0,
     interestNote: "kein Zins (Earn separat, gebunden)",
-    notes: "Self-custodiale Visa (Rain), Cashback in USDT; Mitgliedschaft nötig (Lite $20, Pro $109, Max $250/Jahr, Promo-Preise möglich); über dem Band 0,5/1 %; pro Kauf 0,5 % Gebühr + 1 % FX (fremdwährungsseitig)",
+    notes: "Self-custodiale Visa (Rain), Cashback in USDT; Mitgliedschaft nötig (Lite $20, Pro $109, Max $250/Jahr, Promo-Preise möglich); über dem Band 0,5/1 %; pro Euro-Kauf 0,5 % Tria-Gebühr + 1 % Visa-FX (EUR→USD-Abrechnung) = 1,5 % gesamt",
     requiresSalary: false,
   },
   {
@@ -1420,9 +1421,10 @@ const cards = [
     tokenName: null,
     annualFee: 0,
     fxFee: 0.013, // 1,3 % FX
+    fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an (EUR→USD)
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Visa Debit (EEA), virtuelle Karte kostenlos (physisch ~70 $), Cashback in USDT am 15. des Folgemonats ins Spot-Konto. Promo-Kategorien bis 5–5,5 % nicht eingerechnet. Zahlung in BTC/ETH verkauft Coins (steuerlich relevant), Zahlung in USDT/USDC nicht.",
+    notes: "Visa Debit (EEA), virtuelle Karte kostenlos (physisch ~70 $), Cashback in USDT am 15. des Folgemonats ins Spot-Konto. Promo-Kategorien bis 5–5,5 % nicht eingerechnet. 1,3 % FX auf EUR-Zahlungen (USD-Abrechnung); Zahlung in BTC/ETH verkauft Coins, bei USDT/USDC greift § 23 EStG auf EUR/USD-Wechselkursschwankungen.",
     requiresSalary: false,
   },
   {
@@ -1817,9 +1819,12 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
   const foreignShare = (foreignPct != null ? foreignPct : 10) / 100;
   const spreadPct = card.spreadPct || 0;
   // FX-Gebühr nur auf den Auslandsanteil, Spread (z. B. Bitpanda) immer;
-  // bei Re-Spending fließt der Re-Spend-Umsatz (respendBoostEur) zusätzlich in die Basis ein
-  const fxOnlyYearEur = (monthlySpending * 12 + reSpendBoostEur) * (fxFeePct * foreignShare);
-  const spreadYearEur = (monthlySpending * 12 + reSpendBoostEur) * spreadPct;
+  // bei Re-Spending fließt der Re-Spend-Umsatz (respendBoostEur) zusätzlich in die Basis ein.
+  // Karten mit USD-Abrechnung (fxOnEur) tragen die FX-Gebühr bereits auf Euro-Zahlungen (EUR→USD).
+  const spendBaseEur = monthlySpending * 12 + reSpendBoostEur;
+  const fxShare = card.fxOnEur ? 1 : foreignShare;
+  const fxOnlyYearEur = spendBaseEur * (fxFeePct * fxShare);
+  const spreadYearEur = spendBaseEur * spreadPct;
   const fxFeeYearEur = fxOnlyYearEur + spreadYearEur;
   // Zusätzlicher Kartenumsatz durch Re-Spending (in Euro pro Monat, nach Faktor).
   // Er wird wie normaler Umsatz behandelt: FX, Spread, Kaufgebühr, Einzahlung und Float.
@@ -1984,6 +1989,8 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     })(),
     feesEur: totalFeesEur,
     fxFeePct,
+    fxOnEur: !!card.fxOnEur,
+    spendBaseEur,
     fxOnlyYearEur,
     spreadPct,
     spreadYearEur,
@@ -2069,7 +2076,7 @@ function fmtPct(val) {
 
 function feeSubLabel(r) {
   const parts = [];
-  if (r.fxFeePct > 0) parts.push('FX ' + pct(r.fxFeePct) + ' (Ausland)');
+  if (r.fxFeePct > 0) parts.push(r.fxOnEur ? 'FX ' + pct(r.fxFeePct) + ' (EUR→USD)' : 'FX ' + pct(r.fxFeePct) + ' (Ausland)');
   if (r.spreadPct > 0) parts.push('Spread ' + pct(r.spreadPct));
   if (r.annualFeeEur > 0) parts.push('Abo ' + Math.round(r.annualFeeEur) + ' €');
   if (r.fundingCostEur > 0) parts.push('Einzahlung ' + Math.round(r.fundingCostEur) + ' €');
