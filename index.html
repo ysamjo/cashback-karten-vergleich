@@ -2033,6 +2033,7 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     payoutFactorLossEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) * (1 - factor)),
     reSpendRateExtraEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) - spendBaseEur * nominalRate),
     salaryMatchYearEur: salaryMatchEur * 12,
+    salaryMatchRate: (salaryMatchEur > 0 && tier.salaryBonus) ? tier.salaryBonus : 0,
     tokenLockEur,
     tokenName,
     lockAmount,
@@ -2514,6 +2515,7 @@ function cardHtml(r, isBest) {
   const spendBase = r.spendBaseEur || 0;
   const realRatePct = spendBase > 0
     ? ((r.cashbackBruttoEur
+        - (r.salaryMatchYearEur || 0)
         - (r.spendFeeYearEur || 0)
         - (r.fxOnlyYearEur || 0)
         - (r.spreadYearEur || 0)
@@ -2524,6 +2526,7 @@ function cardHtml(r, isBest) {
         - (r.cashbackTokenTaxEur || 0)) / spendBase) * 100
     : null;
   const rateExtras = [
+    r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
     r.annualFeeEur > 0 ? `<span class="neg">Abo − ${eur0(r.annualFeeEur)}/J</span>` : '',
     r.lockYieldNetEur > 0 ? `<span class="pos">Lock-Ertrag + ${eur0(r.lockYieldNetEur)}/J</span>` : '',
     r.bonusEur > 0 ? `<span class="pos">Startbonus + ${eur0(r.bonusEur)}</span>` : '',
@@ -2536,7 +2539,6 @@ function cardHtml(r, isBest) {
         r.capBandLossEur > 0.01 ? `<span class="neg">− ${pct2((r.capBandLossEur / spendBase) * 100)} ${r.capBandLabel || 'Cap'}</span>` : '',
         r.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((r.payoutFactorLossEur / spendBase) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct || 1) * 100)} %)</span>` : '',
         r.reSpendRateExtraEur > 0.01 ? `<span class="pos">+ ${pct2((r.reSpendRateExtraEur / spendBase) * 100)} Re-Spend</span>` : '',
-        r.salaryMatchYearEur > 0 ? `<span class="pos">+ ${pct2((r.salaryMatchYearEur / spendBase) * 100)} Salary Match</span>` : '',
         r.spendFeeYearEur > 0 ? `<span class="neg">− ${pct2((r.spendFeeYearEur / spendBase) * 100)} Kaufgebühr</span>` : '',
         r.fxOnlyYearEur > 0 ? `<span class="neg">− ${pct2((r.fxOnlyYearEur / spendBase) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
         r.spreadYearEur > 0 ? `<span class="neg">− ${pct2((r.spreadYearEur / spendBase) * 100)} Spread</span>` : '',
