@@ -140,6 +140,7 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .rate-eq .neg{color:var(--red)}
 .rate-eq .risk{color:#8a6a2a}
 .rate-eq .pos{color:var(--green)}
+.rate-eq .eq-sep{color:#cbd5e1;margin:0 2px}
 .cond-req.cond-risk{color:#8a6a2a}
 .cond-req.cond-risk b{color:#8a5a00}
 .selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
@@ -2442,7 +2443,24 @@ function cardHtml(r, isBest) {
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
   const spendBase = r.spendBaseEur || 0;
-  const rateEqHtml = (spendBase > 0 && !r.unavailable && r.returnSpendingPct != null) ? `<div class="rate-eq">
+  const realRatePct = spendBase > 0
+    ? ((r.cashbackBruttoEur
+        - (r.spendFeeYearEur || 0)
+        - (r.fxOnlyYearEur || 0)
+        - (r.spreadYearEur || 0)
+        - (r.fundingCostEur || 0)
+        - (r.creditInterestEur || 0)
+        - (r.cashbackTaxEur || 0)
+        - (r.cashbackTokenConvEur || 0)
+        - (r.cashbackTokenTaxEur || 0)) / spendBase) * 100
+    : null;
+  const rateExtras = [
+    r.annualFeeEur > 0 ? `<span class="neg">Abo − ${eur0(r.annualFeeEur)}/J</span>` : '',
+    r.lockYieldNetEur > 0 ? `<span class="pos">Lock-Ertrag + ${eur0(r.lockYieldNetEur)}/J</span>` : '',
+    r.bonusEur > 0 ? `<span class="pos">Startbonus + ${eur0(r.bonusEur)}</span>` : '',
+    r.riskTotalEur > 0 ? `<span class="risk">Risiko − ${eur0(r.riskTotalEur)}/J</span>` : '',
+  ].filter(Boolean);
+  const rateEqHtml = (spendBase > 0 && !r.unavailable && realRatePct != null) ? `<div class="rate-eq">
       <span class="eq-tag">Reale Rate</span>
       <span><b>${pct2((r.cashbackBruttoEur / spendBase) * 100)}</b> Cashback</span>
       ${[
@@ -2450,16 +2468,13 @@ function cardHtml(r, isBest) {
         r.fxOnlyYearEur > 0 ? `<span class="neg">− ${pct2((r.fxOnlyYearEur / spendBase) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
         r.spreadYearEur > 0 ? `<span class="neg">− ${pct2((r.spreadYearEur / spendBase) * 100)} Spread</span>` : '',
         r.fundingCostEur > 0 ? `<span class="neg">− ${pct2((r.fundingCostEur / spendBase) * 100)} Einzahlung</span>` : '',
-        r.annualFeeEur > 0 ? `<span class="neg">− ${pct2((r.annualFeeEur / spendBase) * 100)} Abo</span>` : '',
         r.creditInterestEur > 0 ? `<span class="neg">− ${pct2((r.creditInterestEur / spendBase) * 100)} Kreditzins</span>` : '',
         r.cashbackTaxEur > 0 ? `<span class="neg">− ${pct2((r.cashbackTaxEur / spendBase) * 100)} Steuer</span>` : '',
         r.cashbackTokenConvEur > 0 ? `<span class="neg">− ${pct2((r.cashbackTokenConvEur / spendBase) * 100)} Token→EUR</span>` : '',
         r.cashbackTokenTaxEur > 0 ? `<span class="neg">− ${pct2((r.cashbackTokenTaxEur / spendBase) * 100)} Token-Steuer</span>` : '',
-        r.lockYieldNetEur > 0 ? `<span class="pos">+ ${pct2((r.lockYieldNetEur / spendBase) * 100)} Lock-Ertrag</span>` : '',
-        r.bonusEur > 0 ? `<span class="pos">+ ${pct2((r.bonusEur / spendBase) * 100)} Startbonus</span>` : '',
-        r.riskTotalEur > 0 ? `<span class="risk">− ${pct2((r.riskTotalEur / spendBase) * 100)} Risiko</span>` : '',
       ].filter(Boolean).join('')}
-      <span>= <b class="${r.returnSpendingPct < 0 ? "neg" : ""}">${r.returnSpendingPct < 0 ? '− ' : ''}${pct2(Math.abs(r.returnSpendingPct))} real</b></span>
+      <span>= <b class="${realRatePct < 0 ? "neg" : ""}">${realRatePct < 0 ? '− ' : ''}${pct2(Math.abs(realRatePct))} real</b></span>
+      ${rateExtras.length ? `<span class="eq-sep">|</span>${rateExtras.join(' ')}` : ''}
     </div>` : '';
 
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
