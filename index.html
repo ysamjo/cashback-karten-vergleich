@@ -129,12 +129,12 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .muted{color:var(--muted)}
 .pill{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--muted);
   background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.breakdown{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding-top:12px;
+.breakdown{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:12px;padding-top:12px;
   border-top:1px solid #eef2f7;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .breakdown b{color:var(--ink);font-weight:600}
 .breakdown .neg{color:var(--red)}
-.breakdown-risk{margin-top:8px;padding-top:10px;border-top:1px dashed #ecdcbf;color:#8a6a2a}
-.breakdown-risk .risk-tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#9a7420}
+.breakdown-risk{margin-top:8px;padding-top:10px;border-top:1px dashed #ecdcbf;color:#8a6a2a;align-items:center}
+.breakdown-risk .risk-tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#9a7420;line-height:1.2}
 .breakdown-risk b{color:#8a5a00}
 .breakdown-risk .neg{color:#b45309}
 .breakdown-risk .sub{color:#a98b52;font-size:.78rem;margin-left:4px}
@@ -250,6 +250,14 @@ a{color:var(--accent)}
         <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5 %)</div>
       </div>
       <div class="input-group">
+        <label for="amazonshare">Anteil Amazon</label>
+        <div class="value-row">
+          <input type="number" id="amazonshare" value="0" min="0" max="100" step="5">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Anteil deines Umsatzes bei Amazon.de — Sonder-Cashback bei der Amazon Visa (1 % statt 0,5 %)</div>
+      </div>
+      <div class="input-group">
         <label for="slippage">Slippage Krypto-Einzahlung</label>
         <div class="value-row">
           <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
@@ -340,7 +348,7 @@ a{color:var(--accent)}
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment über 3 Monate aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar), COCA (Lock für die Dauer der Mitgliedschaft, 30 Tage Cooldown).</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
-  <p><strong>KI-Tools</strong> — Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor). Bonus-Kategorien sind bewusst auf KI-Tools beschränkt; die Sonderrate je Karte steht in <code>aiRate</code> (MiniPay: 5 %, sonst Basisrate). Ohne Angabe (0 %) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3 % Fahrten/Lieferdienste und 20 % auf ausgewählte Abos, SumUp bis 5 % bei teilnehmenden Händlern (Supermärkte 2 %), MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
+  <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5 %) und <code>amazonRate</code> (Amazon Visa: 1 % statt 0,5 % auf Amazon.de, sonst Basisrate). Ohne Angabe (0 %) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3 % Fahrten/Lieferdienste und 20 % auf ausgewählte Abos, SumUp bis 5 % bei teilnehmenden Händlern (Supermärkte 2 %), MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
   <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0 % Auslandsanteil fällt keine FX-Gebühr an). Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5 %), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7 % → ÷ 2 = 3,3 %, Default 3 % (2025 lag die Volatilität bei 9,4 %). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Coinbase: kein Cashback (EU).</p>
@@ -861,10 +869,10 @@ const cards = [
       { label: "Monatsrechnung per Lastschrift", pct: 0, note: "kein Aufladen nötig" },
     ],
     pricingUrl: "https://www.cardscout.de/vergleich/kreditkarte/amazon-visa-kreditkarte",
-    variants: [
-      { tier: "0,5 %", path: "alle Umsätze", minBalanceEur: 0, rate: 0.005, annualFeeUsd: 0 },
-      { tier: "1 %", path: "Amazon.de", minBalanceEur: 0, rate: 0.01, annualFeeUsd: 0 },
+    tiers: [
+      { name: "Standard", minBalance: 0, rate: 0.005 },
     ],
+    amazonRate: 0.01, // 1 % auf Amazon.de (sonst 0,5 %)
     sellsCrypto: false,
     cashbackCurrency: "Amazon-Punkte",
     canRespend: false,
@@ -1642,7 +1650,7 @@ function calcBandCashband(tierBands, monthlySpendingEur, highSharePct, perPurcha
 
 function r0(v) { return v > 0 ? v : 0; }
 
-function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, aiSharePct, fxRiskPct, cashbackTaxPct, includeBonus, slippagePct, payoutOpt, reSpend = false, tokenConvPct = 0, tokenTaxPct = 0) {
+function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, variant, foreignPct, highSharePct, salary, fundingOpt, aiSharePct, fxRiskPct, cashbackTaxPct, includeBonus, slippagePct, payoutOpt, reSpend = false, tokenConvPct = 0, tokenTaxPct = 0, amazonSharePct = 0) {
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
@@ -1695,10 +1703,22 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     // Andere Bonus-Kategorien (Reisen, Fahrten, Supermärkte) nur als Hinweis.
     let effRate = rate;
     const clampPct = v => Math.min(100, Math.max(0, v || 0));
-    const aiShare = card.aiRate != null ? clampPct(aiSharePct) / 100 : 0;
-    if (aiShare > 0) {
-      effRate = rate * (1 - aiShare) + card.aiRate * aiShare;
-      cashbackRateDisplay = `${pct(rate)} · ${pct(card.aiRate)} auf KI-Tools (Anteil ${Math.round(aiShare * 100)} %)`;
+    let aiShare = card.aiRate != null ? clampPct(aiSharePct) / 100 : 0;
+    let amazonShare = card.amazonRate != null ? clampPct(amazonSharePct) / 100 : 0;
+    // Falls eine Karte je beide Sonderraten hätte: Gesamtanteil auf 100 % deckeln
+    if (aiShare + amazonShare > 1) {
+      const total = aiShare + amazonShare;
+      aiShare /= total;
+      amazonShare /= total;
+    }
+    if (aiShare > 0 || amazonShare > 0) {
+      effRate = rate * (1 - aiShare - amazonShare)
+        + (aiShare > 0 ? card.aiRate * aiShare : 0)
+        + (amazonShare > 0 ? card.amazonRate * amazonShare : 0);
+      const rateParts = [pct(rate)];
+      if (aiShare > 0) rateParts.push(`${pct(card.aiRate)} auf KI-Tools (Anteil ${Math.round(aiShare * 100)} %)`);
+      if (amazonShare > 0) rateParts.push(`${pct(card.amazonRate)} auf Amazon.de (Anteil ${Math.round(amazonShare * 100)} %)`);
+      cashbackRateDisplay = rateParts.join(' · ');
     }
 
     // Cap (pro Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
@@ -1994,6 +2014,8 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     returnAnnualEffEur: annualEffRate != null ? capitalBaseEur * annualEffRate : null,
     aiRate: card.aiRate != null ? card.aiRate : null,
     aiSharePct: card.aiRate != null ? Math.min(100, Math.max(0, aiSharePct || 0)) : 0,
+    amazonRate: card.amazonRate != null ? card.amazonRate : null,
+    amazonSharePct: card.amazonRate != null ? Math.min(100, Math.max(0, amazonSharePct || 0)) : 0,
     spendFeePct: card.spendFeePct || 0,
     usdDenominated,
     usdFloatEur,
@@ -2125,6 +2147,7 @@ function render() {
   const foreign = parseFloat(document.getElementById('foreign').value) || 0;
   const highShare = parseFloat(document.getElementById('highshare').value) || 0;
   const aiShare = parseFloat(document.getElementById('aishare').value) || 0;
+  const amazonShare = parseFloat((document.getElementById('amazonshare') || {}).value) || 0;
   const fxRisk = parseFloat(document.getElementById('fxrisk').value) || 0;
   const tokenConv = parseFloat(document.getElementById('tokenconv').value) || 0;
   const tokenTax = parseFloat(document.getElementById('tokentax').value) || 0;
@@ -2209,7 +2232,7 @@ function render() {
       };
     }
 
-    const r = calcCard(card, portfolio, coinRiskChoice, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, aiShare, fxRisk, cashbackTax, includeBonus, slippage, payoutOpt, reSpend, tokenConv, tokenTax);
+    const r = calcCard(card, portfolio, coinRiskChoice, spending, salary, variantObj, foreign, highShare, salaryAmount, fOpt, aiShare, fxRisk, cashbackTax, includeBonus, slippage, payoutOpt, reSpend, tokenConv, tokenTax, amazonShare);
     r.cardName2 = card.name;
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -2467,6 +2490,7 @@ function cardHtml(r, isBest) {
         ${detail('Return Jahr (Zinseszins)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital (Monats-Netto wiederangelegt) · risikobereinigt</span>` : null)}
         ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">risikobereinigtes Netto ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
         ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct} % deines Umsatzes (Rest Basisrate)</span>`) : ''}
+        ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct} % deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
           ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">− ${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
           : null)}
@@ -2513,7 +2537,7 @@ function syncNumber(id) {
     render();
   });
 }
-['portfolio', 'spending', 'highshare', 'aishare', 'foreign', 'fxrisk', 'tokenconv', 'tokentax', 'slippage', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'spending', 'highshare', 'aishare', 'amazonshare', 'foreign', 'fxrisk', 'tokenconv', 'tokentax', 'slippage', 'salaryAmount'].forEach(syncNumber);
 
 document.getElementById('salary').addEventListener('change', render);
 document.getElementById('taxSimple').addEventListener('change', render);
