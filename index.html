@@ -71,7 +71,6 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .input-group input[type="number"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .unit{font-size:.95rem;font-weight:700;color:var(--muted);flex:none}
 .input-group .hint{font-size:.76rem;color:var(--muted);margin-top:8px;line-height:1.45}
-@media(max-width:700px){.inputs{grid-template-columns:1fr}}
 .advanced-inputs{margin-top:16px;border-top:1px solid #eef2f7;padding-top:14px}
 .advanced-inputs summary{cursor:pointer;font-weight:600;font-size:.86rem;color:var(--accent);list-style:none;
   display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--accent-soft);
@@ -116,8 +115,26 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .salary-amount input[type="number"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .salary-amount .unit{font-size:.82rem}
 @media(max-width:700px){
-  .panel{padding:18px 16px}
-  .filters{grid-template-columns:1fr}
+  .panel{padding:12px 12px;border-radius:14px;margin-bottom:12px}
+  .panel h2{margin-bottom:8px;font-size:.68rem}
+  .inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .inputs > .input-group:last-child:nth-child(odd){grid-column:1/-1}
+  .input-group{padding:8px 10px;border-radius:10px}
+  .input-group label{font-size:.64rem}
+  .value-row{margin-top:4px;gap:5px}
+  .input-group input[type="number"]{padding:5px 8px;font-size:1.05rem;border-radius:8px}
+  .input-group .hint{font-size:.68rem;margin-top:4px;line-height:1.3}
+  .advanced-inputs{margin-top:10px;padding-top:10px}
+  .advanced-inputs summary{font-size:.78rem;padding:5px 10px}
+  .advanced-inputs[open] summary{margin-bottom:8px}
+  .filters-block{margin-top:12px;padding-top:10px}
+  .filters-title{margin-bottom:6px;font-size:.64rem}
+  .filters{grid-template-columns:1fr;gap:6px}
+  .filter{padding:8px 10px;border-radius:10px;column-gap:8px;row-gap:1px}
+  .filter input[type="checkbox"]{width:17px;height:17px}
+  .filter > span:not(.salary-amount){font-size:.82rem}
+  .filter > em{font-size:.7rem;line-height:1.3}
+  .salary-amount input[type="number"]{width:86px;padding:4px 7px;font-size:.88rem}
 }
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .toolbar .search{flex:1 1 220px}
@@ -152,6 +169,10 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .muted{color:var(--muted)}
 .pill{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--muted);
   background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.pill-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}
+.pill-row .pill{margin-top:0}
+.provider-link{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none;background:var(--accent-soft);border:1px solid #d5e3fc;border-radius:999px;padding:3px 10px;transition:background .15s,border-color .15s}
+.provider-link:hover{background:#dbeafe;border-color:var(--accent)}
 .breakdown{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:12px;padding-top:12px;
   border-top:1px solid #eef2f7;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .breakdown b{color:var(--ink);font-weight:600}
@@ -470,7 +491,8 @@ const cards = [
     name: "Krak (Kraken)",
     cardType: "Mastercard Debit",
     curve: true,
-    url: "https://www.krak.app/de/card",
+    url: "https://krak.app/@ysam",
+    isRef: true,
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (auch Instant)" },
       { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75 %" },
@@ -2011,10 +2033,48 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
   const monthlyRate = capitalBaseEur > 0 ? monthlyNetEur / capitalBaseEur : null;
   const annualEffRate = (monthlyRate != null && monthlyRate > -1) ? Math.pow(1 + monthlyRate, 12) - 1 : null;
 
+  // Reine Monatsbetrachtung ohne Re-Spending: alles auf Basis von monthlySpending.
+  const monthlyRateEq = monthlySpending > 0 ? (() => {
+    const spendEur = monthlySpending;
+    const rawBeforeFactorEur = baseCashbackMonthUsd / EUR_USD;
+    const cardCashbackEur = rawBeforeFactorEur * factor;
+    const capBandLossEur = Math.max(0, monthlySpending * nominalRate - rawBeforeFactorEur);
+    const capBandLabel = card.hasBands ? "Stufen/Cap" : (activeCap != null ? "Cap" : "Deckel");
+    const payoutFactorLossEur = Math.max(0, rawBeforeFactorEur * (1 - factor));
+    const spendFeeEur = monthlySpending * (card.spendFeePct || 0);
+    const fxOnlyEur = monthlySpending * (fxFeePct * fxShare);
+    const spreadEur = monthlySpending * spreadPct;
+    const fundingEur = monthlySpending * (fundingPct + ((fundingOpt && fundingOpt.crypto) ? Math.min(100, Math.max(0, slippagePct || 0)) / 100 : 0)) + (fundingOpt && fundingOpt.fixedEur ? fundingOpt.fixedEur : 0);
+    const creditInterestEur = (card.requiresCreditMode && card.creditInterest) ? (monthlySpending * 0.5 * card.creditInterest) / 12 : 0;
+    const cashbackTaxEur = card.taxableCashback ? cardCashbackEur * (Math.min(100, Math.max(0, cashbackTaxPct || 0)) / 100) : 0;
+    const tokenConvEur = cryptoCashbackToken ? cardCashbackEur * (Math.min(100, Math.max(0, tokenConvPct || 0)) / 100) : 0;
+    const tokenTaxEur = cryptoCashbackToken ? cardCashbackEur * (Math.min(100, Math.max(0, tokenTaxPct || 0)) / 100) : 0;
+    const realPct = ((cardCashbackEur - spendFeeEur - fxOnlyEur - spreadEur - fundingEur - creditInterestEur - cashbackTaxEur - tokenConvEur - tokenTaxEur) / monthlySpending) * 100;
+    return {
+      spendEur,
+      nominalRate,
+      rawBeforeFactorEur,
+      cardCashbackEur,
+      capBandLossEur,
+      capBandLabel,
+      payoutFactorLossEur,
+      spendFeeEur,
+      fxOnlyEur,
+      spreadEur,
+      fundingEur,
+      creditInterestEur,
+      cashbackTaxEur,
+      tokenConvEur,
+      tokenTaxEur,
+      realPct,
+    };
+  })() : null;
+
   return {
     name: card.name,
     cardType: card.cardType || null,
     url: card.url,
+    isRef: !!card.isRef,
     unavailable: !!card.unavailable,
     unavailableNote: card.unavailableNote || null,
     // Anbieter-Logo als Favicon (Google s2); Default = Host der Kartenseite ohne www.
@@ -2031,7 +2091,7 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     capBandLossEur: Math.max(0, spendBaseEur * nominalRate - (cashbackBruttoYearUsd / EUR_USD)),
     capBandLabel: card.hasBands ? 'Stufen/Cap' : (activeCap != null ? 'Cap' : 'Deckel'),
     payoutFactorLossEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) * (1 - factor)),
-    reSpendRateExtraEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) - spendBaseEur * nominalRate),
+    monthlyRateEq,
     salaryMatchYearEur: salaryMatchEur * 12,
     salaryMatchRate: (salaryMatchEur > 0 && tier.salaryBonus) ? tier.salaryBonus : 0,
     tokenLockEur,
@@ -2512,19 +2572,7 @@ function cardHtml(r, isBest) {
   if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Umsatz`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
-  const spendBase = r.spendBaseEur || 0;
-  const realRatePct = spendBase > 0
-    ? ((r.cashbackBruttoEur
-        - (r.salaryMatchYearEur || 0)
-        - (r.spendFeeYearEur || 0)
-        - (r.fxOnlyYearEur || 0)
-        - (r.spreadYearEur || 0)
-        - (r.fundingCostEur || 0)
-        - (r.creditInterestEur || 0)
-        - (r.cashbackTaxEur || 0)
-        - (r.cashbackTokenConvEur || 0)
-        - (r.cashbackTokenTaxEur || 0)) / spendBase) * 100
-    : null;
+  const m = r.monthlyRateEq;
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
     r.annualFeeEur > 0 ? `<span class="neg">Abo − ${eur0(r.annualFeeEur)}/J</span>` : '',
@@ -2532,33 +2580,32 @@ function cardHtml(r, isBest) {
     r.bonusEur > 0 ? `<span class="pos">Startbonus + ${eur0(r.bonusEur)}</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko − ${eur0(r.riskTotalEur)}/J</span>` : '',
   ].filter(Boolean);
-  const rateEqHtml = (spendBase > 0 && !r.unavailable && realRatePct != null) ? `<div class="rate-eq">
-      <span class="eq-tag">Reale Rate</span>
-      <span><b>${pct2((r.nominalRate || 0) * 100)}</b> Cashback</span>
+  const rateEqHtml = (m && m.spendEur > 0 && !r.unavailable) ? `<div class="rate-eq">
+      <span class="eq-tag">Reale Rate / Monat</span>
+      <span><b>${pct2((m.nominalRate || 0) * 100)}</b> Cashback</span>
       ${[
-        r.capBandLossEur > 0.01 ? `<span class="neg">− ${pct2((r.capBandLossEur / spendBase) * 100)} ${r.capBandLabel || 'Cap'}</span>` : '',
-        r.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((r.payoutFactorLossEur / spendBase) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct || 1) * 100)} %)</span>` : '',
-        r.reSpendRateExtraEur > 0.01 ? `<span class="pos">+ ${pct2((r.reSpendRateExtraEur / spendBase) * 100)} Re-Spend</span>` : '',
-        r.spendFeeYearEur > 0 ? `<span class="neg">− ${pct2((r.spendFeeYearEur / spendBase) * 100)} Kaufgebühr</span>` : '',
-        r.fxOnlyYearEur > 0 ? `<span class="neg">− ${pct2((r.fxOnlyYearEur / spendBase) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
-        r.spreadYearEur > 0 ? `<span class="neg">− ${pct2((r.spreadYearEur / spendBase) * 100)} Spread</span>` : '',
-        r.fundingCostEur > 0 ? `<span class="neg">− ${pct2((r.fundingCostEur / spendBase) * 100)} Einzahlung</span>` : '',
-        r.creditInterestEur > 0 ? `<span class="neg">− ${pct2((r.creditInterestEur / spendBase) * 100)} Kreditzins</span>` : '',
-        r.cashbackTaxEur > 0 ? `<span class="neg">− ${pct2((r.cashbackTaxEur / spendBase) * 100)} Steuer</span>` : '',
-        r.cashbackTokenConvEur > 0 ? `<span class="neg">− ${pct2((r.cashbackTokenConvEur / spendBase) * 100)} Token→EUR</span>` : '',
-        r.cashbackTokenTaxEur > 0 ? `<span class="neg">− ${pct2((r.cashbackTokenTaxEur / spendBase) * 100)} Token-Steuer</span>` : '',
+        m.capBandLossEur > 0.01 ? `<span class="neg">− ${pct2((m.capBandLossEur / m.spendEur) * 100)} ${m.capBandLabel || 'Cap'}</span>` : '',
+        m.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((m.payoutFactorLossEur / m.spendEur) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct || 1) * 100)} %)</span>` : '',
+        m.spendFeeEur > 0 ? `<span class="neg">− ${pct2((m.spendFeeEur / m.spendEur) * 100)} Kaufgebühr</span>` : '',
+        m.fxOnlyEur > 0 ? `<span class="neg">− ${pct2((m.fxOnlyEur / m.spendEur) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
+        m.spreadEur > 0 ? `<span class="neg">− ${pct2((m.spreadEur / m.spendEur) * 100)} Spread</span>` : '',
+        m.fundingEur > 0 ? `<span class="neg">− ${pct2((m.fundingEur / m.spendEur) * 100)} Einzahlung</span>` : '',
+        m.creditInterestEur > 0 ? `<span class="neg">− ${pct2((m.creditInterestEur / m.spendEur) * 100)} Kreditzins</span>` : '',
+        m.cashbackTaxEur > 0 ? `<span class="neg">− ${pct2((m.cashbackTaxEur / m.spendEur) * 100)} Steuer</span>` : '',
+        m.tokenConvEur > 0 ? `<span class="neg">− ${pct2((m.tokenConvEur / m.spendEur) * 100)} Token→EUR</span>` : '',
+        m.tokenTaxEur > 0 ? `<span class="neg">− ${pct2((m.tokenTaxEur / m.spendEur) * 100)} Token-Steuer</span>` : '',
       ].filter(Boolean).join('')}
-      <span>= <b class="${realRatePct < 0 ? "neg" : ""}">${realRatePct < 0 ? '− ' : ''}${pct2(Math.abs(realRatePct))} real</b></span>
+      <span>= <b class="${m.realPct < 0 ? "neg" : ""}">${m.realPct < 0 ? '− ' : ''}${pct2(Math.abs(m.realPct))} real</b></span>
       ${rateExtras.length ? `<span class="eq-sep">|</span>${rateExtras.join(' ')}` : ''}
     </div>` : '';
 
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}</div>
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
-        <div><span class="pill">${r.cashbackCurrency}</span></div>
+        <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
       </div>
       <div class="net">
         <div class="net-label">Cashback / Jahr <span>risikobereinigt${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
