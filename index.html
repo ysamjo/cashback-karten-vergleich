@@ -352,7 +352,7 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
     <label class="filter"><input type="checkbox" id="noFees"> <span>Ohne laufende Gebühren</span><em>kein Abo / keine Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment über 3 Monate (Lock/Stake gebunden)</em></label>
-    <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve</em></label>
+    <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1 %)</a></em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
   </div>
   </div>
@@ -384,7 +384,7 @@ a{color:var(--accent)}
     <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10 % APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20 %“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5 %) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
     <p><strong>Beispiel Wirex One</strong> (Elite, Portfolio 15.000 €, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.080 € Cashback − 239 € Token-Reserve (WPAY 3 % × 53 %) − 142 € Währungsrisiko USD = <strong>699 € pro Jahr</strong> (Reserve wirkt jedes Jahr, also auch ab Jahr 2).<br>
     <strong>Beispiel Solid</strong> (FUSE-Lock, Ultra, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.620 € Cashback + 297 € Lock-Ertrag − 2.856 € Reserve (5.828 € Lock × 49 %) ≈ <strong>−938 € pro Jahr</strong>.</p>
-    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid. Mit Einschränkung (nicht im Filter „Curve-tauglich“): Bybit und Magenta Pay. Details stehen je Karte unter „Details &amp; Hinweise“.</p>
+    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid. Mit Einschränkung (nicht im Filter „Curve-tauglich“): Bybit und Magenta Pay. Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1 % Cashback)</a></p>
   </div>
 </details>
 
@@ -716,7 +716,9 @@ const cards = [
     cardType: "Visa Platinum",
     curve: true,
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
-    url: "https://www.solid.xyz/card",
+    url: "https://app.solid.xyz/invite/XYNEQ",
+    isRef: true,
+    logoDomain: "solid.xyz",
     fundingOptions: [
       { label: "SEPA", pctByTier: true, note: "0,5 % Core · 0,25 % Prime · 0 % Ultra" },
       { label: "Krypto (Fuse)", pct: 0, note: "kostenlos", crypto: true },
@@ -816,7 +818,9 @@ const cards = [
     curve: false,
     curveNote: "Curve: kein Saveback über Curve (mydealz, Vestonaut)",
     curveUrl: "https://www.mydealz.de/diskussion/cashback-mit-curve-trade-republic-2643644",
-    url: "https://traderepublic.com/de-de/card",
+    url: "https://refnocode.trade.re/qz9w9j38",
+    isRef: true,
+    logoDomain: "traderepublic.com",
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (aufs TR-Konto)" },
     ],
