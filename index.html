@@ -1708,11 +1708,13 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
   let rawMonthCashback = () => 0;
   let activeCap = null;
   let activeCapIsEur = false;
+  let nominalRate = 0;
 
   if (card.hasBands) {
     // ether.fi / Tria / Plasma One: Bänder
     const bands = card.bands[(variant && variant.bandKey) || tierName];
     if (bands) {
+      nominalRate = bands[0] ? bands[0].rate : 0;
       rawMonthCashback = (spendEur) => calcBandCashband(bands, spendEur, highSharePct, activePerPurchaseCapUsd(card));
       cashbackRateDisplay = bands
         .map(b => b.upto === Infinity
@@ -1747,6 +1749,7 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
       if (amazonShare > 0) rateParts.push(`${pct(card.amazonRate)} auf Amazon.de (Anteil ${Math.round(amazonShare * 100)} %)`);
       cashbackRateDisplay = rateParts.join(' · ');
     }
+    nominalRate = effRate;
 
     // Cap (pro Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
     if (tier.capEur != null) { activeCap = tier.capEur * EUR_USD; activeCapIsEur = true; }
@@ -1994,6 +1997,11 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     cashbackFactorPct: typeof rawFactor === 'number' ? rawFactor : (typeof rawFactor === 'function' ? factor : null),
     cashbackRateDisplay,
     cashbackBruttoEur: cashbackBruttoYearEur,
+    nominalRate,
+    capBandLossEur: Math.max(0, spendBaseEur * nominalRate - (cashbackBruttoYearUsd / EUR_USD)),
+    capBandLabel: card.hasBands ? 'Stufen/Cap' : (activeCap != null ? 'Cap' : 'Deckel'),
+    payoutFactorLossEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) * (1 - factor)),
+    reSpendRateExtraEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) - spendBaseEur * nominalRate),
     salaryMatchYearEur: salaryMatchEur * 12,
     tokenLockEur,
     tokenName,
@@ -2491,12 +2499,14 @@ function cardHtml(r, isBest) {
     r.bonusEur > 0 ? `<span class="pos">Startbonus + ${eur0(r.bonusEur)}</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko − ${eur0(r.riskTotalEur)}/J</span>` : '',
   ].filter(Boolean);
-  const cardCashbackEur = r.cashbackBruttoEur - (r.salaryMatchYearEur || 0);
   const rateEqHtml = (spendBase > 0 && !r.unavailable && realRatePct != null) ? `<div class="rate-eq">
       <span class="eq-tag">Reale Rate</span>
-      <span><b>${pct2((cardCashbackEur / spendBase) * 100)}</b> Cashback</span>
-      ${r.salaryMatchYearEur > 0 ? `<span class="pos">+ ${pct2((r.salaryMatchYearEur / spendBase) * 100)} Salary Match</span>` : ''}
+      <span><b>${pct2((r.nominalRate || 0) * 100)}</b> Cashback</span>
       ${[
+        r.capBandLossEur > 0.01 ? `<span class="neg">− ${pct2((r.capBandLossEur / spendBase) * 100)} ${r.capBandLabel || 'Cap'}</span>` : '',
+        r.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((r.payoutFactorLossEur / spendBase) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct || 1) * 100)} %)</span>` : '',
+        r.reSpendRateExtraEur > 0.01 ? `<span class="pos">+ ${pct2((r.reSpendRateExtraEur / spendBase) * 100)} Re-Spend</span>` : '',
+        r.salaryMatchYearEur > 0 ? `<span class="pos">+ ${pct2((r.salaryMatchYearEur / spendBase) * 100)} Salary Match</span>` : '',
         r.spendFeeYearEur > 0 ? `<span class="neg">− ${pct2((r.spendFeeYearEur / spendBase) * 100)} Kaufgebühr</span>` : '',
         r.fxOnlyYearEur > 0 ? `<span class="neg">− ${pct2((r.fxOnlyYearEur / spendBase) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
         r.spreadYearEur > 0 ? `<span class="neg">− ${pct2((r.spreadYearEur / spendBase) * 100)} Spread</span>` : '',
