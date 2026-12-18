@@ -1770,7 +1770,7 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     const counted = Math.min(salary, card.salaryMaxCountedEur != null ? card.salaryMaxCountedEur : Infinity);
     salaryMatchEur = salary >= minSalary ? Math.min(counted * tier.salaryBonus, capEur) : 0;
     if (salaryMatchEur > 0) {
-      salaryMatchDisplay = ` + Salary Match ${Math.round(salaryMatchEur)} €/Mon`;
+      salaryMatchDisplay = ` + ${pct(tier.salaryBonus)} Salary Match (${Math.round(salaryMatchEur)} €/Mon)`;
     } else {
       salaryMatchDisplay = ` · Salary Match ab ${Math.round(minSalary)} € Netto-Gehalt`;
     }
