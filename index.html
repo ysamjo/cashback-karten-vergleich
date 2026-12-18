@@ -64,6 +64,10 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .unit{font-size:1rem;font-weight:600;color:var(--muted)}
 .input-group .hint{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.45}
 @media(max-width:700px){.inputs{grid-template-columns:1fr}}
+.advanced-inputs{margin-top:14px;border-top:1px solid #eef2f7;padding-top:12px}
+.advanced-inputs summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);list-style-position:inside}
+.advanced-inputs summary:hover{color:#1d4ed8}
+.advanced-inputs[open] summary{margin-bottom:14px}
 
 /* Filter + Suche + Sortierung */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -93,6 +97,10 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .toolbar input[type="search"]{
   width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
   font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink)}
+.toolbar .sort-wrap{flex:0 1 320px;min-width:220px}
+.toolbar .sort-select{
+  width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink);cursor:pointer}
 #row-count{font-size:.85rem;color:var(--muted);margin-bottom:12px}
 
 /* Kartenliste */
@@ -156,6 +164,9 @@ details.more summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(-
 .help summary{cursor:pointer;font-weight:700}
 .help .body{margin-top:12px;color:var(--muted);font-size:.92rem}
 .help p{margin-bottom:10px}
+.help .calc-formula{margin-bottom:12px;padding:10px 12px;background:#f6f8fc;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:.88rem;line-height:1.55}
+.help ul{margin:10px 0 14px;padding-left:20px}
+.help li{margin-bottom:8px;line-height:1.55}
 .help strong{color:var(--ink)}
 .footer{margin-top:22px;font-size:.85rem;color:var(--muted);line-height:1.6}
 .footer p{margin-bottom:8px}
@@ -210,30 +221,6 @@ a{color:var(--accent)}
       <div class="hint">Kartenumsatz pro Monat</div>
     </div>
     <div class="input-group">
-      <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
-      <div class="value-row">
-        <input type="number" id="highshare" value="0" min="0" max="100" step="5">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt — nur für Karten mit Deckel je Einkauf (z. B. Solid ab 26.12.2026)</div>
-    </div>
-    <div class="input-group">
-      <label for="aishare">Anteil KI-Tools</label>
-      <div class="value-row">
-        <input type="number" id="aishare" value="0" min="0" max="100" step="5">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5 %)</div>
-    </div>
-    <div class="input-group">
-      <label for="slippage">Slippage Krypto-Einzahlung</label>
-      <div class="value-row">
-        <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
-    </div>
-    <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
         <input type="number" id="foreign" value="0" min="0" max="100" step="5">
@@ -241,31 +228,61 @@ a{color:var(--accent)}
       </div>
       <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
     </div>
-    <div class="input-group">
-      <label for="fxrisk">Währungsrisiko USD</label>
-      <div class="value-row">
-        <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % = gemessene EUR/USD-Volatilität der letzten 365 Tage (6,7 %) ÷ 2</div>
-    </div>
-    <div class="input-group">
-      <label for="tokenconv">Umwandlung Token→EUR</label>
-      <div class="value-row">
-        <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1 % (Spanne 0,5–2 % je Börse)</div>
-    </div>
-    <div class="input-group">
-      <label for="tokentax">Steuer auf Token-Cashback</label>
-      <div class="value-row">
-        <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">0 % = Kaufpreisminderung (kein Zufluss). Nach § 23 EStG fällt Steuer nur auf den Veräußerungsgewinn an (bei sofortiger Umwandlung ~0, nach 1 Jahr Haltefrist steuerfrei). Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
-    </div>
   </div>
+
+  <details class="advanced-inputs">
+    <summary>Erweiterte Annahmen (Risiko, Steuern, Sonderfälle)</summary>
+    <div class="inputs">
+      <div class="input-group">
+        <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
+        <div class="value-row">
+          <input type="number" id="highshare" value="0" min="0" max="100" step="5">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt — nur für Karten mit Deckel je Einkauf (z. B. Solid ab 26.12.2026)</div>
+      </div>
+      <div class="input-group">
+        <label for="aishare">Anteil KI-Tools</label>
+        <div class="value-row">
+          <input type="number" id="aishare" value="0" min="0" max="100" step="5">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5 %)</div>
+      </div>
+      <div class="input-group">
+        <label for="slippage">Slippage Krypto-Einzahlung</label>
+        <div class="value-row">
+          <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
+      </div>
+      <div class="input-group">
+        <label for="fxrisk">Währungsrisiko USD</label>
+        <div class="value-row">
+          <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % = gemessene EUR/USD-Volatilität der letzten 365 Tage (6,7 %) ÷ 2</div>
+      </div>
+      <div class="input-group">
+        <label for="tokenconv">Umwandlung Token→EUR</label>
+        <div class="value-row">
+          <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1 % (Spanne 0,5–2 % je Börse)</div>
+      </div>
+      <div class="input-group">
+        <label for="tokentax">Steuer auf Token-Cashback</label>
+        <div class="value-row">
+          <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">0 % = Kaufpreisminderung (kein Zufluss). Nach § 23 EStG fällt Steuer nur auf den Veräußerungsgewinn an (bei sofortiger Umwandlung ~0, nach 1 Jahr Haltefrist steuerfrei). Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
+      </div>
+    </div>
+  </details>
 
   <div class="filters">
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
@@ -281,6 +298,14 @@ a{color:var(--accent)}
 
 <div class="toolbar">
   <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
+  <div class="sort-wrap">
+    <select id="sortBy" class="sort-select" aria-label="Sortierung">
+      <option value="netY1">Sortiert: Cashback / Jahr (risikobereinigt)</option>
+      <option value="netAfterCostsY1">Sortiert: Netto nach Kosten (ohne Risiko)</option>
+      <option value="returnMonthlyPct">Sortiert: Return / Monat aufs Kapital</option>
+      <option value="returnSpendingPct">Sortiert: Return vom Umsatz (%)</option>
+    </select>
+  </div>
 </div>
 
 <p id="row-count"></p>
@@ -289,7 +314,13 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Cashback / Jahr</strong> (rechts oben, <strong>risikobereinigt</strong>) — zwei getrennte Blöcke: <em>Kostenblock (sichere Posten)</em>: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. <em>Risikoblock (erwartet, kein Kostenposten)</em>: Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD, Abschlag = Vol × 0,5 → Netto nach Kosten − Risiko = <strong>risikobereinigtes Netto</strong> inkl. Willkommensprämien. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Tokenrisiko <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten. <strong>Darunter: % pro Monat und % pro Jahr (risikobereinigt)</strong> — dasselbe risikobereinigte Netto inkl. Willkommensprämien ÷ 12 aufs <strong>eingesetzte Kapital</strong>: Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt (feste Token-Stakes, z. B. COCA/CRO/FUSE/ETHFI); Prozent-Locks (Wirex/Nexo) stecken schon im Portfolio. Der Jahreswert ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</p>
+    <p class="calc-formula"><strong>Cashback / Jahr</strong> (rechts oben) = <strong>risikobereinigtes Netto</strong> inkl. Willkommensprämien · Jahr 1 inkl. Startbonus · <strong>% pro Monat und % pro Jahr</strong> aufs eingesetzte Kapital · <strong>Return vom Umsatz</strong></p>
+    <ul>
+      <li><strong>Kostenblock (sichere Posten):</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>.</li>
+      <li><strong>Risikoblock (erwartet, kein Kostenposten):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD, Abschlag = Vol × 0,5 → Netto nach Kosten − Risiko = <strong>risikobereinigtes Netto</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Tokenrisiko <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
+      <li><strong>Rendite aufs Kapital vs. Umsatz:</strong> % pro Monat und % pro Jahr (risikobereinigt) = dasselbe risikobereinigte Netto inkl. Willkommensprämien ÷ 12 aufs <strong>eingesetzte Kapital</strong>: Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt (feste Token-Stakes, z. B. COCA/CRO/FUSE/ETHFI); Prozent-Locks (Wirex/Nexo) stecken schon im Portfolio. Der Jahreswert ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt). Dazu der Return vom Umsatz — der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz).</li>
+      <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
+    </ul>
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar. Default ist die gemessene annualisierte Volatilität der letzten 365 Tage ÷ 2: FUSE 99 % → 49 %, ETHFI 94 % → 47 %, WPAY 107 % → 53 %, NEXO 50 % → 25 %, CRO 56 % → 28 %, BTC 49 % → 24 %, XPL 125 % → 63 %. COCA hat keinen Kurs (nicht gelistet) → 50 % Standard. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Token-Cashback ohne Lock</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1 %) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
@@ -2239,7 +2270,10 @@ function render() {
     if (!!a.unavailable !== !!b.unavailable) return a.unavailable ? 1 : -1;
     let av, bv;
     if (sortKey === 'name') { av = a.name + ' ' + a.tierName; bv = b.name + ' ' + b.tierName; }
-    else { av = a[sortKey] || 0; bv = b[sortKey] || 0; }
+    else {
+      av = a[sortKey] == null ? -Infinity : a[sortKey];
+      bv = b[sortKey] == null ? -Infinity : b[sortKey];
+    }
     if (typeof av === 'string') return sortDir * av.localeCompare(bv);
     return sortDir * (av - bv);
   });
@@ -2431,6 +2465,13 @@ function cardHtml(r, isBest) {
 const searchEl = document.getElementById('search');
 searchEl.addEventListener('input', () => {
   searchText = searchEl.value.trim().toLowerCase();
+  render();
+});
+
+const sortEl = document.getElementById('sortBy');
+sortEl.addEventListener('change', () => {
+  sortKey = sortEl.value;
+  sortDir = -1;
   render();
 });
 
