@@ -97,10 +97,6 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .toolbar input[type="search"]{
   width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
   font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink)}
-.toolbar .sort-wrap{flex:0 1 320px;min-width:220px}
-.toolbar .sort-select{
-  width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
-  font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink);cursor:pointer}
 #row-count{font-size:.85rem;color:var(--muted);margin-bottom:12px}
 
 /* Kartenliste */
@@ -306,14 +302,6 @@ a{color:var(--accent)}
 
 <div class="toolbar">
   <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
-  <div class="sort-wrap">
-    <select id="sortBy" class="sort-select" aria-label="Sortierung">
-      <option value="netY1">Sortiert: Cashback / Jahr (risikobereinigt)</option>
-      <option value="netAfterCostsY1">Sortiert: Netto nach Kosten (ohne Risiko)</option>
-      <option value="returnMonthlyPct">Sortiert: Return / Monat aufs Kapital</option>
-      <option value="returnSpendingPct">Sortiert: Return vom Umsatz (%)</option>
-    </select>
-  </div>
 </div>
 
 <p id="row-count"></p>
@@ -2510,15 +2498,6 @@ searchEl.addEventListener('input', () => {
   searchText = searchEl.value.trim().toLowerCase();
   render();
 });
-
-const sortEl = document.getElementById('sortBy');
-if (sortEl) {
-  sortEl.addEventListener('change', () => {
-    sortKey = sortEl.value;
-    sortDir = -1;
-    render();
-  });
-}
 
 // === INPUT HANDLING ===
 
