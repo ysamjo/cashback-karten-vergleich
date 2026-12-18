@@ -1574,6 +1574,36 @@ const cards = [
     notes: "In DE/EU/UK/USA aktuell NICHT verfügbar (Stand Dez 2026, MiCAR/BaFin; live in 48 Ländern v. a. Asien/LatAm/MENA). Virtuelle Self-Custody-Visa-Kreditkarte (USDe-Collateral), Cashback in AVAX (täglich nach Settlement); keine Jahres-/Monatsgebühr; ~1 % Visa-FX bei Nicht-USD-Zahlungen; Käufe unter $1, ATM, Krypto-Käufe, Glücksspiel, Gutscheine und P2P ohne Cashback; AVAX-Kursrisiko",
     requiresSalary: false,
   },
+  {
+    name: "Tangem Pay",
+    cardType: "Visa (Basic: Platinum, Plus: Signature; herausgegeben von Rain)",
+    unavailable: true,
+    unavailableNote: "In DE/EU nicht verfügbar (US/LATAM/APAC/MEA/Afrika, Stand Dez 2026)",
+    curve: false,
+    curveNote: "Curve: nicht geprüft",
+    url: "https://tangem.com/en/tangem-pay/?af_channel=tpay&onelink_id=MsTz&source_caller=ui&deep_link_value=tpay_for_new_year_2026&pid=socials&shortlink=eqeztwa4&deep_link_sub2=mob_wallet&c=tpay_for_new_year_2026&af_xp=social",
+    fundingOptions: [
+      { label: "Krypto (USDC/USDT)", pct: 0, note: "Polygon/Base/BNB/Arbitrum – nur Netzwerkgebühr", crypto: true },
+    ],
+    funding: "Krypto-Aufladung (USDC/USDT auf Polygon/Base/BNB/Arbitrum) nur Netzwerkgebühr · US-Bank: ACH $1 (Plus $0) / Wire $14 · Mexiko: SPEI MX$10 + 1 % — kein SEPA",
+    sellsCrypto: true, // Zahlung bucht Stablecoins (USDC/USDT) vom Konto ab
+    usdDenominated: true, // Karte in USD, Guthaben USDC/USDT, Cashback in USDC -> Währungsrisiko gegen Euro
+    pricingUrl: "https://tangem.com/docs/en/tangem-visa-tariffs.pdf",
+    variants: [
+      { tier: "Basic", path: "kostenlos · 1 % bis $100/Monat", minBalanceEur: 0, rate: 0.01, cap: 100, annualFeeUsd: 0 },
+      { tier: "Plus", path: "$29,99/Monat · 2 % bis $300/Monat", minBalanceEur: 0, rate: 0.02, cap: 300, annualFeeUsd: 29.99 * 12, depositNote: "frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode" },
+    ],
+    cashbackCurrency: "USDC",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.015, // Visa-Wechselkurs + 1,5 % bei Nicht-USD-Zahlungen
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "In DE/EU nicht verfügbar (US + ausgewählte Länder in LATAM/APAC/MEA/Afrika, Stand Dez 2026; Stand Tarife 30.10.2026). Visa von Rain/Paera LLC (USA), nur mit Tangem Wallet nutzbar; Guthaben USDC/USDT (Self-Custody), Zahlung in USD; Cashback in USDC: Basic 1 % (Cap $100/Monat), Plus 2 % (Cap $300/Monat, $29,99/Monat, frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode); Prestige (4 %, Cap $1.000/Monat, $999/Jahr) und Erst-Umsatz-Boost (5/10/15 % auf die ersten $500) nur Waitlist/„coming soon“ — nicht eingerechnet; Willkommensbonus bis $75 nur „coming soon“ — nicht eingerechnet; FX Visa-Kurs + 1,5 %; ATM 4 % (Basic) / 2 % (Plus); physische Karte $28,82–$79,94 (Plus erste frei); kein SEPA, nur US-ACH/Wire, MXN-SPEI oder Krypto; $30 Dispute-Gebühr; Casinos/Glücksspiel/Liquor-Shops gesperrt",
+    requiresSalary: false,
+  },
 ];
 
 // === BERECHNUNG ===

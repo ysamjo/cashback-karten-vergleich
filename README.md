@@ -25,7 +25,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das **Netto-Gehalt**, nicht auf den Umsatz); Netto-Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 17.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Coinbase
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Coinbase
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
