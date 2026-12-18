@@ -1994,6 +1994,7 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     cashbackFactorPct: typeof rawFactor === 'number' ? rawFactor : (typeof rawFactor === 'function' ? factor : null),
     cashbackRateDisplay,
     cashbackBruttoEur: cashbackBruttoYearEur,
+    salaryMatchYearEur: salaryMatchEur * 12,
     tokenLockEur,
     tokenName,
     lockAmount,
@@ -2490,9 +2491,11 @@ function cardHtml(r, isBest) {
     r.bonusEur > 0 ? `<span class="pos">Startbonus + ${eur0(r.bonusEur)}</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko − ${eur0(r.riskTotalEur)}/J</span>` : '',
   ].filter(Boolean);
+  const cardCashbackEur = r.cashbackBruttoEur - (r.salaryMatchYearEur || 0);
   const rateEqHtml = (spendBase > 0 && !r.unavailable && realRatePct != null) ? `<div class="rate-eq">
       <span class="eq-tag">Reale Rate</span>
-      <span><b>${pct2((r.cashbackBruttoEur / spendBase) * 100)}</b> Cashback</span>
+      <span><b>${pct2((cardCashbackEur / spendBase) * 100)}</b> Cashback</span>
+      ${r.salaryMatchYearEur > 0 ? `<span class="pos">+ ${pct2((r.salaryMatchYearEur / spendBase) * 100)} Salary Match</span>` : ''}
       ${[
         r.spendFeeYearEur > 0 ? `<span class="neg">− ${pct2((r.spendFeeYearEur / spendBase) * 100)} Kaufgebühr</span>` : '',
         r.fxOnlyYearEur > 0 ? `<span class="neg">− ${pct2((r.fxOnlyYearEur / spendBase) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
