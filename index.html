@@ -152,6 +152,10 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .muted{color:var(--muted)}
 .pill{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--muted);
   background:#f1f4f9;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.pill-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}
+.pill-row .pill{margin-top:0}
+.provider-link{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none;background:var(--accent-soft);border:1px solid #d5e3fc;border-radius:999px;padding:3px 10px;transition:background .15s,border-color .15s}
+.provider-link:hover{background:#dbeafe;border-color:var(--accent)}
 .breakdown{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:12px;padding-top:12px;
   border-top:1px solid #eef2f7;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .breakdown b{color:var(--ink);font-weight:600}
@@ -470,7 +474,8 @@ const cards = [
     name: "Krak (Kraken)",
     cardType: "Mastercard Debit",
     curve: true,
-    url: "https://www.krak.app/de/card",
+    url: "https://krak.app/@ysam",
+    isRef: true,
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (auch Instant)" },
       { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75 %" },
@@ -2015,6 +2020,7 @@ function calcCard(card, portfolio, coinRiskMap, monthlySpending, salaryChecked, 
     name: card.name,
     cardType: card.cardType || null,
     url: card.url,
+    isRef: !!card.isRef,
     unavailable: !!card.unavailable,
     unavailableNote: card.unavailableNote || null,
     // Anbieter-Logo als Favicon (Google s2); Default = Host der Kartenseite ohne www.
@@ -2555,10 +2561,10 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}</div>
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
-        <div><span class="pill">${r.cashbackCurrency}</span></div>
+        <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
       </div>
       <div class="net">
         <div class="net-label">Cashback / Jahr <span>risikobereinigt${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
