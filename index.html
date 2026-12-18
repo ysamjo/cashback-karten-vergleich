@@ -130,6 +130,8 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .breakdown-risk b{color:#8a5a00}
 .breakdown-risk .neg{color:#b45309}
 .breakdown-risk .sub{color:#a98b52;font-size:.78rem;margin-left:4px}
+.cond-req.cond-risk{color:#8a6a2a}
+.cond-req.cond-risk b{color:#8a5a00}
 .selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 @media(max-width:700px){.selects{grid-template-columns:1fr}.net{text-align:left}}
 .selects label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;display:block;margin-bottom:5px}
@@ -2158,10 +2160,13 @@ function render() {
       const pIdx = pool2.some(x => x.i === manualPath) ? manualPath : pool2[0].i;
       const picked = pool2.find(x => x.i === pIdx) || pool2[0];
       pathPicked = picked.p;
-      pathOpts = chosen.obj.paths.map((p, i) => ({
-        index: i, label: p.path, selected: i === picked.i,
-        disabled: !pool2.some(x => x.i === i),
-      }));
+      pathOpts = chosen.obj.paths.map((p, i) => {
+        const lockEur = p.lock ? Math.round((p.lock.amount * (globalThis.LIVE_PRICES?.[p.lock.symbol] ?? p.lock.priceUsd)) / EUR_USD) : 0;
+        return {
+          index: i, label: p.lock ? `${p.path} (~${eur0(lockEur)})` : p.path, selected: i === picked.i,
+          disabled: !pool2.some(x => x.i === i),
+        };
+      });
       variantObj = {
         tier: chosen.obj.name, path: picked.p.path,
         minBalanceEur: picked.p.minBalanceEur,
@@ -2284,29 +2289,34 @@ function cardHtml(r, isBest) {
 
   const selects = [];
   if (r.pathOptions && r.pathOptions.length > 1) {
-    selects.push(`<div><label>Weg zum Tarif</label>
+    selects.push(`<div><label>Tarif-Freischaltung</label>
       <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>
-      ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}</div>`);
+      ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
+      ${r.riskReserveEur > 0 ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>` : ''}</div>`);
   }
   if (r.condOptions && r.condOptions.length > 1) {
+    const showLockRiskHere = !(r.pathOptions && r.pathOptions.length > 1) && r.riskReserveEur > 0;
     selects.push(`<div><label>Tarif / Variante</label>
       <select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Karte wird neu gerechnet">${r.condOptions.map(o => {
         const reqSuffix = o.disabled ? (o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : (o.note ? ` (${o.note})` : ' (nicht erreichbar)')) : '';
         return `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${reqSuffix}</option>`;
       }).join('')}</select>
-      ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}</div>`);
+      ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
+      ${showLockRiskHere ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>` : ''}</div>`);
   }
   if (r.fundingOptions && r.fundingOptions.length > 1) {
     selects.push(`<div><label>Einzahlungsweg</label>
       <select class="cond-select" data-funding="${r.cardName2}" title="Einzahlungsweg wählen — Kosten werden abgezogen">${r.fundingOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
-      ${r.fundingCostEur > 0 ? `<div class="cond-req">− ${eurPlain(r.fundingCostEur)} €/Jahr</div>` : (r.fundingNote ? `<div class="cond-req">${r.fundingNote}</div>` : '')}</div>`);
+      ${r.fundingCostEur > 0 ? `<div class="cond-req">− ${eurPlain(r.fundingCostEur)} €/Jahr</div>` : (r.fundingNote ? `<div class="cond-req">${r.fundingNote}</div>` : '')}
+      ${r.fxRiskEur > 0 ? `<div class="cond-req cond-risk">Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></div>` : ''}</div>`);
   }
 
   if (r.payoutOptions && r.payoutOptions.length > 1) {
     const selNote = (r.payoutOptions.find(o => o.selected) || {}).note || '';
     selects.push(`<div><label>Cashback-Auszahlung</label>
       <select class="cond-select" data-payout="${r.cardName2}" title="Auszahlungswährung wählen — die Karte wird neu gerechnet">${r.payoutOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
-      ${selNote ? `<div class="cond-req">${selNote}</div>` : ''}</div>`);
+      ${selNote ? `<div class="cond-req">${selNote}</div>` : ''}
+      ${r.payoutRiskEur > 0 ? `<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>` : ''}</div>`);
   }
 
   if (r.coinRisk && r.coinRisk.length) {
@@ -2378,15 +2388,13 @@ function cardHtml(r, isBest) {
       ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
       <span>Netto nach Kosten <b class="${r.netAfterCostsY1 < 0 ? 'neg' : ''}">${signed0(r.netAfterCostsY1)}</b></span>
     </div>
-    ${r.riskTotalEur > 0 ? `<div class="breakdown breakdown-risk">
-      <span class="risk-tag">Risiko · erwartet, kein Kostenposten</span>
-      ${r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> <span class="sub">${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? ` (Vol ${Math.round(r.lockVolPct * 100)} %)` : ''}</span></span>` : ''}
-      ${r.payoutRiskEur > 0 ? `<span>${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko Cashback' : 'Tokenrisiko Cashback'} <b>− ${eur0(r.payoutRiskEur)}</b> <span class="sub">${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` (${r.cashbackToken})` : ''}</span></span>` : ''}
-      ${r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></span>` : ''}
-      <span>Risikobereinigtes Netto <b>${signed0(r.netY1)}</b></span>
-    </div>` : ''}
 
     ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
+    ${r.riskTotalEur > 0 ? `<div class="breakdown breakdown-risk">
+      <span class="risk-tag">Summe Risikoabschläge · erwartet, kein Kostenposten</span>
+      <span><b>− ${eur0(r.riskTotalEur)}</b></span>
+      ${!(r.fundingOptions && r.fundingOptions.length > 1) && r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></span>` : ''}
+    </div>` : ''}
 
     <details class="more" data-card="${r.entryId || r.cardName2}"${open}>
       <summary>Details &amp; Hinweise</summary>
