@@ -231,7 +231,7 @@ a{color:var(--accent)}
   </div>
 
   <details class="advanced-inputs">
-    <summary>Erweiterte Annahmen (Risiko, Steuern, Sonderfälle)</summary>
+    <summary>Erweiterte Annahmen (Risiko, Steuern, Sonderfälle — Defaults aktiv)</summary>
     <div class="inputs">
       <div class="input-group">
         <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
@@ -2270,13 +2270,14 @@ function render() {
   results.sort((a, b) => {
     // Nicht verfügbare Karten immer ans Ende, unabhängig von der Sortierung.
     if (!!a.unavailable !== !!b.unavailable) return a.unavailable ? 1 : -1;
-    let av, bv;
-    if (sortKey === 'name') { av = a.name + ' ' + a.tierName; bv = b.name + ' ' + b.tierName; }
-    else {
-      av = a[sortKey] == null ? -Infinity : a[sortKey];
-      bv = b[sortKey] == null ? -Infinity : b[sortKey];
+    if (sortKey === 'name') {
+      return sortDir * (a.name + ' ' + a.tierName).localeCompare(b.name + ' ' + b.tierName);
     }
-    if (typeof av === 'string') return sortDir * av.localeCompare(bv);
+    const av = a[sortKey];
+    const bv = b[sortKey];
+    if (av == null && bv == null) return (b.netY1 || 0) - (a.netY1 || 0);
+    if (av == null) return 1;
+    if (bv == null) return -1;
     return sortDir * (av - bv);
   });
 
@@ -2284,7 +2285,7 @@ function render() {
     ? results.filter(r => (r.name + ' ' + r.tierName).toLowerCase().includes(searchText))
     : results;
 
-  const bestRow = results.reduce((best, r) => (r.unavailable ? best : (!best || r.netY1 > best.netY1 ? r : best)), null);
+  const bestRow = results.find(r => !r.unavailable && (r[sortKey] != null ? r[sortKey] : 0) > 0) || null;
 
   const main = document.getElementById('cards');
   if (!shown.length) {
@@ -2411,7 +2412,7 @@ function cardHtml(r, isBest) {
   if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Umsatz`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
-  return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
+  return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
     <div class="card-top">
       <div>
         <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}</div>
@@ -2487,11 +2488,13 @@ searchEl.addEventListener('input', () => {
 });
 
 const sortEl = document.getElementById('sortBy');
-sortEl.addEventListener('change', () => {
-  sortKey = sortEl.value;
-  sortDir = -1;
-  render();
-});
+if (sortEl) {
+  sortEl.addEventListener('change', () => {
+    sortKey = sortEl.value;
+    sortDir = -1;
+    render();
+  });
+}
 
 // === INPUT HANDLING ===
 
@@ -2733,8 +2736,7 @@ function applyCachedPrices(cached) {
 // Kurse in die Karten-Daten schreiben
 function applyTokenPrices() {
   for (const card of cards) {
-    if (!card.variants) continue;
-    for (const v of card.variants) {
+    for (const v of card.variants || []) {
       if (!v.lock) continue;
       const live = (TOKEN_PRICES[v.lock.symbol] || {}).usd;
       // Nur ueberschreiben, wenn ein Kurs bekannt ist — sonst bleibt der statisch
