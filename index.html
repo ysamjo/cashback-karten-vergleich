@@ -64,6 +64,10 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .unit{font-size:1rem;font-weight:600;color:var(--muted)}
 .input-group .hint{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.45}
 @media(max-width:700px){.inputs{grid-template-columns:1fr}}
+.advanced-inputs{margin-top:14px;border-top:1px solid #eef2f7;padding-top:12px}
+.advanced-inputs summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);list-style-position:inside}
+.advanced-inputs summary:hover{color:#1d4ed8}
+.advanced-inputs[open] summary{margin-bottom:14px}
 
 /* Filter + Suche + Sortierung */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -93,6 +97,10 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .toolbar input[type="search"]{
   width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
   font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink)}
+.toolbar .sort-wrap{flex:0 1 320px;min-width:220px}
+.toolbar .sort-select{
+  width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink);cursor:pointer}
 #row-count{font-size:.85rem;color:var(--muted);margin-bottom:12px}
 
 /* Kartenliste */
@@ -156,6 +164,9 @@ details.more summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(-
 .help summary{cursor:pointer;font-weight:700}
 .help .body{margin-top:12px;color:var(--muted);font-size:.92rem}
 .help p{margin-bottom:10px}
+.help .calc-formula{margin-bottom:12px;padding:10px 12px;background:#f6f8fc;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:.88rem;line-height:1.55}
+.help ul{margin:10px 0 14px;padding-left:20px}
+.help li{margin-bottom:8px;line-height:1.55}
 .help strong{color:var(--ink)}
 .footer{margin-top:22px;font-size:.85rem;color:var(--muted);line-height:1.6}
 .footer p{margin-bottom:8px}
@@ -210,30 +221,6 @@ a{color:var(--accent)}
       <div class="hint">Kartenumsatz pro Monat</div>
     </div>
     <div class="input-group">
-      <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
-      <div class="value-row">
-        <input type="number" id="highshare" value="0" min="0" max="100" step="5">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt — nur für Karten mit Deckel je Einkauf (z. B. Solid ab 26.12.2026)</div>
-    </div>
-    <div class="input-group">
-      <label for="aishare">Anteil KI-Tools</label>
-      <div class="value-row">
-        <input type="number" id="aishare" value="0" min="0" max="100" step="5">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5 %)</div>
-    </div>
-    <div class="input-group">
-      <label for="slippage">Slippage Krypto-Einzahlung</label>
-      <div class="value-row">
-        <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
-    </div>
-    <div class="input-group">
       <label for="foreign">Auslandsanteil</label>
       <div class="value-row">
         <input type="number" id="foreign" value="0" min="0" max="100" step="5">
@@ -241,31 +228,61 @@ a{color:var(--accent)}
       </div>
       <div class="hint">Anteil der Zahlungen in Nicht-Euro (dort greifen FX-Gebühren)</div>
     </div>
-    <div class="input-group">
-      <label for="fxrisk">Währungsrisiko USD</label>
-      <div class="value-row">
-        <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % = gemessene EUR/USD-Volatilität der letzten 365 Tage (6,7 %) ÷ 2</div>
-    </div>
-    <div class="input-group">
-      <label for="tokenconv">Umwandlung Token→EUR</label>
-      <div class="value-row">
-        <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1 % (Spanne 0,5–2 % je Börse)</div>
-    </div>
-    <div class="input-group">
-      <label for="tokentax">Steuer auf Token-Cashback</label>
-      <div class="value-row">
-        <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
-        <span class="unit">%</span>
-      </div>
-      <div class="hint">0 % = Kaufpreisminderung (kein Zufluss). Nach § 23 EStG fällt Steuer nur auf den Veräußerungsgewinn an (bei sofortiger Umwandlung ~0, nach 1 Jahr Haltefrist steuerfrei). Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
-    </div>
   </div>
+
+  <details class="advanced-inputs">
+    <summary>Erweiterte Annahmen (Risiko, Steuern, Sonderfälle — Defaults aktiv)</summary>
+    <div class="inputs">
+      <div class="input-group">
+        <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
+        <div class="value-row">
+          <input type="number" id="highshare" value="0" min="0" max="100" step="5">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt — nur für Karten mit Deckel je Einkauf (z. B. Solid ab 26.12.2026)</div>
+      </div>
+      <div class="input-group">
+        <label for="aishare">Anteil KI-Tools</label>
+        <div class="value-row">
+          <input type="number" id="aishare" value="0" min="0" max="100" step="5">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5 %)</div>
+      </div>
+      <div class="input-group">
+        <label for="slippage">Slippage Krypto-Einzahlung</label>
+        <div class="value-row">
+          <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
+      </div>
+      <div class="input-group">
+        <label for="fxrisk">Währungsrisiko USD</label>
+        <div class="value-row">
+          <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % = gemessene EUR/USD-Volatilität der letzten 365 Tage (6,7 %) ÷ 2</div>
+      </div>
+      <div class="input-group">
+        <label for="tokenconv">Umwandlung Token→EUR</label>
+        <div class="value-row">
+          <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1 % (Spanne 0,5–2 % je Börse)</div>
+      </div>
+      <div class="input-group">
+        <label for="tokentax">Steuer auf Token-Cashback</label>
+        <div class="value-row">
+          <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">0 % = Kaufpreisminderung (kein Zufluss). Nach § 23 EStG fällt Steuer nur auf den Veräußerungsgewinn an (bei sofortiger Umwandlung ~0, nach 1 Jahr Haltefrist steuerfrei). Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
+      </div>
+    </div>
+  </details>
 
   <div class="filters">
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
@@ -281,6 +298,14 @@ a{color:var(--accent)}
 
 <div class="toolbar">
   <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
+  <div class="sort-wrap">
+    <select id="sortBy" class="sort-select" aria-label="Sortierung">
+      <option value="netY1">Sortiert: Cashback / Jahr (risikobereinigt)</option>
+      <option value="netAfterCostsY1">Sortiert: Netto nach Kosten (ohne Risiko)</option>
+      <option value="returnMonthlyPct">Sortiert: Return / Monat aufs Kapital</option>
+      <option value="returnSpendingPct">Sortiert: Return vom Umsatz (%)</option>
+    </select>
+  </div>
 </div>
 
 <p id="row-count"></p>
@@ -289,7 +314,13 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p><strong>Cashback / Jahr</strong> (rechts oben, <strong>risikobereinigt</strong>) — zwei getrennte Blöcke: <em>Kostenblock (sichere Posten)</em>: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. <em>Risikoblock (erwartet, kein Kostenposten)</em>: Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD, Abschlag = Vol × 0,5 → Netto nach Kosten − Risiko = <strong>risikobereinigtes Netto</strong> inkl. Willkommensprämien. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Tokenrisiko <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten. <strong>Darunter: % pro Monat und % pro Jahr (risikobereinigt)</strong> — dasselbe risikobereinigte Netto inkl. Willkommensprämien ÷ 12 aufs <strong>eingesetzte Kapital</strong>: Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt (feste Token-Stakes, z. B. COCA/CRO/FUSE/ETHFI); Prozent-Locks (Wirex/Nexo) stecken schon im Portfolio. Der Jahreswert ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt); dazu der Return vom Umsatz — der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz). Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</p>
+    <p class="calc-formula"><strong>Cashback / Jahr</strong> (rechts oben) = <strong>risikobereinigtes Netto</strong> inkl. Willkommensprämien · Jahr 1 inkl. Startbonus · <strong>% pro Monat und % pro Jahr</strong> aufs eingesetzte Kapital · <strong>Return vom Umsatz</strong></p>
+    <ul>
+      <li><strong>Kostenblock (sichere Posten):</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>.</li>
+      <li><strong>Risikoblock (erwartet, kein Kostenposten):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD, Abschlag = Vol × 0,5 → Netto nach Kosten − Risiko = <strong>risikobereinigtes Netto</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Tokenrisiko <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
+      <li><strong>Rendite aufs Kapital vs. Umsatz:</strong> % pro Monat und % pro Jahr (risikobereinigt) = dasselbe risikobereinigte Netto inkl. Willkommensprämien ÷ 12 aufs <strong>eingesetzte Kapital</strong>: Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt (feste Token-Stakes, z. B. COCA/CRO/FUSE/ETHFI); Prozent-Locks (Wirex/Nexo) stecken schon im Portfolio. Der Jahreswert ist mit Zinseszins gerechnet ((1+Monatsrate)^12 − 1, Monats-Netto wiederangelegt). Dazu der Return vom Umsatz — der effektive Netto-Cashback-Satz auf die Ausgaben (Netto ÷ Umsatz).</li>
+      <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
+    </ul>
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar. Default ist die gemessene annualisierte Volatilität der letzten 365 Tage ÷ 2: FUSE 99 % → 49 %, ETHFI 94 % → 47 %, WPAY 107 % → 53 %, NEXO 50 % → 25 %, CRO 56 % → 28 %, BTC 49 % → 24 %, XPL 125 % → 63 %. COCA hat keinen Kurs (nicht gelistet) → 50 % Standard. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Token-Cashback ohne Lock</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1 %) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
@@ -2161,10 +2192,12 @@ function render() {
       const picked = pool2.find(x => x.i === pIdx) || pool2[0];
       pathPicked = picked.p;
       pathOpts = chosen.obj.paths.map((p, i) => {
-        const lockEur = p.lock ? Math.round((p.lock.amount * (globalThis.LIVE_PRICES?.[p.lock.symbol] ?? p.lock.priceUsd)) / EUR_USD) : 0;
+        const price = p.lock ? ((TOKEN_PRICES[p.lock.symbol] && TOKEN_PRICES[p.lock.symbol].usd) || p.lock.priceUsd) : 0;
+        const lockEur = p.lock && price > 0 ? Math.round((p.lock.amount * price) / EUR_USD) : 0;
         return {
-          index: i, label: p.lock ? `${p.path} (~${eur0(lockEur)})` : p.path, selected: i === picked.i,
+          index: i, label: `${p.path}${Number.isFinite(lockEur) && lockEur > 0 ? ` (~${eur0(lockEur)})` : ''}`, selected: i === picked.i,
           disabled: !pool2.some(x => x.i === i),
+          minEur: p.minBalanceEur || 0,
         };
       });
       variantObj = {
@@ -2237,10 +2270,14 @@ function render() {
   results.sort((a, b) => {
     // Nicht verfügbare Karten immer ans Ende, unabhängig von der Sortierung.
     if (!!a.unavailable !== !!b.unavailable) return a.unavailable ? 1 : -1;
-    let av, bv;
-    if (sortKey === 'name') { av = a.name + ' ' + a.tierName; bv = b.name + ' ' + b.tierName; }
-    else { av = a[sortKey] || 0; bv = b[sortKey] || 0; }
-    if (typeof av === 'string') return sortDir * av.localeCompare(bv);
+    if (sortKey === 'name') {
+      return sortDir * (a.name + ' ' + a.tierName).localeCompare(b.name + ' ' + b.tierName);
+    }
+    const av = a[sortKey];
+    const bv = b[sortKey];
+    if (av == null && bv == null) return (b.netY1 || 0) - (a.netY1 || 0);
+    if (av == null) return 1;
+    if (bv == null) return -1;
     return sortDir * (av - bv);
   });
 
@@ -2248,7 +2285,7 @@ function render() {
     ? results.filter(r => (r.name + ' ' + r.tierName).toLowerCase().includes(searchText))
     : results;
 
-  const bestRow = results.reduce((best, r) => (r.unavailable ? best : (!best || r.netY1 > best.netY1 ? r : best)), null);
+  const bestRow = results.find(r => !r.unavailable && (r[sortKey] != null ? r[sortKey] : 0) > 0) || null;
 
   const main = document.getElementById('cards');
   if (!shown.length) {
@@ -2288,14 +2325,17 @@ function cardHtml(r, isBest) {
   const open = openCards.has(r.entryId || r.name) ? ' open' : '';
 
   const selects = [];
+  let shownLockRisk = false, shownPayoutRisk = false, shownFxRisk = false;
   if (r.pathOptions && r.pathOptions.length > 1) {
     selects.push(`<div><label>Tarif-Freischaltung</label>
-      <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? ' (nicht erreichbar)' : ''}</option>`).join('')}</select>
+      <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? (o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : " (nicht erreichbar)") : ""}</option>`).join('')}</select>
       ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
       ${r.riskReserveEur > 0 ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>` : ''}</div>`);
+    if (r.riskReserveEur > 0) shownLockRisk = true;
   }
   if (r.condOptions && r.condOptions.length > 1) {
     const showLockRiskHere = !(r.pathOptions && r.pathOptions.length > 1) && r.riskReserveEur > 0;
+    if (showLockRiskHere) shownLockRisk = true;
     selects.push(`<div><label>Tarif / Variante</label>
       <select class="cond-select" data-card="${r.cardName}" title="Weg wählen — die Karte wird neu gerechnet">${r.condOptions.map(o => {
         const reqSuffix = o.disabled ? (o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : (o.note ? ` (${o.note})` : ' (nicht erreichbar)')) : '';
@@ -2309,6 +2349,7 @@ function cardHtml(r, isBest) {
       <select class="cond-select" data-funding="${r.cardName2}" title="Einzahlungsweg wählen — Kosten werden abgezogen">${r.fundingOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
       ${r.fundingCostEur > 0 ? `<div class="cond-req">− ${eurPlain(r.fundingCostEur)} €/Jahr</div>` : (r.fundingNote ? `<div class="cond-req">${r.fundingNote}</div>` : '')}
       ${r.fxRiskEur > 0 ? `<div class="cond-req cond-risk">Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></div>` : ''}</div>`);
+    if (r.fxRiskEur > 0) shownFxRisk = true;
   }
 
   if (r.payoutOptions && r.payoutOptions.length > 1) {
@@ -2317,6 +2358,7 @@ function cardHtml(r, isBest) {
       <select class="cond-select" data-payout="${r.cardName2}" title="Auszahlungswährung wählen — die Karte wird neu gerechnet">${r.payoutOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
       ${selNote ? `<div class="cond-req">${selNote}</div>` : ''}
       ${r.payoutRiskEur > 0 ? `<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>` : ''}</div>`);
+    if (r.payoutRiskEur > 0) shownPayoutRisk = true;
   }
 
   if (r.coinRisk && r.coinRisk.length) {
@@ -2336,9 +2378,18 @@ function cardHtml(r, isBest) {
         : c.estimated
           ? `Default ${c.defaultPct} % = geschätzte Vol ${Math.round(c.volPct * 100)} % ÷ 2 (Aktien/ETF)`
           : `Default ${c.defaultPct} % (kein Kurs gemessen)`;
+      const extraRisk = [];
+      if (!shownLockRisk && r.riskReserveEur > 0 && r.lockSymbol === c.symbol) {
+        extraRisk.push(`<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>`);
+        shownLockRisk = true;
+      }
+      if (!shownPayoutRisk && r.payoutRiskEur > 0 && r.cashbackToken === c.symbol) {
+        extraRisk.push(`<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>`);
+        shownPayoutRisk = true;
+      }
       selects.push(`<div><label>Risikoabschlag ${c.estimated ? 'Aktien/ETF' : 'auf Coin ' + c.symbol}</label>
       <select class="cond-select" data-coinrisk="${r.entryId}" data-coin="${c.symbol}" title="Risikoabschlag für ${c.symbol} wählen — der Eintrag wird neu gerechnet">${ladder.map(p => `<option value="${p}"${p === c.selectedPct ? ' selected' : ''}>${optLabel(p)}</option>`).join('')}</select>
-      <div class="cond-req">${hint}</div></div>`);
+      <div class="cond-req">${hint}</div>${extraRisk.join('')}</div>`);
     }
   }
 
@@ -2355,13 +2406,13 @@ function cardHtml(r, isBest) {
   const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
   const signed0 = v => `${v < 0 ? '− ' : ''}${eur0(Math.abs(v))}`;
   const monthlyPctHtml = r.returnMonthlyPct != null
-    ? `<div class="net-sub">${pct2(r.returnMonthlyPct)} pro Monat <span class="muted">(risikobereinigt, nach allen Kosten)</span></div>` : '';
+    ? `<div class="net-sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital <span class="muted">(risikobereinigt)</span></div>` : '';
   const returnParts = [];
-  if (r.returnAnnualEffPct != null) returnParts.push(`${pct1(r.returnAnnualEffPct)} pro Jahr (Zinseszins, risikobereinigt)`);
+  if (r.returnAnnualEffPct != null) returnParts.push(`${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital (Zinseszins)`);
   if (r.returnSpendingPct != null) returnParts.push(`${pct1(r.returnSpendingPct)} vom Umsatz`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
-  return `<article class="card${isBest && r.netY1 > 0 ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
+  return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
     <div class="card-top">
       <div>
         <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}</div>
@@ -2370,7 +2421,7 @@ function cardHtml(r, isBest) {
         <div><span class="pill">${r.cashbackCurrency}</span></div>
       </div>
       <div class="net">
-        <div class="net-label">Cashback / Jahr <span>risikobereinigt · inkl. Willkommensprämien</span></div>
+        <div class="net-label">Cashback / Jahr <span>risikobereinigt${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
         <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
         ${monthlyPctHtml}
         ${returnHtml}
@@ -2385,15 +2436,17 @@ function cardHtml(r, isBest) {
       ${r.cashbackTokenTaxEur > 0 ? `<span>Steuer Token-Cashback <b class="neg">− ${eur0(r.cashbackTokenTaxEur)}</b> <span class="sub">${pct1(r.tokenTaxPct)}</span></span>` : ''}
       ${r.lockYieldNetEur > 0 ? `<span>Lock-Ertrag <b>+ ${eur0(r.lockYieldNetEur)}</b></span>` : ''}
       ${r.bonusEur > 0 ? `<span>Startbonus <b>+ ${eur0(r.bonusEur)}</b></span>` : ''}
-      ${r.interestEur > 0 ? `<span>Zins <b>+ ${eur0(r.interestEur)}</b></span>` : ''}
       <span>Netto nach Kosten <b class="${r.netAfterCostsY1 < 0 ? 'neg' : ''}">${signed0(r.netAfterCostsY1)}</b></span>
+      ${r.interestEur > 0 ? `<span class="muted">· zzgl. Zins Portfolio <b>+ ${eur0(r.interestEur)}</b> <span class="sub">(nicht im Netto)</span></span>` : ''}
     </div>
 
     ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
     ${r.riskTotalEur > 0 ? `<div class="breakdown breakdown-risk">
       <span class="risk-tag">Summe Risikoabschläge · erwartet, kein Kostenposten</span>
       <span><b>− ${eur0(r.riskTotalEur)}</b></span>
-      ${!(r.fundingOptions && r.fundingOptions.length > 1) && r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></span>` : ''}
+      ${!shownLockRisk && r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</span>` : ''}
+      ${!shownPayoutRisk && r.payoutRiskEur > 0 ? `<span>${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</span>` : ''}
+      ${!shownFxRisk && r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></span>` : ''}
     </div>` : ''}
 
     <details class="more" data-card="${r.entryId || r.cardName2}"${open}>
@@ -2433,6 +2486,15 @@ searchEl.addEventListener('input', () => {
   searchText = searchEl.value.trim().toLowerCase();
   render();
 });
+
+const sortEl = document.getElementById('sortBy');
+if (sortEl) {
+  sortEl.addEventListener('change', () => {
+    sortKey = sortEl.value;
+    sortDir = -1;
+    render();
+  });
+}
 
 // === INPUT HANDLING ===
 
@@ -2674,13 +2736,19 @@ function applyCachedPrices(cached) {
 // Kurse in die Karten-Daten schreiben
 function applyTokenPrices() {
   for (const card of cards) {
-    if (!card.variants) continue;
-    for (const v of card.variants) {
+    for (const v of card.variants || []) {
       if (!v.lock) continue;
       const live = (TOKEN_PRICES[v.lock.symbol] || {}).usd;
       // Nur ueberschreiben, wenn ein Kurs bekannt ist — sonst bleibt der statisch
       // hinterlegte Preis (COCA, nicht gelistet) erhalten.
       if (typeof live === 'number' && live > 0) v.lock.priceUsd = live;
+    }
+    for (const t of card.tiers || []) {
+      for (const p of (t.paths || [])) {
+        if (!p.lock) continue;
+        const live = (TOKEN_PRICES[p.lock.symbol] || {}).usd;
+        if (typeof live === 'number' && live > 0) p.lock.priceUsd = live;
+      }
     }
   }
 }
