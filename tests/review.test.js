@@ -229,10 +229,12 @@ test('Tier-Schwellen heißen minBalanceEur (EUR), keine USD-Rohwerte mehr', () =
 test('FX-Risiko wird am Profil skaliert', () => {
   assert.ok(html.includes('scaleRiskInputPct(fxRiskInput, riskProfile)'));
 });
-test('Risikoprofil-Select und Ineligible-Filter vorhanden', () => {
+test('Risikoprofil-Select und Ineligible-Filter vorhanden, kein Sortier-Select', () => {
   assert.ok(html.includes('id="riskProfile"'));
   assert.ok(html.includes('id="showIneligible"'));
   assert.ok(html.includes('getBestCard(shown)'));
+  assert.ok(!html.includes('id="sort"'), 'Sortier-Select ist entfernt');
+  assert.ok(!html.includes('sortKey'), 'Sortier-Zustand ist entfernt');
 });
 
 // §15.1 Kombinationsrechner
