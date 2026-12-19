@@ -1,0 +1,191 @@
+// Tests zu den Review-Punkten (§3–§12). Ausführen: node --test tests/
+// Die reinen Helper werden aus dem PURE_HELPERS-Block in index.html
+// extrahiert (keine DOM-Abhängigkeit), RISK_PROFILES aus dem Token-Risiko-Abschnitt.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import vm from 'node:vm';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(join(root, 'index.html'), 'utf8');
+
+function extractBetween(text, startMarker, endMarker) {
+  const a = text.indexOf(startMarker);
+  const b = text.indexOf(endMarker, a);
+  assert.ok(a >= 0 && b > a, `Marker fehlt: ${startMarker}`);
+  return text.slice(a, b);
+}
+
+const ctx = { Intl, console, setTimeout, clearTimeout };
+vm.createContext(ctx);
+vm.runInContext(
+  extractBetween(html, 'const RISK_PROFILES', 'function currentRiskProfile()') +
+  extractBetween(html, '// === PURE_HELPERS_BEGIN ===', '// === PURE_HELPERS_END ==='),
+  ctx,
+);
+const {
+  isEligible, getBestCard, getRecommendations, breakEvenTokenDrop,
+  generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
+  validateSpendingShares, debounce, readNumber, fmtEur, fmtPct,
+  calculateRiskDiscount,
+} = ctx;
+
+// §3.1 Eligibility
+test('isEligible: unter Mindestbetrag nicht erreichbar', () => {
+  assert.equal(isEligible({ minEur: 5000, maxEur: null }, 4999), false);
+});
+test('isEligible: exakter Mindestbetrag erreichbar', () => {
+  assert.equal(isEligible({ minEur: 5000, maxEur: null }, 5000), true);
+});
+test('isEligible: Maximalbetrag ausgeschlossen', () => {
+  assert.equal(isEligible({ minEur: 0, maxEur: 5000 }, 5000), false);
+  assert.equal(isEligible({ minEur: 0, maxEur: 5000 }, 4999), true);
+});
+test('isEligible: generische Option ohne Minimum immer erreichbar', () => {
+  assert.equal(isEligible({ minEur: 0, maxEur: null }, 0), true);
+});
+test('isEligible: keine 0,5-€-Toleranz mehr', () => {
+  assert.equal(isEligible({ minEur: 5000, maxEur: null }, 4999.6), false);
+});
+
+// §3.2 Beste Karte unabhängig von Reihenfolge/Sortierung
+const row = (netY1, extra = {}) => ({ netY1, unavailable: false, eligible: true, ...extra });
+test('getBestCard: höchstes positives Netto gewinnt, Reihenfolge egal', () => {
+  const rows = [row(100), row(546), row(300)];
+  assert.equal(getBestCard(rows).netY1, 546);
+  assert.equal(getBestCard([...rows].reverse()).netY1, 546);
+});
+test('getBestCard: schliesst unavailable/ineligible/nicht-positive aus', () => {
+  const rows = [row(999, { unavailable: true }), row(888, { eligible: false }), row(-5), row(0), row(42)];
+  assert.equal(getBestCard(rows).netY1, 42);
+});
+test('getBestCard: null wenn keine profitable sichtbare Karte', () => {
+  assert.equal(getBestCard([row(-1), row(0)]), null);
+  assert.equal(getBestCard([]), null);
+});
+
+// §3.3 Empfehlungen je Kategorie
+test('getRecommendations: Kategorien aus sichtbaren Zeilen', () => {
+  const rows = [
+    row(500, { annualFeeEur: 100, tokenLockEur: 1000, curve: false }),
+    row(400, { annualFeeEur: 0, tokenLockEur: 1000, curve: true }),
+    row(300, { annualFeeEur: 0, tokenLockEur: 0, curve: false, sellsCrypto: true }),
+    row(200, { annualFeeEur: 0, tokenLockEur: 0, curve: true, riskTotalEur: 0 }),
+  ];
+  const recs = getRecommendations(rows);
+  assert.equal(recs.overall.netY1, 500);
+  assert.equal(recs.noAnnualFee.netY1, 400);
+  assert.equal(recs.noTokenLock.netY1, 300);
+  assert.equal(recs.curve.netY1, 400);
+  assert.equal(recs.noCryptoSale.netY1, 500);
+  assert.equal(recs.lowRiskDeduction.netY1, 200);
+});
+
+// §4 Risikoprofile, Break-even, Szenarien
+test('calculateRiskDiscount: Profile als Szenariofaktoren', () => {
+  const approx = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
+  approx(calculateRiskDiscount(0.80, 'balanced'), 0.40);
+  approx(calculateRiskDiscount(0.80, 'conservative'), 0.60);
+  assert.equal(calculateRiskDiscount(0.80, 'none'), 0);
+  approx(calculateRiskDiscount(0.80, 'optimistic'), 0.20);
+  approx(calculateRiskDiscount(0.80, 'stress'), 0.80);
+  assert.equal(calculateRiskDiscount(2, 'stress'), 1); // Deckel 100 %
+  assert.equal(calculateRiskDiscount(NaN, 'balanced'), null);
+  assert.equal(calculateRiskDiscount(-1, 'balanced'), null);
+});
+test('breakEvenTokenDrop: 480 € auf 1000 € Lock = 48 %', () => {
+  assert.equal(breakEvenTokenDrop(480, 1000), 48);
+  assert.equal(breakEvenTokenDrop(-10, 1000), 0);
+  assert.equal(breakEvenTokenDrop(480, 0), null);
+});
+test('generateLockScenarios: Lock isoliert, sonst konstant', () => {
+  const s = generateLockScenarios(480, 1000);
+  assert.equal(s.length, 7);
+  const zero = s.find(x => x.change === 0);
+  assert.equal(zero.lockResult, 0);
+  assert.equal(zero.netResult, 480);
+  assert.equal(s.find(x => x.change === -0.5).netResult, -20);
+  assert.equal(s.find(x => x.change === 0.5).netResult, 980);
+});
+
+// §5 Jahr 1 vs. Folgejahre
+test('calculateLongTermReturns: Startbonus nur in Jahr 1', () => {
+  const r = calculateLongTermReturns(420, 300);
+  assert.equal(r.year1, 420);
+  assert.equal(r.recurringNet, 120);
+  assert.equal(r.total3Years, 660);
+  assert.equal(r.total5Years, 900);
+  assert.equal(r.average3Years, 220);
+});
+
+// §6 Kennzahlen getrennt
+test('calculateReturnMetrics: Umsatz- und Kapitalrendite getrennt', () => {
+  const m = calculateReturnMetrics({ annualNet: 360, annualSpending: 12000, capital: 1000 });
+  assert.equal(m.spendingReturnPct, 3);
+  assert.equal(m.capitalReturnPct, 36);
+  assert.equal(m.monthlyNet, 30);
+  assert.equal(calculateReturnMetrics({ annualNet: 1, annualSpending: 0, capital: 0 }).capitalReturnPct, null);
+});
+
+// §7 Debounce
+test('debounce: führt erst nach Verzögerung aus, nur letzter Aufruf', async () => {
+  let calls = 0;
+  const fn = debounce(() => { calls++; }, 20);
+  fn(); fn(); fn();
+  assert.equal(calls, 0);
+  await new Promise(r => setTimeout(r, 40));
+  assert.equal(calls, 1);
+});
+
+// §8 Validierung
+test('readNumber: klemmt auf min/max, Fallback bei leer/ungültig', () => {
+  const doc = { getElementById: id => ({ portfolio: { value: '-500' }, spending: { value: '12,5' }, other: { value: 'abc' } }[id] || null) };
+  assert.equal(readNumber('portfolio', { max: 500000 }, doc), 0);
+  assert.equal(readNumber('spending', {}, doc), 12.5);
+  assert.equal(readNumber('other', { fallback: 7 }, doc), 7);
+  assert.equal(readNumber('missing', { fallback: 3 }, doc), 3);
+  const big = { getElementById: () => ({ value: '999999' }) };
+  assert.equal(readNumber('x', { max: 100 }, big), 100);
+});
+test('validateSpendingShares: KI + Amazon > 100 % ungültig', () => {
+  assert.equal(validateSpendingShares({ aiShare: 50, amazonShare: 80 }).valid, false);
+  const ok = validateSpendingShares({ aiShare: 20, amazonShare: 30 });
+  assert.equal(ok.valid, true);
+  assert.equal(ok.remaining, 50);
+});
+
+// §9 Formatierung: 0 != null, de-DE-Dezimalkomma
+test('fmtEur: 0 € ist nicht „—“, null ist „—“', () => {
+  assert.match(fmtEur(0), /0\s*€/);
+  assert.match(fmtEur(null), /—/);
+  assert.match(fmtEur(undefined), /—/);
+  assert.match(fmtEur(-50), /50/);
+  assert.match(fmtEur(1234.56), /1\.235\s*€/);
+});
+test('fmtPct: deutsches Dezimalkomma über Intl', () => {
+  assert.match(fmtPct(0.025), /2,50\s*%/);
+  assert.match(fmtPct(0), /0,00\s*%/);
+  assert.match(fmtPct(null), /—/);
+});
+
+// §11/§13 statische Garantien in index.html
+test('kein innerHTML mit rohem Suchtext, safeRender ohne Fehlertext-Interpolation', () => {
+  assert.ok(!html.includes('Keine Karte gefunden${searchText'), 'Suchtext darf nicht in innerHTML');
+  assert.ok(html.includes('showEmptyResults(main, searchText)'));
+  assert.ok(!html.includes('Fehler beim Aufbau: ${'), 'safeRender darf keine Fehlermeldung einbetten');
+});
+test('calcCard wird mit Objektparameter aufgerufen', () => {
+  assert.ok(html.includes('function calcCard(cfg)'));
+  assert.ok(html.includes('calcCard({\n      card, portfolio,'));
+});
+test('Eingaben laufen über readNumber statt parseFloat', () => {
+  assert.ok(!html.includes("parseFloat(document.getElementById('portfolio')"));
+  assert.ok(html.includes("readNumber('portfolio', { max: 500000 })"));
+});
+test('Risikoprofil-Select und Ineligible-Filter vorhanden', () => {
+  assert.ok(html.includes('id="riskProfile"'));
+  assert.ok(html.includes('id="showIneligible"'));
+  assert.ok(html.includes('getBestCard(shown)'));
+});
