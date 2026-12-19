@@ -151,6 +151,30 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .rec-card .rec-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--accent)}
 .rec-card .rec-name{font-weight:700;margin-top:2px}
 .rec-card .rec-net{color:var(--muted);font-variant-numeric:tabular-nums}
+.combo-panel .combo-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.combo-field{display:flex;flex-direction:column;gap:5px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:0}
+.combo-field select{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:.92rem;font-family:inherit;background:#fff;color:var(--ink);cursor:pointer}
+.combo-run{padding:10px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-size:.92rem;font-weight:700;font-family:inherit;cursor:pointer;transition:filter .15s}
+.combo-run:hover{filter:brightness(1.06)}
+.combo-run:disabled{opacity:.6;cursor:wait}
+.combo-result{margin-top:12px;border-top:1px solid #eef2f7;padding-top:12px;font-size:.9rem;color:var(--muted)}
+.combo-result:empty{display:none}
+.combo-headline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;color:var(--ink);font-size:1rem}
+.combo-total{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.combo-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0}
+.combo-part{background:#f8fafd;border:1px solid #e4eaf3;border-radius:10px;padding:9px 12px}
+.combo-part-name{font-weight:700;color:var(--ink);font-size:.9rem}
+.combo-part-alloc,.combo-part-val{font-variant-numeric:tabular-nums;margin-top:2px}
+.combo-part-val{color:var(--ink);font-weight:600}
+.combo-compare{color:var(--ink);margin-top:8px;line-height:1.45}
+.combo-note{font-size:.78rem;margin-top:6px;line-height:1.4}
+@media(max-width:700px){
+  .combo-controls{gap:8px}
+  .combo-field{flex:1 1 100%}
+  .combo-field select{width:100%}
+  .combo-run{flex:1 1 100%}
+  .combo-parts{grid-template-columns:1fr}
+}
 .card.ineligible{border-style:dashed;background:#fbfaf7;opacity:.85}
 .eligibility-note{margin-top:10px;padding:10px 12px;border:1px solid #ead9ae;background:#fffbeb;border-radius:10px;font-size:.88rem;color:#7c5410}
 .eligibility-badge{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8a5a00;background:#fff3cd;border:1px solid #e8cf8a;border-radius:999px;padding:2px 9px;vertical-align:middle}
@@ -383,6 +407,29 @@ a{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
   </div>
   </div>
+</section>
+
+<section class="panel combo-panel" aria-label="Kombinationsrechner">
+  <h2>Kombinationsrechner — bis zu 3 Karten</h2>
+  <div class="combo-controls">
+    <label class="combo-field">Zielwert
+      <select id="comboObjective" aria-label="Zielwert der Kombination">
+        <option value="netY1NoBonus" selected>Netto Jahr 1 (ohne Startbonus)</option>
+        <option value="netRecurringEur">Laufender Ertrag ab Jahr 2</option>
+        <option value="net3YearsNoBonus">Gesamt 3 Jahre (ohne Startbonus)</option>
+        <option value="net5YearsNoBonus">Gesamt 5 Jahre (ohne Startbonus)</option>
+      </select>
+    </label>
+    <label class="combo-field">Max. Karten
+      <select id="comboMaxCards" aria-label="Maximale Kartenanzahl">
+        <option value="2">bis zu 2 Karten</option>
+        <option value="3" selected>bis zu 3 Karten</option>
+      </select>
+    </label>
+    <button type="button" class="combo-run" id="comboRun">Beste Kombination berechnen</button>
+  </div>
+  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 3 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
+  <div id="comboResult" class="combo-result" aria-live="polite"></div>
 </section>
 
 <div class="toolbar">
@@ -1899,6 +1946,129 @@ function validateSpendingShares({ aiShare, amazonShare }) {
   return { valid: true, remaining: 100 - total };
 }
 
+// === Kombinationsrechner (§15.1) ===
+// Raster für die Umsatzverteilung: höchstens ~400 Einheiten, der Schritt
+// wächst mit dem Monatsumsatz (5/10/25/50 €), damit die DP schnell bleibt.
+function chooseComboStep(totalSpendingEur) {
+  const total = Number(totalSpendingEur);
+  if (!Number.isFinite(total) || total <= 0) return 5;
+  if (total <= 2000) return 5;
+  if (total <= 4000) return 10;
+  if (total <= 10000) return 25;
+  return 50;
+}
+
+// Wert eines Ergebnisses für den gewählten Zielwert des Kombinationsrechners.
+// Startboni sind einmalige, an Bedingungen geknüpfte Prämien und im
+// Kombinationsrechner bewusst ausgeschlossen (sonst gewinnt eine Bonuskarte
+// schon mit einer einzigen Rastereinheit / wenigen Euro Umsatzanteil).
+function getComboObjectiveValue(result, objectiveKey) {
+  if (!result) return NaN;
+  const base = objectiveKey === 'netRecurringEur' ? result.netRecurringEur
+    : objectiveKey === 'net3YearsNoBonus' ? result.net3YearsEur
+    : objectiveKey === 'net5YearsNoBonus' ? result.net5YearsEur
+    : result.netY1;
+  if (!Number.isFinite(base)) return NaN;
+  return objectiveKey === 'netRecurringEur' ? base : base - (result.bonusEur || 0);
+}
+
+// Multiple-Choice-Knapsack für den Kombinationsrechner: wählt bis zu maxCards
+// verschiedene Karten-Gruppen (je Gruppe höchstens eine Variante, z. B. ein
+// Solid-Tarif) und verteilt totalUnits Umsatz-Einheiten so, dass die Summe der
+// Werte maximal wird. Jede genutzte Karte bekommt mindestens 1 Einheit, die
+// Summe der Einheiten ist exakt totalUnits.
+// groups: [{ id, variants: [{ id, values: number[] }] }], values[1..totalUnits]
+// Rückgabe: { total, parts: [{ groupId, variantId, units, value }] } oder null.
+function optimizeCardCombination(groups, totalUnits, maxCards) {
+  const U = Math.floor(Number(totalUnits));
+  const rawGroups = (groups || []).filter(g => g && Array.isArray(g.variants));
+  const K = Math.min(Math.floor(Number(maxCards)) || 0, rawGroups.length, U);
+  if (!(U >= 1) || !(K >= 1)) return null;
+  const NEG = -Infinity;
+  const clean = rawGroups.map(g => ({
+    id: g.id,
+    variants: g.variants.filter(v => {
+      if (!v || !v.values || v.values.length <= U) return false;
+      for (let a = 1; a <= U; a++) if (Number.isFinite(v.values[a])) return true;
+      return false;
+    }),
+  })).filter(g => g.variants.length);
+  if (!clean.length) return null;
+  const K2 = Math.min(K, clean.length);
+
+  // layers[i][k][u] = bestes Netto mit den ersten i Gruppen, k Karten und
+  // genau u Einheiten Umsatz. Alle Schichten bleiben für die Rekonstruktion da.
+  const layer0 = [];
+  for (let k = 0; k <= K2; k++) layer0.push(new Float64Array(U + 1).fill(NEG));
+  layer0[0][0] = 0;
+  const layers = [layer0];
+  for (let gi = 0; gi < clean.length; gi++) {
+    const prev = layers[gi];
+    const cur = prev.map(arr => arr.slice());
+    const g = clean[gi];
+    const maxKHere = Math.min(K2, gi + 1);
+    for (const variant of g.variants) {
+      const vals = variant.values;
+      for (let k = 1; k <= maxKHere; k++) {
+        const prevK = prev[k - 1];
+        const curK = cur[k];
+        for (let a = 1; a <= U; a++) {
+          const v = vals[a];
+          if (!Number.isFinite(v)) continue;
+          for (let u = a; u <= U; u++) {
+            const base = prevK[u - a];
+            if (base === NEG) continue;
+            const cand = base + v;
+            if (cand > curK[u]) curK[u] = cand;
+          }
+        }
+      }
+    }
+    layers.push(cur);
+  }
+
+  const finalLayer = layers[clean.length];
+  let bestK = 0;
+  let bestVal = NEG;
+  for (let k = 1; k <= K2; k++) {
+    const v = finalLayer[k][U];
+    if (v > bestVal) { bestVal = v; bestK = k; }
+  }
+  if (!bestK || !Number.isFinite(bestVal)) return null;
+
+  const parts = [];
+  let k = bestK;
+  let u = U;
+  for (let gi = clean.length; gi >= 1 && k > 0; gi--) {
+    const prev = layers[gi - 1];
+    const cur = layers[gi];
+    if (cur[k][u] === prev[k][u]) continue;
+    const g = clean[gi - 1];
+    let found = null;
+    for (const variant of g.variants) {
+      const vals = variant.values;
+      for (let a = 1; a <= u; a++) {
+        const v = vals[a];
+        if (!Number.isFinite(v)) continue;
+        const base = prev[k - 1][u - a];
+        if (base === NEG) continue;
+        if (Math.abs(base + v - cur[k][u]) <= 1e-7) {
+          found = { variant, a, v };
+          break;
+        }
+      }
+      if (found) break;
+    }
+    if (!found) return null;
+    parts.push({ groupId: g.id, variantId: found.variant.id, units: found.a, value: found.v });
+    u -= found.a;
+    k--;
+  }
+  if (u !== 0 || k !== 0) return null;
+  parts.reverse();
+  return { total: bestVal, parts };
+}
+
 function debounce(fn, delay) {
   let timer = null;
   return function (...args) {
@@ -2516,6 +2686,17 @@ let searchText = '';
 let openCards = new Set();
 
 let calcCache = null; // {key, results, totalRows, hidden*} – Suche/Sortierung ohne Neuberechnung
+let comboState = null; // {rows, spending} für den Kombinationsrechner
+let comboCalcKey = null;
+let comboRunSeq = 0;
+const COMBO_OBJECTIVES = Object.freeze({
+  netY1NoBonus: { label: 'Netto Jahr 1 (ohne Startbonus)', suffix: '/Jahr' },
+  netRecurringEur: { label: 'Laufender Ertrag ab Jahr 2', suffix: '/Jahr ab Jahr 2' },
+  net3YearsNoBonus: { label: 'Gesamt 3 Jahre (ohne Startbonus)', suffix: '/3 Jahre' },
+  net5YearsNoBonus: { label: 'Gesamt 5 Jahre (ohne Startbonus)', suffix: '/5 Jahre' },
+});
+let comboHasResult = false;
+let comboEverRan = false;
 const choiceByCard = Object.create(null);
 const fundingChoice = Object.create(null);
 const pathChoice = Object.create(null);
@@ -2599,6 +2780,169 @@ function renderRecommendations(rows) {
     box.append(l, n, v);
     el.appendChild(box);
   }
+}
+
+// === KOMBINATIONSRECHNER (§15.1) ===
+function resetComboOutput(message) {
+  comboRunSeq++;
+  comboHasResult = false;
+  const out = document.getElementById('comboResult');
+  if (out) out.textContent = message || '';
+  const btn = document.getElementById('comboRun');
+  if (btn) btn.disabled = false;
+}
+
+// Bewertet jede Karte/jeden Tarif für jede Umsatz-Einheit neu (calcCard mit
+// variiertem monthlySpending) und lässt die DP die beste Aufteilung suchen.
+// Je Karte (cardName2) höchstens ein Tarif/eine Variante.
+function computeComboCombination(rows, spendingEur, objectiveKey, maxCards) {
+  const step = chooseComboStep(spendingEur);
+  const units = Math.max(1, Math.min(400, Math.round(spendingEur / step) || 1));
+  const sliceEur = spendingEur / units;
+  const groups = new Map();
+  const variants = new Map();
+  rows.forEach((row, idx) => {
+    if (!row || !row.comboCfg) return;
+    const groupId = row.cardName2 || row.name;
+    if (!groups.has(groupId)) groups.set(groupId, { id: groupId, variants: [] });
+    const variantId = `${row.entryId || (groupId + '|' + (row.tierName || ''))}#${idx}`;
+    const values = new Array(units + 1).fill(-Infinity);
+    for (let a = 1; a <= units; a++) {
+      const res = calcCard({ ...row.comboCfg, monthlySpending: a * sliceEur });
+      const val = getComboObjectiveValue(res, objectiveKey);
+      if (Number.isFinite(val)) values[a] = val;
+    }
+    groups.get(groupId).variants.push({ id: variantId, values });
+    variants.set(variantId, row);
+  });
+  const opt = optimizeCardCombination([...groups.values()], units, maxCards);
+  if (!opt) return null;
+  const parts = opt.parts.map(p => ({
+    row: variants.get(p.variantId),
+    units: p.units,
+    monthlyEur: p.units * sliceEur,
+    value: p.value,
+  })).sort((a, b) => b.monthlyEur - a.monthlyEur);
+  let bestSingle = null;
+  for (const row of rows) {
+    const val = getComboObjectiveValue(row, objectiveKey);
+    if (Number.isFinite(val) && (!bestSingle || val > bestSingle.value)) {
+      bestSingle = { row, value: val };
+    }
+  }
+  return { parts, total: opt.total, units, sliceEur, bestSingle, maxCards };
+}
+
+function renderComboResult(result, objectiveKey, spendingEur) {
+  const out = document.getElementById('comboResult');
+  if (!out) return;
+  out.replaceChildren();
+  comboHasResult = false;
+  const objective = COMBO_OBJECTIVES[objectiveKey] || COMBO_OBJECTIVES.netY1NoBonus;
+  if (!result || !result.parts.length) {
+    out.textContent = 'Keine Kombination aus erreichbaren, verfügbaren Tarifen gefunden.';
+    return;
+  }
+  comboHasResult = true;
+  const fmtVal = v => `${Math.round(v).toLocaleString('de-DE')} € ${objective.suffix}`;
+  const count = result.parts.length;
+  const headline = document.createElement('div');
+  headline.className = 'combo-headline';
+  const title = document.createElement('strong');
+  title.textContent = count === 1 ? 'Beste Einzelkarte' : `Beste Kombination aus ${count} Karten`;
+  const total = document.createElement('span');
+  total.className = 'combo-total';
+  total.textContent = `${fmtVal(result.total)} · ${objective.label}`;
+  headline.append(title, total);
+  out.appendChild(headline);
+
+  const list = document.createElement('div');
+  list.className = 'combo-parts';
+  for (const part of result.parts) {
+    if (!part.row) continue;
+    const box = document.createElement('div');
+    box.className = 'combo-part';
+    const name = document.createElement('div');
+    name.className = 'combo-part-name';
+    name.textContent = `${part.row.name}${part.row.tierName ? ` · ${part.row.tierName}` : ''}`;
+    const alloc = document.createElement('div');
+    alloc.className = 'combo-part-alloc';
+    const share = spendingEur > 0 ? Math.round(part.monthlyEur / spendingEur * 100) : 0;
+    alloc.textContent = `${Math.round(part.monthlyEur).toLocaleString('de-DE')} €/Monat (${share} % vom Umsatz)`;
+    const val = document.createElement('div');
+    val.className = 'combo-part-val';
+    val.textContent = fmtVal(part.value);
+    box.append(name, alloc, val);
+    list.appendChild(box);
+  }
+  out.appendChild(list);
+
+  const cmp = document.createElement('div');
+  cmp.className = 'combo-compare';
+  const single = result.bestSingle;
+  if (count === 1) {
+    cmp.textContent = `Keine Kombination aus bis zu ${result.maxCards} Karten schlägt die beste Einzelkarte im gewählten Zielwert.`;
+  } else if (single) {
+    const delta = result.total - single.value;
+    const singleName = `${single.row.name}${single.row.tierName ? ` · ${single.row.tierName}` : ''}`;
+    cmp.textContent = `Beste Einzelkarte: ${singleName} (${fmtVal(single.value)}) · Vorteil der Kombination: + ${Math.round(delta).toLocaleString('de-DE')} € ${objective.suffix}`;
+  }
+  out.appendChild(cmp);
+  if (result.total <= 0) {
+    const warn = document.createElement('div');
+    warn.className = 'combo-compare';
+    warn.style.color = 'var(--red)';
+    warn.textContent = 'Im gewählten Szenario ist auch die beste Kombination negativ.';
+    out.appendChild(warn);
+  }
+
+  const note = document.createElement('div');
+  note.className = 'combo-note';
+  const stepRounded = result.sliceEur != null
+    ? Math.round(result.sliceEur * 100) / 100
+    : 0;
+  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${stepRounded.toLocaleString('de-DE')} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, Suche und Sortierung nicht.`;
+  out.appendChild(note);
+}
+
+function runCombo() {
+  safeRender(); // stellt comboCfg/aktuellen Stand zur Eingabe sicher
+  const out = document.getElementById('comboResult');
+  if (!out) return;
+  comboEverRan = true;
+  const state = comboState;
+  if (!state || !state.rows || !state.rows.length) {
+    out.textContent = 'Keine erreichbaren, verfügbaren Tarife für eine Kombination gefunden.';
+    return;
+  }
+  if (!(state.spending > 0)) {
+    out.textContent = 'Monatsumsatz 0 € — bitte Ausgaben pro Monat größer 0 eingeben.';
+    return;
+  }
+  const objEl = document.getElementById('comboObjective');
+  const objectiveKey = objEl && COMBO_OBJECTIVES[objEl.value] ? objEl.value : 'netY1NoBonus';
+  const maxEl = document.getElementById('comboMaxCards');
+  const maxCards = Math.min(3, Math.max(1, Math.floor(Number(maxEl && maxEl.value) || 2)));
+  const rows = state.rows.slice();
+  const spendingEur = state.spending;
+  const runId = ++comboRunSeq;
+  comboHasResult = false;
+  out.textContent = 'Berechne beste Kombination …';
+  const btn = document.getElementById('comboRun');
+  if (btn) btn.disabled = true;
+  setTimeout(() => {
+    if (runId !== comboRunSeq) return;
+    try {
+      const result = computeComboCombination(rows, spendingEur, objectiveKey, maxCards);
+      if (runId !== comboRunSeq) return;
+      renderComboResult(result, objectiveKey, spendingEur);
+    } catch (err) {
+      console.error(err);
+      if (runId === comboRunSeq) out.textContent = 'Kombination konnte nicht berechnet werden.';
+    } finally {
+      if (runId === comboRunSeq && btn) btn.disabled = false;
+    }
+  }, 20);
 }
 
 function render() {
@@ -2747,6 +3091,16 @@ function render() {
       : (!pathEligible && pathPicked ? (pathPicked.minBalanceEur || 0) : 0);
     r.missingEur = Math.max(0, (r.minRequiredEur || 0) - portfolio);
     r.cardName2 = card.name;
+    // Konfiguration für den Kombinationsrechner: dieselben Annahmen, nur der
+    // Monatsumsatz wird je Karte variiert (calcCard({ ...comboCfg, monthlySpending })).
+    r.comboCfg = {
+      card, portfolio, coinRiskMap: coinRiskChoice, monthlySpending: spending,
+      salaryChecked: salary, variant: variantObj, foreignPct: foreign,
+      highSharePct: highShare, salary: salaryAmount, fundingOpt: fOpt,
+      aiSharePct: aiShare, fxRiskPct: fxRisk, cashbackTaxPct: cashbackTax,
+      includeBonus, slippagePct: slippage, payoutOpt, reSpend,
+      tokenConvPct: tokenConv, tokenTaxPct: tokenTax, amazonSharePct: amazonShare,
+    };
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
     r.pathOptions = pathOpts;
@@ -2829,6 +3183,21 @@ function render() {
   // Netto innerhalb der sichtbaren (gefilterten) Ergebnisse.
   const bestRow = getBestCard(shown);
   renderRecommendations(shown);
+
+  // Kombinationsrechner: Kandidaten für die aktuellen Eingaben merken. Ein
+  // altes Ergebnis wird nur verworfen, wenn sich die Berechnung wirklich ändert
+  // (nicht bei Suche/Sortierung). Filter-Checkboxen wirken auf `results`,
+  // Suche/Sortierung nur auf `shown`.
+  comboState = {
+    rows: results.filter(r => r && !r.unavailable && r.eligible !== false && r.comboCfg && Number.isFinite(r.netY1)),
+    spending,
+  };
+  if (comboCalcKey !== calcKey) {
+    comboCalcKey = calcKey;
+    resetComboOutput(comboEverRan
+      ? 'Eingaben geändert — bitte Kombination neu berechnen.'
+      : 'Noch nicht berechnet — Button klicken, um die beste Aufteilung zu suchen.');
+  }
 
   const main = document.getElementById('cards');
   if (!shown.length) {
@@ -3117,6 +3486,14 @@ document.getElementById('sort').addEventListener('change', (ev) => {
   sortDir = (sortKey === 'feesEur' || sortKey === 'name') ? 1 : -1;
   safeRender();
 });
+const comboRunBtn = document.getElementById('comboRun');
+if (comboRunBtn) comboRunBtn.addEventListener('click', runCombo);
+for (const id of ['comboObjective', 'comboMaxCards']) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', () => resetComboOutput(comboEverRan
+    ? 'Auswahl geändert — bitte Kombination neu berechnen.'
+    : 'Noch nicht berechnet — Button klicken, um die beste Aufteilung zu suchen.'));
+}
 
 // Bedingung im Dropdown wechseln -> Zeile neu rechnen, Umsortierung animieren & Fokus/Viewport mitführen
 let activeFollowAnim = null;

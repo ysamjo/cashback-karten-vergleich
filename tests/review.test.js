@@ -1,4 +1,4 @@
-// Tests zu den Review-Punkten (§3–§12). Ausführen: node --test tests/
+// Tests zu den Review-Punkten (§3–§12, §15.1). Ausführen: node --test tests/review.test.js
 // Die reinen Helper werden aus dem PURE_HELPERS-Block in index.html
 // extrahiert (keine DOM-Abhängigkeit), RISK_PROFILES aus dem Token-Risiko-Abschnitt.
 import test from 'node:test';
@@ -31,6 +31,7 @@ const {
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct,
+  chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
 } = ctx;
 
 // §3.1 Eligibility
@@ -232,4 +233,114 @@ test('Risikoprofil-Select und Ineligible-Filter vorhanden', () => {
   assert.ok(html.includes('id="riskProfile"'));
   assert.ok(html.includes('id="showIneligible"'));
   assert.ok(html.includes('getBestCard(shown)'));
+});
+
+// §15.1 Kombinationsrechner
+test('chooseComboStep: Raster bleibt bei höchstens ~400 Einheiten', () => {
+  assert.equal(chooseComboStep(1000), 5);
+  assert.equal(chooseComboStep(2000), 5);
+  assert.equal(chooseComboStep(2001), 10);
+  assert.equal(chooseComboStep(4000), 10);
+  assert.equal(chooseComboStep(4001), 25);
+  assert.equal(chooseComboStep(10000), 25);
+  assert.equal(chooseComboStep(10001), 50);
+  assert.equal(chooseComboStep(20000), 50);
+  assert.equal(chooseComboStep(0), 5);
+  assert.equal(chooseComboStep(NaN), 5);
+});
+test('getComboObjectiveValue: Startboni im Kombinationsrechner ignoriert', () => {
+  const r = { netY1: 500, bonusEur: 150, netRecurringEur: 320, net3YearsEur: 1200, net5YearsEur: 2000 };
+  assert.equal(getComboObjectiveValue(r, 'netY1NoBonus'), 350);
+  assert.equal(getComboObjectiveValue(r, 'netRecurringEur'), 320);
+  assert.equal(getComboObjectiveValue(r, 'net3YearsNoBonus'), 1050);
+  assert.equal(getComboObjectiveValue(r, 'net5YearsNoBonus'), 1850);
+  assert.ok(Number.isNaN(getComboObjectiveValue(null, 'netY1NoBonus')));
+  assert.ok(Number.isNaN(getComboObjectiveValue({ netY1: NaN }, 'netY1NoBonus')));
+});
+test('optimizeCardCombination: teilt Umsatz bei Cap sinnvoll auf zwei Karten', () => {
+  const U = 8;
+  const a = [0, 10, 20, 30, 40, 50, 50, 50, 50]; // 10/Einheit bis 5, danach 0
+  const b = [0, 8, 16, 24, 32, 40, 48, 56, 64]; // 8/Einheit unbegrenzt
+  const res = optimizeCardCombination([
+    { id: 'A', variants: [{ id: 'A1', values: a }] },
+    { id: 'B', variants: [{ id: 'B1', values: b }] },
+  ], U, 2);
+  assert.equal(res.total, 74);
+  assert.equal(res.parts.length, 2);
+  const byId = Object.fromEntries(res.parts.map(p => [p.variantId, p.units]));
+  assert.deepEqual(byId, { A1: 5, B1: 3 });
+  assert.equal(res.parts.reduce((s, p) => s + p.units, 0), U);
+});
+test('optimizeCardCombination: höchstens eine Variante je Karte (Gruppe)', () => {
+  const U = 4;
+  const res = optimizeCardCombination([
+    { id: 'Solid', variants: [
+      { id: 'Abo', values: [0, 10, 20, 30, 40] },
+      { id: 'Lock', values: [0, 9, 18, 27, 36] },
+    ] },
+    { id: 'Other', variants: [{ id: 'O', values: [0, 1, 2, 3, 4] }] },
+  ], U, 2);
+  // Abo + Lock desselben Anbieters darf nicht kombiniert werden.
+  assert.equal(res.parts.length, 1);
+  assert.equal(res.parts[0].variantId, 'Abo');
+  assert.equal(res.total, 40);
+});
+test('optimizeCardCombination: verteilt auf drei Karten mit Caps', () => {
+  const v = [0, 6, 12, 12, 12, 12, 12]; // 6/Einheit bis 2 Einheiten
+  const res = optimizeCardCombination([
+    { id: 'A', variants: [{ id: 'A', values: v }] },
+    { id: 'B', variants: [{ id: 'B', values: v }] },
+    { id: 'C', variants: [{ id: 'C', values: v }] },
+  ], 6, 3);
+  assert.equal(res.total, 36);
+  assert.deepEqual(Array.from(res.parts.map(p => p.units)), [2, 2, 2]);
+  // maxCards = 2 begrenzt auf zwei Karten
+  const res2 = optimizeCardCombination([
+    { id: 'A', variants: [{ id: 'A', values: v }] },
+    { id: 'B', variants: [{ id: 'B', values: v }] },
+    { id: 'C', variants: [{ id: 'C', values: v }] },
+  ], 6, 2);
+  assert.equal(res2.parts.length, 2);
+  assert.equal(res2.total, 24);
+});
+test('optimizeCardCombination: Gleichstand bevorzugt weniger Karten, k=1 = volle Summe', () => {
+  const flat = [0, 5, 10, 15, 20];
+  const res = optimizeCardCombination([
+    { id: 'A', variants: [{ id: 'A', values: flat }] },
+    { id: 'B', variants: [{ id: 'B', values: flat }] },
+  ], 4, 2);
+  assert.equal(res.parts.length, 1);
+  assert.equal(res.total, 20);
+  assert.equal(res.parts[0].units, 4);
+});
+test('optimizeCardCombination: wählt beste Variante je Gruppe und begrenzt nicht unter maxCards', () => {
+  const res = optimizeCardCombination([
+    { id: 'A', variants: [
+      { id: 'A1', values: [0, 10, 20, 30] },
+      { id: 'A2', values: [0, 20, 30, 30] }, // 20 für Einheit 1, danach 10
+    ] },
+    { id: 'B', variants: [{ id: 'B1', values: [0, 12, 24, 36] }] },
+  ], 3, 3);
+  assert.equal(res.total, 44);
+  const parts = Array.from(res.parts, p => ({ variantId: p.variantId, units: p.units }));
+  assert.deepEqual(parts, [
+    { variantId: 'A2', units: 1 },
+    { variantId: 'B1', units: 2 },
+  ]);
+});
+test('optimizeCardCombination: leere Eingabe/0 Umsatz/keine Variante -> null', () => {
+  assert.equal(optimizeCardCombination([], 10, 2), null);
+  assert.equal(optimizeCardCombination([{ id: 'A', variants: [{ id: 'A', values: [0, 1] }] }], 0, 2), null);
+  assert.equal(optimizeCardCombination([{ id: 'A', variants: [{ id: 'A', values: [0, 1] }] }], 1, 0), null);
+  assert.equal(optimizeCardCombination([{ id: 'A', variants: [{ id: 'A', values: [0, -Infinity] }] }], 1, 2), null);
+});
+test('Kombinationsrechner: UI, DP und calcCard-Verdrahtung vorhanden', () => {
+  assert.ok(html.includes('id="comboRun"'));
+  assert.ok(html.includes('id="comboObjective"'));
+  assert.ok(html.includes('id="comboMaxCards"'));
+  assert.ok(html.includes('id="comboResult"'));
+  assert.ok(html.includes('r.comboCfg = {'));
+  assert.ok(html.includes('rows: results.filter(r => r && !r.unavailable && r.eligible !== false && r.comboCfg'));
+  assert.ok(html.includes('optimizeCardCombination([...groups.values()], units, maxCards)'));
+  assert.ok(html.includes('calcCard({ ...row.comboCfg, monthlySpending: a * sliceEur })'));
 });
