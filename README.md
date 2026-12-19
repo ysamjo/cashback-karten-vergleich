@@ -27,7 +27,7 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das **Netto-Gehalt**, nicht auf den Umsatz); Netto-Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
 ## Karten (Stand 19.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Bitget Wallet Card, Coinbase
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -58,7 +58,10 @@ Befristete Cashback-Aktionen und Neukunden-Boni fließen **nicht** in die laufen
 - **Bleap** — Cashback-Auszahlung erst ab 200 € qualifiziertem Umsatz in 30 Tagen (max. 5 Auszahlungen/30 Tage) — bereits in den Hinweisen.
 - **Trade Republic** — 1 % Saveback nur bei ≥ 50 €/Monat qualifizierten Sparplänen (max. 15 €/Monat); Quartalspläne zählen nicht — bereits erfasst.
 - **Bybit (EU)** — laufendes Welcome-Paket (10 % für 30 Tage bis 120 € u. a.) bleibt Aktion → nur Hinweis.
-- **Nicht (mehr) als eigene Karte geführt:** Pulsar Money (Ultra-Launch), Oobit und Deblock — Änderungen dokumentiert, Aufnahme folgt bei nächster Konditionen-Prüfung. 1inch Card wird geschlossen (letzter empfohlener Termin 18.12.2026), Gnosis-Pay-Legacy-Karten ab 20.12. eingestellt.
+- **Pulsar Money** (neu) — virtuelle Visa (Wirex), USD-/EUR-Konto, Stablecoin-Aufladung 1:1; Cashback als Pulsar Points (USDC-Erstattung, 120 Tage gültig). Modelliert mit den **Basis-Raten**: Free 0,5 % (dann 0,25 %), Pro 2 % (120 $/Jahr), Ultra 5 % bis 5.000 $ / 2 % bis 10.000 $ (1.200 $/Jahr, ab 17.12.). Dezember-Aktion (Pro 4–5 % bis 1.500 $, Arc bis 10 % bis 31.12., Ultra-Startbonus 400 $) = nur Hinweis, nicht eingerechnet. FX 1 % nur bei Währungsumrechnung, ATM nicht verfügbar.
+- **Oobit** (neu) — virtuelle Visa (Rain), zahlt direkt aus Krypto-Guthaben, 1 % Kartengebühr je Zahlung (min 0,25 $). Cashback 10 % in OOB (erste 1.000 $/Monat, max 100 $) — modelliert mit OOB-Tokenrisiko ~50 %; alternativ 5 % in Tether Gold/XAUT (erste 200 $/Monat, max 10 $, in Hinweisen). Rewards nicht auszahlbar; bis 1,5 % FX, ATM 2,5 %; OOB-Swap 1,1 % (vorher 3 %).
+- **Deblock** — bewusst **nicht** aufgenommen: kein Cashback (nur FX-/Gebührenänderungen).
+- **1inch Card** wird geschlossen (letzter empfohlener Termin 18.12.2026), **Gnosis-Pay**-Legacy-Karten ab 20.12. eingestellt — nicht als Karte geführt.
 
 ## Auf GitHub Pages veröffentlichen
 1. Repo nach GitHub pushen
