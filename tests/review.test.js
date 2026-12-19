@@ -346,3 +346,79 @@ test('Kombinationsrechner: UI, DP und calcCard-Verdrahtung vorhanden', () => {
   assert.ok(html.includes('optimizeCardCombination([...groups.values()], units, maxCards)'));
   assert.ok(html.includes('calcCard({ ...row.comboCfg, monthlySpending: a * sliceEur })'));
 });
+
+// §Karten-Daten: Struktur-/Konsistenzprüfung aller Einträge (fängt Fehler beim
+// Ergänzen neuer Karten ab — z. B. fehlende Raten, falsche Cap-Einheiten).
+function loadCards() {
+  const m = html.match(/const cards = \[[\s\S]*?\n\];/);
+  assert.ok(m, 'const cards = [...] nicht gefunden');
+  const cardsCtx = { EUR_USD: 1.16, FUSE_PRICE_USD: 0.00676, Infinity, Math };
+  vm.createContext(cardsCtx);
+  vm.runInContext(m[0] + '\n;globalThis.__cards = cards;', cardsCtx);
+  return cardsCtx.__cards;
+}
+const cards = loadCards();
+
+test('Karten: Liste geladen, eindeutige Namen, Pflichtfelder', () => {
+  assert.ok(Array.isArray(cards) && cards.length >= 30, 'zu wenige Karten');
+  const names = cards.map(c => c.name);
+  for (const c of cards) {
+    assert.equal(typeof c.name, 'string');
+    assert.ok(c.name.trim().length > 0, 'Kartenname leer');
+    assert.equal(typeof c.cardType, 'string', `${c.name}: cardType fehlt`);
+    // Jede Karte braucht eine Rate-Quelle (Tiers, Variants oder Bänder)
+    const hasRate = (Array.isArray(c.tiers) && c.tiers.length) ||
+      (Array.isArray(c.variants) && c.variants.length) || c.hasBands === true;
+    assert.ok(hasRate, `${c.name}: keine Tiers/Variants/Bänder`);
+    assert.equal(typeof c.cashbackCurrency, 'string', `${c.name}: cashbackCurrency fehlt`);
+  }
+  assert.equal(new Set(names).size, names.length, 'doppelte Kartennamen');
+});
+
+test('Karten: Raten 0–1, Caps >= 0, Bänder aufsteigend', () => {
+  const inUnit = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1;
+  const nonNeg = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+  for (const c of cards) {
+    for (const t of c.tiers || []) {
+      if (t.rate != null) assert.ok(inUnit(t.rate), `${c.name}/${t.name}: Rate ${t.rate}`);
+      for (const cap of [t.cap, t.capEur]) if (cap != null) assert.ok(nonNeg(cap), `${c.name}/${t.name}: Cap ${cap}`);
+    }
+    for (const v of c.variants || []) {
+      assert.ok(Number.isFinite(v.minBalanceEur) && v.minBalanceEur >= 0, `${c.name}/${v.tier || v.name}: minBalanceEur`);
+      if (v.rate != null) assert.ok(inUnit(v.rate), `${c.name}/${v.tier || v.name}: Rate ${v.rate}`);
+      for (const cap of [v.cap, v.capEur]) if (cap != null) assert.ok(nonNeg(cap), `${c.name}/${v.tier || v.name}: Cap ${cap}`);
+    }
+    for (const cap of [c.monthlyCap, c.monthlyCapEur]) if (cap != null) assert.ok(nonNeg(cap), `${c.name}: monthlyCap ${cap}`);
+    for (const fee of [c.annualFee, c.fxFee]) if (fee != null) assert.ok(nonNeg(fee), `${c.name}: Gebühr ${fee}`);
+    if (c.hasBands) {
+      const keys = Object.keys(c.bands || {});
+      assert.ok(keys.length > 0, `${c.name}: hasBands ohne bands`);
+      for (const k of keys) {
+        const arr = c.bands[k];
+        assert.ok(Array.isArray(arr) && arr.length > 0, `${c.name}/${k}: leeres Band`);
+        let prev = -Infinity;
+        for (const b of arr) {
+          assert.ok(inUnit(b.rate), `${c.name}/${k}: Band-Rate ${b.rate}`);
+          assert.ok(b.upto > prev, `${c.name}/${k}: Bänder nicht aufsteigend`);
+          prev = b.upto;
+        }
+      }
+    }
+  }
+});
+
+test('Karten: neue Einträge (Bitget, Pulsar, Oobit) korrekt modelliert', () => {
+  const byName = (n) => cards.find(c => c.name === n);
+  const bitget = byName('Bitget Wallet Card');
+  assert.ok(bitget, 'Bitget fehlt');
+  assert.equal(bitget.tiers[0].rate, 0.02);
+  const pulsar = byName('Pulsar Money');
+  assert.ok(pulsar, 'Pulsar fehlt');
+  assert.equal(pulsar.bands.Pro[0].rate, 0.02, 'Pulsar Pro muss Basisrate 2 % sein (Kampagne nur Hinweis)');
+  const oobit = byName('Oobit');
+  assert.ok(oobit, 'Oobit fehlt');
+  assert.equal(oobit.cashbackTokenSymbol, 'OOB');
+  assert.equal(oobit.variants[0].rate, 0.10);
+  // Deblock bewusst nicht aufgenommen (kein Cashback)
+  assert.equal(byName('Deblock'), undefined, 'Deblock sollte nicht als Karte existieren');
+});

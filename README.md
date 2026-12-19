@@ -32,7 +32,7 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
 
-Automatisierte Tests der Review-Helfer (Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Break-even/Szenarien, Folgejahre, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, Kombinationsrechner/DP) laufen ohne Build mit dem Node-Test-Runner:
+Automatisierte Tests der Review-Helfer (Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Break-even/Szenarien, Folgejahre, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, Kombinationsrechner/DP) sowie eine Struktur-/Konsistenzprüfung aller Kartendaten (eindeutige Namen, Pflichtfelder, Raten 0–1, Caps ≥ 0, aufsteigende Bänder, Regressionschecks Bitget/Pulsar/Oobit) laufen ohne Build mit dem Node-Test-Runner:
 
 ```sh
 node --test tests/review.test.js
