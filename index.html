@@ -82,7 +82,7 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .advanced-inputs summary:hover{border-color:var(--accent);background:#fff}
 .advanced-inputs[open] summary{margin-bottom:14px}
 
-/* Filter + Suche + Sortierung */
+/* Filter + Suche */
 .filters-block{margin-top:18px;padding-top:16px;border-top:1px solid #eef2f7}
 .filters-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted);margin-bottom:10px}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -142,8 +142,7 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
   width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
   font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink)}
 #row-count{font-size:.85rem;color:var(--muted);margin-bottom:12px}
-.sort-label{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--muted)}
-.sort-label select,.input-group select{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:.92rem;font-family:inherit;background:#fff;color:var(--ink);cursor:pointer}
+.input-group select{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:.92rem;font-family:inherit;background:#fff;color:var(--ink);cursor:pointer}
 .input-group select{flex:1 1 auto;min-width:0;width:100%}
 #recommendations{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
 #recommendations:empty{display:none}
@@ -434,16 +433,6 @@ a{color:var(--accent)}
 
 <div class="toolbar">
   <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
-  <label class="sort-label">Sortierung
-    <select id="sort" aria-label="Sortierung">
-      <option value="netY1" selected>Höchstes Netto Jahr 1</option>
-      <option value="netRecurringEur">Höchster laufender Ertrag (ab Jahr 2)</option>
-      <option value="net3YearsEur">Höchster Gesamtertrag 3 Jahre</option>
-      <option value="net5YearsEur">Höchster Gesamtertrag 5 Jahre</option>
-      <option value="feesEur">Niedrigste Gebühren</option>
-      <option value="name">Alphabetisch</option>
-    </select>
-  </label>
 </div>
 
 <p id="row-count"></p>
@@ -458,7 +447,7 @@ a{color:var(--accent)}
       <li><strong>Kalkulierte Erträge und Kosten vor Risikoabschlag:</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. Auch diese Posten sind Annahmen, keine Garantien.</li>
       <li><strong>Risikoszenario (angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität (Profil oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
       <li><strong>Rendite aufs Kapital vs. Umsatz (§6):</strong> Kapitalrendite = Netto ÷ <strong>eingesetztes Kapital</strong> (Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt, z. B. feste Token-Stakes COCA/CRO/FUSE/ETHFI; Prozent-Locks Wirex/Nexo stecken schon im Portfolio). Umsatzrendite = Netto ÷ Jahresumsatz. Eine Zinseszins-Anzeige steht nur noch als hypothetisches Wiederanlage-Szenario in den Details — Cashback wächst nicht automatisch mit dem Kapital.</li>
-      <li><strong>Jahr 1 vs. Folgejahre:</strong> Hat eine Karte einen Startbonus, gewinnt sie im Jahr 1 leichter als laufend. Auf jeder Karte stehen daher Jahr-1-Netto, laufender Ertrag ab Jahr 2 sowie 3-/5-Jahres-Summen; sortierbar über die Sortierung oben.</li>
+      <li><strong>Jahr 1 vs. Folgejahre:</strong> Hat eine Karte einen Startbonus, gewinnt sie im Jahr 1 leichter als laufend. Auf jeder Karte stehen daher Jahr-1-Netto, laufender Ertrag ab Jahr 2 sowie 3-/5-Jahres-Summen; die Kartenliste ist nach Netto Jahr 1 sortiert.</li>
       <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
     </ul>
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
@@ -2465,7 +2454,7 @@ function calcCard(cfg) {
   }
   // Zins bleibt bewusst getrennt vom Cashback-Netto: interestEur geht nicht in
   // netY1 und damit weder in die Return-Kennzahlen (returnMonthlyPct,
-  // returnAnnualEffPct) noch in Sortierung/Best-Row (sortKey='netY1') ein.
+  // returnAnnualEffPct) noch in das Netto-Ranking (Best-Row) ein.
   // Ausgewiesen wird er separat in der Aufschluesselung und der Detail-Zeile
   // „Zins Portfolio“.
 
@@ -2680,12 +2669,10 @@ function feeSubLabel(r) {
 
 // === ANZEIGE: Kartenliste statt Tabelle ===
 
-let sortKey = 'netY1';
-let sortDir = -1; // -1 = absteigend
 let searchText = '';
 let openCards = new Set();
 
-let calcCache = null; // {key, results, totalRows, hidden*} – Suche/Sortierung ohne Neuberechnung
+let calcCache = null; // {key, results, totalRows, hidden*} – Suche ohne Neuberechnung
 let comboState = null; // {rows, spending} für den Kombinationsrechner
 let comboCalcKey = null;
 let comboRunSeq = 0;
@@ -2901,7 +2888,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
   const stepRounded = result.sliceEur != null
     ? Math.round(result.sliceEur * 100) / 100
     : 0;
-  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${stepRounded.toLocaleString('de-DE')} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, Suche und Sortierung nicht.`;
+  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${stepRounded.toLocaleString('de-DE')} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
   out.appendChild(note);
 }
 
@@ -2972,8 +2959,8 @@ function render() {
   const fxRisk = scaleRiskInputPct(fxRiskInput, riskProfile);
   const sharesCheck = validateSpendingShares({ aiShare, amazonShare });
 
-  // Berechnungsergebnis cachen (§7.2): Suche/Sortierung ändern die Eingaben
-  // nicht -> dann wird nur neu gefiltert/sortiert/angezeigt, nicht gerechnet.
+  // Berechnungsergebnis cachen (§7.2): Suche ändert die Eingaben nicht
+  // -> dann wird nur neu gefiltert/angezeigt, nicht gerechnet.
   const calcKey = JSON.stringify({
     portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, fxRiskInput,
     tokenConv, tokenTax, cashbackTax, includeBonus, reSpend, slippage, salaryAmount,
@@ -3159,35 +3146,32 @@ function render() {
   calcCache = { key: calcKey, results: results.slice(), totalRows, hiddenTax, hiddenFees, hiddenStaking, hiddenCurve };
   }
 
+  // Feste Sortierung: Netto Jahr 1 absteigend; nicht verfügbare Karten und
+  // nicht erreichbare Tarife stehen unabhängig davon hinten.
   results.sort((a, b) => {
-    // Nicht verfügbare Karten immer ans Ende, unabhängig von der Sortierung.
     if (!!a.unavailable !== !!b.unavailable) return a.unavailable ? 1 : -1;
-    // Nicht erreichbare Tarife (§3.1) hinter erreichbaren, vor der Sortierung.
     if (!!a.eligible !== !!b.eligible) return a.eligible === false ? 1 : -1;
-    if (sortKey === 'name') {
-      return sortDir * (a.name + ' ' + a.tierName).localeCompare(b.name + ' ' + b.tierName);
-    }
-    const av = a[sortKey];
-    const bv = b[sortKey];
-    if (av == null && bv == null) return (b.netY1 || 0) - (a.netY1 || 0);
+    const av = a.netY1;
+    const bv = b.netY1;
+    if (av == null && bv == null) return 0;
     if (av == null) return 1;
     if (bv == null) return -1;
-    return sortDir * (av - bv);
+    return bv - av;
   });
 
   const shown = searchText
     ? results.filter(r => (r.name + ' ' + r.tierName).toLowerCase().includes(searchText))
     : results;
 
-  // Empfehlung unabhängig von Sortierung/Suche (§3.2): höchstes positives
+  // Empfehlung unabhängig von Reihenfolge/Suche (§3.2): höchstes positives
   // Netto innerhalb der sichtbaren (gefilterten) Ergebnisse.
   const bestRow = getBestCard(shown);
   renderRecommendations(shown);
 
   // Kombinationsrechner: Kandidaten für die aktuellen Eingaben merken. Ein
   // altes Ergebnis wird nur verworfen, wenn sich die Berechnung wirklich ändert
-  // (nicht bei Suche/Sortierung). Filter-Checkboxen wirken auf `results`,
-  // Suche/Sortierung nur auf `shown`.
+  // (nicht bei der Suche). Filter-Checkboxen wirken auf `results`, die Suche
+  // nur auf `shown`.
   comboState = {
     rows: results.filter(r => r && !r.unavailable && r.eligible !== false && r.comboCfg && Number.isFinite(r.netY1)),
     spending,
@@ -3481,11 +3465,6 @@ document.getElementById('noStaking').addEventListener('change', safeRender);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 document.getElementById('showIneligible').addEventListener('change', safeRender);
 document.getElementById('riskProfile').addEventListener('change', () => { applyHeaderMeta(); safeRender(); });
-document.getElementById('sort').addEventListener('change', (ev) => {
-  sortKey = ev.target.value;
-  sortDir = (sortKey === 'feesEur' || sortKey === 'name') ? 1 : -1;
-  safeRender();
-});
 const comboRunBtn = document.getElementById('comboRun');
 if (comboRunBtn) comboRunBtn.addEventListener('click', runCombo);
 for (const id of ['comboObjective', 'comboMaxCards']) {
