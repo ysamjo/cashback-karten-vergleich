@@ -334,7 +334,7 @@ a{color:var(--accent)}
           <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
           <span class="unit">%</span>
         </div>
-        <div class="hint">Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % als gewähltes Szenario (gemessene EUR/USD-Volatilität der letzten 365 Tage: 6,7 %)</div>
+        <div class="hint">Basiswert bei Profil „Ausgewogen“ (Stress = 2×, Ohne Abschlag = 0). Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % als gewähltes Szenario (gemessene EUR/USD-Volatilität der letzten 365 Tage: 6,7 %)</div>
       </div>
       <div class="input-group">
         <label for="riskProfile">Risikoprofil (Szenario)</label>
@@ -348,7 +348,7 @@ a{color:var(--accent)}
             <option value="custom">Individuell (Dropdowns je Karte)</option>
           </select>
         </div>
-        <div class="hint">Bewusst gewählter Szenariofaktor auf die gemessene Volatilität — keine Verlustprognose. Eigene Dropdowns je Karte haben Vorrang.</div>
+        <div class="hint">Bewusst gewählter Szenariofaktor auf die gemessene Volatilität (Token und FX) — keine Verlustprognose. Eigene Dropdowns je Karte haben Vorrang.</div>
       </div>
       <div class="input-group">
         <label for="tokenconv">Umwandlung Token→EUR</label>
@@ -477,6 +477,14 @@ const TOKEN_RISK_FALLBACK = 0.5;
 // Risikoprofile: bewusst gewählter Szenariofaktor auf die Volatilität,
 // keine statistisch kalibrierte Verlustprognose. 'custom' = eigene
 // Dropdowns je Karte (Default ohne Override: Faktor 0,5 wie bisher).
+const RISK_PROFILE_LABELS = Object.freeze({
+  none: 'Ohne Abschlag',
+  optimistic: 'Optimistisch',
+  balanced: 'Ausgewogen',
+  conservative: 'Vorsichtig',
+  stress: 'Stress',
+  custom: 'Individuell',
+});
 const RISK_PROFILES = Object.freeze({
   none: 0,
   optimistic: 0.25,
@@ -499,6 +507,16 @@ function currentRiskProfile() {
 
 function currentRiskMultiplier() {
   return RISK_PROFILES[currentRiskProfile()] != null ? RISK_PROFILES[currentRiskProfile()] : RISK_PROFILES.balanced;
+}
+
+// Das Eingabefeld „Währungsrisiko USD“ ist die Basis bei Profil „Ausgewogen“;
+// die übrigen Profile skalieren sie relativ dazu (Stress = 2×, Ohne = 0).
+function scaleRiskInputPct(inputPct, profile) {
+  const base = RISK_PROFILES.balanced;
+  const mult = RISK_PROFILES[profile] != null ? RISK_PROFILES[profile] : base;
+  if (!Number.isFinite(inputPct)) return 0;
+  if (base <= 0) return Math.min(100, Math.max(0, inputPct));
+  return Math.min(100, Math.max(0, inputPct * (mult / base)));
 }
 
 // Nicht-Krypto-Assets mit Volatilitaets-Schaetzung (kein CoinGecko-Kurs):
@@ -572,13 +590,13 @@ const cards = [
     funding: "SEPA/Instant kostenlos · Karte & Apple/Google Pay 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // EUR-Guthaben bei Kraken möglich
     pricingUrl: "https://www.krak.app/de/pricing",
-    // Tiers mit Schwellen in EUR
+    // Tiers mit Schwellen in EUR (minBalanceEur)
     tiers: [
-      { name: "Max", minBalance: 50000, rate: 0.02, salaryBonus: 0.01 },
-      { name: "Elite", minBalance: 10000, rate: 0.015, salaryBonus: 0.0075 },
-      { name: "Pro", minBalance: 1000, rate: 0.01, salaryBonus: 0.005 },
-      { name: "Lite", minBalance: 200, rate: 0.005, salaryBonus: 0.0025 },
-      { name: "Starter", minBalance: 0, rate: 0, salaryBonus: 0 },
+      { name: "Max", minBalanceEur: 50000, rate: 0.02, salaryBonus: 0.01 },
+      { name: "Elite", minBalanceEur: 10000, rate: 0.015, salaryBonus: 0.0075 },
+      { name: "Pro", minBalanceEur: 1000, rate: 0.01, salaryBonus: 0.005 },
+      { name: "Lite", minBalanceEur: 200, rate: 0.005, salaryBonus: 0.0025 },
+      { name: "Starter", minBalanceEur: 0, rate: 0, salaryBonus: 0 },
     ],
     cashbackCurrency: "EUR/BTC",
     // Cashback-Auszahlung wählbar: Euro (kein Kursrisiko) oder Bitcoin
@@ -615,7 +633,7 @@ const cards = [
     sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
     usdDenominated: true, // Guthaben USDC/USDT und Cashback in USDC -> Währungsrisiko gegen Euro
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.02 },
+      { name: "Standard", minBalanceEur: 0, rate: 0.02 },
     ],
     cashbackCurrency: "USDC (EWR)",
     aiRate: 0.05, // 5 % auf KI-/Dev-Tools (sonst Basisrate); Reisen ebenfalls 5 %, hier nicht gerechnet
@@ -643,9 +661,9 @@ const cards = [
     sellsCrypto: true, // Karte verkauft automatisch Krypto
     pricingUrl: "https://wirexone.freshdesk.com",
     tiers: [
-      { name: "Private", minBalance: 25000 / EUR_USD, rate: 0.05, wpayPct: 0.05 },
-      { name: "Elite", minBalance: 2500 / EUR_USD, rate: 0.03, wpayPct: 0.03 },
-      { name: "Standard", minBalance: 0, rate: 0, wpayPct: 0 },
+      { name: "Private", minBalanceEur: 25000 / EUR_USD, rate: 0.05, wpayPct: 0.05 },
+      { name: "Elite", minBalanceEur: 2500 / EUR_USD, rate: 0.03, wpayPct: 0.03 },
+      { name: "Standard", minBalanceEur: 0, rate: 0, wpayPct: 0 },
     ],
     cashbackCurrency: "USD",
     usdDenominated: true, // Guthaben & Cashback komplett in USD -> Währungsrisiko gegen Euro
@@ -676,10 +694,10 @@ const cards = [
     sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf
     pricingUrl: "https://support.nexo.com",
     tiers: [
-      { name: "Platinum", minBalance: 5000 / EUR_USD, rate: 0.02, nexoPct: 0.10 },
-      { name: "Gold", minBalance: 1000 / EUR_USD, rate: 0.015, nexoPct: 0.05 },
-      { name: "Silver", minBalance: 100 / EUR_USD, rate: 0.01, nexoPct: 0.01 },
-      { name: "Base", minBalance: 0, rate: 0, nexoPct: 0 },
+      { name: "Platinum", minBalanceEur: 5000 / EUR_USD, rate: 0.02, nexoPct: 0.10 },
+      { name: "Gold", minBalanceEur: 1000 / EUR_USD, rate: 0.015, nexoPct: 0.05 },
+      { name: "Silver", minBalanceEur: 100 / EUR_USD, rate: 0.01, nexoPct: 0.01 },
+      { name: "Base", minBalanceEur: 0, rate: 0, nexoPct: 0 },
     ],
     cashbackCurrency: "NEXO",
     // Cashback-Auszahlung wählbar: volle Rate in NEXO (Tokenrisiko) oder ~1/4 in BTC
@@ -718,21 +736,21 @@ const cards = [
     // Tier-Auswahl: Luxe via 15.000$ Deposit erreichbar, oder 199$/J
     // Ein Tarif = eine Zeile; der Weg dorthin (Einlage / Abo / Staking) ist ein zweites Dropdown
     tiers: [
-      { name: "Luxe", minBalance: 0, rate: null, annualFee: 0, paths: [
+      { name: "Luxe", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
         { path: "Einlage 15.000 $", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0, bandKey: "Luxe (Einlage)" },
         { path: "Abo 199 $/Jahr", annualFeeUsd: 199, bandKey: "Luxe (199 $/J)" },
         { path: "Staking 30k ETHFI", annualFeeUsd: 0, bandKey: "Luxe (Einlage)", lock: { symbol: "ETHFI", amount: 30000, lockMonths: 0 } },
       ]},
-      { name: "Pinnacle", minBalance: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
+      { name: "Pinnacle", minBalanceEur: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
         { path: "Einlage 100.000 $", minBalanceEur: 100000 / EUR_USD, annualFeeUsd: 0, bandKey: "Pinnacle (Einlage)" },
         { path: "Abo 999 $/Jahr", annualFeeUsd: 999, bandKey: "Pinnacle (999 $/J)" },
         { path: "Staking 150k ETHFI", annualFeeUsd: 0, bandKey: "Pinnacle (Einlage)", lock: { symbol: "ETHFI", amount: 150000, lockMonths: 0 } },
       ]},
-      { name: "VIP", minBalance: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
+      { name: "VIP", minBalanceEur: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
         { path: "Einlage 500.000 $", minBalanceEur: 500000 / EUR_USD, annualFeeUsd: 0, bandKey: "VIP" },
         { path: "Staking 500k ETHFI", annualFeeUsd: 0, bandKey: "VIP", lock: { symbol: "ETHFI", amount: 500000, lockMonths: 0 } },
       ]},
-      { name: "Core", minBalance: 0, rate: null, annualFee: 0 },
+      { name: "Core", minBalanceEur: 0, rate: null, annualFee: 0 },
     ],
     cashbackCurrency: "ETHFI",
     monthlyCap: null,
@@ -809,17 +827,17 @@ const cards = [
     // Earn-Guthaben (30-Tage-Minimum) / FUSE-Lock (12 Mon., ~10 % APY) / Abo
     // Preise für Neumitglieder ab 14.12.2026
     tiers: [
-      { name: "Ultra", minBalance: 0, rate: null, annualFee: 0, paths: [
+      { name: "Ultra", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
         { path: "Earn (75k $)", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0, req: "Earn-Guthaben 75.000 $ (30-Tage-Schnitt)" },
         { path: "FUSE-Lock", annualFeeUsd: 0, req: "1.000.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10, lockMonths: 12 } },
         { path: "Abo 1.199 $/Jahr", annualFeeUsd: 1199 },
       ]},
-      { name: "Prime", minBalance: 0, rate: null, annualFee: 0, paths: [
+      { name: "Prime", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
         { path: "Earn (15k $)", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0, req: "Earn-Guthaben 15.000 $ (30-Tage-Schnitt)" },
         { path: "FUSE-Lock", annualFeeUsd: 0, req: "250.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10, lockMonths: 12 } },
         { path: "Abo 299 $/Jahr", annualFeeUsd: 299 },
       ]},
-      { name: "Core", minBalance: 0, rate: null, annualFee: 0 },
+      { name: "Core", minBalanceEur: 0, rate: null, annualFee: 0 },
     ],
     tierChoice: true,
     cashbackCurrency: "EURC (90 % Wert)",
@@ -861,7 +879,7 @@ const cards = [
     tiers: [
       // EU-Karte: 5 Punkte je € Umsatz; Auto-Cashback 0,002 €/Punkt = 1 %,
       // Einlösung im Rewards Market: 13.000 Punkte = 30 € -> 5*30/13000 = 1,1538 %
-      { name: "Standard", minBalance: 0, rate: 5 * 30 / 13000 },
+      { name: "Standard", minBalanceEur: 0, rate: 5 * 30 / 13000 },
     ],
     cashbackCurrency: "Punkte (EUR)",
     // Cashback-Auszahlung wählbar: Rewards Market (13.000 P. = 30 €, ~1,15 %)
@@ -930,7 +948,7 @@ const cards = [
     sellsCrypto: true, // Cashback nur bei Krypto-Zahlung
     pricingUrl: "https://support.bitpanda.com",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.01 },
+      { name: "Standard", minBalanceEur: 0, rate: 0.01 },
     ],
     cashbackCurrency: "Krypto (Zahl-Asset)",
     cashbackTokenSymbol: "BTC", // Auszahlung im Zahl-Asset — hier als BTC gerechnet (Dropdown anpassbar)
@@ -990,7 +1008,7 @@ const cards = [
     ],
     pricingUrl: "https://www.cardscout.de/vergleich/kreditkarte/amazon-visa-kreditkarte",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.005 },
+      { name: "Standard", minBalanceEur: 0, rate: 0.005 },
     ],
     amazonRate: 0.01, // 1 % auf Amazon.de (sonst 0,5 %)
     sellsCrypto: false,
@@ -1020,7 +1038,7 @@ const cards = [
     bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
     pricingUrl: "https://www.payback.de/info/payback-karte",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 1 / 5 / 100 }, // 1 Punkt je 5 € = 0,2 %
+      { name: "Standard", minBalanceEur: 0, rate: 1 / 5 / 100 }, // 1 Punkt je 5 € = 0,2 %
     ],
     sellsCrypto: false,
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
@@ -1053,7 +1071,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.payback.de/info/american-express",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 1 / 3 / 100 }, // 1 Punkt je 3 € = 1 Cent je 3 €
+      { name: "Standard", minBalanceEur: 0, rate: 1 / 3 / 100 }, // 1 Punkt je 3 € = 1 Cent je 3 €
     ],
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
     canRespend: false,
@@ -1123,7 +1141,7 @@ const cards = [
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
     sellsCrypto: false, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.01 },
+      { name: "Standard", minBalanceEur: 0, rate: 0.01 },
     ],
     cashbackCurrency: "USDC",
     // 3 % auf Fahrten/Lieferdienste nur als Hinweis in notes (Bonus-Kategorien beschränkt auf KI-Tools)
@@ -1371,7 +1389,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.sumup.com/de-de/preise/",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.005 },
+      { name: "Standard", minBalanceEur: 0, rate: 0.005 },
     ],
     // bis 5 % bei teilnehmenden SumUp-Händlern / 2 % Supermärkte nur als Hinweis in notes
     cashbackCurrency: "EUR (Cashback)",
@@ -1401,7 +1419,7 @@ const cards = [
     sellsCrypto: false, // reine Fiat-Karte
     pricingUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0.01 }, // 1 Coin je 1 €, 100 Coins = 1 €
+      { name: "Standard", minBalanceEur: 0, rate: 0.01 }, // 1 Coin je 1 €, 100 Coins = 1 €
     ],
     cashbackCurrency: "Coins (100 = 1 €)",
     canRespend: false,
@@ -1428,7 +1446,7 @@ const cards = [
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
     tiers: [
-      { name: "Gold", minBalance: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+      { name: "Gold", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
@@ -1452,7 +1470,7 @@ const cards = [
     ],
     pricingUrl: "https://instabank.de/vollstandige-preisliste",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0 }, // nur wechselnder Kategorie-Rabatt
+      { name: "Standard", minBalanceEur: 0, rate: 0 }, // nur wechselnder Kategorie-Rabatt
     ],
     cashbackCurrency: "Rechnungsrabatt (Kategorie)",
     canRespend: false,
@@ -1481,7 +1499,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.americanexpress.com/de/kreditkarten/green-card/",
     tiers: [
-      { name: "Green", minBalance: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+      { name: "Green", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
@@ -1509,11 +1527,11 @@ const cards = [
     pricingUrl: "https://www.okx.com/help/okx-card-fees-and-limits",
     // Tiers nach Guthaben in EUR (VIP-Level des OKX-Kontos)
     tiers: [
-      { name: "VIP 4+", minBalance: 5000000, rate: 0.10, capEur: 1000 },
-      { name: "VIP 3", minBalance: 2000000, rate: 0.05, capEur: 1000 },
-      { name: "VIP 2", minBalance: 200000, rate: 0.045, capEur: 450 },
-      { name: "VIP 1", minBalance: 100000, rate: 0.04, capEur: 300 },
-      { name: "Standard (Non-VIP)", minBalance: 0, rate: 0.02, capEur: 50 }, // 2 % bis 50 €/Monat
+      { name: "VIP 4+", minBalanceEur: 5000000, rate: 0.10, capEur: 1000 },
+      { name: "VIP 3", minBalanceEur: 2000000, rate: 0.05, capEur: 1000 },
+      { name: "VIP 2", minBalanceEur: 200000, rate: 0.045, capEur: 450 },
+      { name: "VIP 1", minBalanceEur: 100000, rate: 0.04, capEur: 300 },
+      { name: "Standard (Non-VIP)", minBalanceEur: 0, rate: 0.02, capEur: 50 }, // 2 % bis 50 €/Monat
     ],
     cashbackCurrency: "USDG",
     usdDenominated: true, // Cashback in USDG (USD-Stablecoin) -> Währungsrisiko gegen Euro
@@ -1540,10 +1558,10 @@ const cards = [
     pricingUrl: "https://www.bitmart.com/card",
     // Tiers nach Guthaben in USD (minBalance intern in EUR umgerechnet)
     tiers: [
-      { name: "VIP 3", minBalance: 50000 / EUR_USD, rate: 0.035, cap: 750 },
-      { name: "VIP 2", minBalance: 20000 / EUR_USD, rate: 0.025, cap: 200 },
-      { name: "VIP 1", minBalance: 8000 / EUR_USD, rate: 0.02, cap: 200 },
-      { name: "Regular", minBalance: 0, rate: 0.01, cap: 20 }, // 1 % bis 20 $/Monat
+      { name: "VIP 3", minBalanceEur: 50000 / EUR_USD, rate: 0.035, cap: 750 },
+      { name: "VIP 2", minBalanceEur: 20000 / EUR_USD, rate: 0.025, cap: 200 },
+      { name: "VIP 1", minBalanceEur: 8000 / EUR_USD, rate: 0.02, cap: 200 },
+      { name: "Regular", minBalanceEur: 0, rate: 0.01, cap: 20 }, // 1 % bis 20 $/Monat
     ],
     cashbackCurrency: "USDT",
     usdDenominated: true, // Guthaben-Tiers & Cashback in USDT (USD) -> Währungsrisiko gegen Euro
@@ -1572,7 +1590,7 @@ const cards = [
     sellsCrypto: false, // bei EUR/USDC-Zahlung kein Verkauf je Zahlung
     pricingUrl: "https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-card/coinbase-card-for-the-eu-and-uk",
     tiers: [
-      { name: "Standard (EU)", minBalance: 0, rate: 0 },
+      { name: "Standard (EU)", minBalanceEur: 0, rate: 0 },
     ],
     cashbackCurrency: "Kein Cashback (EU)",
     monthlyCap: null,
@@ -1599,7 +1617,7 @@ const cards = [
     bonusNote: "Neukunden-Aktion 14.12.–31.12.2026: Karte bis 31.01.2027 mindestens einmal zur Zahlung einsetzen",
     pricingUrl: "https://www.gebuhrenfrei.com/konditionen",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0 }, // kein laufendes Basis-Cashback, nur Aktionen
+      { name: "Standard", minBalanceEur: 0, rate: 0 }, // kein laufendes Basis-Cashback, nur Aktionen
     ],
     cashbackCurrency: "Kein laufendes Cashback (Aktionen)",
     canRespend: false,
@@ -1626,7 +1644,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://tfbank.de/mastercard-gold",
     tiers: [
-      { name: "Standard", minBalance: 0, rate: 0 }, // kein laufendes Basis-Cashback, nur Aktionen
+      { name: "Standard", minBalanceEur: 0, rate: 0 }, // kein laufendes Basis-Cashback, nur Aktionen
     ],
     cashbackCurrency: "Kein laufendes Cashback (Aktionen)",
     canRespend: false,
@@ -1657,7 +1675,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/platinum-card/",
     tiers: [
-      { name: "Platinum", minBalance: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+      { name: "Platinum", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
@@ -1774,7 +1792,7 @@ const cards = [
 function selectTier(card, portfolio) {
   // Wähle höchsten erreichbaren Tier
   for (const tier of card.tiers) {
-    if (portfolio >= tier.minBalance) return tier;
+    if (portfolio >= tier.minBalanceEur) return tier;
   }
   return card.tiers[card.tiers.length - 1]; // letzter = niedrigster
 }
@@ -1826,16 +1844,42 @@ function generateLockScenarios(netBeforeRisk, tokenLockEur) {
   }));
 }
 
-function calculateLongTermReturns(netY1, includedBonusEur) {
-  const recurringNet = netY1 - (includedBonusEur || 0);
+// Jahr 1 vs. Folgejahre. Ohne Lock: Startbonus entfällt ab Jahr 2.
+// Mit Lock schrumpft der Restwert je Jahr um den Risikoabschlag
+// (L_k = L * (1 - r)^(k-1)); Risikoabschlag und Lock-Ertrag laufen dann
+// auf dem jeweils verbleibenden Restwert — so wie es der Hilfetext beschreibt.
+function calculateLongTermReturns(netY1, includedBonusEur, lockEur, lockRiskPct, lockYieldPct) {
+  const bonus = includedBonusEur || 0;
+  const lock = Number.isFinite(lockEur) ? lockEur : 0;
+  const risk = Number.isFinite(lockRiskPct) ? Math.min(1, Math.max(0, lockRiskPct)) : 0;
+  const yieldPct = Number.isFinite(lockYieldPct) ? Math.max(0, lockYieldPct) : 0;
+  const netForYear = (year) => {
+    const base = netY1 - (year > 1 ? bonus : 0);
+    if (lock <= 0 || risk <= 0) return base;
+    const factor = Math.pow(1 - risk, year - 1);
+    const riskYear1 = lock * risk;
+    const yieldYear1 = Math.max(0, lock * yieldPct * (1 - risk));
+    const riskYear = riskYear1 * factor;
+    const yieldYear = yieldYear1 * factor;
+    return base - (riskYear1 - riskYear) + (yieldYear - yieldYear1);
+  };
+  const y1 = netForYear(1);
+  const y2 = netForYear(2);
+  const y3 = netForYear(3);
+  const y4 = netForYear(4);
+  const y5 = netForYear(5);
+  const total3Years = y1 + y2 + y3;
+  const total5Years = total3Years + y4 + y5;
   return {
-    year1: netY1,
-    recurringNet,
-    netRecurringEur: recurringNet,
-    total3Years: netY1 + recurringNet * 2,
-    total5Years: netY1 + recurringNet * 4,
-    average3Years: (netY1 + recurringNet * 2) / 3,
-    average5Years: (netY1 + recurringNet * 4) / 5,
+    year1: y1,
+    recurringNet: y2,
+    netRecurringEur: y2,
+    year2: y2,
+    year3: y3,
+    total3Years,
+    total5Years,
+    average3Years: total3Years / 3,
+    average5Years: total5Years / 5,
   };
 }
 
@@ -1872,7 +1916,10 @@ function readNumber(id, opts, doc) {
   if (raw === '') return fallback;
   const value = Number(raw);
   if (!Number.isFinite(value)) return fallback;
-  return Math.min(max, Math.max(min, value));
+  const clamped = Math.min(max, Math.max(min, value));
+  // Nur bei echter Verletzung zurückschreiben, damit das Klemmen sichtbar ist
+  if (clamped !== value) node.value = String(clamped);
+  return clamped;
 }
 
 function escHtml(s) {
@@ -2304,7 +2351,7 @@ function calcCard(cfg) {
   })() : null;
 
   // Jahr 1 vs. Folgejahre: Startbonus ist der einzige Einmaleffekt im Netto
-  const longTerm = calculateLongTermReturns(netY1Eur, bonusEur);
+  const longTerm = calculateLongTermReturns(netY1Eur, bonusEur, tokenLockEur, lockRiskPct, lockYieldPct);
   const returnMetrics = calculateReturnMetrics({
     annualNet: netY1Eur,
     annualSpending: monthlySpending * 12 + reSpendBoostEur,
@@ -2490,7 +2537,7 @@ function optionsFor(card) {
       obj: t,
       label: t.name,
       note: t.depositNote || null,
-      minEur: t.minBalance != null ? t.minBalance : 0,
+      minEur: t.minBalanceEur != null ? t.minBalanceEur : 0,
       maxEur: null,
       paths: t.paths || null,
     }));
@@ -2500,13 +2547,13 @@ function optionsFor(card) {
     // Dropdown auf der Karte; unerreichbare Stufen sind ausgegraut (disabled)
     return card.tiers.map(t => ({
       obj: t, label: t.name, note: t.depositNote || null,
-      minEur: t.minBalance != null ? t.minBalance : 0, maxEur: null, autoTier: true,
+      minEur: t.minBalanceEur != null ? t.minBalanceEur : 0, maxEur: null, autoTier: true,
     }));
   }
   // Nur ein automatischer Tarif: Mindestanforderung = niedrigster Tier,
   // damit isEligible() auch diese Karten strikt prüfen kann (§3.1).
   const lowestTier = card.tiers && card.tiers.length ? card.tiers[card.tiers.length - 1] : null;
-  return [{ obj: null, label: '', note: null, minEur: lowestTier && lowestTier.minBalance != null ? lowestTier.minBalance : 0, maxEur: null }];
+  return [{ obj: null, label: '', note: null, minEur: lowestTier && lowestTier.minBalanceEur != null ? lowestTier.minBalanceEur : 0, maxEur: null }];
 }
 
 function isChecked(id) {
@@ -2539,7 +2586,7 @@ function renderRecommendations(rows) {
     ['🔓 Ohne Token-Lock', recs.noTokenLock],
     ['💳 Mit Curve', recs.curve],
     ['🪙 Ohne Kryptoverkauf', recs.noCryptoSale],
-    ['Ø Ohne Risikoabschlag im Modell', recs.lowRiskDeduction],
+    ['Ohne modellierten Risikoabschlag (nicht risikofrei)', recs.lowRiskDeduction],
   ];
   el.replaceChildren();
   for (const [label, row] of items) {
@@ -2564,7 +2611,7 @@ function render() {
   const highShare = readNumber('highshare', { max: 100 });
   const aiShare = readNumber('aishare', { max: 100 });
   const amazonShare = readNumber('amazonshare', { max: 100 });
-  const fxRisk = readNumber('fxrisk', { max: 100 });
+  const fxRiskInput = readNumber('fxrisk', { max: 100 });
   const tokenConv = readNumber('tokenconv', { max: 100 });
   const tokenTax = readNumber('tokentax', { max: 100 });
   const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Modellannahme: 25 % Abgeltungsteuer + Soli, ohne Kirchensteuer
@@ -2578,12 +2625,13 @@ function render() {
   const curveOnly = isChecked('curveOnly');
   const showIneligible = isChecked('showIneligible');
   const riskProfile = currentRiskProfile();
+  const fxRisk = scaleRiskInputPct(fxRiskInput, riskProfile);
   const sharesCheck = validateSpendingShares({ aiShare, amazonShare });
 
   // Berechnungsergebnis cachen (§7.2): Suche/Sortierung ändern die Eingaben
   // nicht -> dann wird nur neu gefiltert/sortiert/angezeigt, nicht gerechnet.
   const calcKey = JSON.stringify({
-    portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, fxRisk,
+    portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, fxRiskInput,
     tokenConv, tokenTax, cashbackTax, includeBonus, reSpend, slippage, salaryAmount,
     taxSimple, noFees, noStaking, curveOnly, showIneligible, riskProfile,
     choiceByCard, fundingChoice, pathChoice, payoutChoice, coinRiskChoice,
@@ -2720,8 +2768,8 @@ function render() {
     if (!chosen.obj) {
       const auto = selectTier(card, portfolio);
       r.condLabel = auto.name;
-      r.condReq = auto.depositNote || (auto.minBalance > 0
-        ? `ab ${Math.round(auto.minBalance * EUR_USD).toLocaleString('de-DE')} $ Guthaben`
+      r.condReq = auto.depositNote || (auto.minBalanceEur > 0
+        ? `ab ${eur0(auto.minBalanceEur)} Guthaben`
         : 'ohne Bedingung');
     } else if (chosen.autoTier) {
       r.condLabel = chosen.label;
@@ -2909,7 +2957,7 @@ function cardHtml(r, isBest) {
     ? `<div class="net-sub">${pct1(r.capitalReturnPct)} aufs Kapital/Jahr <span class="muted">(nach modelliertem Risikoabschlag)</span></div>` : '';
   const returnParts = [];
   if (r.spendingReturnPct != null) returnParts.push(`${pct1(r.spendingReturnPct)} vom Umsatz`);
-  if (r.netRecurringEur != null) returnParts.push(`ab Jahr 2: ${signed0(r.netRecurringEur)}/Jahr`);
+  if (r.bonusEur > 0 && r.netRecurringEur != null) returnParts.push(`ab Jahr 2: ${signed0(r.netRecurringEur)}/Jahr`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
   const m = r.monthlyRateEq;
@@ -3000,7 +3048,11 @@ function cardHtml(r, isBest) {
         ${detail('Netto nach Kosten', `${signed0(r.netAfterCostsY1)}<span class="sub">kalkulierte Erträge und Kosten vor Risikoabschlag: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus</span>`)}
         ${r.riskTotalEur > 0 ? detail('Modellierter Risikoabschlag', `− ${eur0(r.riskTotalEur)}<span class="sub">Risikoszenario, keine Gebühr und keine Kursprognose: Token-Lock + Token-Cashback + Währungsrisiko; Netto nach Kosten − Abschlag = Ergebnis im Szenario</span>`) : ''}
         ${detail('Jahr 1 vs. Folgejahre', `Jahr 1 ${signed0(r.netY1)}${r.bonusEur > 0 ? ` (inkl. ${eur0(r.bonusEur)} Startbonus)` : ''}<span class="sub">ab Jahr 2 ${signed0(r.netRecurringEur)}/Jahr · 3 Jahre gesamt ${signed0(r.net3YearsEur)} (Ø ${signed0(r.avg3YearsEur)}/Jahr) · 5 Jahre gesamt ${signed0(r.net5YearsEur)} (Ø ${signed0(r.avg5YearsEur)}/Jahr)</span>`)}
-        ${r.tokenLockEur > 0 ? detail('Break-even Token-Lock', r.breakEvenLockDropPct != null ? `${pct1(Math.min(100, r.breakEvenLockDropPct))} Kursverlust<span class="sub">Der Token darf — nur den Lock isoliert betrachtet, sonst unverändert — um bis zu ${pct1(r.breakEvenLockDropPct)} fallen, bevor das Netto vor Risikoabschlag negativ wird.${r.breakEvenLockDropPct > 100 ? ' (Selbst ein Totalverlust des Locks wäre damit rechnerisch verkraftbar.)' : ''}</span>` : null) : ''}
+        ${r.tokenLockEur > 0 ? detail('Break-even Token-Lock', r.breakEvenLockDropPct != null
+          ? `${r.breakEvenLockDropPct > 100 ? '&gt; 100 %' : pct1(r.breakEvenLockDropPct)} Kursverlust<span class="sub">${r.breakEvenLockDropPct > 100
+            ? `Selbst ein Totalverlust des Locks (100 %) wäre rechnerisch verkraftbar; Break-even läge bei ${pct1(r.breakEvenLockDropPct)}.`
+            : `Der Token darf — nur den Lock isoliert betrachtet, sonst unverändert — um bis zu ${pct1(r.breakEvenLockDropPct)} fallen, bevor das Netto vor Risikoabschlag negativ wird.`}${r.lockRiskPct > 0 && r.breakEvenLockDropPct <= 100 ? ` Modellierter Abschlag: ${pct1(r.lockRiskPct * 100)}.` : ''}</span>`
+          : null) : ''}
         ${r.tokenLockEur > 0 && r.lockScenarios && r.lockScenarios.length ? detail('Lock-Szenarien (isoliert)', r.lockScenarios.filter(s => s.change < 0).map(s => `${Math.round(s.change * 100)} % → ${signed0(s.netResult)}`).join(' · ') + `<span class="sub">nur Lock-Kurs verändert, übrige Annahmen konstant; Basis: Netto vor Risikoabschlag ${signed0(r.netBeforeRiskEur)}</span>`) : ''}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
         ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ''} · nach modelliertem Risikoabschlag</span>` : ''}` : null)}
@@ -3026,7 +3078,7 @@ const scheduleRender = debounce(() => safeRender(), 100);
 const safeRenderDebounced = scheduleRender;
 const searchEl = document.getElementById('search');
 const updateSearch = debounce(() => {
-  searchText = searchEl.value.trim().toLocaleLowerCase('de-DE');
+  searchText = searchEl.value.trim().toLowerCase();
   safeRenderDebounced();
 }, 120);
 searchEl.addEventListener('input', updateSearch);
@@ -3226,7 +3278,8 @@ document.querySelectorAll('.salary-amount').forEach(el => el.addEventListener('c
 
 // === LIVE-TOKEN-KURSE (CoinGecko) ===
 
-const PRICE_CACHE_KEY = 'cashback-karten-vergleich.prices.v1';
+const PRICE_CACHE_KEY = 'cashback-karten-vergleich.prices.v2';
+const LEGACY_PRICE_CACHE_KEY = 'cashback-karten-vergleich.prices.v1';
 const PRICE_TTL_MS = 12 * 60 * 60 * 1000; // Kurse 12 Stunden wiederverwenden (CoinGecko-Rate-Limit-Schutz reicht)
 
 function fmtUsdPrice(v) {
@@ -3269,7 +3322,7 @@ function oldestPriceAgeText() {
 
 function readPriceCache() {
   try {
-    const raw = localStorage.getItem(PRICE_CACHE_KEY);
+    const raw = localStorage.getItem(PRICE_CACHE_KEY) || localStorage.getItem(LEGACY_PRICE_CACHE_KEY);
     if (!raw) return null;
     const cached = JSON.parse(raw);
     if (!cached || !cached.ts || !cached.prices) return null;
@@ -3412,7 +3465,7 @@ function applyHeaderMeta() {
   if (riskEl) {
     const profile = currentRiskProfile();
     const factor = currentRiskMultiplier();
-    riskEl.textContent = `Risikomodell: Vol × ${String(factor).replace('.', ',')} (Profil: ${profile}) · Risikodaten ${TOKEN_RISK_ASOF} · Konditionen geprüft ${DATA_ASOF}`;
+    riskEl.textContent = `Risikomodell: Token-Vol × ${String(factor).replace('.', ',')}, FX × ${String(factor / RISK_PROFILES.balanced).replace('.', ',')} (Profil: ${RISK_PROFILE_LABELS[profile] || profile}) · Risikodaten ${TOKEN_RISK_ASOF} · Konditionen geprüft ${DATA_ASOF}`;
   }
 }
 

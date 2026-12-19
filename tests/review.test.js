@@ -22,6 +22,7 @@ const ctx = { Intl, console, setTimeout, clearTimeout };
 vm.createContext(ctx);
 vm.runInContext(
   extractBetween(html, 'const RISK_PROFILES', 'function currentRiskProfile()') +
+  extractBetween(html, 'function currentRiskProfile()', '// Default-Abschlag') +
   extractBetween(html, '// === PURE_HELPERS_BEGIN ===', '// === PURE_HELPERS_END ==='),
   ctx,
 );
@@ -29,7 +30,7 @@ const {
   isEligible, getBestCard, getRecommendations, breakEvenTokenDrop,
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, debounce, readNumber, fmtEur, fmtPct,
-  calculateRiskDiscount,
+  calculateRiskDiscount, scaleRiskInputPct,
 } = ctx;
 
 // §3.1 Eligibility
@@ -120,6 +121,31 @@ test('calculateLongTermReturns: Startbonus nur in Jahr 1', () => {
   assert.equal(r.average3Years, 220);
 });
 
+test('calculateLongTermReturns: Lock schrumpft mit dem Risikoabschlag (Jahr 2/3)', () => {
+  const r = calculateLongTermReturns(480, 0, 1000, 0.5, 0.1);
+  // Jahr 2: Risiko 250 statt 500, Lock-Ertrag 25 statt 50 → 205
+  assert.ok(Math.abs(r.year2 - 205) < 1e-9, `year2=${r.year2}`);
+  assert.ok(Math.abs(r.year3 - 67.5) < 1e-9, `year3=${r.year3}`);
+  assert.ok(Math.abs(r.total3Years - 752.5) < 1e-9);
+  // Jahr 1 ist unverändert netY1
+  assert.equal(r.year1, 480);
+});
+test('calculateLongTermReturns: Startbonus nur Jahr 1, auch mit Lock', () => {
+  const r = calculateLongTermReturns(480, 100, 1000, 0.5, 0);
+  assert.ok(Math.abs(r.year2 - 130) < 1e-9, `year2=${r.year2}`);
+});
+
+// §4 FX-Basis skaliert mit dem Risikoprofil (Ausgewogen = Basis)
+test('scaleRiskInputPct: Ausgewogen = Basis, Stress = 2x, Ohne = 0, gekappt 100', () => {
+  assert.equal(scaleRiskInputPct(3, 'balanced'), 3);
+  assert.equal(scaleRiskInputPct(3, 'stress'), 6);
+  assert.equal(scaleRiskInputPct(3, 'none'), 0);
+  assert.equal(scaleRiskInputPct(3, 'conservative'), 4.5);
+  assert.equal(scaleRiskInputPct(3, 'custom'), 3);
+  assert.equal(scaleRiskInputPct(80, 'stress'), 100);
+  assert.equal(scaleRiskInputPct(NaN, 'balanced'), 0);
+});
+
 // §6 Kennzahlen getrennt
 test('calculateReturnMetrics: Umsatz- und Kapitalrendite getrennt', () => {
   const m = calculateReturnMetrics({ annualNet: 360, annualSpending: 12000, capital: 1000 });
@@ -148,6 +174,15 @@ test('readNumber: klemmt auf min/max, Fallback bei leer/ungültig', () => {
   assert.equal(readNumber('missing', { fallback: 3 }, doc), 3);
   const big = { getElementById: () => ({ value: '999999' }) };
   assert.equal(readNumber('x', { max: 100 }, big), 100);
+});
+test('readNumber: geklemmter Wert wird ins Feld geschrieben (sichtbar)', () => {
+  const node = { value: '999999' };
+  const doc = { getElementById: () => node };
+  assert.equal(readNumber('portfolio', { max: 500000 }, doc), 500000);
+  assert.equal(node.value, '500000');
+  const okNode = { value: '1234' };
+  readNumber('portfolio', {}, { getElementById: () => okNode });
+  assert.equal(okNode.value, '1234');
 });
 test('validateSpendingShares: KI + Amazon > 100 % ungültig', () => {
   assert.equal(validateSpendingShares({ aiShare: 50, amazonShare: 80 }).valid, false);
@@ -183,6 +218,15 @@ test('calcCard wird mit Objektparameter aufgerufen', () => {
 test('Eingaben laufen über readNumber statt parseFloat', () => {
   assert.ok(!html.includes("parseFloat(document.getElementById('portfolio')"));
   assert.ok(html.includes("readNumber('portfolio', { max: 500000 })"));
+});
+test('Tier-Schwellen heißen minBalanceEur (EUR), keine USD-Rohwerte mehr', () => {
+  assert.ok(!/\bminBalance:/.test(html), 'minBalance (USD-unklar) darf nicht mehr vorkommen');
+  assert.ok(html.includes('minBalanceEur: 50000, rate: 0.02'));
+  assert.ok(html.includes('selectTier(card, portfolio)'));
+  assert.ok(html.includes('portfolio >= tier.minBalanceEur'));
+});
+test('FX-Risiko wird am Profil skaliert', () => {
+  assert.ok(html.includes('scaleRiskInputPct(fxRiskInput, riskProfile)'));
 });
 test('Risikoprofil-Select und Ineligible-Filter vorhanden', () => {
   assert.ok(html.includes('id="riskProfile"'));
