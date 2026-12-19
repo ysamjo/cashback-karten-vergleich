@@ -453,8 +453,8 @@ a{color:var(--accent)}
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
     <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar. Default (Profil „Ausgewogen“) ist die gemessene annualisierte Volatilität der letzten 365 Tage × 0,5 — ein Szenariofaktor, keine Verlustprognose: FUSE 99 % → 49 %, ETHFI 94 % → 47 %, WPAY 107 % → 53 %, NEXO 50 % → 25 %, CRO 56 % → 28 %, BTC 49 % → 24 %, XPL 125 % → 63 %. COCA hat keinen Kurs (nicht gelistet) → 50 % Standard. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Token-Cashback ohne Lock</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1 %) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
-    <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift auf den Auslandsanteil in Nicht-Euro; Ausnahme: bei USD-abgerechneten Karten wie MiniPay 1,5 %, Tria 1 % und BitMart 1,3 % fällt FX bereits auf Euro-Zahlungen an) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49 %) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5 %) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht direkt auf der Karte und unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
-    <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung).</p>
+    <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift auf den Auslandsanteil in Nicht-Euro; Ausnahme: bei USD-abgerechneten Karten wie MiniPay 1,5 %, Tria 1 %, BitMart 1,3 % und Bitget 1,7 % fällt FX bereits auf Euro-Zahlungen an) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49 %) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5 %) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht direkt auf der Karte und unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
+    <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung). <strong>Befristete Neukunden-/Aktions-Cashbacks</strong> (zeitlich begrenzte Extra-Prozente, Promo-Kategorien, Boosts) fließen bewusst <strong>nicht</strong> in die laufenden Raten ein; sie stehen ausschließlich unter „Details &amp; Hinweise“ der jeweiligen Karte.</p>
     <p><strong>Zins Portfolio</strong> — Guthabenzins auf Geld, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen sind Geld, das gebunden ist, und zählen nicht mit.</p>
     <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10 % APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20 %“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5 %) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
     <p><strong>Beispiel Wirex One</strong> (Elite, Portfolio 15.000 €, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.080 € Cashback − 239 € Token-Reserve (WPAY 3 % × 53 %) − 142 € Währungsrisiko USD = <strong>699 € pro Jahr</strong> (Reserve wirkt jedes Jahr, also auch ab Jahr 2).<br>
@@ -472,7 +472,7 @@ a{color:var(--accent)}
   <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5 %) und <code>amazonRate</code> (Amazon Visa: 1 % statt 0,5 % auf Amazon.de, sonst Basisrate). Ohne Angabe (0 %) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3 % Fahrten/Lieferdienste und 20 % auf ausgewählte Abos, SumUp bis 5 % bei teilnehmenden Händlern (Supermärkte 2 %), MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
   <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0 % Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5 %, Tria 1 %, BitMart 1,3 %) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5 %), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7 %, gewählter Szenario-Abschlag 3 % (2025 lag die Volatilität bei 9,4 %). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Coinbase: kein Cashback (EU).</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Coinbase: kein Cashback (EU).</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0 % = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375 % (25 % Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
@@ -829,7 +829,7 @@ const cards = [
         { upto: Infinity, rate: 0.005 },
       ],
     },
-    notes: "Einlage = Liquid-Vault im Cash-Konto (USD-Wert, verzinst, jederzeit abziehbar, kein Verbrauch); Luxe alternativ 5K Punkte, 30k ETHFI oder 199 $/Jahr, Pinnacle oder 999 $/Jahr",
+    notes: "Einlage = Liquid-Vault im Cash-Konto (USD-Wert, verzinst, jederzeit abziehbar, kein Verbrauch); Luxe alternativ 5K Punkte, 30k ETHFI oder 199 $/Jahr, Pinnacle oder 999 $/Jahr. Ab 8.1.2027 gilt bei Euro-Käufen aus USDC & Co. der Karten-Netzwerk-Kurs oder besser (EURC/Liquid EUR ohne Umrechnung) — kein neuer Anbieter-Aufschlag, nur Referenzkurs",
     requiresSalary: false,
     hasBands: true,
     tierChoice: true, // Core/Luxe/Pinnacle/VIP als Dropdown wählbar
@@ -1347,7 +1347,7 @@ const cards = [
     spendFeePct: 0.005, // 0,5 % Tria-Kaufgebühr auf jeden Umsatz (in Gebühren)
     interestAPY: 0,
     interestNote: "kein Zins (Earn separat, gebunden)",
-    notes: "Self-custodiale Visa (Rain), Cashback in USDT; Mitgliedschaft nötig (Lite $20, Pro $109, Max $250/Jahr, Promo-Preise möglich); über dem Band 0,5/1 %; pro Euro-Kauf 0,5 % Tria-Gebühr + 1 % Visa-FX (EUR→USD-Abrechnung) = 1,5 % gesamt",
+    notes: "Self-custodiale Visa (Rain), Cashback in USDT; Mitgliedschaft nötig (Lite $20, Pro $109, Max $250/Jahr, Promo-Preise möglich); über dem Band 0,5/1 %; pro Euro-Kauf 0,5 % Tria-Gebühr + 1 % Visa-FX (EUR→USD-Abrechnung) = 1,5 % gesamt. Befristet (seit 15.12.2026): 10 $ Karten-Guthaben (TLP) für neue Mitglieder, die binnen 7 Tagen nach Kontoeröffnung eine Mitgliedschaft kaufen (nur Kartenkäufe, nicht auszahlbar) — nur Hinweis, nicht eingerechnet.",
     requiresSalary: false,
   },
   {
@@ -1578,7 +1578,7 @@ const cards = [
     fxFee: 0,
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Mastercard Debit (EEA via Monavate), Cashback nur auf USDG-Zahlungen, Auszahlung in USDG innerhalb 72h. Kein FX-Aufschlag, ~0,1 % Stablecoin-Spread.",
+    notes: "Mastercard Debit (EEA via Monavate), Cashback nur auf USDG-Zahlungen, Auszahlung in USDG innerhalb 72h. Kein FX-Aufschlag, ~0,1 % Stablecoin-Spread. Befristete EEA-Aktion bis 26.12.2026, 23:59 MEZ: +2 % Extra-Cashback in USDG bis 20 € (Opt-in in der App) — nur Hinweis, nicht eingerechnet.",
     requiresSalary: false,
   },
   {
@@ -1611,6 +1611,37 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     notes: "Visa Debit (EEA), virtuelle Karte kostenlos (physisch ~70 $), Cashback in USDT am 15. des Folgemonats ins Spot-Konto. Promo-Kategorien bis 5–5,5 % nicht eingerechnet. 1,3 % FX auf EUR-Zahlungen (USD-Abrechnung); Zahlung in BTC/ETH verkauft Coins, bei USDT/USDC greift § 23 EStG auf EUR/USD-Wechselkursschwankungen.",
+    requiresSalary: false,
+  },
+  {
+    name: "Bitget Wallet Card",
+    cardType: "Mastercard Prepaid (virtuell, Self-Custody)",
+    curve: false,
+    curveNote: "Curve: nicht geprüft (nur virtuelle Karte)",
+    url: "https://web3.bitget.com/de/card",
+    logoDomain: "bitget.com",
+    fundingOptions: [
+      { label: "Krypto (Bitget Wallet)", pct: 0, note: "kostenlos, nur Netzwerkgebühr (USDT/USDC/ETH/SOL)", crypto: true },
+    ],
+    funding: "Krypto-Aufladung aus der Self-Custody-Bitget-Wallet kostenlos (nur Netzwerkgebühr); kein SEPA-Direktweg",
+    sellsCrypto: true, // Karte wandelt das Wallet-Guthaben bei der Zahlung in Fiat
+    usdDenominated: true, // Kartenwährung USD, Guthaben in Krypto -> Währungsrisiko gegen Euro
+    pricingUrl: "https://web3.bitget.com/de/card",
+    // 2 % Basis-Assetback auf die ersten ~200 $/Monat (Cap 4 $/Monat).
+    // 3 % (Cap 6 $) nur für Neukunden bzw. ab Monatsschwelle -> nur Hinweis, nicht eingerechnet.
+    tiers: [
+      { name: "Base", minBalanceEur: 0, rate: 0.02, cap: 4 },
+    ],
+    cashbackCurrency: "USDC/BTC/Gold/US-Aktien (wahlweise)",
+    monthlyCap: null,
+    tokenLockPct: 0,
+    tokenName: null,
+    annualFee: 0,
+    fxFee: 0.017, // 1,7 % auf Nicht-USD-Zahlungen (veröffentlichte USD-Programme)
+    fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an
+    interestAPY: 0,
+    interestNote: "kein Zins",
+    notes: "Virtuelle Prepaid-Mastercard (EWR/UK; Herausgeber Immersve/Monavate, Self-Custody-Bitget-Wallet, kein Exchange-Konto nötig); Assetback 2 % Basis auf die ersten ~200 $ Monatsumsatz (Cap ~4 $/Monat), 3 % (Cap ~6 $) für Neukunden bzw. ab ~200 $ Monatsumsatz — nur Hinweis, nicht eingerechnet; Auszahlung in wählbarem Asset (USDC/BTC/Gold/XAUT/US-Aktien); 0 € Jahresgebühr, virtuelle Aktivierung 0,10 $ in 72 h, danach 10 $; 1,7 % FX auf Nicht-USD-Zahlungen (EUR-Käufe) + Krypto-Umwandlung 0,05–0,2 %; Willkommensbonus bis 20 $ (befristet, nicht eingerechnet); physische Karte nur APAC, in DE nur virtuell (Apple/Google Pay); Hinweis: Herausgeber ohne EU-Lizenz/MiCA-Zulassung, EWR-Bedingungen teils unklar",
     requiresSalary: false,
   },
   {

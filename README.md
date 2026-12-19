@@ -26,8 +26,8 @@ Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassis
 - **Risikoprofil (Szenario)** — globaler Faktor auf die Volatilität, für Token **und** FX (Ohne 0×, Optimistisch 0,25×, Ausgewogen 0,5× Default, Vorsichtig 0,75×, Stress 1×, Individuell = Dropdowns je Karte maßgeblich). Das ist ein bewusst gewählter Szenarioparameter, keine Verlustprognose; der Risikoabschlag wird entsprechend als „angenommener Wertverlust, keine Gebühr, keine Kursprognose“ ausgewiesen. Pro Karte stehen außerdem Break-even-Kursverlust des Token-Locks (mit Vergleich zum modellierten Abschlag, bei > 100 % als „Totalverlust verkraftbar“) und isolierte Lock-Szenarien (−25 %/−50 %/−75 %) in den Details. Jahr 1 und Folgejahre werden getrennt gezeigt: Startbonus nur Jahr 1, Lock-Restwert schrumpft je Jahr um den Risikoabschlag (`L·(1−r)^(k−1)`), 3-/5-Jahres-Summen und Durchschnitte sind echte Jahressummen der Reihe.
 - **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das **Netto-Gehalt**, nicht auf den Umsatz); Netto-Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
 
-## Karten (Stand 17.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Coinbase
+## Karten (Stand 19.12.2026)
+Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Bitget Wallet Card, Coinbase
 
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
@@ -46,6 +46,19 @@ Themen aus dem Review-Nachlauf (alle umgesetzt): Tarifschwellen heißen intern e
 Der Karten-Kombinationsrechner (§15.1) ist mit reinen, getesteten Helfern im `PURE_HELPERS`-Block umgesetzt (Raster `chooseComboStep`, Objective `getComboObjectiveValue`, Multiple-Choice-Knapsack `optimizeCardCombination`); Zielwerte schließen einmalige Startboni aus, die Suche löst keine Neuberechnung aus.
 
 Bewusst (noch) nicht umgesetzt: Aufteilung in `css/`+`js/`-Module und Favoriten/CSV-Export (§13.1/§15.4) — die Single-File-Struktur bleibt für GitHub Pages ohne Build funktionsfähig; lokale Logos statt Google-Favicons (§16, Rechteklärung offen); Prüfdatum je Karte (§10.3, folgt mit der nächsten Konditionen-Prüfung je Karte).
+
+## Dezember 2026 – Änderungen & befristete Aktionen (Stand 19.12.2026)
+Befristete Cashback-Aktionen und Neukunden-Boni fließen **nicht** in die laufenden Raten ein (sie stehen ausschließlich unter „Details & Hinweise“ je Karte). In die Berechnung einbezogen sind nur dauerhafte Raten.
+
+- **Bitget Wallet Card** (neu, EWR/UK, in DE nur virtuell) — Self-Custody-Bitget-Wallet (kein Exchange-Konto), Mastercard Prepaid via Immersve/Monavate, Kartenwährung USD. Assetback 2 % Basis auf die ersten ~200 $ Monatsumsatz (Cap ~4 $/Monat), 3 % (Cap ~6 $) nur für Neukunden bzw. ab Monatsschwelle → nur Hinweis. Auszahlung in USDC/BTC/Gold/XAUT/US-Aktien wahlweise; 0 € Jahresgebühr (virtuelle Aktivierung 0,10 $ in 72 h, danach 10 $), 1,7 % FX auf Nicht-USD-Zahlungen (EUR-Käufe), Krypto-Umwandlung 0,05–0,2 %; Willkommensbonus bis 20 $ (befristet, nicht eingerechnet); Herausgeber ohne EU-Lizenz/MiCA-Zulassung.
+- **Solid** — neue Preise (Prime 299 $/Jahr, Ultra 1.199 $/Jahr) und ab 26.12.2026 je Einkauf nur 500 $ cashback-fähig (bestehende Locks/Abos bis Laufzeitende alte Regeln) — bereits eingearbeitet.
+- **ether.fi** — ab 8.1.2027 bei Euro-Käufen aus USDC & Co. Karten-Netzwerk-Kurs oder besser (EURC/Liquid EUR ohne Umrechnung); kein zusätzlicher Anbieter-Aufschlag (nur Hinweis).
+- **OKX (EEA)** — befristet bis 26.12.2026, 23:59 MEZ: +2 % Extra-Cashback in USDG bis 20 € (Opt-in in der App) — nur Hinweis.
+- **Tria** — seit 15.12.2026: 10 $ Karten-Guthaben (TLP) für neue Mitglieder bei Mitgliedschaftsabschluss binnen 7 Tagen (nur Kartenkäufe) — nur Hinweis; SEPA-Einzahlung über Noah 1 € + 0,25 % bereits erfasst.
+- **Bleap** — Cashback-Auszahlung erst ab 200 € qualifiziertem Umsatz in 30 Tagen (max. 5 Auszahlungen/30 Tage) — bereits in den Hinweisen.
+- **Trade Republic** — 1 % Saveback nur bei ≥ 50 €/Monat qualifizierten Sparplänen (max. 15 €/Monat); Quartalspläne zählen nicht — bereits erfasst.
+- **Bybit (EU)** — laufendes Welcome-Paket (10 % für 30 Tage bis 120 € u. a.) bleibt Aktion → nur Hinweis.
+- **Nicht (mehr) als eigene Karte geführt:** Pulsar Money (Ultra-Launch), Oobit und Deblock — Änderungen dokumentiert, Aufnahme folgt bei nächster Konditionen-Prüfung. 1inch Card wird geschlossen (letzter empfohlener Termin 18.12.2026), Gnosis-Pay-Legacy-Karten ab 20.12. eingestellt.
 
 ## Auf GitHub Pages veröffentlichen
 1. Repo nach GitHub pushen
