@@ -15,7 +15,7 @@
 body{
   font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.55;
-  padding:28px 20px 56px; max-width:980px; margin:0 auto;
+  padding:28px clamp(16px,2.4vw,36px) 56px; margin:0;
   -webkit-font-smoothing:antialiased;
 }
 header.hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;
@@ -187,19 +187,23 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .card.unavailable .selects{pointer-events:none}
 .unavailable-badge{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8a2f2f;background:#fbe9e9;border:1px solid #f0c2c2;border-radius:999px;padding:2px 9px;vertical-align:middle}
 .card.card-moved{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 12px 30px rgba(37,99,235,.18),0 0 0 2px var(--accent)}
-.card-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.card-top{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:nowrap;align-items:flex-start}
 .card-top>*{min-width:0}
+.card-top>:first-child{flex:1 1 auto;min-width:0}
 .card-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:1.15rem;font-weight:700}
 .card-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px;background:#fff}
 .tier-name{color:var(--accent)}
 .card-name a{color:var(--ink);text-decoration:none}
 .card-name a:hover{color:var(--accent);text-decoration:underline}
 .tier{color:var(--muted);font-size:.9rem;margin-top:2px}
-.net{text-align:right}
+.net{text-align:right;flex:0 0 auto;margin-left:auto}
 .net-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-bottom:2px}
 .net-label span{text-transform:none;letter-spacing:0;font-weight:500}
+.net-big-row{display:flex;align-items:baseline;justify-content:flex-end;gap:2px 10px;flex-wrap:wrap}
 .net-big{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .net-big.neg{color:var(--red)}
+.net-big-pct{font-size:1.25rem;color:var(--accent)}
+.net-big-pct.neg{color:var(--red)}
 .net-sub{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .pill{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--muted);
@@ -226,8 +230,9 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .rate-eq .eq-sep{color:#cbd5e1;margin:0 2px}
 .cond-req.cond-risk{color:#8a6a2a}
 .cond-req.cond-risk b{color:#8a5a00}
-.selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-@media(max-width:700px){.selects{grid-template-columns:1fr}.net{text-align:left}}
+.selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+@media(max-width:700px){.selects{grid-template-columns:1fr}}
+@media(max-width:640px){.card-top{flex-wrap:wrap}.net{width:100%;text-align:left}.net-big-row{justify-content:flex-start}}
 .selects label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;display:block;margin-bottom:5px}
 .cond-select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
   font-size:.92rem;font-family:inherit;background:#fbfcfe;color:var(--ink);cursor:pointer}
@@ -442,7 +447,7 @@ a{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p class="calc-formula"><strong>Cashback / Jahr</strong> (rechts oben) = Netto <strong>nach modelliertem Risikoabschlag</strong> inkl. Willkommensprämien · Jahr 1 inkl. Startbonus, darunter Ertrag ab Jahr 2 · <strong>% aufs Kapital/Jahr</strong> und <strong>Return vom Umsatz</strong> getrennt ausgewiesen</p>
+    <p class="calc-formula"><strong>Return / Jahr</strong> (rechts oben) = Netto <strong>nach modelliertem Risikoabschlag</strong> inkl. Willkommensprämien, ausgegeben als <strong>€ und % aufs Kapital/Jahr</strong> · Jahr 1 inkl. Startbonus, darunter Ertrag ab Jahr 2 · <strong>% vom Umsatz</strong> zusätzlich getrennt ausgewiesen</p>
     <ul>
       <li><strong>Kalkulierte Erträge und Kosten vor Risikoabschlag:</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. Auch diese Posten sind Annahmen, keine Garantien.</li>
       <li><strong>Risikoszenario (angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität (Profil oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
@@ -3404,9 +3409,11 @@ function cardHtml(r, isBest) {
   const signed0 = v => `${v < 0 ? '− ' : ''}${eur0(Math.abs(v))}`;
   // §6: Kapital- und Umsatzrendite getrennt, ohne Zinseszins in der Hauptansicht
   // (die wäre ein hypothetisches Wiederanlage-Szenario, s. Details).
-  const monthlyPctHtml = r.capitalReturnPct != null
-    ? `<div class="net-sub">${pct1(r.capitalReturnPct)} aufs Kapital/Jahr <span class="muted">(nach modelliertem Risikoabschlag)</span></div>` : '';
+  // Return rechts oben: € (Netto Jahr 1) und % aufs Kapital/Jahr, beides nach modelliertem Risikoabschlag.
+  const returnBigPctHtml = r.capitalReturnPct != null
+    ? `<span class="net-big net-big-pct${r.capitalReturnPct < 0 ? ' neg' : ''}">${pct1(r.capitalReturnPct)}</span>` : '';
   const returnParts = [];
+  if (r.capitalReturnPct != null) returnParts.push('aufs Kapital/Jahr');
   if (r.spendingReturnPct != null) returnParts.push(`${pct1(r.spendingReturnPct)} vom Umsatz`);
   if (r.bonusEur > 0 && r.netRecurringEur != null) returnParts.push(`ab Jahr 2: ${signed0(r.netRecurringEur)}/Jahr`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
@@ -3448,9 +3455,8 @@ function cardHtml(r, isBest) {
         <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
       </div>
       <div class="net">
-        <div class="net-label">Cashback / Jahr <span>nach modelliertem Risikoabschlag${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
-        <div class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</div>
-        ${monthlyPctHtml}
+        <div class="net-label">Return / Jahr <span>nach modelliertem Risikoabschlag${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
+        <div class="net-big-row"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${returnBigPctHtml}</div>
         ${returnHtml}
       </div>
     </div>
