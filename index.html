@@ -454,7 +454,7 @@ a{color:var(--accent)}
   <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5 %) und <code>amazonRate</code> (Amazon Visa: 1 % statt 0,5 % auf Amazon.de, sonst Basisrate). Ohne Angabe (0 %) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3 % Fahrten/Lieferdienste und 20 % auf ausgewählte Abos, SumUp bis 5 % bei teilnehmenden Händlern (Supermärkte 2 %), MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
   <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0 % Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5 %, Tria 1 %, BitMart 1,3 %) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5 %), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7 %, gewählter Szenario-Abschlag 3 % (2025 lag die Volatilität bei 9,4 %). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT · Coinbase: kein Cashback (EU).</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
   <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
   <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0 % = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375 % (25 % Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
@@ -565,6 +565,7 @@ function scaleRiskInputPct(inputPct, profile) {
 // → Abschlag 8 % (geschaetzt, im Dropdown anpassbar).
 const ASSET_RISK = {
   AKTIEN: { vol: 0.16 },
+  XAUT: { vol: 0.12 }, // Tether Gold: Goldpreis + kleines Emittenten-/Peg-Risiko
 };
 
 // Default-Abschlag je Coin/Asset in Prozent: Volatilitaet * Szenariofaktor
@@ -587,7 +588,7 @@ function tokenRiskDiscount(symbol, overridePct) {
 function cashbackTokenFromCurrency(cur) {
   if (!cur) return null;
   const c = String(cur).toUpperCase();
-  for (const sym of ["CRO", "ETHFI", "XPL", "NEXO", "FUSE", "BTC", "AVAX"]) {
+  for (const sym of ["CRO", "ETHFI", "XPL", "NEXO", "FUSE", "BTC", "AVAX", "XAUT"]) {
     if (c === sym) return sym;
   }
   // Wertpapier-Cashback (Trade Republic Saveback, eToro StockBack) -> Aktien-Risiko
@@ -1704,6 +1705,16 @@ const cards = [
     ],
     cashbackCurrency: "OOB",
     cashbackTokenSymbol: "OOB", // OOB-Token, kein Kurs gemessen -> Risiko-Abschlag 50 %
+    // Reward-Währung in der App wählbar: OOB (10 %) oder 5 % bei USDT-Zahlung
+    // (EEA: XAUT, US: USDT). Rate und Cap hängen am Auszahlungsweg.
+    payouts: [
+      { label: "OOB · 10 %", factor: 1, currency: "OOB", tokenSymbol: "OOB", rate: 0.10, cap: 100,
+        note: "10 % in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $ Cashback)" },
+      { label: "XAUT · 5 % (EEA)", factor: 1, currency: "XAUT", rate: 0.05, cap: 10,
+        note: "5 % in Tether Gold bei Zahlung mit USDT (erste 200 $/Monat, max 10 $)" },
+      { label: "USDT · 5 % (US)", factor: 1, currency: "USDT", usd: true, rate: 0.05, cap: 10,
+        note: "5 % in USDT für US-Residents (erste 200 $/Monat, max 10 $); im EEA zahlt Oobit stattdessen XAUT" },
+    ],
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -1713,7 +1724,7 @@ const cards = [
     spendFeePct: 0.01, // 1 % Kartengebühr je Zahlung (min 0,25 $)
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Virtuelle Visa (Rain), zahlt aus Krypto-Guthaben (eigene Wallet oder Oobit), 1 % Kartengebühr je Zahlung (min 0,25 $); Cashback 10 % in OOB (erste 1.000 $/Monat, max 100 $) — modelliert mit OOB-Tokenrisiko ~50 %, alternativ 5 % in Tether Gold/XAUT (erste 200 $/Monat, max 10 $, geringes Risiko, hier nicht gerechnet); Rewards nicht auszahlbar (nur für Kartenzahlungen, ATM-Auszahlung 2,5 %); bis 1,5 % FX auf Nicht-USD, OOB-Swap 1,1 % (vorher 3 %); Black-Friday-Referral 50 $ endete 10.12.2026",
+    notes: "Virtuelle Visa (Rain), zahlt aus Krypto-Guthaben (eigene Wallet oder Oobit), 1 % Kartengebühr je Zahlung (min 0,25 $); Reward-Währung wählbar: 10 % in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $, OOB-Tokenrisiko ~50 %) oder 5 % bei Zahlung mit USDT (erste 200 $/Monat, max 10 $) — ausgezahlt in XAUT (EEA) bzw. USDT (US); Rewards nicht auszahlbar (nur für Kartenzahlungen, ATM-Auszahlung 2,5 %); bis 1,5 % FX auf Nicht-USD, OOB-Swap 1,1 % (vorher 3 %); Black-Friday-Referral 50 $ endete 10.12.2026",
     requiresSalary: false,
   },
   {
@@ -2302,6 +2313,7 @@ function calcCard(cfg) {
   let rawMonthCashback = () => 0;
   let activeCap = null;
   let activeCapIsEur = false;
+  let topRateSpendEur = null; // Monatsumsatz in €, bis zu dem die Höchstrate gilt
   let nominalRate = 0;
 
   if (card.hasBands) {
@@ -2315,10 +2327,11 @@ function calcCard(cfg) {
           ? pct(b.rate) + ' darüber'
           : pct(b.rate) + ' bis ' + Math.round(b.upto).toLocaleString('de-DE') + ' $')
         .join(' · ');
+      if (bands[0] && Number.isFinite(bands[0].upto)) topRateSpendEur = bands[0].upto / EUR_USD;
     }
   } else {
     // Feste Rate auf den Kartenumsatz
-    const rate = tier.rate || 0;
+    const rate = payoutOpt && payoutOpt.rate != null ? payoutOpt.rate : (tier.rate || 0);
     cashbackRateDisplay = pct(rate);
 
     // KI-Tools: Anteil (% vom Umsatz) als eigener Slice zur KI-Rate
@@ -2345,11 +2358,14 @@ function calcCard(cfg) {
     }
     nominalRate = effRate;
 
-    // Cap (pro Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
-    if (tier.capEur != null) { activeCap = tier.capEur * EUR_USD; activeCapIsEur = true; }
+    // Cap (pro Auszahlungsweg, Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
+    if (payoutOpt && payoutOpt.capEur != null) { activeCap = payoutOpt.capEur * EUR_USD; activeCapIsEur = true; }
+    else if (payoutOpt && payoutOpt.cap != null) activeCap = payoutOpt.cap;
+    else if (tier.capEur != null) { activeCap = tier.capEur * EUR_USD; activeCapIsEur = true; }
     else if (tier.cap != null) activeCap = tier.cap;
     else if (card.monthlyCapEur != null) { activeCap = card.monthlyCapEur * EUR_USD; activeCapIsEur = true; }
     else activeCap = card.monthlyCap;
+    if (activeCap != null && effRate > 0) topRateSpendEur = activeCap / (effRate * EUR_USD);
 
     rawMonthCashback = (spendEur) => {
       let c = capEligibleUsd(spendEur, highSharePct, activePerPurchaseCapUsd(card)) * effRate;
@@ -2389,6 +2405,9 @@ function calcCard(cfg) {
   }
   if (activeCap != null && cashbackPerMonthUsd >= activeCap - 1e-6 && cashbackPerMonthUsd > 0) {
     cashbackRateDisplay += ` · Cap ${Math.round(activeCapIsEur ? activeCap / EUR_USD : activeCap)} ${activeCapIsEur ? '€' : '$'}/Monat`;
+  }
+  if (topRateSpendEur != null) {
+    cashbackRateDisplay += ` · Höchstrate bis ${Math.round(topRateSpendEur).toLocaleString('de-DE')} €/Monat`;
   }
   if (salaryMatchDisplay) {
     cashbackRateDisplay += salaryMatchDisplay;
@@ -3441,7 +3460,7 @@ function cardHtml(r, isBest) {
         m.tokenConvEur > 0 ? `<span class="neg">− ${pct2((m.tokenConvEur / m.spendEur) * 100)} Token→EUR</span>` : '',
         m.tokenTaxEur > 0 ? `<span class="neg">− ${pct2((m.tokenTaxEur / m.spendEur) * 100)} Token-Steuer</span>` : '',
       ].filter(Boolean).join('')}
-      <span>= <b class="${m.realPct < 0 ? "neg" : ""}">${m.realPct < 0 ? '− ' : ''}${pct2(Math.abs(m.realPct))} real</b></span>
+      <span>= <b class="${m.realPct < 0 ? "neg" : ""}">${m.realPct < 0 ? '− ' : ''}${pct2(Math.abs(m.realPct))}</b></span>
       ${rateExtras.length ? `<span class="eq-sep">|</span>${rateExtras.join(' ')}` : ''}
     </div>` : '';
 
