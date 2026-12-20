@@ -15,7 +15,7 @@
 body{
   font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.55;
-  padding:28px clamp(16px,2.4vw,36px) 56px; margin:0;
+  padding:28px 20px 56px; max-width:980px; margin:0 auto;
   -webkit-font-smoothing:antialiased;
 }
 header.hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;
@@ -413,29 +413,6 @@ a{color:var(--accent)}
   </div>
 </section>
 
-<section class="panel combo-panel" aria-label="Kombinationsrechner">
-  <h2>Kombinationsrechner — bis zu 3 Karten</h2>
-  <div class="combo-controls">
-    <label class="combo-field">Zielwert
-      <select id="comboObjective" aria-label="Zielwert der Kombination">
-        <option value="netY1NoBonus" selected>Netto Jahr 1 (ohne Startbonus)</option>
-        <option value="netRecurringEur">Laufender Ertrag ab Jahr 2</option>
-        <option value="net3YearsNoBonus">Gesamt 3 Jahre (ohne Startbonus)</option>
-        <option value="net5YearsNoBonus">Gesamt 5 Jahre (ohne Startbonus)</option>
-      </select>
-    </label>
-    <label class="combo-field">Max. Karten
-      <select id="comboMaxCards" aria-label="Maximale Kartenanzahl">
-        <option value="2">bis zu 2 Karten</option>
-        <option value="3" selected>bis zu 3 Karten</option>
-      </select>
-    </label>
-    <button type="button" class="combo-run" id="comboRun">Beste Kombination berechnen</button>
-  </div>
-  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 3 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
-  <div id="comboResult" class="combo-result" aria-live="polite"></div>
-</section>
-
 <div class="toolbar">
   <div class="search"><input type="search" id="search" placeholder="Karte suchen, z. B. Solid …" aria-label="Karte suchen"></div>
 </div>
@@ -483,6 +460,29 @@ a{color:var(--accent)}
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
   <div class="disclaimer">⚠️ Alle Daten ohne Gewähr — Stand <span data-stand>17.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
+
+<section class="panel combo-panel" aria-label="Kombinationsrechner">
+  <h2>Kombinationsrechner — bis zu 3 Karten</h2>
+  <div class="combo-controls">
+    <label class="combo-field">Zielwert
+      <select id="comboObjective" aria-label="Zielwert der Kombination">
+        <option value="netY1NoBonus" selected>Netto Jahr 1 (ohne Startbonus)</option>
+        <option value="netRecurringEur">Laufender Ertrag ab Jahr 2</option>
+        <option value="net3YearsNoBonus">Gesamt 3 Jahre (ohne Startbonus)</option>
+        <option value="net5YearsNoBonus">Gesamt 5 Jahre (ohne Startbonus)</option>
+      </select>
+    </label>
+    <label class="combo-field">Max. Karten
+      <select id="comboMaxCards" aria-label="Maximale Kartenanzahl">
+        <option value="2">bis zu 2 Karten</option>
+        <option value="3" selected>bis zu 3 Karten</option>
+      </select>
+    </label>
+    <button type="button" class="combo-run" id="comboRun">Beste Kombination berechnen</button>
+  </div>
+  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 3 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
+  <div id="comboResult" class="combo-result" aria-live="polite"></div>
+</section>
 
 <script>
 // === KARTEN-DATEN (Stand 17.12.2026) ===
