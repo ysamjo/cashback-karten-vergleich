@@ -32,6 +32,7 @@ const {
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
+  fixedLockEur, requiredCapitalEur,
 } = ctx;
 
 // §3.1 Eligibility
@@ -50,6 +51,34 @@ test('isEligible: generische Option ohne Minimum immer erreichbar', () => {
 });
 test('isEligible: keine 0,5-€-Toleranz mehr', () => {
   assert.equal(isEligible({ minEur: 5000, maxEur: null }, 4999.6), false);
+});
+
+// §3.1b Kapitalbasis & Lock-Eligibility (Lock wird aus dem Portfolio finanziert)
+test('fixedLockEur & requiredCapitalEur: lockEurValue, Token-Lock, max(minBalanceEur, lockEur)', () => {
+  const prices = { FUSE: { usd: 0.0058 }, COCA: { usd: 0 } };
+  assert.equal(fixedLockEur(null, prices, 1.16), 0);
+  assert.equal(fixedLockEur({ lockEurValue: 4500 }, prices, 1.16), 4500);
+  assert.ok(Math.abs(fixedLockEur({ lock: { symbol: 'FUSE', amount: 1000000 } }, prices, 1.16) - 5000) < 1e-9);
+  // Fallback auf lock.priceUsd, wenn Live-Preis fehlt/0
+  assert.ok(Math.abs(fixedLockEur({ lock: { symbol: 'COCA', amount: 1000, priceUsd: 1.16 } }, prices, 1.16) - 1000) < 1e-9);
+  assert.equal(fixedLockEur({ lock: { symbol: 'UNKNOWN', amount: 100 } }, prices, 1.16), 0);
+  assert.equal(fixedLockEur({ lock: { symbol: 'FUSE', amount: 0 } }, prices, 1.16), 0);
+  assert.equal(fixedLockEur({ lock: { symbol: 'FUSE', amount: 1000000 } }, prices, 0), 0);
+  assert.equal(requiredCapitalEur(null, prices, 1.16), 0);
+  assert.equal(requiredCapitalEur({ minBalanceEur: 0, lockEurValue: 4500 }, prices, 1.16), 4500);
+  assert.equal(requiredCapitalEur({ minBalanceEur: 10000, lockEurValue: 4500 }, prices, 1.16), 10000);
+  assert.equal(requiredCapitalEur({ minBalanceEur: 2000, lock: { symbol: 'FUSE', amount: 1000000 } }, prices, 1.16), 5000);
+  assert.equal(requiredCapitalEur({ minBalanceEur: 2000 }, prices, 1.16), 2000);
+  assert.equal(requiredCapitalEur({ minBalanceEur: 0 }, prices, 1.16), 0);
+});
+test('Kapitalbasis: max(Portfolio, Lock), keine Doppelzählung mehr', () => {
+  assert.ok(html.includes('const capitalBaseEur = Math.max(portfolio, tokenLockEur);'));
+  assert.ok(!html.includes('externalLockEur'), 'externalLockEur sollte entfernt sein');
+  assert.ok(!html.includes('lockFromPortfolio'), 'lockFromPortfolio sollte entfernt sein');
+  assert.ok(html.includes('davon Lock'));
+  assert.ok(!html.includes('+ Lock ${eur0'));
+  assert.ok(html.includes('portfolio >= requiredCapitalEur(p, TOKEN_PRICES, EUR_USD)'));
+  assert.ok(html.includes('minEur: requiredCapitalEur(v, TOKEN_PRICES, EUR_USD)'));
 });
 
 // §3.2 Beste Karte unabhängig von Reihenfolge/Sortierung
