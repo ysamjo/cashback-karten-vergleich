@@ -52,6 +52,8 @@ node --test tests/review.test.js
 | Checkboxen | Steuerabzug Cashback (26,375 % bei Trade Republic/eToro), Startboni einrechnen, Cashback wieder ausgeben (Re-Spending), Ohne laufende Gebühren, Ohne Staking, Curve-tauglich, Nicht erreichbare Tarife anzeigen |
 | Salary Match | Krak-Bonus auf das Netto-Gehalt (Mindestgehalt 2.500 €/Monat, max. 25.000 € anrechenbar, Cap 250 €/Monat bzw. 3.000 €/Jahr) |
 
+Alle Eingaben, Filter, Risiko-/Verkaufsauswahl und Combo-Optionen werden als URL-Parameter gespiegelt (z. B. `?portfolio=5000&spending=1500&riskProfile=conservative&q=N26`); nur vom Default abweichende Werte erscheinen in der Adresse. Beim Öffnen eines solchen Links werden die Einstellungen übernommen.
+
 ## Rechenmodell
 
 **Netto Jahr 1** = Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus − Risikoabschlag.

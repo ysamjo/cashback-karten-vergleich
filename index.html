@@ -2528,6 +2528,30 @@ function requiredCapitalEur(obj, tokenPrices, eurUsd) {
   return Math.max(minBal, fixedLockEur(obj, tokenPrices, eurUsd));
 }
 
+// URL-Parameter: manuell gesetzte Einstellungen teilbar/bookmarkbar machen.
+// Klemmt Zahlenwerte auf den erlaubten Bereich; ungültige Eingaben -> null.
+function clampSettingNumber(raw, opts) {
+  const { min = 0, max = Infinity } = opts || {};
+  if (raw == null) return null;
+  const text = String(raw).trim().replace(',', '.');
+  if (text === '') return null;
+  const value = Number(text);
+  if (!Number.isFinite(value)) return null;
+  return Math.min(max, Math.max(min, value));
+}
+
+// Baut die Query nur aus Werten, die vom Default abweichen (saubere URL).
+function buildSettingsQuery(values, defaults) {
+  const parts = [];
+  for (const key of Object.keys(values || {})) {
+    const value = values[key] == null ? '' : String(values[key]);
+    const def = defaults && defaults[key] != null ? String(defaults[key]) : '';
+    if (value === def) continue;
+    parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+  }
+  return parts.length ? '?' + parts.join('&') : '';
+}
+
 // === PURE_HELPERS_END ===
 
 // Deckel je Einkauf (perPurchaseCapUsd) gilt erst ab optionalem Datum perPurchaseCapFrom
@@ -4049,6 +4073,68 @@ for (const id of ['comboObjective', 'comboMaxCards']) {
     : 'Noch nicht berechnet — Button klicken, um die beste Aufteilung zu suchen.'));
 }
 
+// === URL-PARAMETER: Einstellungen in der Adresse spiegeln ===
+const URL_SETTING_IDS = [
+  'portfolio', 'spending', 'foreign', 'highshare', 'aishare', 'amazonshare', 'groceryshare',
+  'slippage', 'fxrisk', 'fxspread', 'tokenconv', 'tokentax', 'salaryAmount',
+  'riskProfile', 'saleFilter', 'comboObjective', 'comboMaxCards',
+  'cashtax', 'startbonus', 'reSpend', 'noFees', 'noStaking', 'curveOnly', 'showIneligible', 'salary',
+];
+
+function currentUrlSettings() {
+  const values = {};
+  for (const id of URL_SETTING_IDS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    values[id] = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value;
+  }
+  const searchBox = document.getElementById('search');
+  if (searchBox) values.q = searchBox.value;
+  return values;
+}
+
+const urlSettingDefaults = currentUrlSettings();
+
+function applySettingsFromUrl(search) {
+  let params;
+  try { params = new URLSearchParams(search || ''); } catch (e) { return; }
+  params.forEach((raw, key) => {
+    if (key === 'q') {
+      const searchBox = document.getElementById('search');
+      if (searchBox) searchBox.value = raw;
+      return;
+    }
+    if (!URL_SETTING_IDS.includes(key)) return;
+    const el = document.getElementById(key);
+    if (!el) return;
+    if (el.type === 'checkbox') {
+      if (raw === '1' || raw === 'true') el.checked = true;
+      else if (raw === '0' || raw === 'false') el.checked = false;
+      return;
+    }
+    if (el.tagName === 'SELECT') {
+      if (Array.from(el.options).some(o => o.value === raw)) el.value = raw;
+      return;
+    }
+    const min = el.min !== '' ? Number(el.min) : 0;
+    const max = el.max !== '' ? Number(el.max) : Infinity;
+    const value = clampSettingNumber(raw, { min, max });
+    if (value != null) el.value = String(value);
+  });
+  const searchBox = document.getElementById('search');
+  if (searchBox) searchText = searchBox.value.trim().toLowerCase();
+}
+
+function syncSettingsToUrl() {
+  const qs = buildSettingsQuery(currentUrlSettings(), urlSettingDefaults);
+  try {
+    history.replaceState(null, '', location.pathname + qs + location.hash);
+  } catch (e) { /* z. B. file:// oder Sandbox */ }
+}
+
+document.addEventListener('input', syncSettingsToUrl);
+document.addEventListener('change', syncSettingsToUrl);
+
 // Bedingung im Dropdown wechseln -> Zeile neu rechnen, Umsortierung animieren & Fokus/Viewport mitführen
 let activeFollowAnim = null;
 let stopFollowScrollListeners = null;
@@ -4408,6 +4494,7 @@ function safeRender() {
 }
 
 applyStandDate();
+applySettingsFromUrl(location.search);
 applyTokenPrices();
 safeRender();
 loadTokenPrices();

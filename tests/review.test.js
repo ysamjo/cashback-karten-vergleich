@@ -35,7 +35,35 @@ const {
   holdingDaysFromMonths, holdingPeriodVol, holdingPeriodLabel,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
+  clampSettingNumber, buildSettingsQuery,
 } = ctx;
+
+// URL-Parameter der Einstellungen
+test('clampSettingNumber: klemmt auf min/max, ungültig -> null', () => {
+  assert.equal(clampSettingNumber('2500', { min: 0, max: 500000 }), 2500);
+  assert.equal(clampSettingNumber('999999', { min: 0, max: 500000 }), 500000);
+  assert.equal(clampSettingNumber('-5', { min: 0, max: 100 }), 0);
+  assert.equal(clampSettingNumber('1,5', { min: 0, max: 100 }), 1.5);
+  assert.equal(clampSettingNumber('', { min: 0, max: 100 }), null);
+  assert.equal(clampSettingNumber('abc', { min: 0, max: 100 }), null);
+  assert.equal(clampSettingNumber(null, { min: 0, max: 100 }), null);
+});
+test('buildSettingsQuery: nur von Default abweichende Werte, sauber kodiert', () => {
+  const defaults = { portfolio: '0', spending: '1000', cashtax: '1', q: '' };
+  assert.equal(buildSettingsQuery(defaults, defaults), '');
+  assert.equal(buildSettingsQuery({ ...defaults, portfolio: '5000' }, defaults), '?portfolio=5000');
+  assert.equal(buildSettingsQuery({ ...defaults, cashtax: '0', q: 'N26' }, defaults), '?cashtax=0&q=N26');
+  assert.ok(buildSettingsQuery({ ...defaults, q: 'a b' }, defaults).includes('q=a%20b'));
+});
+test('URL-Parameter: Einstellungen werden beim Laden gelesen und bei Änderung geschrieben', () => {
+  assert.ok(html.includes("applySettingsFromUrl(location.search)"));
+  assert.ok(html.includes("history.replaceState(null, '', location.pathname + qs + location.hash)"));
+  assert.ok(html.includes("document.addEventListener('input', syncSettingsToUrl)"));
+  assert.ok(html.includes("document.addEventListener('change', syncSettingsToUrl)"));
+  for (const id of ['portfolio', 'spending', 'riskProfile', 'saleFilter', 'cashtax', 'noFees', 'salaryAmount', 'comboObjective']) {
+    assert.ok(html.includes(`'${id}'`), `URL-Setting ${id} fehlt`);
+  }
+});
 
 // §3.1 Eligibility
 test('isEligible: unter Mindestbetrag nicht erreichbar', () => {
