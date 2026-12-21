@@ -578,7 +578,7 @@ details.more summary:hover{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="noFees"> <span>Ohne laufende Gebühren</span><em>kein Abo / keine Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment über 3 Monate (Lock/Stake gebunden)</em></label>
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1%)</a></em></label>
-    <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestportfolio nicht erfüllt)</em></label>
+    <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestkapital nicht erfüllt)</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
     <p class="filter-note"><strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
   </div>
@@ -599,7 +599,7 @@ details.more summary:hover{color:var(--accent)}
     <ul>
       <li><strong>Kalkulierte Erträge und Kosten vor Risikoabschlag:</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. Auch diese Posten sind Annahmen, keine Garantien.</li>
       <li><strong>Risikoszenario (angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität (Profil oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
-      <li><strong>Rendite aufs Kapital vs. Umsatz (§6):</strong> Kapitalrendite = Netto ÷ <strong>eingesetztes Kapital</strong> (Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt, z. B. feste Token-Stakes COCA/CRO/FUSE/ETHFI; Prozent-Locks Wirex/Nexo stecken schon im Portfolio). Umsatzrendite = Netto ÷ Jahresumsatz. Eine Zinseszins-Anzeige steht nur noch als hypothetisches Wiederanlage-Szenario in den Details — Cashback wächst nicht automatisch mit dem Kapital.</li>
+      <li><strong>Rendite aufs Kapital vs. Umsatz (§6):</strong> Kapitalrendite = Netto ÷ <strong>eingesetztes Kapital</strong> (<code>max(Portfolio, Lock)</code> — feste Token-Stakes wie COCA/CRO/FUSE/ETHFI/XPL gelten als aus dem Portfolio finanziert und werden nicht zusätzlich addiert; Tarife oder Wege mit Lock über dem Portfolio zählen als nicht erreichbar; Prozent-Locks Wirex/Nexo sind ohnehin ≤ Portfolio). Umsatzrendite = Netto ÷ Jahresumsatz. Eine Zinseszins-Anzeige steht nur noch als hypothetisches Wiederanlage-Szenario in den Details — Cashback wächst nicht automatisch mit dem Kapital.</li>
       <li><strong>Jahr 1 vs. Folgejahre:</strong> Hat eine Karte einen Startbonus, gewinnt sie im Jahr 1 leichter als laufend. Auf jeder Karte stehen daher Jahr-1-Netto, laufender Ertrag ab Jahr 2 sowie 3-/5-Jahres-Summen; die Kartenliste ist nach Netto Jahr 1 sortiert.</li>
       <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8% werden so z. B. ~8,7%. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
     </ul>
@@ -2456,6 +2456,23 @@ function calcFxMarketSpread({ usdCard, fxOnEur, payoutUsd, cryptoCashbackToken, 
   }
   return { amountEur: 0, base: null, pct: pctEff };
 }
+function fixedLockEur(obj, tokenPrices, eurUsd) {
+  if (!obj) return 0;
+  if (obj.lockEurValue != null && obj.lockEurValue > 0) return obj.lockEurValue;
+  if (obj.lock && obj.lock.amount > 0) {
+    const p = tokenPrices && tokenPrices[obj.lock.symbol];
+    const price = (p && typeof p.usd === 'number' && p.usd > 0) ? p.usd : (obj.lock.priceUsd || 0);
+    if (price > 0 && eurUsd > 0) return (obj.lock.amount * price) / eurUsd;
+  }
+  return 0;
+}
+
+function requiredCapitalEur(obj, tokenPrices, eurUsd) {
+  if (!obj) return 0;
+  const minBal = obj.minBalanceEur != null ? obj.minBalanceEur : 0;
+  return Math.max(minBal, fixedLockEur(obj, tokenPrices, eurUsd));
+}
+
 // === PURE_HELPERS_END ===
 
 // Deckel je Einkauf (perPurchaseCapUsd) gilt erst ab optionalem Datum perPurchaseCapFrom
@@ -2678,7 +2695,6 @@ function calcCard(cfg) {
 
   let lockAmount = null;
   let lockYieldPct = 0;
-  let lockFromPortfolio = false; // true bei Prozent-Locks (stecken schon im Portfolio)
   if (tier.lockEurValue) {
     tokenLockEur = tier.lockEurValue;
     tokenName = "CRO";
@@ -2693,16 +2709,13 @@ function calcCard(cfg) {
     lockYieldPct = tier.lock.yieldPct || 0;
   } else if (card.tokenLockPct != null && card.tokenLockPct > 0) {
     tokenLockEur = portfolio * card.tokenLockPct;
-    lockFromPortfolio = true;
     lockAmount = tokenAmountFromEur(tokenName, tokenLockEur);
   } else if (tier.wpayPct) {
     tokenLockEur = portfolio * tier.wpayPct;
-    lockFromPortfolio = true;
     tokenName = "WPAY";
     lockAmount = tokenAmountFromEur("WPAY", tokenLockEur);
   } else if (tier.nexoPct) {
     tokenLockEur = portfolio * tier.nexoPct;
-    lockFromPortfolio = true;
     tokenName = "NEXO";
     lockAmount = tokenAmountFromEur("NEXO", tokenLockEur);
   }
@@ -2846,13 +2859,13 @@ function calcCard(cfg) {
 
   // Return Monats-/Jahresbasis: Monatsrate aufs eingesetzte Kapital, Jahreswert
   // mit Zinseszins ((1+Rate)^12 - 1) — Monats-Netto wird wiederangelegt gerechnet.
-  // Kapital = Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt
-  // (feste Token-Locks aus Staking wie COCA/CRO/FUSE/ETHFI); Prozent-Locks
-  // (Wirex/Nexo) stecken schon im Portfolio und werden nicht doppelt gezählt.
+  // Kapital = max(Portfolio, Lock): feste Token-Locks werden aus dem Portfolio
+  // finanziert und nicht zusätzlich addiert. Liegt ein Lock über dem Portfolio
+  // (nur bei „Nicht erreichbare Tarife anzeigen“), zählt das benötigte Kapital.
+  // Prozent-Locks (Wirex/Nexo) sind ohnehin ≤ Portfolio.
   // Basis ist dasselbe Netto wie die große Anzeige (netY1, inkl. Willkommens-
   // prämien und nach allen Kosten), damit €-Betrag und Prozentzeilen zueinander passen.
-  const externalLockEur = lockFromPortfolio ? 0 : tokenLockEur;
-  const capitalBaseEur = portfolio + externalLockEur;
+  const capitalBaseEur = Math.max(portfolio, tokenLockEur);
   const returnBaseEur = netY1Eur;
   const monthlyNetEur = returnBaseEur / 12;
   const monthlyRate = capitalBaseEur > 0 ? monthlyNetEur / capitalBaseEur : null;
@@ -2986,9 +2999,8 @@ function calcCard(cfg) {
     interestEur,
     interestNote: interestNote,
     interestAPY,
-    // Return in %: aufs eingesetzte Kapital (Portfolio + externes Lock-Kapital) bzw. auf den Jahresumsatz
+    // Return in %: aufs eingesetzte Kapital (max(Portfolio, Lock)) bzw. auf den Jahresumsatz
     capitalBaseEur,
-    externalLockEur,
     returnPortfolioPct: capitalBaseEur > 0 ? (returnBaseEur / capitalBaseEur) * 100 : null,
     returnSpendingPct: monthlySpending > 0 ? (returnBaseEur / (monthlySpending * 12 + reSpendBoostEur)) * 100 : null,
     returnMonthlyEur: monthlyNetEur,
@@ -3099,7 +3111,7 @@ function optionsFor(card) {
       obj: v,
       label: `${v.tier} · ${v.path}`,
       note: v.depositNote || null,
-      minEur: v.minBalanceEur != null ? v.minBalanceEur : 0,
+      minEur: requiredCapitalEur(v, TOKEN_PRICES, EUR_USD),
       maxEur: v.maxBalanceEur != null ? v.maxBalanceEur : null,
     }));
   }
@@ -3108,7 +3120,7 @@ function optionsFor(card) {
       obj: t,
       label: t.name,
       note: t.depositNote || null,
-      minEur: t.minBalanceEur != null ? t.minBalanceEur : 0,
+      minEur: requiredCapitalEur(t, TOKEN_PRICES, EUR_USD),
       maxEur: null,
       paths: t.paths || null,
     }));
@@ -3118,13 +3130,13 @@ function optionsFor(card) {
     // Dropdown auf der Karte; unerreichbare Stufen sind ausgegraut (disabled)
     return card.tiers.map(t => ({
       obj: t, label: t.name, note: t.depositNote || null,
-      minEur: t.minBalanceEur != null ? t.minBalanceEur : 0, maxEur: null, autoTier: true,
+      minEur: requiredCapitalEur(t, TOKEN_PRICES, EUR_USD), maxEur: null, autoTier: true,
     }));
   }
   // Nur ein automatischer Tarif: Mindestanforderung = niedrigster Tier,
   // damit isEligible() auch diese Karten strikt prüfen kann (§3.1).
   const lowestTier = card.tiers && card.tiers.length ? card.tiers[card.tiers.length - 1] : null;
-  return [{ obj: null, label: '', note: null, minEur: lowestTier && lowestTier.minBalanceEur != null ? lowestTier.minBalanceEur : 0, maxEur: null }];
+  return [{ obj: null, label: '', note: null, minEur: requiredCapitalEur(lowestTier, TOKEN_PRICES, EUR_USD), maxEur: null }];
 }
 
 function isChecked(id) {
@@ -3435,7 +3447,7 @@ function render() {
     // Freischaltungswege strikt prüfen, BEVOR gezählt wird (§3.1)
     let pathEligible = true;
     if (chosen.obj && chosen.obj.paths && chosen.obj.paths.length) {
-      pathEligible = chosen.obj.paths.some(p => p.minBalanceEur == null || portfolio >= p.minBalanceEur);
+      pathEligible = chosen.obj.paths.some(p => portfolio >= requiredCapitalEur(p, TOKEN_PRICES, EUR_USD));
       if (!pathEligible && !card.unavailable && !showIneligible) continue;
     }
     totalRows++;
@@ -3459,21 +3471,24 @@ function render() {
     if (chosen.obj && chosen.obj.paths && chosen.obj.paths.length) {
       const usablePaths = chosen.obj.paths
         .map((p, i) => ({ p, i }))
-        .filter(x => x.p.minBalanceEur == null || portfolio >= x.p.minBalanceEur);
+        .filter(x => portfolio >= requiredCapitalEur(x.p, TOKEN_PRICES, EUR_USD));
       const pool2 = usablePaths.length
         ? usablePaths
         : chosen.obj.paths.map((p, i) => ({ p, i }));
       const manualPath = pathChoice[pathKey];
-      const pIdx = pool2.some(x => x.i === manualPath) ? manualPath : pool2[0].i;
-      const picked = pool2.find(x => x.i === pIdx) || pool2[0];
+      const defaultPath = usablePaths.length
+        ? pool2[0]
+        : pool2.reduce((best, x) => requiredCapitalEur(x.p, TOKEN_PRICES, EUR_USD) < requiredCapitalEur(best.p, TOKEN_PRICES, EUR_USD) ? x : best, pool2[0]);
+      const picked = pool2.find(x => x.i === manualPath) || defaultPath;
       pathPicked = picked.p;
       pathOpts = chosen.obj.paths.map((p, i) => {
-        const price = p.lock ? ((TOKEN_PRICES[p.lock.symbol] && TOKEN_PRICES[p.lock.symbol].usd) || p.lock.priceUsd) : 0;
-        const lockEur = p.lock && price > 0 ? Math.round((p.lock.amount * price) / EUR_USD) : 0;
+        const rawLockEur = fixedLockEur(p, TOKEN_PRICES, EUR_USD);
+        const lockEur = Math.round(rawLockEur);
         return {
           index: i, label: `${p.path}${Number.isFinite(lockEur) && lockEur > 0 ? ` (~${eur0(lockEur)})` : ''}`, selected: i === picked.i,
           disabled: !pool2.some(x => x.i === i),
-          minEur: p.minBalanceEur || 0,
+          minEur: requiredCapitalEur(p, TOKEN_PRICES, EUR_USD),
+          lockDominant: rawLockEur > 0 && rawLockEur >= (p.minBalanceEur || 0),
         };
       });
       variantObj = {
@@ -3497,7 +3512,7 @@ function render() {
     r.eligible = chosenEligible && pathEligible;
     r.portfolioEur = portfolio;
     r.minRequiredEur = !chosenEligible ? (chosen.minEur || 0)
-      : (!pathEligible && pathPicked ? (pathPicked.minBalanceEur || 0) : 0);
+      : (!pathEligible && pathPicked ? requiredCapitalEur(pathPicked, TOKEN_PRICES, EUR_USD) : 0);
     r.missingEur = Math.max(0, (r.minRequiredEur || 0) - portfolio);
     r.cardName2 = card.name;
     // Konfiguration für den Kombinationsrechner: dieselben Annahmen, nur der
@@ -3551,9 +3566,13 @@ function render() {
               : 'ohne Bedingung')));
     } else {
       r.condLabel = chosen.label;
-      r.condReq = chosen.note || (chosen.minEur > 0
-        ? `ab ${Math.round(chosen.minEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert`
-        : (chosen.maxEur ? `nur unter ${Math.round(chosen.maxEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert` : 'ohne Bedingung'));
+      const minBal = chosen.obj && chosen.obj.minBalanceEur > 0 ? chosen.obj.minBalanceEur : 0;
+      const lockMin = chosen.obj ? fixedLockEur(chosen.obj, TOKEN_PRICES, EUR_USD) : 0;
+      r.condReq = chosen.note || (lockMin > 0 && lockMin >= minBal
+        ? `Token-Lock ${chosen.obj.lockEurValue > 0 ? '' : '~'}${eur0(lockMin)}`
+        : (chosen.minEur > 0
+          ? `ab ${Math.round(chosen.minEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert`
+          : (chosen.maxEur ? `nur unter ${Math.round(chosen.maxEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert` : 'ohne Bedingung')));
     }
 
     // Nicht verfügbare Karten (z. B. Ethena Pay) bleiben immer sichtbar und ausgegraut.
@@ -3651,7 +3670,7 @@ function cardHtml(r, isBest) {
   let shownLockRisk = false, shownPayoutRisk = false, shownFxRisk = false;
   if (r.pathOptions && r.pathOptions.length > 1) {
     selects.push(`<div><label>Tarif-Freischaltung</label>
-      <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? (o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : " (nicht erreichbar)") : ""}</option>`).join('')}</select>
+      <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? (o.minEur > 0 ? (o.lockDominant ? ' (zu wenig Portfolio)' : ` (ab ${eur0(o.minEur)})`) : ' (nicht erreichbar)') : ''}</option>`).join('')}</select>
       ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
       ${r.riskReserveEur > 0 ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)}%` : ''})</div>` : ''}</div>`);
     if (r.riskReserveEur > 0) shownLockRisk = true;
@@ -3767,7 +3786,7 @@ function cardHtml(r, isBest) {
     <div class="card-top">
       <div>
         <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}</div>
-        ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestportfolio <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
+        ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
         <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
@@ -3831,9 +3850,9 @@ function cardHtml(r, isBest) {
           : null) : ''}
         ${r.tokenLockEur > 0 && r.lockScenarios && r.lockScenarios.length ? detail('Lock-Szenarien (isoliert)', r.lockScenarios.filter(s => s.change < 0).map(s => `${Math.round(s.change * 100)}% → ${signed0(s.netResult)}`).join(' · ') + `<span class="sub">nur Lock-Kurs verändert, übrige Annahmen konstant; Basis: Netto vor Risikoabschlag ${signed0(r.netBeforeRiskEur)}</span>`) : ''}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
-        ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ''} · nach modelliertem Risikoabschlag</span>` : ''}` : null)}
+        ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.tokenLockEur > 0 ? ` (${eur0(r.capitalBaseEur)}, davon Lock ${eur0(r.tokenLockEur)})` : ''} · nach modelliertem Risikoabschlag</span>` : ''}` : null)}
         ${detail('Wiederanlage-Szenario (hypothetisch)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital — nur wenn das Monats-Netto jeweils mit der Monatsrate verzinst/wiederangelegt würde; Cashback wächst nicht automatisch mit dem Kapital. Nicht Teil der Hauptansicht (§6).</span>` : null)}
-        ${r.capitalReturnPct != null ? detail('Return aufs Kapital/Jahr', `${pct1(r.capitalReturnPct)}<span class="sub">Netto nach Risikoabschlag ÷ eingesetztes Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ` (${eur0(r.capitalBaseEur)})`}</span>`) : ''}
+        ${r.capitalReturnPct != null ? detail('Return aufs Kapital/Jahr', `${pct1(r.capitalReturnPct)}<span class="sub">Netto nach Risikoabschlag ÷ eingesetztes Kapital${r.tokenLockEur > 0 ? ` (${eur0(r.capitalBaseEur)}, davon Lock ${eur0(r.tokenLockEur)})` : ` (${eur0(r.capitalBaseEur)})`}</span>`) : ''}
         ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">Netto nach Risikoabschlag ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
         ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
