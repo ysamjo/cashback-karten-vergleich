@@ -27,7 +27,7 @@ vm.runInContext(
   ctx,
 );
 const {
-  isEligible, getBestCard, getRecommendations, breakEvenTokenDrop,
+  isEligible, getBestCard, getRecommendations, isHiddenBySaleFilter, breakEvenTokenDrop,
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
@@ -85,15 +85,40 @@ test('getRecommendations: Kategorien aus sichtbaren Zeilen', () => {
   assert.equal(recs.noCryptoSale.netY1, 500);
   assert.equal(recs.lowRiskDeduction.netY1, 200);
 });
-test('Filter: Krypto- und Stablecoin-Verkauf plus MiCA-/DAC8-Hinweis verdrahtet', () => {
-  for (const id of ['taxSimple', 'noCryptoSale', 'noStablecoinSale']) {
-    assert.ok(html.includes(`id="${id}"`), `Checkbox ${id} fehlt`);
-    assert.ok(html.includes(`document.getElementById('${id}').addEventListener('change', safeRender)`), `Listener ${id} fehlt`);
+test('isHiddenBySaleFilter: Dropdown-Optionen schließen getrennt oder zusammen aus', () => {
+  const clean = { sellsCrypto: false, sellsStablecoin: false };
+  const cryptoOnly = { sellsCrypto: true, sellsStablecoin: false };
+  const stableOnly = { sellsCrypto: false, sellsStablecoin: true };
+  const both = { sellsCrypto: true, sellsStablecoin: true };
+  for (const filter of ['all', undefined, 'unknown']) {
+    for (const r of [clean, cryptoOnly, stableOnly, both]) {
+      assert.equal(isHiddenBySaleFilter(filter, r), false);
+    }
   }
-  assert.ok(html.includes("(taxSimple && (r.sellsCrypto || r.sellsStablecoin)) || (noCryptoSale && r.sellsCrypto) || (noStablecoinSale && r.sellsStablecoin)"));
+  assert.equal(isHiddenBySaleFilter('noCrypto', cryptoOnly), true);
+  assert.equal(isHiddenBySaleFilter('noCrypto', both), true);
+  assert.equal(isHiddenBySaleFilter('noCrypto', stableOnly), false);
+  assert.equal(isHiddenBySaleFilter('noStablecoin', stableOnly), true);
+  assert.equal(isHiddenBySaleFilter('noStablecoin', both), true);
+  assert.equal(isHiddenBySaleFilter('noStablecoin', cryptoOnly), false);
+  for (const r of [cryptoOnly, stableOnly, both]) {
+    assert.equal(isHiddenBySaleFilter('strict', r), true);
+  }
+  assert.equal(isHiddenBySaleFilter('strict', clean), false);
+});
+test('Filter: Dropdown Krypto-/Stablecoin-Verkauf plus MiCA-/DAC8-Hinweis verdrahtet', () => {
+  assert.ok(html.includes('id="saleFilter"'), 'Dropdown saleFilter fehlt');
+  for (const id of ['taxSimple', 'noCryptoSale', 'noStablecoinSale']) {
+    assert.ok(!html.includes(`id="${id}"`), `alte Checkbox ${id} sollte entfernt sein`);
+  }
+  for (const value of ['all', 'noCrypto', 'noStablecoin', 'strict']) {
+    assert.ok(html.includes(`<option value="${value}"`), `Option ${value} fehlt`);
+  }
+  assert.ok(html.includes("document.getElementById('saleFilter').addEventListener('change', safeRender)"));
+  assert.ok(html.includes('isHiddenBySaleFilter(saleFilter, r)'));
   assert.ok(html.includes('DAC8'));
   assert.ok(html.includes('MiCA'));
-  assert.ok(html.includes('Solid (EUR = EURC)'));
+  assert.ok(html.includes('deren EUR-Bestand EURC ist'));
 });
 test('CoinGecko-Links: kanonischer EN-Pfad (WPAY /de/ war Page not found)', () => {
   assert.ok(html.includes('https://www.coingecko.com/en/coins/${p.id}'));

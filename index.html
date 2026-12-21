@@ -102,7 +102,7 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .advanced-inputs[open] summary::before{transform:rotate(45deg);margin-top:2px}
 .advanced-inputs summary:hover{text-decoration:underline;text-underline-offset:2px}
 .advanced-inputs[open] summary{margin-bottom:14px}
-.input-group select,.cond-select,.combo-field select{
+.input-group select,.cond-select,.combo-field select,.filter-select select{
   padding:9px 30px 9px 11px;border:1px solid #cfd8d0;border-radius:var(--radius-sm);
   font-size:.9rem;font-family:inherit;background-color:#fbfcfa;color:var(--ink);cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6a62' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -110,8 +110,9 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
   appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s;
 }
 .input-group select{flex:1 1 auto;min-width:0;width:100%}
-.input-group select:hover,.cond-select:hover,.combo-field select:hover{border-color:#aebbb1}
-.input-group select:focus,.cond-select:focus,.combo-field select:focus{outline:none;background-color:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.filter-select select{width:100%}
+.input-group select:hover,.cond-select:hover,.combo-field select:hover,.filter-select select:hover{border-color:#aebbb1}
+.input-group select:focus,.cond-select:focus,.combo-field select:focus,.filter-select select:focus{outline:none;background-color:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 /* Filter */
 .filters-block{margin-top:18px;padding-top:15px;border-top:1px solid var(--line-soft)}
@@ -140,6 +141,10 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .filter > .salary-amount{grid-column:2;grid-row:2;margin-top:3px}
 .filter:has(.salary-amount) > em{grid-row:3}
 .filter:has(.salary-amount){grid-column:1/-1}
+.filter-select{display:grid;grid-template-columns:minmax(0,1fr);row-gap:3px;cursor:default}
+.filter-select:hover{background:transparent}
+.filter-select > label{grid-column:1;font-weight:550;font-size:.9rem;line-height:1.35;color:var(--ink)}
+.filter-select > em{grid-column:1;font-style:normal;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
 .salary-amount{display:inline-flex;align-items:center;gap:6px;justify-self:start}
 .salary-amount input[type="number"]{
   width:100px;padding:5px 9px;border:1px solid #cfd8d0;border-radius:8px;background:#fff;
@@ -367,7 +372,7 @@ details.more summary:hover{color:var(--accent)}
   .inputs > .input-group:last-child:nth-child(odd){grid-column:1/-1}
   .input-group label{font-size:.78rem}
   .input-group input[type="number"]{padding:7px 9px;font-size:1.12rem;border-radius:9px}
-  .input-group select,.cond-select,.combo-field select{font-size:.86rem;padding-top:8px;padding-bottom:8px}
+  .input-group select,.cond-select,.combo-field select,.filter-select select{font-size:.86rem;padding-top:8px;padding-bottom:8px}
   .input-group .hint{font-size:.78rem;line-height:1.4;margin-top:5px}
   .advanced-inputs{margin-top:12px;padding-top:10px}
   .advanced-inputs summary{font-size:.82rem;min-height:44px}
@@ -557,9 +562,16 @@ details.more summary:hover{color:var(--accent)}
   <div class="filters-block">
   <div class="filters-title">Annahmen &amp; Filter</div>
   <div class="filters">
-    <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto- oder Stablecoin-Verkauf für die Zahlung (streng — beide Verkaufsfilter zusammen)</em></label>
-    <label class="filter"><input type="checkbox" id="noCryptoSale"> <span>Ohne Krypto-Verkauf</span><em>blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen</em></label>
-    <label class="filter"><input type="checkbox" id="noStablecoinSale"> <span>Ohne Stablecoin-Verkauf</span><em>blendet Karten/Tarife aus, die Stablecoins (USDC, USDT, EURC, EURx …) für die Zahlung abbuchen/verkaufen — z. B. Solid (EUR = EURC)</em></label>
+    <div class="filter filter-select">
+      <label for="saleFilter">Krypto-/Stablecoin-Verkauf</label>
+      <select id="saleFilter">
+        <option value="all" selected>Alle Karten (Standard)</option>
+        <option value="noCrypto">Ohne Krypto-Verkauf (volatile Coins)</option>
+        <option value="noStablecoin">Ohne Stablecoin-Verkauf (z. B. Solid)</option>
+        <option value="strict">Ohne Krypto- &amp; Stablecoin-Verkauf (steuer-einfach)</option>
+      </select>
+      <em>volatile Coins (BTC, ETH …) und Stablecoins (USDC, USDT, EURC …, z. B. Solid) getrennt oder zusammen ausblenden</em>
+    </div>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375% auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
     <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
@@ -568,7 +580,7 @@ details.more summary:hover{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1%)</a></em></label>
     <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestportfolio nicht erfüllt)</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
-    <p class="filter-note"><strong>MiCA-/Steuer-Hinweis:</strong> MiCA ist Aufsichtsrecht (Lizenz, Stablecoin-Regeln), kein Steuermeldesystem. EU-Kryptoanbieter melden Transaktionen über DAC8 an die Finanzbehörden (ab 2026, erste Auswertung 2027). Gemeldet ≠ besteuert: Steuer entsteht erst bei Veräußerung/Einkünften; die Filter meiden nur Zwangsverkäufe bzw. Stablecoin-Abbuchungen je Zahlung — sie machen Karten nicht unsichtbar.</p>
+    <p class="filter-note"><strong>MiCA-/Steuer-Hinweis:</strong> MiCA ist Aufsichtsrecht (Lizenz, Stablecoin-Regeln), kein Steuermeldesystem. EU-Kryptoanbieter melden Transaktionen über DAC8 an die Finanzbehörden (ab 2026, erste Auswertung 2027). Gemeldet ≠ besteuert: Steuer entsteht erst bei Veräußerung/Einkünften; die Filterauswahl meidet nur Zwangsverkäufe bzw. Stablecoin-Abbuchungen je Zahlung — sie macht Karten nicht unsichtbar.</p>
   </div>
   </div>
 </section>
@@ -606,7 +618,7 @@ details.more summary:hover{color:var(--accent)}
 
 <div class="footer">
   <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ · CRO 0,035500 $ · XPL 0,024360 $ (Stand 17.12.2026, Live-Abfrage läuft)</p>
-  <p><strong>Steuer-/Verkaufsfilter</strong> — „Nur steuer-einfach“ blendet Karten/Tarife mit Krypto- oder Stablecoin-Verkauf für die Zahlung aus (<code>sellsCrypto</code>/<code>sellsStablecoin</code>), „Ohne Krypto-Verkauf“ nur volatile Coins (BTC, ETH …), „Ohne Stablecoin-Verkauf“ nur Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist). Cashback als Punkte/Coins ist kein Verkauf. MiCA ist Aufsichtsrecht (Lizenz/Stablecoin-Regeln), kein Steuermeldesystem; EU-Kryptoanbieter melden Transaktionen über DAC8 an die Finanzbehörden (ab 2026, erste Auswertung 2027). Gemeldet ≠ besteuert: Die Meldung löst keine Steuer aus, besteuert wird erst die Veräußerung/Einkünfte.</p>
+  <p><strong>Steuer-/Verkaufsfilter</strong> — Dropdown „Krypto-/Stablecoin-Verkauf“ (eine Auswahl statt Kombination): „Ohne Krypto-Verkauf“ blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen (<code>sellsCrypto</code>), „Ohne Stablecoin-Verkauf“ solche mit Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist; <code>sellsStablecoin</code>), „Ohne Krypto- &amp; Stablecoin-Verkauf (steuer-einfach)“ beide zusammen. Cashback als Punkte/Coins ist kein Verkauf. MiCA ist Aufsichtsrecht (Lizenz/Stablecoin-Regeln), kein Steuermeldesystem; EU-Kryptoanbieter melden Transaktionen über DAC8 an die Finanzbehörden (ab 2026, erste Auswertung 2027). Gemeldet ≠ besteuert: Die Meldung löst keine Steuer aus, besteuert wird erst die Veräußerung/Einkünfte.</p>
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment über 3 Monate aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar), COCA (Lock für die Dauer der Mitgliedschaft, 30 Tage Cooldown).</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
@@ -2123,6 +2135,8 @@ function selectTier(card, portfolio) {
 }
 
 // === PURE_HELPERS_BEGIN ===
+const SALE_FILTERS = ['all', 'noCrypto', 'noStablecoin', 'strict'];
+
 // Reine Funktionen ohne DOM-Zugriff (ausser injiziertem doc bei readNumber).
 // tests/review.test.js extrahiert diesen Block und prüft ihn isoliert.
 function isEligible(option, portfolio) {
@@ -2137,6 +2151,14 @@ function getBestCard(rows) {
     if (!Number.isFinite(row.netY1) || row.netY1 <= 0) return best;
     return (!best || row.netY1 > best.netY1) ? row : best;
   }, null);
+}
+
+function isHiddenBySaleFilter(filter, row) {
+  if (!row) return false;
+  if (filter === 'strict') return !!(row.sellsCrypto || row.sellsStablecoin);
+  if (filter === 'noCrypto') return !!row.sellsCrypto;
+  if (filter === 'noStablecoin') return !!row.sellsStablecoin;
+  return false;
 }
 
 function getRecommendations(rows) {
@@ -3348,9 +3370,8 @@ function render() {
   const reSpend = isChecked('reSpend');
   const slippage = readNumber('slippage', { max: 100 });
   const salaryAmount = readNumber('salaryAmount', { max: 20000 });
-  const taxSimple = isChecked('taxSimple');
-  const noCryptoSale = isChecked('noCryptoSale');
-  const noStablecoinSale = isChecked('noStablecoinSale');
+  const saleFilterEl = document.getElementById('saleFilter');
+  const saleFilter = saleFilterEl && SALE_FILTERS.includes(saleFilterEl.value) ? saleFilterEl.value : 'all';
   const noFees = isChecked('noFees');
   const noStaking = isChecked('noStaking');
   const curveOnly = isChecked('curveOnly');
@@ -3364,7 +3385,7 @@ function render() {
   const calcKey = JSON.stringify({
     portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, groceryShare, fxRiskInput, fxSpread,
     tokenConv, tokenTax, cashbackTax, includeBonus, reSpend, slippage, salaryAmount,
-    taxSimple, noCryptoSale, noStablecoinSale, noFees, noStaking, curveOnly, showIneligible, riskProfile,
+    saleFilter, noFees, noStaking, curveOnly, showIneligible, riskProfile,
     choiceByCard, fundingChoice, pathChoice, payoutChoice, coinRiskChoice,
     prices: Object.values(TOKEN_PRICES).map(p => p.usd),
   });
@@ -3537,7 +3558,7 @@ function render() {
 
     // Nicht verfügbare Karten (z. B. Ethena Pay) bleiben immer sichtbar und ausgegraut.
     if (!r.unavailable) {
-      if ((taxSimple && (r.sellsCrypto || r.sellsStablecoin)) || (noCryptoSale && r.sellsCrypto) || (noStablecoinSale && r.sellsStablecoin)) { hiddenTax++; continue; }
+      if (isHiddenBySaleFilter(saleFilter, r)) { hiddenTax++; continue; }
       if (noFees && r.annualFeeEur > 0) { hiddenFees++; continue; }
       if (noStaking && r.lockMonths > 3) { hiddenStaking++; continue; }
       if (curveOnly && r.curve !== true) { hiddenCurve++; continue; }
@@ -3860,9 +3881,7 @@ function syncNumber(id) {
 ['portfolio', 'spending', 'highshare', 'aishare', 'amazonshare', 'groceryshare', 'foreign', 'fxrisk', 'fxspread', 'tokenconv', 'tokentax', 'slippage', 'salaryAmount'].forEach(syncNumber);
 
 document.getElementById('salary').addEventListener('change', safeRender);
-document.getElementById('taxSimple').addEventListener('change', safeRender);
-document.getElementById('noCryptoSale').addEventListener('change', safeRender);
-document.getElementById('noStablecoinSale').addEventListener('change', safeRender);
+document.getElementById('saleFilter').addEventListener('change', safeRender);
 document.getElementById('cashtax').addEventListener('change', safeRender);
 document.getElementById('startbonus').addEventListener('change', safeRender);
 document.getElementById('reSpend').addEventListener('change', safeRender);
