@@ -424,7 +424,7 @@ details.more summary:hover{color:var(--accent)}
   <div class="hero-main">
     <h1 class="ts-title">Cashback-Karten im Vergleich</h1>
   </div>
-  <dl class="hero-meta" aria-label="Datenstand und Risikodaten">
+  <dl class="hero-meta" aria-label="Datenstand">
     <div class="fact">
       <dt>Im Vergleich</dt>
       <dd id="hero-count">39 Karten · 81 Tarife</dd>
@@ -432,10 +432,6 @@ details.more summary:hover{color:var(--accent)}
     <div class="fact">
       <dt>Konditionen geprüft</dt>
       <dd data-stand>17.12.2026</dd>
-    </div>
-    <div class="fact">
-      <dt>Risikodaten</dt>
-      <dd id="hero-risk-asof">16.12.2026</dd>
     </div>
   </dl>
 </header>
@@ -4085,10 +4081,7 @@ const DATA_ASOF = "17.12.2026"; // Kartenkonditionen geprüft
 function applyStandDate() {
   document.querySelectorAll('[data-stand]').forEach(el => { el.textContent = DATA_ASOF; });
 }
-function applyHeaderMeta() {
-  const riskAsofEl = document.getElementById('hero-risk-asof');
-  if (riskAsofEl) riskAsofEl.textContent = TOKEN_RISK_ASOF;
-}
+
 
 function safeRender() {
   try { render(); } catch (err) {
@@ -4105,7 +4098,6 @@ function safeRender() {
 }
 
 applyStandDate();
-applyHeaderMeta();
 applyTokenPrices();
 safeRender();
 loadTokenPrices();

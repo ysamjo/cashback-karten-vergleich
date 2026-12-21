@@ -32,7 +32,7 @@ Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda
 ## Lokal testen
 `index.html` im Browser öffnen (`file://`).
 
-Die Seite ist weiterhin eine einzelne HTML-Datei; die Schrift Figtree (SIL Open Font License, siehe `OFL.txt`) ist als WOFF2 direkt eingebettet. Der Header zeigt ohne Unterzeile die Datenbasis als Faktenzeile (Karten/Tarife, Konditionen-Stand, Risikodaten).
+Die Seite ist weiterhin eine einzelne HTML-Datei; die Schrift Figtree (SIL Open Font License, siehe `OFL.txt`) ist als WOFF2 direkt eingebettet. Der Header zeigt ohne Unterzeile die Datenbasis als Faktenzeile (Karten/Tarife, Konditionen-Stand).
 
 Automatisierte Tests der Review-Helfer (Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Break-even/Szenarien, Folgejahre, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, Kombinationsrechner/DP) sowie eine Struktur-/Konsistenzprüfung aller Kartendaten (eindeutige Namen, Pflichtfelder, Raten 0–1, Caps ≥ 0, aufsteigende Bänder, Regressionschecks Bitget/Pulsar/Oobit) laufen ohne Build mit dem Node-Test-Runner:
 
