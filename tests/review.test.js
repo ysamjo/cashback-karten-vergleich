@@ -29,7 +29,7 @@ vm.runInContext(
 const {
   isEligible, getBestCard, getRecommendations, breakEvenTokenDrop,
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
-  validateSpendingShares, debounce, readNumber, fmtEur, fmtPct,
+  validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
 } = ctx;
@@ -185,11 +185,28 @@ test('readNumber: geklemmter Wert wird ins Feld geschrieben (sichtbar)', () => {
   readNumber('portfolio', {}, { getElementById: () => okNode });
   assert.equal(okNode.value, '1234');
 });
-test('validateSpendingShares: KI + Amazon > 100 % ungültig', () => {
+test('validateSpendingShares: KI + Amazon + Lebensmittel > 100 % ungültig', () => {
   assert.equal(validateSpendingShares({ aiShare: 50, amazonShare: 80 }).valid, false);
   const ok = validateSpendingShares({ aiShare: 20, amazonShare: 30 });
   assert.equal(ok.valid, true);
   assert.equal(ok.remaining, 50);
+  assert.equal(validateSpendingShares({ aiShare: 40, amazonShare: 30, groceryShare: 40 }).valid, false);
+  const okCat = validateSpendingShares({ aiShare: 10, amazonShare: 5, groceryShare: 20 });
+  assert.equal(okCat.valid, true);
+  assert.equal(okCat.remaining, 65);
+});
+test('categoryAdjustedRate: Kategorie-Budget im Gesamtumsatz, Rest Basisrate', () => {
+  const approx = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
+  const cats = [{ share: 0.2, rate: 0.02 }];
+  // Einzelkarte: 20% des Umsatzes zur Bonusrate, 80% Basis
+  approx(categoryAdjustedRate(0.005, cats, 1000, 1000), 0.8 * 0.005 + 0.2 * 0.02);
+  // Kombination: nur bis zum Budget (200 € von 1000 €) gibt es die Bonusrate
+  approx(categoryAdjustedRate(0.005, cats, 200, 1000), 0.02);
+  approx(categoryAdjustedRate(0.005, cats, 100, 1000), 0.02);
+  approx(categoryAdjustedRate(0.005, cats, 300, 1000), (200 * 0.02 + 100 * 0.005) / 300);
+  // Keine Kategorie oder Anteil 0 -> Basisrate
+  approx(categoryAdjustedRate(0.01, [], 500, 1000), 0.01);
+  approx(categoryAdjustedRate(0.01, [{ share: 0, rate: 0.05 }], 500, 1000), 0.01);
 });
 
 // §9 Formatierung: 0 != null, de-DE-Dezimalkomma
@@ -421,4 +438,11 @@ test('Karten: neue Einträge (Bitget, Pulsar, Oobit) korrekt modelliert', () => 
   assert.equal(oobit.variants[0].rate, 0.10);
   // Deblock bewusst nicht aufgenommen (kein Cashback)
   assert.equal(byName('Deblock'), undefined, 'Deblock sollte nicht als Karte existieren');
+});
+
+test('Karten: SumUp Lebensmittel-Rate (2%) modelliert', () => {
+  const sumup = cards.find(c => c.name === 'SumUp');
+  assert.ok(sumup, 'SumUp fehlt');
+  assert.equal(sumup.groceryRate, 0.02);
+  assert.equal(sumup.monthlyCapEur, 10);
 });

@@ -492,6 +492,14 @@ details.more summary:hover{color:var(--accent)}
         <div class="hint">Anteil deines Umsatzes bei Amazon.de — Sonder-Cashback bei der Amazon Visa (1% statt 0,5%)</div>
       </div>
       <div class="input-group">
+        <label for="groceryshare">Anteil Lebensmittel</label>
+        <div class="value-row">
+          <input type="number" id="groceryshare" value="0" min="0" max="100" step="5">
+          <span class="unit">%</span>
+        </div>
+        <div class="hint">Anteil deines Umsatzes für Lebensmittel/Supermärkte — Bonus nur bei Karten mit Lebensmittel-Rate (SumUp: 2% Supermärkte, im Monats-Cap enthalten)</div>
+      </div>
+      <div class="input-group">
         <label for="slippage">Slippage Krypto-Einzahlung</label>
         <div class="value-row">
           <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
@@ -593,7 +601,7 @@ details.more summary:hover{color:var(--accent)}
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment über 3 Monate aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar), COCA (Lock für die Dauer der Mitgliedschaft, 30 Tage Cooldown).</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
-  <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5%) und <code>amazonRate</code> (Amazon Visa: 1% statt 0,5% auf Amazon.de, sonst Basisrate). Ohne Angabe (0%) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3% Fahrten/Lieferdienste und 20% auf ausgewählte Abos, SumUp bis 5% bei teilnehmenden Händlern (Supermärkte 2%), MiniPay 5% auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
+  <p><strong>KI-Tools, Amazon und Lebensmittel</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor), Amazon.de und Lebensmittel/Supermärkte. Bonus-Kategorien sind bewusst auf diese drei beschränkt: <code>aiRate</code> (MiniPay: 5%), <code>amazonRate</code> (Amazon Visa: 1% statt 0,5% auf Amazon.de) und <code>groceryRate</code> (SumUp: 2% Supermärkte, im Monats-Cap enthalten). Ohne Angabe (0%) zählt nur die Basisrate. Im Kombinationsrechner darf eine Karte mit passender Kategorie-Rate bis zum Kategorie-Budget (Anteil × Gesamtumsatz) auf dieser Kategorie rechnen, der Rest zur Basisrate — so kann z. B. der Lebensmittel-Anteil gezielt auf SumUp liegen, während der übrige Umsatz auf einer anderen Karte läuft. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3% Fahrten/Lieferdienste und 20% auf ausgewählte Abos, SumUp bis 5% bei teilnehmenden Händlern (nur Hinweis), MiniPay 5% auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
   <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0% Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5%, Tria 1%, BitMart 1,3%) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49%), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5%), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7%, gewählter Szenario-Abschlag 3% (2025 lag die Volatilität bei 9,4%). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
   <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90% Wert) oder FUSE (100%) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
@@ -622,7 +630,7 @@ details.more summary:hover{color:var(--accent)}
     </label>
     <button type="button" class="combo-run ts-button" id="comboRun"><span>Beste Kombination berechnen</span></button>
   </div>
-  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 3 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
+  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 3 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden nur bis zu ihrem Budget aus dem Gesamtumsatz auf Karten mit passender Kategorie-Rate angerechnet (z. B. 20% Lebensmittel auf SumUp); der Rest läuft zur Basisrate. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
   <div id="comboResult" class="combo-result" aria-live="polite"></div>
 </section>
 
@@ -1575,7 +1583,8 @@ const cards = [
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0.005 },
     ],
-    // bis 5% bei teilnehmenden SumUp-Händlern / 2% Supermärkte nur als Hinweis in notes
+    // 2% Supermärkte (anteilig über "Anteil Lebensmittel"); bis 5% bei teilnehmenden Händlern nur Hinweis
+    groceryRate: 0.02,
     cashbackCurrency: "EUR (Cashback)",
     monthlyCapEur: 10, // max. 10 € Cashback je 30 Tage
     tokenLockPct: 0,
@@ -1584,7 +1593,7 @@ const cards = [
     fxFee: 0, // kein eigenes FX-Entgelt laut Preisverzeichnis
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "0,5% sonstige Kartenzahlungen; bis 5% bei teilnehmenden SumUp-Händlern (Supermärkte 2%), Raten in App variabel; max. 10 € Cashback/30 Tage; kostenloses E-Geld-Konto (SumUp EU Payments UAB) ohne Einlagensicherung; 3× ATM/Monat kostenlos, Fremdwährungs-ATM danach 2%",
+    notes: "0,5% sonstige Kartenzahlungen; 2% Supermärkte (über 'Anteil Lebensmittel' modelliert); bis 5% bei teilnehmenden SumUp-Händlern (nur Hinweis), Raten in App variabel; max. 10 € Cashback/30 Tage; kostenloses E-Geld-Konto (SumUp EU Payments UAB) ohne Einlagensicherung; 3× ATM/Monat kostenlos, Fremdwährungs-ATM danach 2%",
     requiresSalary: false,
   },
   {
@@ -2183,10 +2192,35 @@ function calculateReturnMetrics({ annualNet, annualSpending, capital }) {
   };
 }
 
-function validateSpendingShares({ aiShare, amazonShare }) {
-  const total = (aiShare || 0) + (amazonShare || 0);
+// Effektive Cashback-Rate mit Kategorie-Anteilen.
+// Kategorien: [{ share: 0..1, rate }] (nur Kategorien, die die Karte bebonust).
+// totalSpendEur ist der Gesamtumsatz, auf den sich die Anteile beziehen;
+// im Kombinationsrechner darf eine Karte bis zu ihrem Kategorie-Budget
+// (share × Gesamtumsatz) bekommen, der Rest ihres Umsatzes läuft zur Basisrate.
+function categoryAdjustedRate(baseRate, categories, spendEur, totalSpendEur) {
+  if (!Number.isFinite(baseRate)) return baseRate;
+  const cats = (categories || []).filter(c => c && Number.isFinite(c.share) && c.share > 0 && Number.isFinite(c.rate));
+  if (!cats.length || !(spendEur > 0)) return baseRate;
+  const total = totalSpendEur > 0 ? totalSpendEur : spendEur;
+  let remaining = spendEur;
+  let weighted = baseRate * spendEur;
+  const sorted = cats.slice().sort((a, b) => (b.rate - baseRate) - (a.rate - baseRate));
+  for (const c of sorted) {
+    const premium = c.rate - baseRate;
+    if (premium <= 0) continue;
+    const used = Math.min(c.share * total, remaining);
+    if (used > 0) {
+      weighted += premium * used;
+      remaining -= used;
+    }
+  }
+  return weighted / spendEur;
+}
+
+function validateSpendingShares({ aiShare, amazonShare, groceryShare = 0 }) {
+  const total = (aiShare || 0) + (amazonShare || 0) + (groceryShare || 0);
   if (total > 100) {
-    return { valid: false, message: `Die Umsatzanteile (KI-Tools + Amazon) ergeben ${total}%. Maximal 100% sind möglich — die Anteile werden proportional normiert.` };
+    return { valid: false, message: `Die Umsatzanteile (KI-Tools + Amazon + Lebensmittel) ergeben ${total}%. Maximal 100% sind möglich — die Anteile werden proportional normiert.` };
   }
   return { valid: true, remaining: 100 - total };
 }
@@ -2424,6 +2458,7 @@ function calcCard(cfg) {
     foreignPct, highSharePct, salary, fundingOpt, aiSharePct, fxRiskPct,
     cashbackTaxPct, includeBonus, slippagePct, payoutOpt,
     reSpend = false, tokenConvPct = 0, tokenTaxPct = 0, amazonSharePct = 0,
+    grocerySharePct = 0, comboTotalSpendingEur = null,
   } = cfg || {};
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
@@ -2476,26 +2511,34 @@ function calcCard(cfg) {
     const rate = payoutOpt && payoutOpt.rate != null ? payoutOpt.rate : (tier.rate || 0);
     cashbackRateDisplay = pct(rate);
 
-    // KI-Tools: Anteil (% vom Umsatz) als eigener Slice zur KI-Rate
-    // (card.aiRate, z. B. MiniPay 5%) — Default 0% = nur Basisrate.
-    // Andere Bonus-Kategorien (Reisen, Fahrten, Supermärkte) nur als Hinweis.
-    let effRate = rate;
+    // Kategorie-Boni: KI-Tools (card.aiRate, z. B. MiniPay 5%),
+    // Amazon.de (card.amazonRate) und Lebensmittel/Supermärkte (card.groceryRate,
+    // z. B. SumUp 2%). Anteile kommen global aus den Eingaben; andere
+    // Bonus-Kategorien (Reisen, Fahrten, SumUp-Partner) bleiben Hinweis.
     const clampPct = v => Math.min(100, Math.max(0, v || 0));
     let aiShare = card.aiRate != null ? clampPct(aiSharePct) / 100 : 0;
     let amazonShare = card.amazonRate != null ? clampPct(amazonSharePct) / 100 : 0;
-    // Falls eine Karte je beide Sonderraten hätte: Gesamtanteil auf 100% deckeln
-    if (aiShare + amazonShare > 1) {
-      const total = aiShare + amazonShare;
-      aiShare /= total;
-      amazonShare /= total;
+    let groceryShare = card.groceryRate != null ? clampPct(grocerySharePct) / 100 : 0;
+    // Falls eine Karte mehrere Sonderraten hätte: Gesamtanteil auf 100% deckeln
+    const categoryShareSum = aiShare + amazonShare + groceryShare;
+    if (categoryShareSum > 1) {
+      aiShare /= categoryShareSum;
+      amazonShare /= categoryShareSum;
+      groceryShare /= categoryShareSum;
     }
-    if (aiShare > 0 || amazonShare > 0) {
-      effRate = rate * (1 - aiShare - amazonShare)
-        + (aiShare > 0 ? card.aiRate * aiShare : 0)
-        + (amazonShare > 0 ? card.amazonRate * amazonShare : 0);
-      const rateParts = [pct(rate)];
+    const categoryRates = [];
+    if (aiShare > 0) categoryRates.push({ key: 'ai', share: aiShare, rate: card.aiRate });
+    if (amazonShare > 0) categoryRates.push({ key: 'amazon', share: amazonShare, rate: card.amazonRate });
+    if (groceryShare > 0) categoryRates.push({ key: 'grocery', share: groceryShare, rate: card.groceryRate });
+    const baseRate = rate;
+    let effRate = categoryRates.length
+      ? categoryAdjustedRate(baseRate, categoryRates, 1, 1)
+      : baseRate;
+    if (categoryRates.length) {
+      const rateParts = [pct(baseRate)];
       if (aiShare > 0) rateParts.push(`${pct(card.aiRate)} auf KI-Tools (Anteil ${Math.round(aiShare * 100)}%)`);
       if (amazonShare > 0) rateParts.push(`${pct(card.amazonRate)} auf Amazon.de (Anteil ${Math.round(amazonShare * 100)}%)`);
+      if (groceryShare > 0) rateParts.push(`${pct(card.groceryRate)} auf Lebensmittel (Anteil ${Math.round(groceryShare * 100)}%)`);
       cashbackRateDisplay = rateParts.join(' · ');
     }
     nominalRate = effRate;
@@ -2510,7 +2553,17 @@ function calcCard(cfg) {
     if (activeCap != null && effRate > 0) topRateSpendEur = activeCap / (effRate * EUR_USD);
 
     rawMonthCashback = (spendEur) => {
-      let c = capEligibleUsd(spendEur, highSharePct, activePerPurchaseCapUsd(card)) * effRate;
+      // Im Kombinationsrechner beziehen sich die Kategorie-Anteile auf den
+      // Gesamtumsatz (comboTotalSpendingEur), damit z. B. 20% Lebensmittel
+      // gezielt bis zu diesem Budget auf SumUp liegen können. Im Einzelvergleich
+      // (ohne comboTotalSpendingEur) gilt der globale Mix auf der ganzen Karte.
+      const totalForCats = (Number.isFinite(comboTotalSpendingEur) && comboTotalSpendingEur > 0)
+        ? comboTotalSpendingEur
+        : spendEur;
+      const adjustedRate = categoryRates.length
+        ? categoryAdjustedRate(baseRate, categoryRates, spendEur, totalForCats)
+        : baseRate;
+      let c = capEligibleUsd(spendEur, highSharePct, activePerPurchaseCapUsd(card)) * adjustedRate;
       if (activeCap != null && c > activeCap) c = activeCap;
       return c;
     };
@@ -2864,6 +2917,8 @@ function calcCard(cfg) {
     aiSharePct: card.aiRate != null ? Math.min(100, Math.max(0, aiSharePct || 0)) : 0,
     amazonRate: card.amazonRate != null ? card.amazonRate : null,
     amazonSharePct: card.amazonRate != null ? Math.min(100, Math.max(0, amazonSharePct || 0)) : 0,
+    groceryRate: card.groceryRate != null ? card.groceryRate : null,
+    grocerySharePct: card.groceryRate != null ? Math.min(100, Math.max(0, grocerySharePct || 0)) : 0,
     spendFeePct: card.spendFeePct || 0,
     usdDenominated,
     usdFloatEur,
@@ -3124,6 +3179,21 @@ function renderComboResult(result, objectiveKey, spendingEur) {
     val.className = 'combo-part-val';
     val.textContent = fmtVal(part.value);
     box.append(name, alloc, val);
+    const catBits = [];
+    const addCat = (label, rate, sharePct) => {
+      if (rate == null || !(sharePct > 0) || !(part.monthlyEur > 0) || !(spendingEur > 0)) return;
+      const used = Math.min(part.monthlyEur, spendingEur * sharePct / 100);
+      if (used > 0.5) catBits.push(`${Math.round(used).toLocaleString('de-DE')} € ${label} @ ${pct(rate)}`);
+    };
+    addCat('Lebensmittel', part.row.groceryRate, part.row.grocerySharePct);
+    addCat('KI-Tools', part.row.aiRate, part.row.aiSharePct);
+    addCat('Amazon', part.row.amazonRate, part.row.amazonSharePct);
+    if (catBits.length) {
+      const catEl = document.createElement('div');
+      catEl.className = 'combo-part-alloc';
+      catEl.textContent = `Kategorie: ${catBits.join(' · ')}`;
+      box.appendChild(catEl);
+    }
     list.appendChild(box);
   }
   out.appendChild(list);
@@ -3152,7 +3222,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
   const stepRounded = result.sliceEur != null
     ? Math.round(result.sliceEur * 100) / 100
     : 0;
-  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${stepRounded.toLocaleString('de-DE')} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
+  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${stepRounded.toLocaleString('de-DE')} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden je Karte höchstens bis zu ihrem Budget aus dem Gesamtumsatz mit der Kategorie-Rate gerechnet, der Rest mit der Basisrate. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
   out.appendChild(note);
 }
 
@@ -3206,6 +3276,7 @@ function render() {
   const highShare = readNumber('highshare', { max: 100 });
   const aiShare = readNumber('aishare', { max: 100 });
   const amazonShare = readNumber('amazonshare', { max: 100 });
+  const groceryShare = readNumber('groceryshare', { max: 100 });
   const fxRiskInput = readNumber('fxrisk', { max: 100 });
   const tokenConv = readNumber('tokenconv', { max: 100 });
   const tokenTax = readNumber('tokentax', { max: 100 });
@@ -3221,12 +3292,12 @@ function render() {
   const showIneligible = isChecked('showIneligible');
   const riskProfile = currentRiskProfile();
   const fxRisk = scaleRiskInputPct(fxRiskInput, riskProfile);
-  const sharesCheck = validateSpendingShares({ aiShare, amazonShare });
+  const sharesCheck = validateSpendingShares({ aiShare, amazonShare, groceryShare });
 
   // Berechnungsergebnis cachen (§7.2): Suche ändert die Eingaben nicht
   // -> dann wird nur neu gefiltert/angezeigt, nicht gerechnet.
   const calcKey = JSON.stringify({
-    portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, fxRiskInput,
+    portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, groceryShare, fxRiskInput,
     tokenConv, tokenTax, cashbackTax, includeBonus, reSpend, slippage, salaryAmount,
     taxSimple, noFees, noStaking, curveOnly, showIneligible, riskProfile,
     choiceByCard, fundingChoice, pathChoice, payoutChoice, coinRiskChoice,
@@ -3335,6 +3406,7 @@ function render() {
       aiSharePct: aiShare, fxRiskPct: fxRisk, cashbackTaxPct: cashbackTax,
       includeBonus, slippagePct: slippage, payoutOpt, reSpend,
       tokenConvPct: tokenConv, tokenTaxPct: tokenTax, amazonSharePct: amazonShare,
+      grocerySharePct: groceryShare,
     });
     r.eligible = chosenEligible && pathEligible;
     r.portfolioEur = portfolio;
@@ -3346,11 +3418,13 @@ function render() {
     // Monatsumsatz wird je Karte variiert (calcCard({ ...comboCfg, monthlySpending })).
     r.comboCfg = {
       card, portfolio, coinRiskMap: coinRiskChoice, monthlySpending: spending,
+      comboTotalSpendingEur: spending,
       salaryChecked: salary, variant: variantObj, foreignPct: foreign,
       highSharePct: highShare, salary: salaryAmount, fundingOpt: fOpt,
       aiSharePct: aiShare, fxRiskPct: fxRisk, cashbackTaxPct: cashbackTax,
       includeBonus, slippagePct: slippage, payoutOpt, reSpend,
       tokenConvPct: tokenConv, tokenTaxPct: tokenTax, amazonSharePct: amazonShare,
+      grocerySharePct: groceryShare,
     };
     r.pathKey = pathKey;
     r.entryId = card.name + '|' + r.tierName;
@@ -3677,6 +3751,7 @@ function cardHtml(r, isBest) {
         ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">Netto nach Risikoabschlag ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
         ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
+        ${r.groceryRate != null ? detail('Lebensmittel', `${pct1(r.groceryRate * 100)} auf Lebensmittel/Supermärkte<span class="sub">Anteil Lebensmittel: ${r.grocerySharePct}% deines Umsatzes (Rest Basisrate, im Monats-Cap enthalten)</span>`) : ''}
         ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
           ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">− ${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
           : null)}
@@ -3717,7 +3792,7 @@ function syncNumber(id) {
     scheduleRender();
   });
 }
-['portfolio', 'spending', 'highshare', 'aishare', 'amazonshare', 'foreign', 'fxrisk', 'tokenconv', 'tokentax', 'slippage', 'salaryAmount'].forEach(syncNumber);
+['portfolio', 'spending', 'highshare', 'aishare', 'amazonshare', 'groceryshare', 'foreign', 'fxrisk', 'tokenconv', 'tokentax', 'slippage', 'salaryAmount'].forEach(syncNumber);
 
 document.getElementById('salary').addEventListener('change', safeRender);
 document.getElementById('taxSimple').addEventListener('change', safeRender);
