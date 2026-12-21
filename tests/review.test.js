@@ -106,7 +106,7 @@ test('isHiddenBySaleFilter: Dropdown-Optionen schließen getrennt oder zusammen 
   }
   assert.equal(isHiddenBySaleFilter('strict', clean), false);
 });
-test('Filter: Dropdown Krypto-/Stablecoin-Verkauf plus MiCA-/DAC8-Hinweis verdrahtet', () => {
+test('Filter: Dropdown Krypto-/Stablecoin-Verkauf plus DAC8-Hinweis (was/wann) verdrahtet', () => {
   assert.ok(html.includes('id="saleFilter"'), 'Dropdown saleFilter fehlt');
   for (const id of ['taxSimple', 'noCryptoSale', 'noStablecoinSale']) {
     assert.ok(!html.includes(`id="${id}"`), `alte Checkbox ${id} sollte entfernt sein`);
@@ -116,9 +116,15 @@ test('Filter: Dropdown Krypto-/Stablecoin-Verkauf plus MiCA-/DAC8-Hinweis verdra
   }
   assert.ok(html.includes("document.getElementById('saleFilter').addEventListener('change', safeRender)"));
   assert.ok(html.includes('isHiddenBySaleFilter(saleFilter, r)'));
-  assert.ok(html.includes('DAC8'));
-  assert.ok(html.includes('MiCA'));
   assert.ok(html.includes('deren EUR-Bestand EURC ist'));
+  const note = html.match(/<p class="filter-note">[\s\S]*?<\/p>/);
+  assert.ok(note, 'filter-note fehlt');
+  assert.ok(note[0].includes('DAC8-Meldung'));
+  assert.ok(note[0].includes('Steuer-ID'));
+  assert.ok(note[0].includes('Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers'));
+  assert.ok(note[0].includes('31.07.2027'));
+  assert.ok(note[0].includes('30.09.2027'));
+  assert.ok(!note[0].includes('MiCA'), 'MiCA-Hinweis sollte ersetzt sein');
 });
 test('CoinGecko-Links: kanonischer EN-Pfad (WPAY /de/ war Page not found)', () => {
   assert.ok(html.includes('https://www.coingecko.com/en/coins/${p.id}'));
