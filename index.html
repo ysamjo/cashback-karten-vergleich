@@ -424,7 +424,7 @@ details.more summary:hover{color:var(--accent)}
   <div class="hero-main">
     <h1 class="ts-title">Cashback-Karten im Vergleich</h1>
   </div>
-  <dl class="hero-meta" aria-label="Datenstand und Risikomodell">
+  <dl class="hero-meta" aria-label="Datenstand und Risikodaten">
     <div class="fact">
       <dt>Im Vergleich</dt>
       <dd id="hero-count">39 Karten · 81 Tarife</dd>
@@ -436,10 +436,6 @@ details.more summary:hover{color:var(--accent)}
     <div class="fact">
       <dt>Risikodaten</dt>
       <dd id="hero-risk-asof">16.12.2026</dd>
-    </div>
-    <div class="fact">
-      <dt>Risikoprofil</dt>
-      <dd id="hero-risk">Ausgewogen · Token-Vol × 0,5 · FX × 1</dd>
     </div>
   </dl>
 </header>
@@ -3737,7 +3733,7 @@ document.getElementById('noFees').addEventListener('change', safeRender);
 document.getElementById('noStaking').addEventListener('change', safeRender);
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 document.getElementById('showIneligible').addEventListener('change', safeRender);
-document.getElementById('riskProfile').addEventListener('change', () => { applyHeaderMeta(); safeRender(); });
+document.getElementById('riskProfile').addEventListener('change', () => { safeRender(); });
 const comboRunBtn = document.getElementById('comboRun');
 if (comboRunBtn) comboRunBtn.addEventListener('click', runCombo);
 for (const id of ['comboObjective', 'comboMaxCards']) {
@@ -4090,21 +4086,8 @@ function applyStandDate() {
   document.querySelectorAll('[data-stand]').forEach(el => { el.textContent = DATA_ASOF; });
 }
 function applyHeaderMeta() {
-  const riskEl = document.getElementById('hero-risk');
   const riskAsofEl = document.getElementById('hero-risk-asof');
   if (riskAsofEl) riskAsofEl.textContent = TOKEN_RISK_ASOF;
-  if (riskEl) {
-    const profile = currentRiskProfile();
-    const label = RISK_PROFILE_LABELS[profile] || profile;
-    if (profile === 'custom') {
-      riskEl.textContent = `${label} · Dropdowns je Karte`;
-    } else {
-      const factor = currentRiskMultiplier();
-      const fxFactor = factor / RISK_PROFILES.balanced;
-      const fmtFactor = n => String(Number(n.toFixed(2))).replace('.', ',');
-      riskEl.textContent = `${label} · Token-Vol × ${fmtFactor(factor)} · FX × ${fmtFactor(fxFactor)}`;
-    }
-  }
 }
 
 function safeRender() {
