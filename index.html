@@ -482,7 +482,7 @@ details.more summary:hover{color:var(--accent)}
           <input type="number" id="aishare" value="0" min="0" max="100" step="5">
           <span class="unit">%</span>
         </div>
-        <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5 %)</div>
+        <div class="hint">Anteil deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) — Bonus nur bei Karten mit KI-Rate (MiniPay: 5%)</div>
       </div>
       <div class="input-group">
         <label for="amazonshare">Anteil Amazon</label>
@@ -490,7 +490,7 @@ details.more summary:hover{color:var(--accent)}
           <input type="number" id="amazonshare" value="5" min="0" max="100" step="5">
           <span class="unit">%</span>
         </div>
-        <div class="hint">Anteil deines Umsatzes bei Amazon.de — Sonder-Cashback bei der Amazon Visa (1 % statt 0,5 %)</div>
+        <div class="hint">Anteil deines Umsatzes bei Amazon.de — Sonder-Cashback bei der Amazon Visa (1% statt 0,5%)</div>
       </div>
       <div class="input-group">
         <label for="slippage">Slippage Krypto-Einzahlung</label>
@@ -498,7 +498,7 @@ details.more summary:hover{color:var(--accent)}
           <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
           <span class="unit">%</span>
         </div>
-        <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0 %</div>
+        <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0%</div>
       </div>
       <div class="input-group">
         <label for="fxrisk">Währungsrisiko USD</label>
@@ -506,13 +506,13 @@ details.more summary:hover{color:var(--accent)}
           <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
           <span class="unit">%</span>
         </div>
-        <div class="hint">Basiswert bei Profil „Ausgewogen“ (Stress = 2×, Ohne Abschlag = 0). Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3 % als gewähltes Szenario (gemessene EUR/USD-Volatilität der letzten 365 Tage: 6,7 %)</div>
+        <div class="hint">Basiswert bei Profil „Ausgewogen“ (Stress = 2×, Ohne Abschlag = 0). Abschlag pro Jahr auf USD-Cashback &amp; Ø Karten-Float (halber Monatsumsatz; Wirex One, Tria, OKX, BitMart) sowie USD-Mindesteinlage (Wirex One, BitMart). Default 3% als gewähltes Szenario (gemessene EUR/USD-Volatilität der letzten 365 Tage: 6,7%)</div>
       </div>
       <div class="input-group">
         <label for="riskProfile">Risikoprofil (Szenario)</label>
         <div class="value-row">
           <select id="riskProfile" aria-label="Risikoprofil">
-            <option value="none">Ohne Abschlag (0 %)</option>
+            <option value="none">Ohne Abschlag (0%)</option>
             <option value="optimistic">Optimistisch (Vol × 0,25)</option>
             <option value="balanced" selected>Ausgewogen (Vol × 0,50)</option>
             <option value="conservative">Vorsichtig (Vol × 0,75)</option>
@@ -528,7 +528,7 @@ details.more summary:hover{color:var(--accent)}
           <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
           <span class="unit">%</span>
         </div>
-        <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1 % (Spanne 0,5–2 % je Börse)</div>
+        <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1% (Spanne 0,5–2% je Börse)</div>
       </div>
       <div class="input-group">
         <label for="tokentax">Steuer auf Token-Cashback</label>
@@ -536,7 +536,7 @@ details.more summary:hover{color:var(--accent)}
           <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
           <span class="unit">%</span>
         </div>
-        <div class="hint">0 % = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit. Die steuerliche Behandlung (z. B. Kaufpreisminderung vs. Zufluss, § 23 EStG nur auf den Gewinn beim Verkauf) und ein späterer Verkauf sind gesondert zu beurteilen. Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
+        <div class="hint">0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit. Die steuerliche Behandlung (z. B. Kaufpreisminderung vs. Zufluss, § 23 EStG nur auf den Gewinn beim Verkauf) und ein späterer Verkauf sind gesondert zu beurteilen. Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
       </div>
     </div>
   </details>
@@ -545,14 +545,14 @@ details.more summary:hover{color:var(--accent)}
   <div class="filters-title">Annahmen &amp; Filter</div>
   <div class="filters">
     <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
-    <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375 % auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
+    <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375% auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
     <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
     <label class="filter"><input type="checkbox" id="noFees"> <span>Ohne laufende Gebühren</span><em>kein Abo / keine Jahresgebühr</em></label>
     <label class="filter"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment über 3 Monate (Lock/Stake gebunden)</em></label>
-    <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1 %)</a></em></label>
+    <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1%)</a></em></label>
     <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestportfolio nicht erfüllt)</em></label>
-    <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1 %, ab 2.500 €, max. 250 €/Monat</em></label>
+    <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
   </div>
   </div>
 </section>
@@ -573,18 +573,18 @@ details.more summary:hover{color:var(--accent)}
       <li><strong>Risikoszenario (angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität (Profil oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
       <li><strong>Rendite aufs Kapital vs. Umsatz (§6):</strong> Kapitalrendite = Netto ÷ <strong>eingesetztes Kapital</strong> (Portfolio + Lock-Kapital, das nicht aus dem Portfolio kommt, z. B. feste Token-Stakes COCA/CRO/FUSE/ETHFI; Prozent-Locks Wirex/Nexo stecken schon im Portfolio). Umsatzrendite = Netto ÷ Jahresumsatz. Eine Zinseszins-Anzeige steht nur noch als hypothetisches Wiederanlage-Szenario in den Details — Cashback wächst nicht automatisch mit dem Kapital.</li>
       <li><strong>Jahr 1 vs. Folgejahre:</strong> Hat eine Karte einen Startbonus, gewinnt sie im Jahr 1 leichter als laufend. Auf jeder Karte stehen daher Jahr-1-Netto, laufender Ertrag ab Jahr 2 sowie 3-/5-Jahres-Summen; die Kartenliste ist nach Netto Jahr 1 sortiert.</li>
-      <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8 % werden so z. B. ~8,7 %. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
+      <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8% werden so z. B. ~8,7%. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
     </ul>
-    <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1 % je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
-    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar. Default (Profil „Ausgewogen“) ist die gemessene annualisierte Volatilität der letzten 365 Tage × 0,5 — ein Szenariofaktor, keine Verlustprognose: FUSE 99 % → 49 %, ETHFI 94 % → 47 %, WPAY 107 % → 53 %, NEXO 50 % → 25 %, CRO 56 % → 28 %, BTC 49 % → 24 %, XPL 125 % → 63 %. COCA hat keinen Kurs (nicht gelistet) → 50 % Standard. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
-    <p><strong>Token-Cashback ohne Lock</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1 %) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
-    <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift auf den Auslandsanteil in Nicht-Euro; Ausnahme: bei USD-abgerechneten Karten wie MiniPay 1,5 %, Tria 1 %, BitMart 1,3 %, Bitget 1,7 % und Oobit 1,5 % fällt FX bereits auf Euro-Zahlungen an) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49 %) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5 %) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht direkt auf der Karte und unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
+    <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1% je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
+    <p><strong>Token-Lock</strong> — Pflichtbestand im Coin der Börse. <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar. Default (Profil „Ausgewogen“) ist die gemessene annualisierte Volatilität der letzten 365 Tage × 0,5 — ein Szenariofaktor, keine Verlustprognose: FUSE 99% → 49%, ETHFI 94% → 47%, WPAY 107% → 53%, NEXO 50% → 25%, CRO 56% → 28%, BTC 49% → 24%, XPL 125% → 63%. COCA hat keinen Kurs (nicht gelistet) → 50% Standard. Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
+    <p><strong>Token-Cashback ohne Lock</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1%) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
+    <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift auf den Auslandsanteil in Nicht-Euro; Ausnahme: bei USD-abgerechneten Karten wie MiniPay 1,5%, Tria 1%, BitMart 1,3%, Bitget 1,7% und Oobit 1,5% fällt FX bereits auf Euro-Zahlungen an) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49%) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5%) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht direkt auf der Karte und unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung). <strong>Befristete Neukunden-/Aktions-Cashbacks</strong> (zeitlich begrenzte Extra-Prozente, Promo-Kategorien, Boosts) fließen bewusst <strong>nicht</strong> in die laufenden Raten ein; sie stehen ausschließlich unter „Details &amp; Hinweise“ der jeweiligen Karte.</p>
     <p><strong>Zins Portfolio</strong> — Guthabenzins auf Geld, das sofort mit der Karte ausgebbar ist (z. B. Trade Republic). Earn-, Fixterm- und Staking-Zinsen sind Geld, das gebunden ist, und zählen nicht mit.</p>
-    <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10 % APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20 %“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5 %) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
-    <p><strong>Beispiel Wirex One</strong> (Elite, Portfolio 15.000 €, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.080 € Cashback − 239 € Token-Reserve (WPAY 3 % × 53 %) − 142 € Währungsrisiko USD = <strong>699 € pro Jahr</strong> (Reserve wirkt jedes Jahr, also auch ab Jahr 2).<br>
-    <strong>Beispiel Solid</strong> (FUSE-Lock, Ultra, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.620 € Cashback + 297 € Lock-Ertrag − 2.856 € Reserve (5.828 € Lock × 49 %) ≈ <strong>−938 € pro Jahr</strong>.</p>
-    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid. Mit Einschränkung (nicht im Filter „Curve-tauglich“): Bybit und Magenta Pay. Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1 % Cashback)</a></p>
+    <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10% APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20%“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5%) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
+    <p><strong>Beispiel Wirex One</strong> (Elite, Portfolio 15.000 €, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.080 € Cashback − 239 € Token-Reserve (WPAY 3% × 53%) − 142 € Währungsrisiko USD = <strong>699 € pro Jahr</strong> (Reserve wirkt jedes Jahr, also auch ab Jahr 2).<br>
+    <strong>Beispiel Solid</strong> (FUSE-Lock, Ultra, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.620 € Cashback + 297 € Lock-Ertrag − 2.856 € Reserve (5.828 € Lock × 49%) ≈ <strong>−938 € pro Jahr</strong>.</p>
+    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid. Mit Einschränkung (nicht im Filter „Curve-tauglich“): Bybit und Magenta Pay. Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1% Cashback)</a></p>
   </div>
 </details>
 
@@ -594,12 +594,12 @@ details.more summary:hover{color:var(--accent)}
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment über 3 Monate aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar), COCA (Lock für die Dauer der Mitgliedschaft, 30 Tage Cooldown).</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
-  <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5 %) und <code>amazonRate</code> (Amazon Visa: 1 % statt 0,5 % auf Amazon.de, sonst Basisrate). Ohne Angabe (0 %) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3 % Fahrten/Lieferdienste und 20 % auf ausgewählte Abos, SumUp bis 5 % bei teilnehmenden Händlern (Supermärkte 2 %), MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
-  <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0 % Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5 %, Tria 1 %, BitMart 1,3 %) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5 %), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
-  <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7 %, gewählter Szenario-Abschlag 3 % (2025 lag die Volatilität bei 9,4 %). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90 % Wert) oder FUSE (100 %) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
-  <p><strong>Solid</strong> — 3/4/5 % auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1 %, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0 %).</p>
-  <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0 % = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375 % (25 % Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
+  <p><strong>KI-Tools und Amazon</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor) und für Amazon.de. Bonus-Kategorien sind bewusst auf diese beiden beschränkt: <code>aiRate</code> (MiniPay: 5%) und <code>amazonRate</code> (Amazon Visa: 1% statt 0,5% auf Amazon.de, sonst Basisrate). Ohne Angabe (0%) zählt nur die Basisrate. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3% Fahrten/Lieferdienste und 20% auf ausgewählte Abos, SumUp bis 5% bei teilnehmenden Händlern (Supermärkte 2%), MiniPay 5% auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
+  <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0% Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5%, Tria 1%, BitMart 1,3%) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49%), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5%), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
+  <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7%, gewählter Szenario-Abschlag 3% (2025 lag die Volatilität bei 9,4%). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90% Wert) oder FUSE (100%) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
+  <p><strong>Solid</strong> — 3/4/5% auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1%, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0%).</p>
+  <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0% = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375% (25% Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
   <div class="disclaimer">Alle Daten ohne Gewähr — Stand <span data-stand>17.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
@@ -645,7 +645,7 @@ const FUSE_PRICE_USD = TOKEN_PRICES.FUSE.usd; // Startwert für Aufbau der Karte
 // Token-Risiko: gemessen aus 365 Tagen Tageskursen (CoinGecko, Stand 16.12.2026).
 // vol = annualisierte Volatilitaet der Tagesrenditen, maxDD = groesster Rueckgang
 // vom Hoch, y1 = Kursveraenderung ueber 12 Monate. Abschlag = Risikoaversion * vol.
-// COCA hat keinen Kurs (nicht gelistet) -> Fallback 50 %.
+// COCA hat keinen Kurs (nicht gelistet) -> Fallback 50%.
 globalThis.TOKEN_RISK = {
   FUSE:  { vol: 0.989, maxDD: -0.817, y1: -0.210 },
   ETHFI: { vol: 0.939, maxDD: -0.644, y1: -0.549 },
@@ -704,8 +704,8 @@ function scaleRiskInputPct(inputPct, profile) {
 }
 
 // Nicht-Krypto-Assets mit Volatilitaets-Schaetzung (kein CoinGecko-Kurs):
-// Aktien/ETF-Sparplan (Trade Republic Saveback, eToro StockBack) ~16 % Vol p. a.
-// → Abschlag 8 % (geschaetzt, im Dropdown anpassbar).
+// Aktien/ETF-Sparplan (Trade Republic Saveback, eToro StockBack) ~16% Vol p. a.
+// → Abschlag 8% (geschaetzt, im Dropdown anpassbar).
 const ASSET_RISK = {
   AKTIEN: { vol: 0.16 },
   XAUT: { vol: 0.12 }, // Tether Gold: Goldpreis + kleines Emittenten-/Peg-Risiko
@@ -713,7 +713,7 @@ const ASSET_RISK = {
 
 // Default-Abschlag je Coin/Asset in Prozent: Volatilitaet * Szenariofaktor
 // (Risikoprofil, Default 'balanced' = × 0,5), gerundet. Unbekannte Coins
-// (COCA) -> Fallback 50 %. Bewusstes Szenario, keine Verlustprognose.
+// (COCA) -> Fallback 50%. Bewusstes Szenario, keine Verlustprognose.
 function tokenRiskDefaultPct(symbol) {
   const r = globalThis.TOKEN_RISK[symbol] || ASSET_RISK[symbol];
   if (!r) return Math.round(TOKEN_RISK_FALLBACK * 100);
@@ -766,13 +766,13 @@ const cards = [
     isRef: true,
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (auch Instant)" },
-      { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75 %" },
+      { label: "Karte / ApplePay", pct: 0.0375, fixedEur: 0.25, note: "0,25 € + 3,75%" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     bonusEur: 10,
     bonusNote: "KwK-Aktion (Werber + Geworbener), befristet",
-    earn: "Krak Vaults: bis 8 % APY auf ausgesuchte Assets (EEA)",
-    funding: "SEPA/Instant kostenlos · Karte & Apple/Google Pay 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr",
+    earn: "Krak Vaults: bis 8% APY auf ausgesuchte Assets (EEA)",
+    funding: "SEPA/Instant kostenlos · Karte & Apple/Google Pay 0,25 € + 3,75% · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // EUR-Guthaben bei Kraken möglich
     pricingUrl: "https://www.krak.app/de/pricing",
     // Tiers mit Schwellen in EUR (minBalanceEur)
@@ -811,25 +811,25 @@ const cards = [
     url: "https://www.minipay.com",
     logoUrl: "https://cdn.prod.website-files.com/67a18fbe6a1b30b8c753f370/67d24d44ef3146d410dd59f1_Logo%20Deform.svg", // Logo direkt (MiniPay-Favicon liefert 404)
     fundingOptions: [
-      { label: "SEPA", pct: 0.01, fixedEur: 1, note: "1 € + 1 % je Einzahlung (virtuelles EUR-Konto, landet als USDC/USDT)" },
+      { label: "SEPA", pct: 0.01, fixedEur: 1, note: "1 € + 1% je Einzahlung (virtuelles EUR-Konto, landet als USDC/USDT)" },
       { label: "Krypto (Wallet)", pct: 0, note: "kostenlos (Netzwerkgebühr)", crypto: true },
     ],
-    funding: "SEPA (Noah): 1 € + 1 % je Einzahlung · Krypto aus Wallet kostenlos (USDC/USDT/mUSD)",
+    funding: "SEPA (Noah): 1 € + 1% je Einzahlung · Krypto aus Wallet kostenlos (USDC/USDT/mUSD)",
     sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
     usdDenominated: true, // Guthaben USDC/USDT und Cashback in USDC -> Währungsrisiko gegen Euro
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0.02 },
     ],
     cashbackCurrency: "USDC (EWR)",
-    aiRate: 0.05, // 5 % auf KI-/Dev-Tools (sonst Basisrate); Reisen ebenfalls 5 %, hier nicht gerechnet
+    aiRate: 0.05, // 5% auf KI-/Dev-Tools (sonst Basisrate); Reisen ebenfalls 5%, hier nicht gerechnet
     monthlyCap: 100, // $/Monat Cashback-Cap
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.015, // 1,5 % FX-Gebühr auf Nicht-USD-Zahlungen (also auch EUR→USD)
+    fxFee: 0.015, // 1,5% FX-Gebühr auf Nicht-USD-Zahlungen (also auch EUR→USD)
     fxOnEur: true,
     interestAPY: 0,
-    notes: "5 % auf KI-/Dev-Tools und Reisen (seit 26.11.2026), sonst 2 % — hier nur KI-Tools über „Anteil KI-Tools“ gerechnet; 1,5 % FX auf EUR-Zahlungen (USD-Abrechnung laut minipay.to); Cashback nach 30–60 Tagen; nur virtuelle Karte (Monavate/Gnosis-Pay-Infrastruktur)",
+    notes: "5% auf KI-/Dev-Tools und Reisen (seit 26.11.2026), sonst 2% — hier nur KI-Tools über „Anteil KI-Tools“ gerechnet; 1,5% FX auf EUR-Zahlungen (USD-Abrechnung laut minipay.to); Cashback nach 30–60 Tagen; nur virtuelle Karte (Monavate/Gnosis-Pay-Infrastruktur)",
     requiresSalary: false,
   },
   {
@@ -839,10 +839,10 @@ const cards = [
     url: "https://wirexapp.com/cards",
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (Easy Bank Transfer)" },
-      { label: "Karten-Aufladung", pct: 0, note: "0 %+ (je Land)" },
+      { label: "Karten-Aufladung", pct: 0, note: "0%+ (je Land)" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
-    funding: "SEPA kostenlos (Easy Bank Transfer) · Karten-Aufladung 0 %+ (je Land) · Krypto nur Netzwerkgebühr",
+    funding: "SEPA kostenlos (Easy Bank Transfer) · Karten-Aufladung 0%+ (je Land) · Krypto nur Netzwerkgebühr",
     sellsCrypto: true, // Karte verkauft automatisch Krypto
     pricingUrl: "https://wirexone.freshdesk.com",
     tiers: [
@@ -874,7 +874,7 @@ const cards = [
       { label: "SEPA", pct: 0, note: "→ EURx, Gebühr je Land in der App angezeigt" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
-    earn: "Nexo Earn: bis 13 % auf ungenutzte Mittel (Treuestufe-abhängig)",
+    earn: "Nexo Earn: bis 13% auf ungenutzte Mittel (Treuestufe-abhängig)",
     funding: "SEPA → EURx (Gebühr je Land, in der App angezeigt) · Krypto-Einzahlung nur Netzwerkgebühr",
     sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf
     pricingUrl: "https://support.nexo.com",
@@ -910,12 +910,12 @@ const cards = [
     curveUrl: "https://frontrow-capital.club/cashback-karten-vergleich",
     url: "https://www.ether.fi/cash",
     fundingOptions: [
-      { label: "SEPA", pct: 0.0015, fixedEur: 0.90, note: "0,90 € + 0,15 % je Einzahlung (→ USDC)" },
-      { label: "Krypto-Bridge", pct: 0.0003, note: "0,03 %", crypto: true },
+      { label: "SEPA", pct: 0.0015, fixedEur: 0.90, note: "0,90 € + 0,15% je Einzahlung (→ USDC)" },
+      { label: "Krypto-Bridge", pct: 0.0003, note: "0,03%", crypto: true },
       { label: "Karte via MoonPay", pct: 0, note: "Gebühr im Checkout" },
     ],
-    earn: "eETH-Staking ~3,5 % am Sicherheiten-Einsatz",
-    funding: "SEPA → USDC 0,90 € + 0,15 % · Krypto nur Gas (Bridge 0,03 %) · Karte via MoonPay (Gebühr im Checkout)",
+    earn: "eETH-Staking ~3,5% am Sicherheiten-Einsatz",
+    funding: "SEPA → USDC 0,90 € + 0,15% · Krypto nur Gas (Bridge 0,03%) · Karte via MoonPay (Gebühr im Checkout)",
     sellsCrypto: false, // Kredit gegen eETH, kein Verkauf
     pricingUrl: "https://www.ether.fi/personal/compare",
     // Tier-Auswahl: Luxe via 15.000$ Deposit erreichbar, oder 199$/J
@@ -992,13 +992,13 @@ const cards = [
     isRef: true,
     logoDomain: "solid.xyz",
     fundingOptions: [
-      { label: "SEPA", pctByTier: true, note: "0,5 % Core · 0,25 % Prime · 0 % Ultra" },
+      { label: "SEPA", pctByTier: true, note: "0,5% Core · 0,25% Prime · 0% Ultra" },
       { label: "Krypto (Fuse)", pct: 0, note: "kostenlos", crypto: true },
-      { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1 %", crypto: true },
+      { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1%", crypto: true },
     ],
-    earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20 % APY); Yield Boost +2/+3 % mit Prime/Ultra",
+    earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20% APY); Yield Boost +2/+3% mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
-    // Cashback-Bänder in $ pro Monat, danach 1 % — kein Monats-Cap (seit 09.12.2026)
+    // Cashback-Bänder in $ pro Monat, danach 1% — kein Monats-Cap (seit 09.12.2026)
     bands: {
       Core: [{ upto: 500, rate: 0.03 }, { upto: Infinity, rate: 0.01 }],
       Prime: [{ upto: 2000, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
@@ -1009,7 +1009,7 @@ const cards = [
     perPurchaseCapFrom: "2026-12-26", // Datum, ab dem der Deckel je Einkauf gilt (ISO)
     sellsCrypto: false, // zahlt aus USDC/EUR-Guthaben
     // Ein Tarif = eine Zeile; der Weg dorthin per Dropdown:
-    // Earn-Guthaben (30-Tage-Minimum) / FUSE-Lock (12 Mon., ~10 % APY) / Abo
+    // Earn-Guthaben (30-Tage-Minimum) / FUSE-Lock (12 Mon., ~10% APY) / Abo
     // Preise für Neumitglieder ab 14.12.2026
     tiers: [
       { name: "Ultra", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
@@ -1025,24 +1025,24 @@ const cards = [
       { name: "Core", minBalanceEur: 0, rate: null, annualFee: 0 },
     ],
     tierChoice: true,
-    cashbackCurrency: "EURC (90 % Wert)",
-    // Auszahlung in EURC (oder USDC/USDT/BTC): man bekommt nur 90 % ausgezahlt
+    cashbackCurrency: "EURC (90% Wert)",
+    // Auszahlung in EURC (oder USDC/USDT/BTC): man bekommt nur 90% ausgezahlt
     cashbackFactor: 0.9,
-    // Cashback-Auszahlung wählbar: EURC (man bekommt nur 90 %) oder
-    // FUSE (100 % Wert, dafür Tokenrisiko-Abschlag auf das FUSE-Cashback)
+    // Cashback-Auszahlung wählbar: EURC (man bekommt nur 90%) oder
+    // FUSE (100% Wert, dafür Tokenrisiko-Abschlag auf das FUSE-Cashback)
     payouts: [
-      { label: "EURC (90 % Wert)", factor: 0.9, currency: "EURC (90 % Wert)", note: "man bekommt nur 90 % des Cashbacks ausgezahlt" },
-      { label: "FUSE (100 %)", factor: 1, currency: "FUSE", note: "100 % Wert in FUSE, dafür Tokenrisiko-Abschlag aufs Cashback" },
+      { label: "EURC (90% Wert)", factor: 0.9, currency: "EURC (90% Wert)", note: "man bekommt nur 90% des Cashbacks ausgezahlt" },
+      { label: "FUSE (100%)", factor: 1, currency: "FUSE", note: "100% Wert in FUSE, dafür Tokenrisiko-Abschlag aufs Cashback" },
     ],
     monthlyCap: null, // kein Cap
     tokenLockPct: 0, // Lock nur über Varianten
     tokenName: null,
     annualFee: 0,
-    fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0 %
+    fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0%
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
-    interestNote: "Earn ~4,5 %, aber nicht kartenverfügbar",
-    funding: "SEPA 0,5 % (Core), 0,25 % (Prime), 0 % (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 %",
-    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); bei EURC-Auszahlung bekommt man nur 90 % des Cashbacks (in FUSE 100 %)",
+    interestNote: "Earn ~4,5%, aber nicht kartenverfügbar",
+    funding: "SEPA 0,5% (Core), 0,25% (Prime), 0% (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1%",
+    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); bei EURC-Auszahlung bekommt man nur 90% des Cashbacks (in FUSE 100%)",
     requiresSalary: false,
   },
   {
@@ -1054,34 +1054,34 @@ const cards = [
     url: "https://www.bybit.eu/de-EU/cards",
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (Bybit EU)" },
-      { label: "Karte", pct: 0.011, note: "1,1 %" },
-      { label: "Apple / Google Pay", pct: 0.018, fixedEur: 0.24, note: "1,8 % + 0,24 €" },
+      { label: "Karte", pct: 0.011, note: "1,1%" },
+      { label: "Apple / Google Pay", pct: 0.018, fixedEur: 0.24, note: "1,8% + 0,24 €" },
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
-    funding: "SEPA kostenlos (Bybit EU) · Karte 1,1 % / Apple-Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr",
+    funding: "SEPA kostenlos (Bybit EU) · Karte 1,1% / Apple-Google Pay 1,8% + 0,24 € · Krypto nur Netzwerkgebühr",
     sellsCrypto: false, // komplett in EUR führbar: SEPA aufs Funding-Konto, Zahlung direkt aus EUR-Guthaben (Krypto wird nur bei zu niedrigem EUR-Saldo verkauft)
     pricingUrl: "https://www.bybit.eu/de-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
     tiers: [
-      // EU-Karte: 5 Punkte je € Umsatz; Auto-Cashback 0,002 €/Punkt = 1 %,
-      // Einlösung im Rewards Market: 13.000 Punkte = 30 € -> 5*30/13000 = 1,1538 %
+      // EU-Karte: 5 Punkte je € Umsatz; Auto-Cashback 0,002 €/Punkt = 1%,
+      // Einlösung im Rewards Market: 13.000 Punkte = 30 € -> 5*30/13000 = 1,1538%
       { name: "Standard", minBalanceEur: 0, rate: 5 * 30 / 13000 },
     ],
     cashbackCurrency: "Punkte (EUR)",
-    // Cashback-Auszahlung wählbar: Rewards Market (13.000 P. = 30 €, ~1,15 %)
-    // oder Auto-Cashback in USDC/BTC (0,002 €/Punkt = 1,0 %)
+    // Cashback-Auszahlung wählbar: Rewards Market (13.000 P. = 30 €, ~1,15%)
+    // oder Auto-Cashback in USDC/BTC (0,002 €/Punkt = 1,0%)
     payouts: [
-      { label: "Rewards Market", factor: 1, currency: "Punkte (Rewards Market)", canRespend: false, note: "13.000 Punkte = 30 EUR (~1,15 %)" },
-      { label: "Auto-Cashback USDC", factor: 13000 / 15000, currency: "USDC", canRespend: true, note: "Automatisch als USDC (0,002 EUR/Punkt = 1,0 %)" },
-      { label: "Auto-Cashback BTC", factor: 13000 / 15000, currency: "BTC", canRespend: true, note: "Automatisch als BTC (0,002 EUR/Punkt = 1,0 %)" },
+      { label: "Rewards Market", factor: 1, currency: "Punkte (Rewards Market)", canRespend: false, note: "13.000 Punkte = 30 EUR (~1,15%)" },
+      { label: "Auto-Cashback USDC", factor: 13000 / 15000, currency: "USDC", canRespend: true, note: "Automatisch als USDC (0,002 EUR/Punkt = 1,0%)" },
+      { label: "Auto-Cashback BTC", factor: 13000 / 15000, currency: "BTC", canRespend: true, note: "Automatisch als BTC (0,002 EUR/Punkt = 1,0%)" },
     ],
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.005, // 0,5 % nur bei Fremdwährungs-Zahlung; EUR aus EUR-Guthaben ohne FX
+    fxFee: 0.005, // 0,5% nur bei Fremdwährungs-Zahlung; EUR aus EUR-Guthaben ohne FX
     interestAPY: 0, // Auto-Interest, niedrig/unklar
     interestNote: "~0% (niedrig)",
-    notes: "1% ohne Cap; komplett in EUR führbar (SEPA auf Bybit EU, Zahlung direkt aus EUR-Guthaben, kein Krypto-Verkauf); Cashback als Punkte mit EUR-Wert (5 Punkte/€; Auto-Cashback 0,002 €/Punkt = 1 %, Einlösung im Rewards Market 13.000 Punkte = 30 € ≈1,15 %, hier gerechnet)",
+    notes: "1% ohne Cap; komplett in EUR führbar (SEPA auf Bybit EU, Zahlung direkt aus EUR-Guthaben, kein Krypto-Verkauf); Cashback als Punkte mit EUR-Wert (5 Punkte/€; Auto-Cashback 0,002 €/Punkt = 1%, Einlösung im Rewards Market 13.000 Punkte = 30 € ≈1,15%, hier gerechnet)",
     requiresSalary: false,
   },
   {
@@ -1096,15 +1096,15 @@ const cards = [
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (aufs TR-Konto)" },
     ],
-    earn: "2,5 % aufs Verrechnungskonto — zählt in der Zins-Spalte, aber nur beim Euro-Weg (bei Krypto-Zahlung liegt das Guthaben in Krypto)",
+    earn: "2,5% aufs Verrechnungskonto — zählt in der Zins-Spalte, aber nur beim Euro-Weg (bei Krypto-Zahlung liegt das Guthaben in Krypto)",
     sellsCrypto: false, // Euro-Zahlung möglich
     taxableCashback: true, // Saveback wird als Kapitalertrag versteuert (Abzug bei Gutschrift, nur Netto investiert)
     pricingUrl: "https://support.traderepublic.com",
-    // Saveback: 1 % (Euro-Zahlung, Cap 15 €/Mon) oder 2 % (Krypto-Zahlung, Cap 30 €/Mon)
+    // Saveback: 1% (Euro-Zahlung, Cap 15 €/Mon) oder 2% (Krypto-Zahlung, Cap 30 €/Mon)
     variants: [
-      { tier: "1 %", path: "Saveback (Euro)", minBalanceEur: 0, rate: 0.01, capEur: 15, annualFeeUsd: 0,
-        interestAPY: 0.025, interestNote: "2,5 % aufs Verrechnungskonto (Cash)" },
-      { tier: "2 %", path: "Saveback (Krypto)", minBalanceEur: 0, rate: 0.02, capEur: 30, annualFeeUsd: 0, sellsCrypto: true,
+      { tier: "1%", path: "Saveback (Euro)", minBalanceEur: 0, rate: 0.01, capEur: 15, annualFeeUsd: 0,
+        interestAPY: 0.025, interestNote: "2,5% aufs Verrechnungskonto (Cash)" },
+      { tier: "2%", path: "Saveback (Krypto)", minBalanceEur: 0, rate: 0.02, capEur: 30, annualFeeUsd: 0, sellsCrypto: true,
         interestAPY: 0, interestNote: "kein Zins — Guthaben liegt in Krypto" },
     ],
     cashbackCurrency: "Sparplan (Wertpapiere)",
@@ -1114,10 +1114,10 @@ const cards = [
     tokenName: null,
     annualFee: 0,
     fxFee: 0, // keine Fremdwährungsgebühr
-    interestAPY: 0.025, // 2,5 % p. a. aufs Guthaben
-    interestNote: "2,5 % aufs Guthaben",
+    interestAPY: 0.025, // 2,5% p. a. aufs Guthaben
+    interestNote: "2,5% aufs Guthaben",
     funding: "SEPA aufs TR-Konto kostenlos",
-    notes: "Saveback nur mit ≥ 50 €/Monat Sparplan; Auszahlung als Sparplan, nicht bar. Krypto-Zahlung: 2 % statt 1 %, aber kein Guthabenzins (Kapital liegt in Krypto). ATM frei ab 100 €",
+    notes: "Saveback nur mit ≥ 50 €/Monat Sparplan; Auszahlung als Sparplan, nicht bar. Krypto-Zahlung: 2% statt 1%, aber kein Guthabenzins (Kapital liegt in Krypto). ATM frei ab 100 €",
     requiresSalary: false,
   },
   {
@@ -1145,7 +1145,7 @@ const cards = [
     spreadPct: 0.0149, // Spread beim Krypto-Verkauf für die Zahlung (immer fällig)
     interestAPY: 0, // kein Zins auf EUR
     interestNote: "kein Zins auf EUR",
-    notes: "1 % nur bei Krypto-Zahlung; ~1,49 % Spread; ATM 2 % (min. 2 €); Cashback im Zahl-Asset — hier als BTC (24 % Abschlag) gerechnet, im Coin-Dropdown anpassbar",
+    notes: "1% nur bei Krypto-Zahlung; ~1,49% Spread; ATM 2% (min. 2 €); Cashback im Zahl-Asset — hier als BTC (24% Abschlag) gerechnet, im Coin-Dropdown anpassbar",
     requiresSalary: false,
   },
   {
@@ -1158,16 +1158,16 @@ const cards = [
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos aufs Money-Konto (auch Echtzeit)" },
     ],
-    earn: "~3,55 % Zins aufs Trading-Cash (nicht kartenverfügbar)",
+    earn: "~3,55% Zins aufs Trading-Cash (nicht kartenverfügbar)",
     taxableCashback: true, // StockBack-Aktien: Zufluss wird als Kapitalertrag versteuert (Abzug bei Gutschrift)
     sellsCrypto: false, // zahlt aus EUR
     pricingUrl: "https://www.etoro.com/de/money/debit-card/",
     // StockBack nach Club-Stufe; Zugang auch per "Unlocked"-Abo (~60 €/Jahr)
     variants: [
-      { tier: "Platinum", path: "3 % StockBack", minBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 0 },
-      { tier: "Platinum+", path: "4 % StockBack", minBalanceEur: 50000 / EUR_USD, rate: 0.04, cap: 50, annualFeeUsd: 0 },
-      { tier: "Diamond", path: "4 % StockBack", minBalanceEur: 250000 / EUR_USD, rate: 0.04, cap: 100, annualFeeUsd: 0 },
-      { tier: "Unlocked", path: "3 % StockBack", minBalanceEur: 0, maxBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 59.88 * EUR_USD }, // Zugang unter 25k $ Depotwert per Abo (Gebühr in Aufschlüsselung/Details, nicht im Titel)
+      { tier: "Platinum", path: "3% StockBack", minBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 0 },
+      { tier: "Platinum+", path: "4% StockBack", minBalanceEur: 50000 / EUR_USD, rate: 0.04, cap: 50, annualFeeUsd: 0 },
+      { tier: "Diamond", path: "4% StockBack", minBalanceEur: 250000 / EUR_USD, rate: 0.04, cap: 100, annualFeeUsd: 0 },
+      { tier: "Unlocked", path: "3% StockBack", minBalanceEur: 0, maxBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 59.88 * EUR_USD }, // Zugang unter 25k $ Depotwert per Abo (Gebühr in Aufschlüsselung/Details, nicht im Titel)
     ],
     cashbackCurrency: "Aktien (StockBack)",
     canRespend: false,
@@ -1195,7 +1195,7 @@ const cards = [
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0.005 },
     ],
-    amazonRate: 0.01, // 1 % auf Amazon.de (sonst 0,5 %)
+    amazonRate: 0.01, // 1% auf Amazon.de (sonst 0,5%)
     sellsCrypto: false,
     cashbackCurrency: "Amazon-Punkte",
     canRespend: false,
@@ -1203,11 +1203,11 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.015, // 1,5 % außerhalb der Euro-Zone
+    fxFee: 0.015, // 1,5% außerhalb der Euro-Zone
     interestAPY: 0,
     interestNote: "kein Zins",
-    funding: "kein Aufladen — Rechnung per Lastschrift (Teilzahlung voreingestellt, 18,25 % eff.)",
-    notes: "1 Punkt je 1 € bei Amazon.de, 1 Punkt je 2 € sonst; Punkte nur bei Amazon einlösbar; Bargeld 3,9 %; Startgutschrift-Aktion (50 €) endete am 09.12.2026 und ist nicht eingerechnet",
+    funding: "kein Aufladen — Rechnung per Lastschrift (Teilzahlung voreingestellt, 18,25% eff.)",
+    notes: "1 Punkt je 1 € bei Amazon.de, 1 Punkt je 2 € sonst; Punkte nur bei Amazon einlösbar; Bargeld 3,9%; Startgutschrift-Aktion (50 €) endete am 09.12.2026 und ist nicht eingerechnet",
     requiresSalary: false,
   },
   {
@@ -1223,7 +1223,7 @@ const cards = [
     bonusDealUrl: "https://www.mydealz.de/deals/payback-amex-kreditkarte-4444-punkte-ohne-mindestumsatz-dauerhaft-gratis-american-express-payback-visa-4944-punkte-kostenlos-abheben-2882535",
     pricingUrl: "https://www.payback.de/info/payback-karte",
     tiers: [
-      { name: "Standard", minBalanceEur: 0, rate: 1 / 5 / 100 }, // 1 Punkt je 5 € = 0,2 %
+      { name: "Standard", minBalanceEur: 0, rate: 1 / 5 / 100 }, // 1 Punkt je 5 € = 0,2%
     ],
     sellsCrypto: false,
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
@@ -1232,11 +1232,11 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 29 * EUR_USD, // 29 €/Jahr
-    fxFee: 0, // 0 % Fremdwährungsgebühr
+    fxFee: 0, // 0% Fremdwährungsgebühr
     interestAPY: 0,
     interestNote: "kein Zins",
     funding: "kein Aufladen — Rechnung per Lastschrift",
-    notes: "1 Punkt je 5 € (≈ 0,2 %); 29 €/Jahr; dafür 0 % FX und weltweit kostenlos Bargeld",
+    notes: "1 Punkt je 5 € (≈ 0,2%); 29 €/Jahr; dafür 0% FX und weltweit kostenlos Bargeld",
     requiresSalary: false,
   },
   {
@@ -1264,10 +1264,10 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.02, // 2 % Fremdwährung
+    fxFee: 0.02, // 2% Fremdwährung
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "1 Punkt je 3 € (≈ 0,33 %); 2 % nur bei Fremdwährung; Punkte statt Cash",
+    notes: "1 Punkt je 3 € (≈ 0,33%); 2% nur bei Fremdwährung; Punkte statt Cash",
     requiresSalary: false,
   },
   {
@@ -1281,7 +1281,7 @@ const cards = [
       { label: "SEPA", pct: 0, note: "kostenlos (über Monerium)" },
       { label: "Krypto-Transfer", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
-    earn: "Earn: bis zu 2 % Extra-Zins im Level Up (variabel)",
+    earn: "Earn: bis zu 2% Extra-Zins im Level Up (variabel)",
     pricingUrl: "https://crypto.com/de/cards/",
     hasBands: true,
     bands: {
@@ -1294,7 +1294,7 @@ const cards = [
     fxPerTier: { Midnight: 0.002, Ruby: 0.002, Jade: 0.002, Icy: 0, Obsidian: 0 },
     // Stufen per Abo oder 12-Monats-CRO-Lock (Wert in Euro)
     variants: [
-      { tier: "Midnight", path: "gratis, 0 %", minBalanceEur: 0, annualFeeUsd: 0 },
+      { tier: "Midnight", path: "gratis, 0%", minBalanceEur: 0, annualFeeUsd: 0 },
       { tier: "Ruby", path: "Abo (39,90 €/J)", minBalanceEur: 0, annualFeeUsd: 39.9 * EUR_USD },
       { tier: "Ruby", path: "CRO-Lock (450 €)", minBalanceEur: 0, lockEurValue: 450, lockMonths: 12 },
       { tier: "Jade", path: "Abo (249,90 €/J)", minBalanceEur: 0, annualFeeUsd: 249.9 * EUR_USD },
@@ -1308,10 +1308,10 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.002, // EU/UK; Icy/Obsidian 0 %
+    fxFee: 0.002, // EU/UK; Icy/Obsidian 0%
     interestAPY: 0,
     interestNote: "Earn nur mit CRO-Stake",
-    notes: "Cashback in CRO; Vollrate nur bis 750/1.500/3.000/5.000 $ im Monat; physische Karte 4,99 €; ATM 200–1.000 €/Mon. frei, dann 2 %",
+    notes: "Cashback in CRO; Vollrate nur bis 750/1.500/3.000/5.000 $ im Monat; physische Karte 4,99 €; ATM 200–1.000 €/Mon. frei, dann 2%",
     requiresSalary: false,
   },
   {
@@ -1329,16 +1329,16 @@ const cards = [
       { name: "Standard", minBalanceEur: 0, rate: 0.01 },
     ],
     cashbackCurrency: "USDC",
-    // 3 % auf Fahrten/Lieferdienste nur als Hinweis in notes (Bonus-Kategorien beschränkt auf KI-Tools)
-    monthlyCapEur: 30, // 1 % auf max. 3.000 €/Monat
+    // 3% auf Fahrten/Lieferdienste nur als Hinweis in notes (Bonus-Kategorien beschränkt auf KI-Tools)
+    monthlyCapEur: 30, // 1% auf max. 3.000 €/Monat
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0, // 0 % FX und 0 % Umwandlung
+    fxFee: 0, // 0% FX und 0% Umwandlung
     interestAPY: 0,
     interestNote: "kein Guthabenzins",
     funding: "SEPA kostenlos (Monerium) · Krypto-Transfer (Netzwerkgebühr)",
-    notes: "1 % bis 3.000 €/Monat; 3 % Fahrten/Lieferdienste, 20 % auf Abos; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage; ATM frei bis 400 €/Mon., dann 2 %",
+    notes: "1% bis 3.000 €/Monat; 3% Fahrten/Lieferdienste, 20% auf Abos; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage; ATM frei bis 400 €/Mon., dann 2%",
     requiresSalary: false,
   },
   {
@@ -1353,15 +1353,15 @@ const cards = [
     sellsCrypto: false, // USD/EUR-Self-Custody-Balance, Zahlung daraus ohne Verkauf
     pricingUrl: "https://help.coca.xyz/support/solutions/articles/205000042710-tier-system-terms-conditions",
     curve: true,
-    curveNote: "Curve: Cashback in Tierrate nur Premium+/Elite, sonst 1 % (COCA-Terms ab 1.4.2026)",
+    curveNote: "Curve: Cashback in Tierrate nur Premium+/Elite, sonst 1% (COCA-Terms ab 1.4.2026)",
     curveUrl: "https://help.coca.xyz/support/solutions/articles/205000042710-tier-system-terms-conditions",
     variants: [
-      { tier: "Starter", path: "1 % (Claim bis $15/Monat)", minBalanceEur: 0, rate: 0.01, cap: 15, annualFeeUsd: 0 },
-      { tier: "Standard", path: "3 % (Claim bis $25/Monat)", minBalanceEur: 0, rate: 0.03, cap: 25, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 300, priceUsd: 1.55, lockMonths: 1 }, depositNote: "300 COCA gestakt (~470 $)" },
-      { tier: "Standard+", path: "4 % (Claim bis $35/Monat)", minBalanceEur: 0, rate: 0.04, cap: 35, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 1000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "1.000 COCA gestakt (~1.500 $)" },
-      { tier: "Premium", path: "5 % (Claim bis $60/Monat)", minBalanceEur: 0, rate: 0.05, cap: 60, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 3000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "3.000 COCA gestakt (~4.700 $)" },
-      { tier: "Premium+", path: "6 % (Claim bis $140/Monat)", minBalanceEur: 0, rate: 0.06, cap: 140, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 10000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "10.000 COCA gestakt (~15.000 $)" },
-      { tier: "Elite", path: "8 % (Claim bis $350/Monat)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
+      { tier: "Starter", path: "1% (Claim bis $15/Monat)", minBalanceEur: 0, rate: 0.01, cap: 15, annualFeeUsd: 0 },
+      { tier: "Standard", path: "3% (Claim bis $25/Monat)", minBalanceEur: 0, rate: 0.03, cap: 25, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 300, priceUsd: 1.55, lockMonths: 1 }, depositNote: "300 COCA gestakt (~470 $)" },
+      { tier: "Standard+", path: "4% (Claim bis $35/Monat)", minBalanceEur: 0, rate: 0.04, cap: 35, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 1000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "1.000 COCA gestakt (~1.500 $)" },
+      { tier: "Premium", path: "5% (Claim bis $60/Monat)", minBalanceEur: 0, rate: 0.05, cap: 60, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 3000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "3.000 COCA gestakt (~4.700 $)" },
+      { tier: "Premium+", path: "6% (Claim bis $140/Monat)", minBalanceEur: 0, rate: 0.06, cap: 140, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 10000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "10.000 COCA gestakt (~15.000 $)" },
+      { tier: "Elite", path: "8% (Claim bis $350/Monat)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
     ],
     cashbackCurrency: "Stablecoins (USD/EUR)",
     // Cashback-Auszahlung wählbar: EURC (Euro-Stablecoin) oder USDC (USD-Stablecoin)
@@ -1373,9 +1373,9 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.019, // beobachteter FX-Markup ~1,9 % (Test) auf Fremdwährungsumsatz
+    fxFee: 0.019, // beobachteter FX-Markup ~1,9% (Test) auf Fremdwährungsumsatz
     interestAPY: 0,
-    interestNote: "0 % auf EUR/EURC (5 % APY nur auf USD-Balance)",
+    interestNote: "0% auf EUR/EURC (5% APY nur auf USD-Balance)",
     notes: "Cashback unbegrenzt verdient, aber Claim-Capacity je Monat gedeckelt (Basis hier; Booster durch Umsatz/Tenure/Extra-Stake möglich, Unbezahltes verfällt nach 12 Monaten); Stake-Lock ohne Yield, Freigabe erst nach Kündigung + 30 Tage Cooldown — Reserve über Tokenrisiko; 50-%-Abo-Rebate je Kategorie (bis $70) nicht eingerechnet; APY nur auf USD-Balance",
     requiresSalary: false,
   },
@@ -1416,13 +1416,13 @@ const cards = [
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (aufs Girokonto)" },
     ],
-    funding: "Girokonto per SEPA kostenlos, 1 % Zinsen aufs Guthaben",
+    funding: "Girokonto per SEPA kostenlos, 1% Zinsen aufs Guthaben",
     sellsCrypto: false,
     pricingUrl: "https://www.c24.de/preise",
     variants: [
-      { tier: "Smart", path: "0,05 % Basis", minBalanceEur: 0, rate: 0.0005, annualFeeUsd: 0, interestAPY: 0.01, interestNote: "1 % Zinsen aufs Girokonto" },
-      { tier: "Plus", path: "0,5 % bis 12 €/Monat", minBalanceEur: 0, rate: 0.005, capEur: 12, annualFeeUsd: 5.90 * 12 * EUR_USD, interestAPY: 0.01, interestNote: "1 % Zinsen aufs Girokonto" },
-      { tier: "Max", path: "1 % bis 24 €/Monat", minBalanceEur: 0, rate: 0.01, capEur: 24, annualFeeUsd: 9.90 * 12 * EUR_USD, interestAPY: 0.01, interestNote: "1 % Zinsen aufs Girokonto" },
+      { tier: "Smart", path: "0,05% Basis", minBalanceEur: 0, rate: 0.0005, annualFeeUsd: 0, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Plus", path: "0,5% bis 12 €/Monat", minBalanceEur: 0, rate: 0.005, capEur: 12, annualFeeUsd: 5.90 * 12 * EUR_USD, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Max", path: "1% bis 24 €/Monat", minBalanceEur: 0, rate: 0.01, capEur: 24, annualFeeUsd: 9.90 * 12 * EUR_USD, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
     ],
     cashbackCurrency: "EUR (Cashback)",
     monthlyCap: null,
@@ -1431,8 +1431,8 @@ const cards = [
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0.01,
-    interestNote: "1 % Zinsen aufs Girokonto",
-    notes: "0,05/0,5/1 % Basis-Cashback je Modell (Plus danach 0,1 %, Max danach 0,2 % — hier nur bis zum Cap gerechnet); Reise-Cashback 3 % (Max 10 % einmal jährlich); zeitweise Aktions-Cashback bis 2,5/5/10 %; Einlagensicherung 100.000 €",
+    interestNote: "1% Zinsen aufs Girokonto",
+    notes: "0,05/0,5/1% Basis-Cashback je Modell (Plus danach 0,1%, Max danach 0,2% — hier nur bis zum Cap gerechnet); Reise-Cashback 3% (Max 10% einmal jährlich); zeitweise Aktions-Cashback bis 2,5/5/10%; Einlagensicherung 100.000 €",
     requiresSalary: false,
   },
   {
@@ -1450,7 +1450,7 @@ const cards = [
       { tier: "Smart", path: "kein Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 4.90 * 12 * EUR_USD },
       { tier: "Go", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 9.90 * 12 * EUR_USD },
       { tier: "Metal", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 16.90 * 12 * EUR_USD },
-      { tier: "Aura", path: "3 % bis 20 €/Monat", minBalanceEur: 0, rate: 0.03, capEur: 20, annualFeeUsd: 55 * 12 * EUR_USD },
+      { tier: "Aura", path: "3% bis 20 €/Monat", minBalanceEur: 0, rate: 0.03, capEur: 20, annualFeeUsd: 55 * 12 * EUR_USD },
     ],
     cashbackCurrency: "EUR (Cashback)",
     monthlyCap: null,
@@ -1459,8 +1459,8 @@ const cards = [
     annualFee: 0,
     fxFee: 0, // Kartenzahlung in Fremdwährung ohne N26-Aufschlag (Mastercard-Kurs)
     interestAPY: 0,
-    interestNote: "kein Zins aufs Girokonto; Tagesgeld separat (0,25–2,25 % p. a. je Modell, nicht kartenverfügbar)",
-    notes: "Keine echte Kreditkarte, sondern Debit-Mastercard (sofortige Belastung, keine Teilzahlung) — hier wegen des Aura-Cashbacks mitgeführt. Nur Aura: 3 % auf qualifizierte Kartenzahlungen (ohne Bargeld, Krypto, Gaming/Glücksspiel, Überweisungen), max. 20 €/Monat (240 €/Jahr) bei 660 €/Jahr Kontogebühr; Go/Metal: 1 % Reise-Cashback nur außerhalb EWR/UK/CH, Aktion max. 12 Monate mit Opt-in in der App — nicht eingerechnet; Standard/Smart/Go/Metal sonst 0 %; Kartenzahlung weltweit 0 % FX; Bargeld in Fremdwährung 1,7 % bei Standard/Smart, 0 % ab Go; Aura-Extras (Amazon Prime, Google AI Pro, NordVPN, Lounges, Versicherungen, 15 Trades/Monat, eSIM) nicht eingerechnet; physische Karte bei Standard einmalig 10 €",
+    interestNote: "kein Zins aufs Girokonto; Tagesgeld separat (0,25–2,25% p. a. je Modell, nicht kartenverfügbar)",
+    notes: "Keine echte Kreditkarte, sondern Debit-Mastercard (sofortige Belastung, keine Teilzahlung) — hier wegen des Aura-Cashbacks mitgeführt. Nur Aura: 3% auf qualifizierte Kartenzahlungen (ohne Bargeld, Krypto, Gaming/Glücksspiel, Überweisungen), max. 20 €/Monat (240 €/Jahr) bei 660 €/Jahr Kontogebühr; Go/Metal: 1% Reise-Cashback nur außerhalb EWR/UK/CH, Aktion max. 12 Monate mit Opt-in in der App — nicht eingerechnet; Standard/Smart/Go/Metal sonst 0%; Kartenzahlung weltweit 0% FX; Bargeld in Fremdwährung 1,7% bei Standard/Smart, 0% ab Go; Aura-Extras (Amazon Prime, Google AI Pro, NordVPN, Lounges, Versicherungen, 15 Trades/Monat, eSIM) nicht eingerechnet; physische Karte bei Standard einmalig 10 €",
     requiresSalary: false,
   },
   {
@@ -1468,10 +1468,10 @@ const cards = [
     cardType: "Visa Debit (Rain)",
     url: "https://www.tria.so/",
     fundingOptions: [
-      { label: "SEPA", pct: 0.0025, fixedEur: 1, note: "1 € + 0,25 % je Einzahlung" },
+      { label: "SEPA", pct: 0.0025, fixedEur: 1, note: "1 € + 0,25% je Einzahlung" },
       { label: "Krypto (Tria Wallet)", pct: 0, note: "kostenlos zzgl. Netzwerk/Swap", crypto: true },
     ],
-    funding: "Self-custodiale Tria Wallet (Aufladung ohne Tria-Gebühr, Netzwerk/Swap des Providers möglich) · SEPA (Noah): 1 € + 0,25 % je Einzahlung",
+    funding: "Self-custodiale Tria Wallet (Aufladung ohne Tria-Gebühr, Netzwerk/Swap des Providers möglich) · SEPA (Noah): 1 € + 0,25% je Einzahlung",
     sellsCrypto: false, // zahlt aus Stablecoin-Balance der Self-Custody-Wallet
     pricingUrl: "https://www.tria.so/",
     hasBands: true,
@@ -1481,9 +1481,9 @@ const cards = [
       Max: [{ upto: 2000, rate: 0.06 }, { upto: Infinity, rate: 0.01 }],
     },
     variants: [
-      { tier: "Lite", path: "1,5 % bis $1.000/Monat", minBalanceEur: 0, annualFeeUsd: 20 },
-      { tier: "Pro", path: "4,5 % bis $1.000/Monat", minBalanceEur: 0, annualFeeUsd: 109 },
-      { tier: "Max", path: "6 % bis $2.000/Monat", minBalanceEur: 0, annualFeeUsd: 250 },
+      { tier: "Lite", path: "1,5% bis $1.000/Monat", minBalanceEur: 0, annualFeeUsd: 20 },
+      { tier: "Pro", path: "4,5% bis $1.000/Monat", minBalanceEur: 0, annualFeeUsd: 109 },
+      { tier: "Max", path: "6% bis $2.000/Monat", minBalanceEur: 0, annualFeeUsd: 250 },
     ],
     cashbackCurrency: "USDT",
     usdDenominated: true, // Cashback in USDT (USD) -> Währungsrisiko gegen Euro
@@ -1491,12 +1491,12 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.01, // 1 % Visa-FX auf Nicht-USD-Käufe
+    fxFee: 0.01, // 1% Visa-FX auf Nicht-USD-Käufe
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Käufe an (EUR→USD)
-    spendFeePct: 0.005, // 0,5 % Tria-Kaufgebühr auf jeden Umsatz (in Gebühren)
+    spendFeePct: 0.005, // 0,5% Tria-Kaufgebühr auf jeden Umsatz (in Gebühren)
     interestAPY: 0,
     interestNote: "kein Zins (Earn separat, gebunden)",
-    notes: "Self-custodiale Visa (Rain), Cashback in USDT; Mitgliedschaft nötig (Lite $20, Pro $109, Max $250/Jahr, Promo-Preise möglich); über dem Band 0,5/1 %; pro Euro-Kauf 0,5 % Tria-Gebühr + 1 % Visa-FX (EUR→USD-Abrechnung) = 1,5 % gesamt. Befristet (seit 15.12.2026): 10 $ Karten-Guthaben (TLP) für neue Mitglieder, die binnen 7 Tagen nach Kontoeröffnung eine Mitgliedschaft kaufen (nur Kartenkäufe, nicht auszahlbar) — nur Hinweis, nicht eingerechnet.",
+    notes: "Self-custodiale Visa (Rain), Cashback in USDT; Mitgliedschaft nötig (Lite $20, Pro $109, Max $250/Jahr, Promo-Preise möglich); über dem Band 0,5/1%; pro Euro-Kauf 0,5% Tria-Gebühr + 1% Visa-FX (EUR→USD-Abrechnung) = 1,5% gesamt. Befristet (seit 15.12.2026): 10 $ Karten-Guthaben (TLP) für neue Mitglieder, die binnen 7 Tagen nach Kontoeröffnung eine Mitgliedschaft kaufen (nur Kartenkäufe, nicht auszahlbar) — nur Hinweis, nicht eingerechnet.",
     requiresSalary: false,
   },
   {
@@ -1504,10 +1504,10 @@ const cards = [
     cardType: "Visa Signature (Standard/Premium), Visa Infinite (Platinum)",
     url: "https://www.plasma.org/personal",
     fundingOptions: [
-      { label: "SEPA", pct: 0.001, fixedEur: 0.5, note: "0,10 % + 0,50 $ (Platinum frei)" },
-      { label: "Krypto (USDT/USDC u. a.)", pct: 0, note: "0,15–0,75 % je Asset", crypto: true },
+      { label: "SEPA", pct: 0.001, fixedEur: 0.5, note: "0,10% + 0,50 $ (Platinum frei)" },
+      { label: "Krypto (USDT/USDC u. a.)", pct: 0, note: "0,15–0,75% je Asset", crypto: true },
     ],
-    funding: "SEPA in EUR 0,10 % + 0,50 $ (Standard) · Krypto-Einzahlung 0,15–0,75 % je Asset zzgl. Netzwerk",
+    funding: "SEPA in EUR 0,10% + 0,50 $ (Standard) · Krypto-Einzahlung 0,15–0,75% je Asset zzgl. Netzwerk",
     sellsCrypto: false, // zahlt aus USD-Stablecoin-Balance (Cash-Konto)
     pricingUrl: "https://www.plasma.org/help/en/articles/15506768-cashback-rates-and-spend-bands-by-tier",
     hasBands: true,
@@ -1532,7 +1532,7 @@ const cards = [
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "Earn auf Cash-Balance separat (gebunden)",
-    notes: "Cashback in XPL (Kurs schwankt, wöchentliche Auszahlung); Premium/Platinum wahlweise per Abo oder XPL-Lock (40.000 / 200.000 XPL für 12 Monate, Stand 05.12.2026); zeitlich begrenzte Boosts (z. B. eBay 10 %, Apple/Reisen bis 20 %) nicht eingerechnet; lokale Rewards 20 % bei gewählten Händlern (Premium bis $10, Platinum bis $50/Monat) nicht eingerechnet; FX: Standard ~2 %, Premium bis $3.000/Monat Ausland weitgehend frei, Platinum 0 %",
+    notes: "Cashback in XPL (Kurs schwankt, wöchentliche Auszahlung); Premium/Platinum wahlweise per Abo oder XPL-Lock (40.000 / 200.000 XPL für 12 Monate, Stand 05.12.2026); zeitlich begrenzte Boosts (z. B. eBay 10%, Apple/Reisen bis 20%) nicht eingerechnet; lokale Rewards 20% bei gewählten Händlern (Premium bis $10, Platinum bis $50/Monat) nicht eingerechnet; FX: Standard ~2%, Premium bis $3.000/Monat Ausland weitgehend frei, Platinum 0%",
     requiresSalary: false,
   },
   {
@@ -1548,9 +1548,9 @@ const cards = [
     pricingUrl: "https://invity.io/de/invity-card",
     variants: [
       { tier: "Basis", path: "ohne Investition", minBalanceEur: 0, rate: 0, annualFeeUsd: 4 * 12 * EUR_USD, depositNote: "kein Cashback" },
-      { tier: "Regelmäßig", path: "1 % bis 500 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 5, annualFeeUsd: 0, depositNote: "ab 240 €/Monat Auto-Investment" },
-      { tier: "Häufig", path: "1 % bis 1.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 10, annualFeeUsd: 0, depositNote: "ab 480 €/Monat Auto-Investment" },
-      { tier: "Extra", path: "1 % bis 2.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 20, annualFeeUsd: 0, depositNote: "ab 960 €/Monat Auto-Investment" },
+      { tier: "Regelmäßig", path: "1% bis 500 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 5, annualFeeUsd: 0, depositNote: "ab 240 €/Monat Auto-Investment" },
+      { tier: "Häufig", path: "1% bis 1.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 10, annualFeeUsd: 0, depositNote: "ab 480 €/Monat Auto-Investment" },
+      { tier: "Extra", path: "1% bis 2.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 20, annualFeeUsd: 0, depositNote: "ab 960 €/Monat Auto-Investment" },
     ],
     cashbackCurrency: "BTC",
     monthlyCap: null,
@@ -1560,7 +1560,7 @@ const cards = [
     fxFee: 0,
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "1 % Cashback (die 1,5-%-Aktion lief nur bis 30.11.2026) nur bei Qualifikation (Karte + ≥240 € Monatsstrategie); Cashback in BTC auf Ausgaben bis 500/1.000/2.000 € je Stufe; physische Karte ab Dez 2026 (virtuell Q1 2027); Aufrundung optional ohne Cashback",
+    notes: "1% Cashback (die 1,5-%-Aktion lief nur bis 30.11.2026) nur bei Qualifikation (Karte + ≥240 € Monatsstrategie); Cashback in BTC auf Ausgaben bis 500/1.000/2.000 € je Stufe; physische Karte ab Dez 2026 (virtuell Q1 2027); Aufrundung optional ohne Cashback",
     requiresSalary: false,
   },
   {
@@ -1576,7 +1576,7 @@ const cards = [
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0.005 },
     ],
-    // bis 5 % bei teilnehmenden SumUp-Händlern / 2 % Supermärkte nur als Hinweis in notes
+    // bis 5% bei teilnehmenden SumUp-Händlern / 2% Supermärkte nur als Hinweis in notes
     cashbackCurrency: "EUR (Cashback)",
     monthlyCapEur: 10, // max. 10 € Cashback je 30 Tage
     tokenLockPct: 0,
@@ -1585,7 +1585,7 @@ const cards = [
     fxFee: 0, // kein eigenes FX-Entgelt laut Preisverzeichnis
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "0,5 % sonstige Kartenzahlungen; bis 5 % bei teilnehmenden SumUp-Händlern (Supermärkte 2 %), Raten in App variabel; max. 10 € Cashback/30 Tage; kostenloses E-Geld-Konto (SumUp EU Payments UAB) ohne Einlagensicherung; 3× ATM/Monat kostenlos, Fremdwährungs-ATM danach 2 %",
+    notes: "0,5% sonstige Kartenzahlungen; bis 5% bei teilnehmenden SumUp-Händlern (Supermärkte 2%), Raten in App variabel; max. 10 € Cashback/30 Tage; kostenloses E-Geld-Konto (SumUp EU Payments UAB) ohne Einlagensicherung; 3× ATM/Monat kostenlos, Fremdwährungs-ATM danach 2%",
     requiresSalary: false,
   },
   {
@@ -1615,7 +1615,7 @@ const cards = [
     fxFee: 0.025, // max. 7,50 € je Transaktion
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "1 % ohne Cap; FX 2,5 % (max. 7,50 €/Zahlung); nur virtuelle Karte, kein Bargeld im Ausland",
+    notes: "1% ohne Cap; FX 2,5% (max. 7,50 €/Zahlung); nur virtuelle Karte, kein Bargeld im Ausland",
     requiresSalary: false,
   },
   {
@@ -1631,7 +1631,7 @@ const cards = [
     funding: "kein Aufladen — Monatsrechnung per Lastschrift",
     pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/gold-card/",
     tiers: [
-      { name: "Gold", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+      { name: "Gold", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5% Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
@@ -1642,7 +1642,7 @@ const cards = [
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "Charge-Karte, keine Zinsen",
-    notes: "1 MR-Punkt je € (~0,5 %); 240 €/Jahr — trägt sich nur über ~450 € Guthaben/Reisen",
+    notes: "1 MR-Punkt je € (~0,5%); 240 €/Jahr — trägt sich nur über ~450 € Guthaben/Reisen",
     requiresSalary: false,
   },
   {
@@ -1666,8 +1666,8 @@ const cards = [
     fxFee: 0.0249,
     interestAPY: 0,
     interestNote: "kein Guthabenzins",
-    funding: "kein Aufladen; Monatsrechnung per SEPA · Auszahlung Kreditrahmen 2,69 %",
-    notes: "Rabatt nur auf wechselnde Monatskategorie (max. 50 €/Mon., 300 €/Jahr); 0 zinsfreie Tage, 18,9 % ab Tag 1; Bargeld 2,69 %",
+    funding: "kein Aufladen; Monatsrechnung per SEPA · Auszahlung Kreditrahmen 2,69%",
+    notes: "Rabatt nur auf wechselnde Monatskategorie (max. 50 €/Mon., 300 €/Jahr); 0 zinsfreie Tage, 18,9% ab Tag 1; Bargeld 2,69%",
     requiresSalary: false,
   },
   {
@@ -1684,7 +1684,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.americanexpress.com/de/kreditkarten/green-card/",
     tiers: [
-      { name: "Green", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+      { name: "Green", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5% Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
@@ -1695,7 +1695,7 @@ const cards = [
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "1 MR-Punkt je € (~0,5 %); 55 €/Jahr; 2 % nur bei Fremdwährung",
+    notes: "1 MR-Punkt je € (~0,5%); 55 €/Jahr; 2% nur bei Fremdwährung",
     requiresSalary: false,
   },
   {
@@ -1704,10 +1704,10 @@ const cards = [
     curve: true,
     url: "https://www.okx.com/card",
     fundingOptions: [
-      { label: "SEPA", pct: 0.001, note: "SEPA kostenlos, ~0,1 % Spread EUR→USDG" },
+      { label: "SEPA", pct: 0.001, note: "SEPA kostenlos, ~0,1% Spread EUR→USDG" },
       { label: "Krypto-Einzahlung", pct: 0, note: "Nur Netzwerkgebühr", crypto: true },
     ],
-    funding: "SEPA auf OKX kostenlos, ~0,1 % Spread EUR→USDG · Krypto-Einzahlung nur Netzwerkgebühr",
+    funding: "SEPA auf OKX kostenlos, ~0,1% Spread EUR→USDG · Krypto-Einzahlung nur Netzwerkgebühr",
     sellsCrypto: false, // Zahlung in USDG/USDC direkt vom OKX-Pay-Konto (kein Verkauf je Zahlung)
     pricingUrl: "https://www.okx.com/help/okx-card-fees-and-limits",
     // Tiers nach Guthaben in EUR (VIP-Level des OKX-Kontos)
@@ -1716,7 +1716,7 @@ const cards = [
       { name: "VIP 3", minBalanceEur: 2000000, rate: 0.05, capEur: 1000 },
       { name: "VIP 2", minBalanceEur: 200000, rate: 0.045, capEur: 450 },
       { name: "VIP 1", minBalanceEur: 100000, rate: 0.04, capEur: 300 },
-      { name: "Standard (Non-VIP)", minBalanceEur: 0, rate: 0.02, capEur: 50 }, // 2 % bis 50 €/Monat
+      { name: "Standard (Non-VIP)", minBalanceEur: 0, rate: 0.02, capEur: 50 }, // 2% bis 50 €/Monat
     ],
     cashbackCurrency: "USDG",
     usdDenominated: true, // Cashback in USDG (USD-Stablecoin) -> Währungsrisiko gegen Euro
@@ -1727,7 +1727,7 @@ const cards = [
     fxFee: 0,
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Mastercard Debit (EEA via Monavate), Cashback nur auf USDG-Zahlungen, Auszahlung in USDG innerhalb 72h. Kein FX-Aufschlag, ~0,1 % Stablecoin-Spread. Befristete EEA-Aktion bis 26.12.2026, 23:59 MEZ: +2 % Extra-Cashback in USDG bis 20 € (Opt-in in der App) — nur Hinweis, nicht eingerechnet.",
+    notes: "Mastercard Debit (EEA via Monavate), Cashback nur auf USDG-Zahlungen, Auszahlung in USDG innerhalb 72h. Kein FX-Aufschlag, ~0,1% Stablecoin-Spread. Befristete EEA-Aktion bis 26.12.2026, 23:59 MEZ: +2% Extra-Cashback in USDG bis 20 € (Opt-in in der App) — nur Hinweis, nicht eingerechnet.",
     requiresSalary: false,
   },
   {
@@ -1746,7 +1746,7 @@ const cards = [
       { name: "VIP 3", minBalanceEur: 50000 / EUR_USD, rate: 0.035, cap: 750 },
       { name: "VIP 2", minBalanceEur: 20000 / EUR_USD, rate: 0.025, cap: 200 },
       { name: "VIP 1", minBalanceEur: 8000 / EUR_USD, rate: 0.02, cap: 200 },
-      { name: "Regular", minBalanceEur: 0, rate: 0.01, cap: 20 }, // 1 % bis 20 $/Monat
+      { name: "Regular", minBalanceEur: 0, rate: 0.01, cap: 20 }, // 1% bis 20 $/Monat
     ],
     cashbackCurrency: "USDT",
     usdDenominated: true, // Guthaben-Tiers & Cashback in USDT (USD) -> Währungsrisiko gegen Euro
@@ -1755,11 +1755,11 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.013, // 1,3 % FX
+    fxFee: 0.013, // 1,3% FX
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an (EUR→USD)
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Visa Debit (EEA), virtuelle Karte kostenlos (physisch ~70 $), Cashback in USDT am 15. des Folgemonats ins Spot-Konto. Promo-Kategorien bis 5–5,5 % nicht eingerechnet. 1,3 % FX auf EUR-Zahlungen (USD-Abrechnung); Zahlung in BTC/ETH verkauft Coins, bei USDT/USDC greift § 23 EStG auf EUR/USD-Wechselkursschwankungen.",
+    notes: "Visa Debit (EEA), virtuelle Karte kostenlos (physisch ~70 $), Cashback in USDT am 15. des Folgemonats ins Spot-Konto. Promo-Kategorien bis 5–5,5% nicht eingerechnet. 1,3% FX auf EUR-Zahlungen (USD-Abrechnung); Zahlung in BTC/ETH verkauft Coins, bei USDT/USDC greift § 23 EStG auf EUR/USD-Wechselkursschwankungen.",
     requiresSalary: false,
   },
   {
@@ -1776,8 +1776,8 @@ const cards = [
     sellsCrypto: true, // Karte wandelt das Wallet-Guthaben bei der Zahlung in Fiat
     usdDenominated: true, // Kartenwährung USD, Guthaben in Krypto -> Währungsrisiko gegen Euro
     pricingUrl: "https://web3.bitget.com/de/card",
-    // 2 % Basis-Assetback auf die ersten ~200 $/Monat (Cap 4 $/Monat).
-    // 3 % (Cap 6 $) nur für Neukunden bzw. ab Monatsschwelle -> nur Hinweis, nicht eingerechnet.
+    // 2% Basis-Assetback auf die ersten ~200 $/Monat (Cap 4 $/Monat).
+    // 3% (Cap 6 $) nur für Neukunden bzw. ab Monatsschwelle -> nur Hinweis, nicht eingerechnet.
     tiers: [
       { name: "Base", minBalanceEur: 0, rate: 0.02, cap: 4 },
     ],
@@ -1786,11 +1786,11 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.017, // 1,7 % auf Nicht-USD-Zahlungen (veröffentlichte USD-Programme)
+    fxFee: 0.017, // 1,7% auf Nicht-USD-Zahlungen (veröffentlichte USD-Programme)
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Virtuelle Prepaid-Mastercard (EWR/UK; Herausgeber Immersve/Monavate, Self-Custody-Bitget-Wallet, kein Exchange-Konto nötig); Assetback 2 % Basis auf die ersten ~200 $ Monatsumsatz (Cap ~4 $/Monat), 3 % (Cap ~6 $) für Neukunden bzw. ab ~200 $ Monatsumsatz — nur Hinweis, nicht eingerechnet; Auszahlung in wählbarem Asset (USDC/BTC/Gold/XAUT/US-Aktien); 0 € Jahresgebühr, virtuelle Aktivierung 0,10 $ in 72 h, danach 10 $; 1,7 % FX auf Nicht-USD-Zahlungen (EUR-Käufe) + Krypto-Umwandlung 0,05–0,2 %; Willkommensbonus bis 20 $ (befristet, nicht eingerechnet); physische Karte nur APAC, in DE nur virtuell (Apple/Google Pay); Hinweis: Herausgeber ohne EU-Lizenz/MiCA-Zulassung, EWR-Bedingungen teils unklar",
+    notes: "Virtuelle Prepaid-Mastercard (EWR/UK; Herausgeber Immersve/Monavate, Self-Custody-Bitget-Wallet, kein Exchange-Konto nötig); Assetback 2% Basis auf die ersten ~200 $ Monatsumsatz (Cap ~4 $/Monat), 3% (Cap ~6 $) für Neukunden bzw. ab ~200 $ Monatsumsatz — nur Hinweis, nicht eingerechnet; Auszahlung in wählbarem Asset (USDC/BTC/Gold/XAUT/US-Aktien); 0 € Jahresgebühr, virtuelle Aktivierung 0,10 $ in 72 h, danach 10 $; 1,7% FX auf Nicht-USD-Zahlungen (EUR-Käufe) + Krypto-Umwandlung 0,05–0,2%; Willkommensbonus bis 20 $ (befristet, nicht eingerechnet); physische Karte nur APAC, in DE nur virtuell (Apple/Google Pay); Hinweis: Herausgeber ohne EU-Lizenz/MiCA-Zulassung, EWR-Bedingungen teils unklar",
     requiresSalary: false,
   },
   {
@@ -1808,26 +1808,26 @@ const cards = [
     sellsCrypto: false, // zahlt aus USD/EUR-Guthaben, keine Umwandlung bei der Zahlung
     pricingUrl: "https://pulsar.money",
     hasBands: true,
-    // Basis-Raten (dauerhaft); Dezember-Kampagnen (Pro 4–5 %, Arc bis 10 %, Boni) nur in Hinweisen
+    // Basis-Raten (dauerhaft); Dezember-Kampagnen (Pro 4–5%, Arc bis 10%, Boni) nur in Hinweisen
     bands: {
       Free: [{ upto: 1000, rate: 0.005 }, { upto: Infinity, rate: 0.0025 }],
       Pro: [{ upto: Infinity, rate: 0.02 }],
       Ultra: [{ upto: 5000, rate: 0.05 }, { upto: 10000, rate: 0.02 }, { upto: Infinity, rate: 0 }],
     },
     variants: [
-      { tier: "Free", path: "0,5 % · 0 $/Jahr", minBalanceEur: 0, annualFeeUsd: 0 },
-      { tier: "Pro", path: "2 % · 120 $/Jahr", minBalanceEur: 0, annualFeeUsd: 120 },
-      { tier: "Ultra", path: "bis 5 % · 1.200 $/Jahr (ab 17.12.)", minBalanceEur: 0, annualFeeUsd: 1200 },
+      { tier: "Free", path: "0,5% · 0 $/Jahr", minBalanceEur: 0, annualFeeUsd: 0 },
+      { tier: "Pro", path: "2% · 120 $/Jahr", minBalanceEur: 0, annualFeeUsd: 120 },
+      { tier: "Ultra", path: "bis 5% · 1.200 $/Jahr (ab 17.12.)", minBalanceEur: 0, annualFeeUsd: 1200 },
     ],
     cashbackCurrency: "USDC (Pulsar Points)",
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.01, // 1 % nur bei Währungsumrechnung; EUR aus EUR-Guthaben = 0 %
+    fxFee: 0.01, // 1% nur bei Währungsumrechnung; EUR aus EUR-Guthaben = 0%
     interestAPY: 0,
     interestNote: "Earn-Vaults variabel (nicht kartenverfügbar)",
-    notes: "Virtuelle Visa (Herausgeber Wirex), USD-/EUR-Konto, Aufladung mit Stablecoins 1:1 ohne Pulsar-Gebühr; Cashback als Pulsar Points (Einlösung als USDC-Erstattung, 120 Tage gültig); Basis-Raten: Free 0,5 % (dann 0,25 %), Pro 2 %, Ultra 5 % bis 5.000 $ / 2 % bis 10.000 $ (Raten programmbasiert, monatlich neu); Dezember-Aktion (Pro 4–5 % bis 1.500 $, Arc bis 10 % bis 31.12., Ultra-Startbonus 400 $) = befristet, nur Hinweis, nicht eingerechnet; FX 1 % nur bei Währungsumrechnung, ATM nicht verfügbar (nur virtuell)",
+    notes: "Virtuelle Visa (Herausgeber Wirex), USD-/EUR-Konto, Aufladung mit Stablecoins 1:1 ohne Pulsar-Gebühr; Cashback als Pulsar Points (Einlösung als USDC-Erstattung, 120 Tage gültig); Basis-Raten: Free 0,5% (dann 0,25%), Pro 2%, Ultra 5% bis 5.000 $ / 2% bis 10.000 $ (Raten programmbasiert, monatlich neu); Dezember-Aktion (Pro 4–5% bis 1.500 $, Arc bis 10% bis 31.12., Ultra-Startbonus 400 $) = befristet, nur Hinweis, nicht eingerechnet; FX 1% nur bei Währungsumrechnung, ATM nicht verfügbar (nur virtuell)",
     requiresSalary: false,
   },
   {
@@ -1844,30 +1844,30 @@ const cards = [
     sellsCrypto: true, // je Zahlung wird genau der Betrag verkauft
     pricingUrl: "https://support.oobit.com/en/articles/17673770-what-are-oobit-s-fees",
     variants: [
-      { tier: "OOB-Token", path: "10 % bis 1.000 $/Mon (in OOB, max 100 $)", minBalanceEur: 0, rate: 0.10, cap: 100, annualFeeUsd: 0 },
+      { tier: "OOB-Token", path: "10% bis 1.000 $/Mon (in OOB, max 100 $)", minBalanceEur: 0, rate: 0.10, cap: 100, annualFeeUsd: 0 },
     ],
     cashbackCurrency: "OOB",
-    cashbackTokenSymbol: "OOB", // OOB-Token, kein Kurs gemessen -> Risiko-Abschlag 50 %
-    // Reward-Währung in der App wählbar: OOB (10 %) oder 5 % bei USDT-Zahlung
+    cashbackTokenSymbol: "OOB", // OOB-Token, kein Kurs gemessen -> Risiko-Abschlag 50%
+    // Reward-Währung in der App wählbar: OOB (10%) oder 5% bei USDT-Zahlung
     // (EEA: XAUT, US: USDT). Rate und Cap hängen am Auszahlungsweg.
     payouts: [
-      { label: "OOB · 10 %", factor: 1, currency: "OOB", tokenSymbol: "OOB", rate: 0.10, cap: 100,
-        note: "10 % in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $ Cashback)" },
-      { label: "XAUT · 5 % (EEA)", factor: 1, currency: "XAUT", rate: 0.05, cap: 10,
-        note: "5 % in Tether Gold bei Zahlung mit USDT (erste 200 $/Monat, max 10 $)" },
-      { label: "USDT · 5 % (US)", factor: 1, currency: "USDT", usd: true, rate: 0.05, cap: 10,
-        note: "5 % in USDT für US-Residents (erste 200 $/Monat, max 10 $); im EEA zahlt Oobit stattdessen XAUT" },
+      { label: "OOB · 10%", factor: 1, currency: "OOB", tokenSymbol: "OOB", rate: 0.10, cap: 100,
+        note: "10% in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $ Cashback)" },
+      { label: "XAUT · 5% (EEA)", factor: 1, currency: "XAUT", rate: 0.05, cap: 10,
+        note: "5% in Tether Gold bei Zahlung mit USDT (erste 200 $/Monat, max 10 $)" },
+      { label: "USDT · 5% (US)", factor: 1, currency: "USDT", usd: true, rate: 0.05, cap: 10,
+        note: "5% in USDT für US-Residents (erste 200 $/Monat, max 10 $); im EEA zahlt Oobit stattdessen XAUT" },
     ],
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.015, // bis 1,5 % auf Nicht-USD-Zahlungen
+    fxFee: 0.015, // bis 1,5% auf Nicht-USD-Zahlungen
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an
-    spendFeePct: 0.01, // 1 % Kartengebühr je Zahlung (min 0,25 $)
+    spendFeePct: 0.01, // 1% Kartengebühr je Zahlung (min 0,25 $)
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Virtuelle Visa (Rain), zahlt aus Krypto-Guthaben (eigene Wallet oder Oobit), 1 % Kartengebühr je Zahlung (min 0,25 $); Reward-Währung wählbar: 10 % in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $, OOB-Tokenrisiko ~50 %) oder 5 % bei Zahlung mit USDT (erste 200 $/Monat, max 10 $) — ausgezahlt in XAUT (EEA) bzw. USDT (US); Rewards nicht auszahlbar (nur für Kartenzahlungen, ATM-Auszahlung 2,5 %); bis 1,5 % FX auf Nicht-USD, OOB-Swap 1,1 % (vorher 3 %); Black-Friday-Referral 50 $ endete 10.12.2026",
+    notes: "Virtuelle Visa (Rain), zahlt aus Krypto-Guthaben (eigene Wallet oder Oobit), 1% Kartengebühr je Zahlung (min 0,25 $); Reward-Währung wählbar: 10% in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $, OOB-Tokenrisiko ~50%) oder 5% bei Zahlung mit USDT (erste 200 $/Monat, max 10 $) — ausgezahlt in XAUT (EEA) bzw. USDT (US); Rewards nicht auszahlbar (nur für Kartenzahlungen, ATM-Auszahlung 2,5%); bis 1,5% FX auf Nicht-USD, OOB-Swap 1,1% (vorher 3%); Black-Friday-Referral 50 $ endete 10.12.2026",
     requiresSalary: false,
   },
   {
@@ -1877,9 +1877,9 @@ const cards = [
     url: "https://www.coinbase.com/card",
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (EUR/USDC)" },
-      { label: "Krypto-Verkauf", pct: 0.0249, note: "~2,49 % Spread bei Krypto-Verkauf", crypto: true },
+      { label: "Krypto-Verkauf", pct: 0.0249, note: "~2,49% Spread bei Krypto-Verkauf", crypto: true },
     ],
-    funding: "SEPA (EUR/USDC) kostenlos · Krypto-Verkauf ~2,49 % Spread",
+    funding: "SEPA (EUR/USDC) kostenlos · Krypto-Verkauf ~2,49% Spread",
     sellsCrypto: false, // bei EUR/USDC-Zahlung kein Verkauf je Zahlung
     pricingUrl: "https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-card/coinbase-card-for-the-eu-and-uk",
     tiers: [
@@ -1893,7 +1893,7 @@ const cards = [
     fxFee: 0,
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "In der EU/Deutschland aktuell KEIN Cashback (1–4 % Rewards nur für US-Kunden). 0 € Jahresgebühr, EUR/USDC-Zahlung gebührenfrei, Krypto-Verkauf mit ~2,49 % Spread.",
+    notes: "In der EU/Deutschland aktuell KEIN Cashback (1–4% Rewards nur für US-Kunden). 0 € Jahresgebühr, EUR/USDC-Zahlung gebührenfrei, Krypto-Verkauf mit ~2,49% Spread.",
     requiresSalary: false,
   },
   {
@@ -1918,10 +1918,10 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0, // 0 % Auslandseinsatzgebühr; Mastercard-Kurs mit Aufschlag
+    fxFee: 0, // 0% Auslandseinsatzgebühr; Mastercard-Kurs mit Aufschlag
     interestAPY: 0,
-    interestNote: "0 % Guthabenzins; Ratenzahlung ~24,95 % eff.",
-    notes: "0 € Jahresgebühr, 0 % Auslandseinsatzgebühr (Mastercard-Kurs); kein festes Basis-Cashback, sondern Aktionen: 5 % Reisegutschrift über Urlaubsplus, 5 % Mietwagen.de, bis 20 % Avis-Rabatt, wechselnde Händler-Aktionen (bis 4 %) — nicht eingerechnet; Teilzahlung voreingestellt (~24,95 % eff. laut Anbieter); Bargeld weltweit 0 € Gebühr, Zinsen ab Tag 1; Rechnung manuell per Überweisung",
+    interestNote: "0% Guthabenzins; Ratenzahlung ~24,95% eff.",
+    notes: "0 € Jahresgebühr, 0% Auslandseinsatzgebühr (Mastercard-Kurs); kein festes Basis-Cashback, sondern Aktionen: 5% Reisegutschrift über Urlaubsplus, 5% Mietwagen.de, bis 20% Avis-Rabatt, wechselnde Händler-Aktionen (bis 4%) — nicht eingerechnet; Teilzahlung voreingestellt (~24,95% eff. laut Anbieter); Bargeld weltweit 0 € Gebühr, Zinsen ab Tag 1; Rechnung manuell per Überweisung",
     requiresSalary: false,
   },
   {
@@ -1945,10 +1945,10 @@ const cards = [
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0, // 0 % Auslandseinsatzgebühr; Mastercard-Referenzkurs
+    fxFee: 0, // 0% Auslandseinsatzgebühr; Mastercard-Referenzkurs
     interestAPY: 0,
-    interestNote: "0 % Guthabenzins; Ratenzahlung ~25,4 % eff.",
-    notes: "0 € Jahresgebühr, 0 % Auslandseinsatz; dauerhaft kein Basis-Cashback: 5 % Reise-Cashback über Urlaubsplus, 5 % Mietwagen.de, bis 4 % Booking.com (befristet bis 31.12.2026), wechselnde Aktionen (personalisiert, max. 50 €) — nicht eingerechnet; Reiseversicherungspaket inklusive; Teilzahlung voreingestellt (~25,4 % eff.); Rechnung manuell per Überweisung; 75 € Check24-Neukundenbonus (nicht eingerechnet)",
+    interestNote: "0% Guthabenzins; Ratenzahlung ~25,4% eff.",
+    notes: "0 € Jahresgebühr, 0% Auslandseinsatz; dauerhaft kein Basis-Cashback: 5% Reise-Cashback über Urlaubsplus, 5% Mietwagen.de, bis 4% Booking.com (befristet bis 31.12.2026), wechselnde Aktionen (personalisiert, max. 50 €) — nicht eingerechnet; Reiseversicherungspaket inklusive; Teilzahlung voreingestellt (~25,4% eff.); Rechnung manuell per Überweisung; 75 € Check24-Neukundenbonus (nicht eingerechnet)",
     requiresSalary: false,
   },
   {
@@ -1968,7 +1968,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.americanexpress.com/de-de/kreditkarten/platinum-card/",
     tiers: [
-      { name: "Platinum", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5 % Gegenwert
+      { name: "Platinum", minBalanceEur: 0, rate: 0.005 }, // 1 MR-Punkt je €, ~0,5% Gegenwert
     ],
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
@@ -1979,7 +1979,7 @@ const cards = [
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "Charge-Karte, keine Zinsen",
-    notes: "1 MR-Punkt je € (~0,5 %); 720 €/Jahr (60 €/Monat); 2 % Fremdwährungsentgelt; Bargeld 4 % (min. 5 €); Reise-/Versicherungsleistungen und Guthaben (200 € Online-Reiseguthaben, 150 € Restaurantguthaben, 200 € SIXT ride u. a., zusammen bis ~650–770 €/Jahr) nicht eingerechnet; Lounge-Zugang (Priority Pass), Hotel-/Mietwagenstatus, Reiseversicherungen, eine Platinum-Zusatzkarte inklusive",
+    notes: "1 MR-Punkt je € (~0,5%); 720 €/Jahr (60 €/Monat); 2% Fremdwährungsentgelt; Bargeld 4% (min. 5 €); Reise-/Versicherungsleistungen und Guthaben (200 € Online-Reiseguthaben, 150 € Restaurantguthaben, 200 € SIXT ride u. a., zusammen bis ~650–770 €/Jahr) nicht eingerechnet; Lounge-Zugang (Priority Pass), Hotel-/Mietwagenstatus, Reiseversicherungen, eine Platinum-Zusatzkarte inklusive",
     requiresSalary: false,
   },
   {
@@ -1994,7 +1994,7 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.bbva.de/",
     bonusEur: 150,
-    bonusNote: "5 % Cashback auf Online- & Reiseausgaben in den ersten 6 Monaten (max. 25 €/Monat = 150 € gesamt)",
+    bonusNote: "5% Cashback auf Online- & Reiseausgaben in den ersten 6 Monaten (max. 25 €/Monat = 150 € gesamt)",
     variants: [
       { tier: "ab 500 €/Monat", path: "0 € Grundgebühr", minBalanceEur: 0, rate: 0, annualFeeUsd: 0 },
       { tier: "unter 500 €/Monat", path: "2 €/Monat Grundgebühr", minBalanceEur: 0, rate: 0, annualFeeUsd: 24 * EUR_USD },
@@ -2007,8 +2007,8 @@ const cards = [
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0,
-    interestNote: "Girokonto: 4,25 % p. a. für 4 Monate bis 100.000 € (danach ~2,5 % p. a.)",
-    notes: "Echte Mastercard-Kreditkarte (dynamischer CVV); 5 % Cashback nur in den ersten 6 Monaten auf Online- & Reiseausgaben (max. 25 €/Monat = 150 € gesamt, als Startbonus gerechnet), danach 0 % Basis-Cashback; erste 6 Monate kostenlos, danach 0 € ab 500 €/Monat Umsatz (sonst 2 €/Monat); 0 % FX weltweit; Voraussetzung i. d. R. mind. 6 Monate bestehendes BBVA-Girokonto (Debitkarte separat: 4,25 % für 4 Monate, max. 60 €)",
+    interestNote: "Girokonto: 4,25% p. a. für 4 Monate bis 100.000 € (danach ~2,5% p. a.)",
+    notes: "Echte Mastercard-Kreditkarte (dynamischer CVV); 5% Cashback nur in den ersten 6 Monaten auf Online- & Reiseausgaben (max. 25 €/Monat = 150 € gesamt, als Startbonus gerechnet), danach 0% Basis-Cashback; erste 6 Monate kostenlos, danach 0 € ab 500 €/Monat Umsatz (sonst 2 €/Monat); 0% FX weltweit; Voraussetzung i. d. R. mind. 6 Monate bestehendes BBVA-Girokonto (Debitkarte separat: 4,25% für 4 Monate, max. 60 €)",
     requiresSalary: false,
   },
   {
@@ -2032,20 +2032,20 @@ const cards = [
       VIP: [{ upto: 20000, rate: 0.05 }, { upto: 30000, rate: 0.02 }, { upto: 40000, rate: 0.01 }, { upto: Infinity, rate: 0.005 }],
     },
     variants: [
-      { tier: "Standard", path: "4 % bis $2.500", minBalanceEur: 0, annualFeeUsd: 0 },
-      { tier: "Pro", path: "4,5 % bis $8.000 (ab 10 Empfehlungen)", minBalanceEur: 0, annualFeeUsd: 0, depositNote: "ab 10 qualifizierten Empfehlungen" },
-      { tier: "VIP", path: "5 % bis $20.000 (ab 50 Empfehlungen)", minBalanceEur: 0, annualFeeUsd: 0, depositNote: "ab 50 qualifizierten Empfehlungen" },
+      { tier: "Standard", path: "4% bis $2.500", minBalanceEur: 0, annualFeeUsd: 0 },
+      { tier: "Pro", path: "4,5% bis $8.000 (ab 10 Empfehlungen)", minBalanceEur: 0, annualFeeUsd: 0, depositNote: "ab 10 qualifizierten Empfehlungen" },
+      { tier: "VIP", path: "5% bis $20.000 (ab 50 Empfehlungen)", minBalanceEur: 0, annualFeeUsd: 0, depositNote: "ab 50 qualifizierten Empfehlungen" },
     ],
     cashbackCurrency: "AVAX",
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.01, // ~1 % Visa-FX bei Nicht-USD-Zahlungen (durchgereicht)
+    fxFee: 0.01, // ~1% Visa-FX bei Nicht-USD-Zahlungen (durchgereicht)
     interestAPY: 0,
-    interestNote: "Daily Boost 5–6 % APY auf USDe (nicht kartenverfügbar)",
-    earn: "Daily Boost: 5 % (Standard) / 6 % APY auf USDe (Pro/VIP), nicht kartenverfügbar",
-    notes: "In DE/EU/UK/USA aktuell NICHT verfügbar (Stand Dez 2026, MiCAR/BaFin; live in 48 Ländern v. a. Asien/LatAm/MENA). Virtuelle Self-Custody-Visa-Kreditkarte (USDe-Collateral), Cashback in AVAX (täglich nach Settlement); keine Jahres-/Monatsgebühr; ~1 % Visa-FX bei Nicht-USD-Zahlungen; Käufe unter $1, ATM, Krypto-Käufe, Glücksspiel, Gutscheine und P2P ohne Cashback; AVAX-Kursrisiko",
+    interestNote: "Daily Boost 5–6% APY auf USDe (nicht kartenverfügbar)",
+    earn: "Daily Boost: 5% (Standard) / 6% APY auf USDe (Pro/VIP), nicht kartenverfügbar",
+    notes: "In DE/EU/UK/USA aktuell NICHT verfügbar (Stand Dez 2026, MiCAR/BaFin; live in 48 Ländern v. a. Asien/LatAm/MENA). Virtuelle Self-Custody-Visa-Kreditkarte (USDe-Collateral), Cashback in AVAX (täglich nach Settlement); keine Jahres-/Monatsgebühr; ~1% Visa-FX bei Nicht-USD-Zahlungen; Käufe unter $1, ATM, Krypto-Käufe, Glücksspiel, Gutscheine und P2P ohne Cashback; AVAX-Kursrisiko",
     requiresSalary: false,
   },
   {
@@ -2059,23 +2059,23 @@ const cards = [
     fundingOptions: [
       { label: "Krypto (USDC/USDT)", pct: 0, note: "Polygon/Base/BNB/Arbitrum – nur Netzwerkgebühr", crypto: true },
     ],
-    funding: "Krypto-Aufladung (USDC/USDT auf Polygon/Base/BNB/Arbitrum) nur Netzwerkgebühr · US-Bank: ACH $1 (Plus $0) / Wire $14 · Mexiko: SPEI MX$10 + 1 % — kein SEPA",
+    funding: "Krypto-Aufladung (USDC/USDT auf Polygon/Base/BNB/Arbitrum) nur Netzwerkgebühr · US-Bank: ACH $1 (Plus $0) / Wire $14 · Mexiko: SPEI MX$10 + 1% — kein SEPA",
     sellsCrypto: true, // Zahlung bucht Stablecoins (USDC/USDT) vom Konto ab
     usdDenominated: true, // Karte in USD, Guthaben USDC/USDT, Cashback in USDC -> Währungsrisiko gegen Euro
     pricingUrl: "https://tangem.com/docs/en/tangem-visa-tariffs.pdf",
     variants: [
-      { tier: "Basic", path: "kostenlos · 1 % bis $100/Monat", minBalanceEur: 0, rate: 0.01, cap: 100, annualFeeUsd: 0 },
-      { tier: "Plus", path: "$29,99/Monat · 2 % bis $300/Monat", minBalanceEur: 0, rate: 0.02, cap: 300, annualFeeUsd: 29.99 * 12, depositNote: "frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode" },
+      { tier: "Basic", path: "kostenlos · 1% bis $100/Monat", minBalanceEur: 0, rate: 0.01, cap: 100, annualFeeUsd: 0 },
+      { tier: "Plus", path: "$29,99/Monat · 2% bis $300/Monat", minBalanceEur: 0, rate: 0.02, cap: 300, annualFeeUsd: 29.99 * 12, depositNote: "frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode" },
     ],
     cashbackCurrency: "USDC",
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
     annualFee: 0,
-    fxFee: 0.015, // Visa-Wechselkurs + 1,5 % bei Nicht-USD-Zahlungen
+    fxFee: 0.015, // Visa-Wechselkurs + 1,5% bei Nicht-USD-Zahlungen
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "In DE/EU nicht verfügbar (US + ausgewählte Länder in LATAM/APAC/MEA/Afrika, Stand Dez 2026; Stand Tarife 30.10.2026). Visa von Rain/Paera LLC (USA), nur mit Tangem Wallet nutzbar; Guthaben USDC/USDT (Self-Custody), Zahlung in USD; Cashback in USDC: Basic 1 % (Cap $100/Monat), Plus 2 % (Cap $300/Monat, $29,99/Monat, frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode); Prestige (4 %, Cap $1.000/Monat, $999/Jahr) und Erst-Umsatz-Boost (5/10/15 % auf die ersten $500) nur Waitlist/„coming soon“ — nicht eingerechnet; Willkommensbonus bis $75 nur „coming soon“ — nicht eingerechnet; FX Visa-Kurs + 1,5 %; ATM 4 % (Basic) / 2 % (Plus); physische Karte $28,82–$79,94 (Plus erste frei); kein SEPA, nur US-ACH/Wire, MXN-SPEI oder Krypto; $30 Dispute-Gebühr; Casinos/Glücksspiel/Liquor-Shops gesperrt",
+    notes: "In DE/EU nicht verfügbar (US + ausgewählte Länder in LATAM/APAC/MEA/Afrika, Stand Dez 2026; Stand Tarife 30.10.2026). Visa von Rain/Paera LLC (USA), nur mit Tangem Wallet nutzbar; Guthaben USDC/USDT (Self-Custody), Zahlung in USD; Cashback in USDC: Basic 1% (Cap $100/Monat), Plus 2% (Cap $300/Monat, $29,99/Monat, frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode); Prestige (4%, Cap $1.000/Monat, $999/Jahr) und Erst-Umsatz-Boost (5/10/15% auf die ersten $500) nur Waitlist/„coming soon“ — nicht eingerechnet; Willkommensbonus bis $75 nur „coming soon“ — nicht eingerechnet; FX Visa-Kurs + 1,5%; ATM 4% (Basic) / 2% (Plus); physische Karte $28,82–$79,94 (Plus erste frei); kein SEPA, nur US-ACH/Wire, MXN-SPEI oder Krypto; $30 Dispute-Gebühr; Casinos/Glücksspiel/Liquor-Shops gesperrt",
     requiresSalary: false,
   },
 ];
@@ -2187,7 +2187,7 @@ function calculateReturnMetrics({ annualNet, annualSpending, capital }) {
 function validateSpendingShares({ aiShare, amazonShare }) {
   const total = (aiShare || 0) + (amazonShare || 0);
   if (total > 100) {
-    return { valid: false, message: `Die Umsatzanteile (KI-Tools + Amazon) ergeben ${total} %. Maximal 100 % sind möglich — die Anteile werden proportional normiert.` };
+    return { valid: false, message: `Die Umsatzanteile (KI-Tools + Amazon) ergeben ${total}%. Maximal 100% sind möglich — die Anteile werden proportional normiert.` };
   }
   return { valid: true, remaining: 100 - total };
 }
@@ -2357,12 +2357,12 @@ function fmtEur(val, strong) {
 }
 
 function pct(val) {
-  return Number.isFinite(val) ? FORMAT.percent.format(val) : '—';
+  return Number.isFinite(val) ? FORMAT.percent.format(val).replace(/\s*%$/, '%') : '—';
 }
 
 function fmtPct(val) {
   if (!Number.isFinite(val)) return '<span class="muted">—</span>';
-  return `<span class="num">${FORMAT.percent.format(val)}</span>`;
+  return `<span class="num">${FORMAT.percent.format(val).replace(/\s*%$/, '%')}</span>`;
 }
 // === PURE_HELPERS_END ===
 
@@ -2478,13 +2478,13 @@ function calcCard(cfg) {
     cashbackRateDisplay = pct(rate);
 
     // KI-Tools: Anteil (% vom Umsatz) als eigener Slice zur KI-Rate
-    // (card.aiRate, z. B. MiniPay 5 %) — Default 0 % = nur Basisrate.
+    // (card.aiRate, z. B. MiniPay 5%) — Default 0% = nur Basisrate.
     // Andere Bonus-Kategorien (Reisen, Fahrten, Supermärkte) nur als Hinweis.
     let effRate = rate;
     const clampPct = v => Math.min(100, Math.max(0, v || 0));
     let aiShare = card.aiRate != null ? clampPct(aiSharePct) / 100 : 0;
     let amazonShare = card.amazonRate != null ? clampPct(amazonSharePct) / 100 : 0;
-    // Falls eine Karte je beide Sonderraten hätte: Gesamtanteil auf 100 % deckeln
+    // Falls eine Karte je beide Sonderraten hätte: Gesamtanteil auf 100% deckeln
     if (aiShare + amazonShare > 1) {
       const total = aiShare + amazonShare;
       aiShare /= total;
@@ -2495,8 +2495,8 @@ function calcCard(cfg) {
         + (aiShare > 0 ? card.aiRate * aiShare : 0)
         + (amazonShare > 0 ? card.amazonRate * amazonShare : 0);
       const rateParts = [pct(rate)];
-      if (aiShare > 0) rateParts.push(`${pct(card.aiRate)} auf KI-Tools (Anteil ${Math.round(aiShare * 100)} %)`);
-      if (amazonShare > 0) rateParts.push(`${pct(card.amazonRate)} auf Amazon.de (Anteil ${Math.round(amazonShare * 100)} %)`);
+      if (aiShare > 0) rateParts.push(`${pct(card.aiRate)} auf KI-Tools (Anteil ${Math.round(aiShare * 100)}%)`);
+      if (amazonShare > 0) rateParts.push(`${pct(card.amazonRate)} auf Amazon.de (Anteil ${Math.round(amazonShare * 100)}%)`);
       cashbackRateDisplay = rateParts.join(' · ');
     }
     nominalRate = effRate;
@@ -2651,14 +2651,14 @@ function calcCard(cfg) {
     fundingCostEur += fundingBaseYearEur * Math.min(100, Math.max(0, slippagePct || 0)) / 100;
   }
   const fundingLabel = fundingOpt
-    ? fundingOpt.label + (fundingPct > 0 ? ` (${(fundingPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })} %)` : '')
+    ? fundingOpt.label + (fundingPct > 0 ? ` (${(fundingPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })}%)` : '')
     : null;
 
   // annualFee in $ → €
   const annualFeeEur = annualFee / EUR_USD;
-  const spendFeeYearEur = (annualSpendEur + reSpendBoostEur) * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5 %), inkl. Re-Spend-Umsatz
+  const spendFeeYearEur = (annualSpendEur + reSpendBoostEur) * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5%), inkl. Re-Spend-Umsatz
   const totalFeesEur = annualFeeEur + fxFeeYearEur + creditInterestEur + fundingCostEur + spendFeeYearEur;
-  // Lock-Ertrag: wird im Token gezahlt -> mit demselben Tokenrisiko abwerten (bei 0 % Risiko voll, bei 100 % wertlos)
+  // Lock-Ertrag: wird im Token gezahlt -> mit demselben Tokenrisiko abwerten (bei 0% Risiko voll, bei 100% wertlos)
   const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - lockRiskPct));
   const bonusEur = includeBonus ? (card.bonusEur || 0) : 0; // Checkbox Startboni einrechnen
   // Währungsrisiko USD (Karten mit usdDenominated, z. B. Wirex, Tria, OKX, BitMart):
@@ -2694,7 +2694,7 @@ function calcCard(cfg) {
   const payoutRiskEur = cashbackBruttoYearEur * cashbackRiskPct;
   // Token-Cashback ohne (oder mit kurzem) Lock: beim Verkauf in Euro faellt ein
   // Spread an, und auf einen Veraeusserungsgewinn kann Steuer anfallen.
-  // Umwandlung: Spread auf den Brutto-Cashback. Steuer: Parameter (Default 0 %
+  // Umwandlung: Spread auf den Brutto-Cashback. Steuer: Parameter (Default 0%
   // = Kaufpreisminderung, kein Zufluss; § 23 EStG nur auf den Gewinn).
   const tokenConvPctEff = Math.min(100, Math.max(0, tokenConvPct || 0));
   const tokenTaxPctEff = Math.min(100, Math.max(0, tokenTaxPct || 0));
@@ -3120,7 +3120,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
     const alloc = document.createElement('div');
     alloc.className = 'combo-part-alloc';
     const share = spendingEur > 0 ? Math.round(part.monthlyEur / spendingEur * 100) : 0;
-    alloc.textContent = `${Math.round(part.monthlyEur).toLocaleString('de-DE')} €/Monat (${share} % vom Umsatz)`;
+    alloc.textContent = `${Math.round(part.monthlyEur).toLocaleString('de-DE')} €/Monat (${share}% vom Umsatz)`;
     const val = document.createElement('div');
     val.className = 'combo-part-val';
     val.textContent = fmtVal(part.value);
@@ -3210,7 +3210,7 @@ function render() {
   const fxRiskInput = readNumber('fxrisk', { max: 100 });
   const tokenConv = readNumber('tokenconv', { max: 100 });
   const tokenTax = readNumber('tokentax', { max: 100 });
-  const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Modellannahme: 25 % Abgeltungsteuer + Soli, ohne Kirchensteuer
+  const cashbackTax = isChecked('cashtax') ? 26.375 : 0; // Modellannahme: 25% Abgeltungsteuer + Soli, ohne Kirchensteuer
   const includeBonus = isChecked('startbonus');
   const reSpend = isChecked('reSpend');
   const slippage = readNumber('slippage', { max: 100 });
@@ -3494,7 +3494,7 @@ function cardHtml(r, isBest) {
     selects.push(`<div><label>Tarif-Freischaltung</label>
       <select class="cond-select" data-path="${r.pathKey || r.cardName2}" title="Wie der Tarif erreicht wird — die Karte wird neu gerechnet">${r.pathOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${o.disabled ? (o.minEur > 0 ? ` (ab ${eur0(o.minEur)})` : " (nicht erreichbar)") : ""}</option>`).join('')}</select>
       ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
-      ${r.riskReserveEur > 0 ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>` : ''}</div>`);
+      ${r.riskReserveEur > 0 ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)}%` : ''})</div>` : ''}</div>`);
     if (r.riskReserveEur > 0) shownLockRisk = true;
   }
   if (r.condOptions && r.condOptions.length > 1) {
@@ -3506,7 +3506,7 @@ function cardHtml(r, isBest) {
         return `<option value="${o.index}"${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}>${o.label}${reqSuffix}</option>`;
       }).join('')}</select>
       ${r.condReq ? `<div class="cond-req">${r.condReq}</div>` : ''}
-      ${showLockRiskHere ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>` : ''}</div>`);
+      ${showLockRiskHere ? `<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)}%` : ''})</div>` : ''}</div>`);
   }
   if (r.fundingOptions && r.fundingOptions.length > 1) {
     selects.push(`<div><label>Einzahlungsweg</label>
@@ -3521,7 +3521,7 @@ function cardHtml(r, isBest) {
     selects.push(`<div><label>Cashback-Auszahlung</label>
       <select class="cond-select" data-payout="${r.cardName2}" title="Auszahlungswährung wählen — die Karte wird neu gerechnet">${r.payoutOptions.map(o => `<option value="${o.index}"${o.selected ? ' selected' : ''}>${o.label}</option>`).join('')}</select>
       ${selNote ? `<div class="cond-req">${selNote}</div>` : ''}
-      ${r.payoutRiskEur > 0 ? `<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>` : ''}</div>`);
+      ${r.payoutRiskEur > 0 ? `<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)}%${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>` : ''}</div>`);
     if (r.payoutRiskEur > 0) shownPayoutRisk = true;
   }
 
@@ -3532,23 +3532,23 @@ function cardHtml(r, isBest) {
       if (!ladder.includes(c.defaultPct)) ladder.push(c.defaultPct);
       ladder.sort((a, b) => a - b);
       const optLabel = p => {
-        if (p !== c.defaultPct) return `${p} %`;
-        if (c.measured) return `${p} % — Szenario-Default (gemessene Vol ${Math.round(c.volPct * 100)} % × Profilfaktor)`;
-        if (c.estimated) return `${p} % — Szenario-Default (geschätzte Vol ${Math.round(c.volPct * 100)} % × Profilfaktor)`;
-        return `${p} % — Standard (kein Kurs gemessen)`;
+        if (p !== c.defaultPct) return `${p}%`;
+        if (c.measured) return `${p}% — Szenario-Default (gemessene Vol ${Math.round(c.volPct * 100)}% × Profilfaktor)`;
+        if (c.estimated) return `${p}% — Szenario-Default (geschätzte Vol ${Math.round(c.volPct * 100)}% × Profilfaktor)`;
+        return `${p}% — Standard (kein Kurs gemessen)`;
       };
       const hint = c.measured
-        ? `Default ${c.defaultPct} % = modellierter Risikoabschlag aus gemessener Vol ${Math.round(c.volPct * 100)} % × Szenariofaktor (Risikoprofil oben) — keine Kursprognose`
+        ? `Default ${c.defaultPct}% = modellierter Risikoabschlag aus gemessener Vol ${Math.round(c.volPct * 100)}% × Szenariofaktor (Risikoprofil oben) — keine Kursprognose`
         : c.estimated
-          ? `Default ${c.defaultPct} % = modellierter Risikoabschlag aus geschätzter Vol ${Math.round(c.volPct * 100)} % × Szenariofaktor (Aktien/ETF)`
-          : `Default ${c.defaultPct} % (kein Kurs gemessen, Standard-Annahme)`;
+          ? `Default ${c.defaultPct}% = modellierter Risikoabschlag aus geschätzter Vol ${Math.round(c.volPct * 100)}% × Szenariofaktor (Aktien/ETF)`
+          : `Default ${c.defaultPct}% (kein Kurs gemessen, Standard-Annahme)`;
       const extraRisk = [];
       if (!shownLockRisk && r.riskReserveEur > 0 && r.lockSymbol === c.symbol) {
-        extraRisk.push(`<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</div>`);
+        extraRisk.push(`<div class="cond-req cond-risk">Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)}%` : ''})</div>`);
         shownLockRisk = true;
       }
       if (!shownPayoutRisk && r.payoutRiskEur > 0 && r.cashbackToken === c.symbol) {
-        extraRisk.push(`<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>`);
+        extraRisk.push(`<div class="cond-req cond-risk">${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)}%${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</div>`);
         shownPayoutRisk = true;
       }
       selects.push(`<div><label>Risikoabschlag ${c.estimated ? 'Aktien/ETF' : 'auf Coin ' + c.symbol}</label>
@@ -3563,11 +3563,11 @@ function cardHtml(r, isBest) {
     ? `${fmtEur(r.tokenLockEur)}${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}`
     : null;
   const reserveHtml = r.riskReserveEur > 0
-    ? `<span class="sub">Abschlag ${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? ` (Vol ${Math.round(r.lockVolPct * 100)} %)` : ''} → − ${eurPlain(r.riskReserveEur)} €/Jahr · Restwert ${eurPlain(r.lockResidualEur)} €</span>`
+    ? `<span class="sub">Abschlag ${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? ` (Vol ${Math.round(r.lockVolPct * 100)}%)` : ''} → − ${eurPlain(r.riskReserveEur)} €/Jahr · Restwert ${eurPlain(r.lockResidualEur)} €</span>`
     : '';
   const logoHtml = r.logoUrl ? `<img class="card-logo" src="${r.logoUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
-  const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
-  const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
+  const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
   const signed0 = v => `${v < 0 ? '− ' : ''}${eur0(Math.abs(v))}`;
   // §6: Kapital- und Umsatzrendite getrennt, ohne Zinseszins in der Hauptansicht
   // (die wäre ein hypothetisches Wiederanlage-Szenario, s. Details).
@@ -3592,7 +3592,7 @@ function cardHtml(r, isBest) {
       <span class="eq-tag">Reale Rate / Monat</span>
       <span><b>${pct2((m.nominalRate || 0) * 100)}</b> Cashback</span>
       ${[
-        m.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((m.payoutFactorLossEur / m.spendEur) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct ?? 1) * 100)} %)</span>` : '',
+        m.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((m.payoutFactorLossEur / m.spendEur) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct ?? 1) * 100)}%)</span>` : '',
         m.spendFeeEur > 0 ? `<span class="neg">− ${pct2((m.spendFeeEur / m.spendEur) * 100)} Kaufgebühr</span>` : '',
         m.fxOnlyEur > 0 ? `<span class="neg">− ${pct2((m.fxOnlyEur / m.spendEur) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
         m.spreadEur > 0 ? `<span class="neg">− ${pct2((m.spreadEur / m.spendEur) * 100)} Spread</span>` : '',
@@ -3647,8 +3647,8 @@ function cardHtml(r, isBest) {
     ${r.riskTotalEur > 0 ? `<div class="breakdown breakdown-risk">
       <span class="risk-tag">Risikoszenario · angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose</span>
       <span><b>− ${eur0(r.riskTotalEur)}</b></span>
-      ${!shownLockRisk && r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)} %${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)} %` : ''})</span>` : ''}
-      ${!shownPayoutRisk && r.payoutRiskEur > 0 ? `<span>${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)} %${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</span>` : ''}
+      ${!shownLockRisk && r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)}%` : ''})</span>` : ''}
+      ${!shownPayoutRisk && r.payoutRiskEur > 0 ? `<span>${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)}%${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</span>` : ''}
       ${!shownFxRisk && r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>− ${eur0(r.fxRiskEur)}</b></span>` : ''}
     </div>` : ''}
 
@@ -3656,28 +3656,28 @@ function cardHtml(r, isBest) {
       <summary>Details &amp; Hinweise</summary>
       <div class="detail-grid">
         ${r.cardType ? detail('Kartentyp', r.cardType) : ''}
-        ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)} % Wert` : ''}</span>`)}
+        ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)}% Wert` : ''}</span>`)}
         ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
         ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Tokenrisiko im Netto</span>` : '') : null)}
         ${r.usdDenominated ? detail('Währungsrisiko USD', `− ${eur0(r.fxRiskEur)}<span class="sub">${pct1(r.fxRiskPct)}/Jahr auf ${['Cashback', r.usdFloatEur > 0 ? `Ø Float ${eur0(r.usdFloatEur)}` : null, r.usdMinBalanceEur > 0 ? `Einlage ${eur0(r.usdMinBalanceEur)}` : null].filter(Boolean).join(' + ')} (Basis ${eur0(r.fxRiskBaseEur)}, EUR/USD-Schwankung)</span>`) : ''}
         ${r.taxableCashback ? detail('Steuerabzug Cashback', `− ${eur0(r.cashbackTaxEur)}<span class="sub">${pct1(r.cashbackTaxPct)}/Jahr auf Saveback — Verkauf des Sparplans später nur auf den Gewinn, nicht auf den Cashback-Betrag</span>`) : ''}
-        ${r.cashbackToken ? detail('Token-Cashback Umwandlung', `− ${eur0(r.cashbackTokenConvEur)}<span class="sub">${pct1(r.tokenConvPct)} Spread beim Verkauf ${r.cashbackToken} → EUR; Steuer ${pct1(r.tokenTaxPct)} (0 % = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit; steuerliche Behandlung und ein späterer Verkauf sind gesondert zu beurteilen)</span>`) : ''}
+        ${r.cashbackToken ? detail('Token-Cashback Umwandlung', `− ${eur0(r.cashbackTokenConvEur)}<span class="sub">${pct1(r.tokenConvPct)} Spread beim Verkauf ${r.cashbackToken} → EUR; Steuer ${pct1(r.tokenTaxPct)} (0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit; steuerliche Behandlung und ein späterer Verkauf sind gesondert zu beurteilen)</span>`) : ''}
         ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
         ${detail('Netto nach Kosten', `${signed0(r.netAfterCostsY1)}<span class="sub">kalkulierte Erträge und Kosten vor Risikoabschlag: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus</span>`)}
         ${r.riskTotalEur > 0 ? detail('Modellierter Risikoabschlag', `− ${eur0(r.riskTotalEur)}<span class="sub">Risikoszenario, keine Gebühr und keine Kursprognose: Token-Lock + Token-Cashback + Währungsrisiko; Netto nach Kosten − Abschlag = Ergebnis im Szenario</span>`) : ''}
         ${detail('Jahr 1 vs. Folgejahre', `Jahr 1 ${signed0(r.netY1)}${r.bonusEur > 0 ? ` (inkl. ${eur0(r.bonusEur)} Startbonus)` : ''}<span class="sub">ab Jahr 2 ${signed0(r.netRecurringEur)}/Jahr · 3 Jahre gesamt ${signed0(r.net3YearsEur)} (Ø ${signed0(r.avg3YearsEur)}/Jahr) · 5 Jahre gesamt ${signed0(r.net5YearsEur)} (Ø ${signed0(r.avg5YearsEur)}/Jahr)</span>`)}
         ${r.tokenLockEur > 0 ? detail('Break-even Token-Lock', r.breakEvenLockDropPct != null
-          ? `${r.breakEvenLockDropPct > 100 ? '&gt; 100 %' : pct1(r.breakEvenLockDropPct)} Kursverlust<span class="sub">${r.breakEvenLockDropPct > 100
-            ? `Selbst ein Totalverlust des Locks (100 %) wäre rechnerisch verkraftbar; Break-even läge bei ${pct1(r.breakEvenLockDropPct)}.`
+          ? `${r.breakEvenLockDropPct > 100 ? '&gt; 100%' : pct1(r.breakEvenLockDropPct)} Kursverlust<span class="sub">${r.breakEvenLockDropPct > 100
+            ? `Selbst ein Totalverlust des Locks (100%) wäre rechnerisch verkraftbar; Break-even läge bei ${pct1(r.breakEvenLockDropPct)}.`
             : `Der Token darf — nur den Lock isoliert betrachtet, sonst unverändert — um bis zu ${pct1(r.breakEvenLockDropPct)} fallen, bevor das Netto vor Risikoabschlag negativ wird.`}${r.lockRiskPct > 0 && r.breakEvenLockDropPct <= 100 ? ` Modellierter Abschlag: ${pct1(r.lockRiskPct * 100)}.` : ''}</span>`
           : null) : ''}
-        ${r.tokenLockEur > 0 && r.lockScenarios && r.lockScenarios.length ? detail('Lock-Szenarien (isoliert)', r.lockScenarios.filter(s => s.change < 0).map(s => `${Math.round(s.change * 100)} % → ${signed0(s.netResult)}`).join(' · ') + `<span class="sub">nur Lock-Kurs verändert, übrige Annahmen konstant; Basis: Netto vor Risikoabschlag ${signed0(r.netBeforeRiskEur)}</span>`) : ''}
+        ${r.tokenLockEur > 0 && r.lockScenarios && r.lockScenarios.length ? detail('Lock-Szenarien (isoliert)', r.lockScenarios.filter(s => s.change < 0).map(s => `${Math.round(s.change * 100)}% → ${signed0(s.netResult)}`).join(' · ') + `<span class="sub">nur Lock-Kurs verändert, übrige Annahmen konstant; Basis: Netto vor Risikoabschlag ${signed0(r.netBeforeRiskEur)}</span>`) : ''}
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
         ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ''} · nach modelliertem Risikoabschlag</span>` : ''}` : null)}
         ${detail('Wiederanlage-Szenario (hypothetisch)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital — nur wenn das Monats-Netto jeweils mit der Monatsrate verzinst/wiederangelegt würde; Cashback wächst nicht automatisch mit dem Kapital. Nicht Teil der Hauptansicht (§6).</span>` : null)}
         ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">Netto nach Risikoabschlag ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
-        ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct} % deines Umsatzes (Rest Basisrate)</span>`) : ''}
-        ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct} % deines Umsatzes (Rest Basisrate)</span>`) : ''}
+        ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
+        ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
           ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">− ${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
           : null)}
