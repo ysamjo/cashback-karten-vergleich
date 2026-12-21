@@ -253,6 +253,11 @@ test('Risikoprofil-Select und Ineligible-Filter vorhanden, kein Sortier-Select',
   assert.ok(!html.includes('id="sort"'), 'Sortier-Select ist entfernt');
   assert.ok(!html.includes('sortKey'), 'Sortier-Zustand ist entfernt');
 });
+test('Kapitalrendite steht nur in Details & Hinweise, nicht im Kopf rechts oben', () => {
+  assert.ok(!html.includes('net-big-pct'), 'net-big-pct darf nicht mehr vorhanden sein');
+  assert.ok(!html.includes('returnBigPctHtml'), 'returnBigPctHtml darf nicht mehr vorhanden sein');
+  assert.ok(html.includes("detail('Return aufs Kapital/Jahr'"), 'Detail-Zeile für Kapitalrendite muss vorhanden sein');
+});
 
 // §15.1 Kombinationsrechner
 test('chooseComboStep: Raster bleibt bei höchstens ~400 Einheiten', () => {

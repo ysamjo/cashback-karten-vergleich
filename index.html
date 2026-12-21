@@ -210,8 +210,6 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .net-big-row{display:flex;align-items:baseline;justify-content:flex-end;gap:2px 10px;flex-wrap:wrap}
 .net-big{font-size:1.85rem;font-weight:650;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
 .net-big.neg{color:var(--red)}
-.net-big-pct{font-size:1.22rem;font-weight:600;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
-.net-big-pct.neg{color:var(--red)}
 .net-sub{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.4}
 .muted{color:var(--muted)}
 .pill{display:inline-block;font-size:.78rem;color:var(--muted);background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:6px;padding:2px 8px;line-height:1.4}
@@ -389,7 +387,6 @@ details.more summary:hover{color:var(--accent)}
   .net{width:100%;max-width:none;text-align:left;margin-left:0;padding-top:10px;border-top:1px solid var(--line-soft)}
   .net-big-row{justify-content:flex-start}
   .net-big{font-size:1.65rem}
-  .net-big-pct{font-size:1.12rem}
   .card-name{font-size:1rem}
   .selects{grid-template-columns:1fr;gap:12px}
   .detail-grid{grid-template-columns:1fr;gap:10px}
@@ -574,7 +571,7 @@ details.more summary:hover{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p class="calc-formula"><strong>Return / Jahr</strong> (rechts oben) = Netto <strong>nach modelliertem Risikoabschlag</strong> inkl. Willkommensprämien, ausgegeben als <strong>€ und % aufs Kapital/Jahr</strong> · Jahr 1 inkl. Startbonus, darunter Ertrag ab Jahr 2 · <strong>% vom Umsatz</strong> zusätzlich getrennt ausgewiesen</p>
+    <p class="calc-formula"><strong>Return / Jahr</strong> (rechts oben) = Netto <strong>nach modelliertem Risikoabschlag</strong> inkl. Willkommensprämien in <strong>€</strong> · Jahr 1 inkl. Startbonus, darunter <strong>% vom Umsatz</strong> und Ertrag ab Jahr 2 · <strong>% aufs Kapital/Jahr</strong> aufklappbar unter „Details &amp; Hinweise“</p>
     <ul>
       <li><strong>Kalkulierte Erträge und Kosten vor Risikoabschlag:</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. Auch diese Posten sind Annahmen, keine Garantien.</li>
       <li><strong>Risikoszenario (angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität (Profil oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
@@ -3644,11 +3641,8 @@ function cardHtml(r, isBest) {
   const signed0 = v => `${v < 0 ? '− ' : ''}${eur0(Math.abs(v))}`;
   // §6: Kapital- und Umsatzrendite getrennt, ohne Zinseszins in der Hauptansicht
   // (die wäre ein hypothetisches Wiederanlage-Szenario, s. Details).
-  // Return rechts oben: € (Netto Jahr 1) und % aufs Kapital/Jahr, beides nach modelliertem Risikoabschlag.
-  const returnBigPctHtml = r.capitalReturnPct != null
-    ? `<span class="net-big net-big-pct${r.capitalReturnPct < 0 ? ' neg' : ''}">${pct1(r.capitalReturnPct)}</span>` : '';
+  // Return rechts oben: € (Netto Jahr 1) nach modelliertem Risikoabschlag; % aufs Kapital/Jahr steht in „Details & Hinweise“.
   const returnParts = [];
-  if (r.capitalReturnPct != null) returnParts.push('aufs Kapital/Jahr');
   if (r.spendingReturnPct != null) returnParts.push(`${pct1(r.spendingReturnPct)} vom Umsatz`);
   if (r.bonusEur > 0 && r.netRecurringEur != null) returnParts.push(`ab Jahr 2: ${signed0(r.netRecurringEur)}/Jahr`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
@@ -3690,7 +3684,7 @@ function cardHtml(r, isBest) {
       </div>
       <div class="net">
         <div class="net-label">Return / Jahr <span>nach modelliertem Risikoabschlag${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
-        <div class="net-big-row"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${returnBigPctHtml}</div>
+        <div class="net-big-row"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span></div>
         ${returnHtml}
       </div>
     </div>
@@ -3748,6 +3742,7 @@ function cardHtml(r, isBest) {
         ${detail('Zins Portfolio', fmtEur(r.interestEur) + (r.interestNote ? `<span class="sub">${r.interestNote}</span>` : ''))}
         ${detail('Return pro Monat', r.returnMonthlyEur != null ? `${eur0(r.returnMonthlyEur)}${r.returnMonthlyPct != null ? `<span class="sub">${pct2(r.returnMonthlyPct)}/Monat aufs Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ''} · nach modelliertem Risikoabschlag</span>` : ''}` : null)}
         ${detail('Wiederanlage-Szenario (hypothetisch)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital — nur wenn das Monats-Netto jeweils mit der Monatsrate verzinst/wiederangelegt würde; Cashback wächst nicht automatisch mit dem Kapital. Nicht Teil der Hauptansicht (§6).</span>` : null)}
+        ${r.capitalReturnPct != null ? detail('Return aufs Kapital/Jahr', `${pct1(r.capitalReturnPct)}<span class="sub">Netto nach Risikoabschlag ÷ eingesetztes Kapital${r.externalLockEur > 0 ? ` (Portfolio ${eur0(r.capitalBaseEur - r.externalLockEur)} + Lock ${eur0(r.externalLockEur)})` : ` (${eur0(r.capitalBaseEur)})`}</span>`) : ''}
         ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">Netto nach Risikoabschlag ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
         ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
         ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
