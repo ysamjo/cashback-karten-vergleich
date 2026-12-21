@@ -31,7 +31,8 @@ const {
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
-  riskCategoryLabel, tokenRiskDefaultPct,
+  riskCategoryLabel, tokenRiskDefaultPct, tokenRiskDiscount,
+  holdingDaysFromMonths, holdingPeriodVol, holdingPeriodLabel,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
 } = ctx;
@@ -236,6 +237,42 @@ test('XAUT ist Gold: nur gemessene Goldpreis-Volatilität, kein Emittenten-/Peg-
   assert.ok(html.includes('XAUT: { vol: 0.299'));
   assert.ok(html.includes("assetLabel: 'Gold (XAUT)'"));
   assert.ok(!html.includes('Goldpreis + kleines Emittenten-/Peg-Risiko'));
+});
+
+test('Haltefrist skaliert Volatilität: Vol(H) = Vol p.a. × √(H/365)', () => {
+  const approx = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
+  assert.equal(holdingDaysFromMonths(12), 365);
+  assert.equal(holdingDaysFromMonths(1), 30);
+  assert.equal(holdingDaysFromMonths(0), 0);
+  approx(holdingPeriodVol(0.299, 365), 0.299);
+  approx(holdingPeriodVol(0.299, 1), 0.299 * Math.sqrt(1 / 365));
+  approx(holdingPeriodVol(0.299, 30), 0.299 * Math.sqrt(30 / 365));
+  assert.equal(holdingPeriodVol(0.299, 0), 0);
+  assert.equal(holdingPeriodLabel(1), '1 Tag');
+  assert.equal(holdingPeriodLabel(30), '1 Monat');
+  assert.equal(holdingPeriodLabel(365), '12 Monate');
+  // 365 Tage = bisheriges Verhalten; 1 Tag XAUT (Oobit) = 1 % statt 15 %
+  assert.equal(tokenRiskDefaultPct('XAUT'), 15);
+  assert.equal(tokenRiskDefaultPct('XAUT', 365), 15);
+  assert.equal(tokenRiskDefaultPct('XAUT', 1), 1);
+  assert.equal(tokenRiskDefaultPct('XAUT', 30), 4);
+  assert.equal(tokenRiskDefaultPct('AKTIEN', 365), 8);
+  assert.equal(tokenRiskDefaultPct('AKTIEN', 1), 0);
+  approx(tokenRiskDiscount('XAUT', 42, 1), 0.42); // Override bleibt Override
+});
+test('WPAY-Menge + Haltefrist ohne Ausklappen auf der Karte, Haltedauer je Coin', () => {
+  assert.ok(html.includes('class="lock-visible"'), 'sichtbare Lock-/Pflichtbestand-Zeile fehlt');
+  assert.ok(html.includes('Haltefrist bis Umwandlung:'), 'Haltefrist auf der Karte fehlt');
+  assert.ok(html.includes('lockHoldingDays'));
+  assert.ok(html.includes('lockHoldingVolPct'));
+  assert.ok(html.includes('cashbackHoldingDays'));
+  assert.ok(html.includes('cashbackHoldingNote'));
+  assert.ok(html.includes('lockHoldingNote'));
+  assert.ok(html.includes('cashbackHoldingDays: 365'), 'eToro 12 Monate Sperre fehlt');
+  assert.ok(html.includes('12 Monate Sperre (StockBack)'));
+  assert.ok(html.includes('nicht in Fiat umtauschbar'));
+  assert.ok(html.includes('Vol(H) = Vol p. a. × √(H/365)'), 'Formel in Hilfe/README fehlt');
+  assert.ok(html.includes('WPAY-Pflicht'), 'WPAY-Pflicht Label in Hilfe fehlt');
 });
 
 // §6 Kennzahlen getrennt
