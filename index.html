@@ -184,7 +184,6 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .card.best .net-big{color:var(--accent)}
 .card.unavailable{opacity:.58;filter:grayscale(.88);background:#f0f1ee;border-style:dashed}
 .card.unavailable .net-big{color:var(--muted)}
-.card.unavailable .selects{pointer-events:none}
 .card.ineligible{border-style:dashed;background:#faf9f4}
 .eligibility-note{
   margin-top:9px;padding:10px 12px;border:1px solid #e6d6b6;background:var(--amber-soft);
@@ -3606,7 +3605,7 @@ function cardHtml(r, isBest) {
       ${rateExtras.length ? `<span class="eq-sep">|</span>${rateExtras.join(' ')}` : ''}
     </div>` : '';
 
-  return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}"${r.unavailable ? ' aria-disabled="true"' : ''}>
+  return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
         <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.unavailable ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}</div>
