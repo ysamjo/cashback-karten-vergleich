@@ -3600,7 +3600,6 @@ function cardHtml(r, isBest) {
       <span class="eq-tag">Reale Rate / Monat</span>
       <span><b>${pct2((m.nominalRate || 0) * 100)}</b> Cashback</span>
       ${[
-        m.capBandLossEur > 0.01 ? `<span class="neg">− ${pct2((m.capBandLossEur / m.spendEur) * 100)} ${m.capBandLabel || 'Cap'}</span>` : '',
         m.payoutFactorLossEur > 0.01 ? `<span class="neg">− ${pct2((m.payoutFactorLossEur / m.spendEur) * 100)} Auszahlung (${Math.round((r.cashbackFactorPct ?? 1) * 100)} %)</span>` : '',
         m.spendFeeEur > 0 ? `<span class="neg">− ${pct2((m.spendFeeEur / m.spendEur) * 100)} Kaufgebühr</span>` : '',
         m.fxOnlyEur > 0 ? `<span class="neg">− ${pct2((m.fxOnlyEur / m.spendEur) * 100)} ${r.fxOnEur ? "FX (EUR→USD)" : "FX"}</span>` : '',
