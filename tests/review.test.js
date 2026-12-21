@@ -30,7 +30,7 @@ const {
   isEligible, getBestCard, getRecommendations, breakEvenTokenDrop,
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
-  calculateRiskDiscount, scaleRiskInputPct,
+  calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
 } = ctx;
 
@@ -245,6 +245,31 @@ test('Tier-Schwellen heißen minBalanceEur (EUR), keine USD-Rohwerte mehr', () =
 });
 test('FX-Risiko wird am Profil skaliert', () => {
   assert.ok(html.includes('scaleRiskInputPct(fxRiskInput, riskProfile)'));
+});
+test('calcFxMarketSpread: USD-Karte auf Umsatz, USD-Cashback auf Cashback, keine Doppelzählung', () => {
+  // USD-Karte ohne explizite EUR->USD FX-Gebühr (z. B. Wirex One, OKX)
+  const wirex = calcFxMarketSpread({ usdCard: true, fxOnEur: false, payoutUsd: true, cryptoCashbackToken: false, spendEur: 36000, cashbackEur: 1800, spreadPct: 0.2 });
+  assert.equal(wirex.base, 'spend');
+  assert.ok(Math.abs(wirex.amountEur - 72) < 1e-9);
+  // USD-Karte mit expliziter EUR->USD FX-Gebühr (z. B. MiniPay, Tria, BitMart, Bitget)
+  const tria = calcFxMarketSpread({ usdCard: true, fxOnEur: true, payoutUsd: true, cryptoCashbackToken: false, spendEur: 36000, cashbackEur: 1080, spreadPct: 0.2 });
+  assert.equal(tria.amountEur, 0);
+  assert.equal(tria.base, null);
+  // Nicht-USD-Karte mit USD-Stablecoin-Cashback (z. B. Bleap USDC, Bybit USDC)
+  const bleap = calcFxMarketSpread({ usdCard: false, fxOnEur: false, payoutUsd: true, cryptoCashbackToken: false, spendEur: 36000, cashbackEur: 720, spreadPct: 0.2 });
+  assert.equal(bleap.base, 'cashback');
+  assert.ok(Math.abs(bleap.amountEur - 1.44) < 1e-9);
+  // Token-Cashback (wird bereits über tokenConvPct abgerechnet), auch bei USD-Flag
+  const token = calcFxMarketSpread({ usdCard: false, fxOnEur: false, payoutUsd: true, cryptoCashbackToken: true, spendEur: 36000, cashbackEur: 1000, spreadPct: 0.2 });
+  assert.equal(token.amountEur, 0);
+  // Klemmen / 0%
+  assert.equal(calcFxMarketSpread({ usdCard: true, fxOnEur: false, payoutUsd: true, cryptoCashbackToken: false, spendEur: 10000, cashbackEur: 500, spreadPct: 0 }).amountEur, 0);
+  assert.equal(calcFxMarketSpread({ usdCard: true, fxOnEur: false, payoutUsd: true, cryptoCashbackToken: false, spendEur: 10000, cashbackEur: 500, spreadPct: 150 }).amountEur, 10000);
+});
+test('Wechselkurs-Markt-Spread Eingabefeld und Verdrahtung vorhanden', () => {
+  assert.ok(html.includes('id="fxspread"'));
+  assert.ok(html.includes("readNumber('fxspread', { max: 100 })"));
+  assert.ok(html.includes('fxMarketSpreadPct: fxSpread'));
 });
 test('Risikoprofil-Select und Ineligible-Filter vorhanden, kein Sortier-Select', () => {
   assert.ok(html.includes('id="riskProfile"'));
