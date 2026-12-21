@@ -135,14 +135,18 @@ test('isHiddenBySaleFilter: Dropdown-Optionen schließen getrennt oder zusammen 
   }
   assert.equal(isHiddenBySaleFilter('strict', clean), false);
 });
-test('Filter: Dropdown Krypto-/Stablecoin-Verkauf plus DAC8-Hinweis (was/wann) verdrahtet', () => {
+test('Filter: Dropdown Coin-Verkauf bei Zahlung plus DAC8-Hinweis (was/wann) verdrahtet', () => {
   assert.ok(html.includes('id="saleFilter"'), 'Dropdown saleFilter fehlt');
+  assert.ok(html.includes('<label for="saleFilter">Coin-Verkauf bei Zahlung</label>'));
   for (const id of ['taxSimple', 'noCryptoSale', 'noStablecoinSale']) {
     assert.ok(!html.includes(`id="${id}"`), `alte Checkbox ${id} sollte entfernt sein`);
   }
   for (const value of ['all', 'noCrypto', 'noStablecoin', 'strict']) {
     assert.ok(html.includes(`<option value="${value}"`), `Option ${value} fehlt`);
   }
+  assert.ok(html.includes('Volatile Coins ausblenden (BTC, ETH …)'));
+  assert.ok(html.includes('Stablecoins ausblenden (USDC, EURC …)'));
+  assert.ok(html.includes('Beide ausblenden (steuer-einfach)'));
   assert.ok(html.includes("document.getElementById('saleFilter').addEventListener('change', safeRender)"));
   assert.ok(html.includes('isHiddenBySaleFilter(saleFilter, r)'));
   assert.ok(html.includes('deren EUR-Bestand EURC ist'));
@@ -550,6 +554,9 @@ test('Karten: SumUp Lebensmittel-Rate (2%) modelliert', () => {
   assert.ok(sumup, 'SumUp fehlt');
   assert.equal(sumup.groceryRate, 0.02);
   assert.equal(sumup.monthlyCapEur, 10);
+});
+test('Default: Anteil Lebensmittel 20%', () => {
+  assert.ok(html.includes('id="groceryshare" value="20"'));
 });
 
 test('Karten: Krypto- und Stablecoin-Verkauf getrennt markiert', () => {
