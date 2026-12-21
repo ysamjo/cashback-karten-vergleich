@@ -527,9 +527,9 @@ details.more summary:hover{color:var(--accent)}
         <div class="hint">Realer Wechselkurs-/Markt-Spread bei EUR↔USD-Umwandlung — greift auf den gesamten Umsatz bei USD-Karten ohne explizite EUR→USD-FX-Gebühr (z. B. Wirex One, OKX) bzw. nur aufs Cashback bei USD-Stablecoin-Cashback ohne USD-Karte (z. B. Bleap USDC, Bybit USDC). Nicht doppelt bei MiniPay, Tria, BitMart, Bitget oder Oobit. Default 0,2% (typ. Spanne 0,1–0,5%)</div>
       </div>
       <div class="input-group">
-        <label for="riskProfile">Risikoprofil (Szenario)</label>
+        <label for="riskProfile">Coin-Risiko</label>
         <div class="value-row">
-          <select id="riskProfile" aria-label="Risikoprofil">
+          <select id="riskProfile" aria-label="Coin-Risiko">
             <option value="none">Ohne Abschlag (0%)</option>
             <option value="optimistic">Optimistisch (Vol × 0,25)</option>
             <option value="balanced" selected>Ausgewogen (Vol × 0,50)</option>
@@ -598,7 +598,7 @@ details.more summary:hover{color:var(--accent)}
     <p class="calc-formula"><strong>Return / Jahr</strong> (rechts oben) = Netto <strong>nach modelliertem Risikoabschlag</strong> inkl. Willkommensprämien in <strong>€</strong> · Jahr 1 inkl. Startbonus, darunter <strong>% vom Umsatz</strong> und Ertrag ab Jahr 2 · <strong>% aufs Kapital/Jahr</strong> aufklappbar unter „Details &amp; Hinweise“</p>
     <ul>
       <li><strong>Kalkulierte Erträge und Kosten vor Risikoabschlag:</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. Auch diese Posten sind Annahmen, keine Garantien.</li>
-      <li><strong>Risikoszenario (angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität (Profil oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
+      <li><strong>Risikoabschlag (fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität („Coin-Risiko“ oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; nur der einmalige Startbonus entfällt (die Anzeige oben ist Jahr 1 inkl. Startbonus). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
       <li><strong>Rendite aufs Kapital vs. Umsatz (§6):</strong> Kapitalrendite = Netto ÷ <strong>eingesetztes Kapital</strong> (<code>max(Portfolio, Lock)</code> — feste Token-Stakes wie COCA/CRO/FUSE/ETHFI/XPL gelten als aus dem Portfolio finanziert und werden nicht zusätzlich addiert; Tarife oder Wege mit Lock über dem Portfolio zählen als nicht erreichbar; Prozent-Locks Wirex/Nexo sind ohnehin ≤ Portfolio). Umsatzrendite = Netto ÷ Jahresumsatz. Eine Zinseszins-Anzeige steht nur noch als hypothetisches Wiederanlage-Szenario in den Details — Cashback wächst nicht automatisch mit dem Kapital.</li>
       <li><strong>Jahr 1 vs. Folgejahre:</strong> Hat eine Karte einen Startbonus, gewinnt sie im Jahr 1 leichter als laufend. Auf jeder Karte stehen daher Jahr-1-Netto, laufender Ertrag ab Jahr 2 sowie 3-/5-Jahres-Summen; die Kartenliste ist nach Netto Jahr 1 sortiert.</li>
       <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8% werden so z. B. ~8,7%. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
@@ -3716,7 +3716,7 @@ function cardHtml(r, isBest) {
         return `${p}% — Standard (kein Kurs gemessen)`;
       };
       const hint = c.measured
-        ? `Default ${c.defaultPct}% = modellierter Risikoabschlag aus gemessener Vol ${Math.round(c.volPct * 100)}% × Szenariofaktor (Risikoprofil oben) — keine Kursprognose`
+        ? `Default ${c.defaultPct}% = modellierter Risikoabschlag aus gemessener Vol ${Math.round(c.volPct * 100)}% × Szenariofaktor („Coin-Risiko“ oben) — keine Kursprognose`
         : c.estimated
           ? `Default ${c.defaultPct}% = modellierter Risikoabschlag aus geschätzter Vol ${Math.round(c.volPct * 100)}% × Szenariofaktor (Aktien/ETF)`
           : `Default ${c.defaultPct}% (kein Kurs gemessen, Standard-Annahme)`;
@@ -3822,7 +3822,7 @@ function cardHtml(r, isBest) {
 
     ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
     ${r.riskTotalEur > 0 ? `<div class="breakdown breakdown-risk">
-      <span class="risk-tag">Risikoszenario · angenommener Wertverlust, keine tatsächliche Gebühr und keine Kursprognose</span>
+      <span class="risk-tag">Risikoabschlag · fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko</span>
       <span><b>− ${eur0(r.riskTotalEur)}</b></span>
       ${!shownLockRisk && r.riskReserveEur > 0 ? `<span>Tokenrisiko Lock <b>− ${eur0(r.riskReserveEur)}</b> (${Math.round(r.lockRiskPct * 100)}%${r.lockVolPct ? `, Vol ${Math.round(r.lockVolPct * 100)}%` : ''})</span>` : ''}
       ${!shownPayoutRisk && r.payoutRiskEur > 0 ? `<span>${r.cashbackToken === 'AKTIEN' ? 'Aktien-Risiko' : 'Tokenrisiko'} Cashback <b>− ${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)}%${r.cashbackToken ? ` ${r.cashbackToken}` : ''})</span>` : ''}
@@ -3841,7 +3841,7 @@ function cardHtml(r, isBest) {
         ${r.cashbackToken ? detail('Token-Cashback Umwandlung', `− ${eur0(r.cashbackTokenConvEur)}<span class="sub">${pct1(r.tokenConvPct)} Spread beim Verkauf ${r.cashbackToken} → EUR; Steuer ${pct1(r.tokenTaxPct)} (0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit; steuerliche Behandlung und ein späterer Verkauf sind gesondert zu beurteilen)</span>`) : ''}
         ${detail('Gebühren + FX', fmtEur(r.feesEur) + (feeSub ? `<span class="sub">${feeSub}</span>` : ''))}
         ${detail('Netto nach Kosten', `${signed0(r.netAfterCostsY1)}<span class="sub">kalkulierte Erträge und Kosten vor Risikoabschlag: Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus</span>`)}
-        ${r.riskTotalEur > 0 ? detail('Modellierter Risikoabschlag', `− ${eur0(r.riskTotalEur)}<span class="sub">Risikoszenario, keine Gebühr und keine Kursprognose: Token-Lock + Token-Cashback + Währungsrisiko; Netto nach Kosten − Abschlag = Ergebnis im Szenario</span>`) : ''}
+        ${r.riskTotalEur > 0 ? detail('Modellierter Risikoabschlag', `− ${eur0(r.riskTotalEur)}<span class="sub">Fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko: Token-Lock + Token-Cashback + Währungsrisiko; Netto nach Kosten − Abschlag = Ergebnis im Szenario</span>`) : ''}
         ${detail('Jahr 1 vs. Folgejahre', `Jahr 1 ${signed0(r.netY1)}${r.bonusEur > 0 ? ` (inkl. ${eur0(r.bonusEur)} Startbonus)` : ''}<span class="sub">ab Jahr 2 ${signed0(r.netRecurringEur)}/Jahr · 3 Jahre gesamt ${signed0(r.net3YearsEur)} (Ø ${signed0(r.avg3YearsEur)}/Jahr) · 5 Jahre gesamt ${signed0(r.net5YearsEur)} (Ø ${signed0(r.avg5YearsEur)}/Jahr)</span>`)}
         ${r.tokenLockEur > 0 ? detail('Break-even Token-Lock', r.breakEvenLockDropPct != null
           ? `${r.breakEvenLockDropPct > 100 ? '&gt; 100%' : pct1(r.breakEvenLockDropPct)} Kursverlust<span class="sub">${r.breakEvenLockDropPct > 100

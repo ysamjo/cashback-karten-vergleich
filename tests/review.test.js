@@ -352,6 +352,8 @@ test('Wechselkurs-Markt-Spread Eingabefeld und Verdrahtung vorhanden', () => {
 });
 test('Risikoprofil-Select und Ineligible-Filter vorhanden, kein Sortier-Select', () => {
   assert.ok(html.includes('id="riskProfile"'));
+  assert.ok(html.includes('<label for="riskProfile">Coin-Risiko</label>'));
+  assert.ok(html.includes('Risikoabschlag · fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko'));
   assert.ok(html.includes('id="showIneligible"'));
   assert.ok(html.includes('getBestCard(shown)'));
   assert.ok(!html.includes('id="sort"'), 'Sortier-Select ist entfernt');
