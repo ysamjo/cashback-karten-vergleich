@@ -22,7 +22,7 @@ const ctx = { Intl, console, setTimeout, clearTimeout, TOKEN_RISK: {} };
 vm.createContext(ctx);
 vm.runInContext(
   extractBetween(html, 'const RISK_PROFILES', 'function currentRiskProfile()') +
-  extractBetween(html, 'function currentRiskProfile()', '// Cashback-Waehrung -> Token-Symbol') +
+  extractBetween(html, 'function currentRiskProfile()', '// Anlage-Waehrung -> Risiko-Symbol') +
   extractBetween(html, '// === PURE_HELPERS_BEGIN ===', '// === PURE_HELPERS_END ==='),
   ctx,
 );
