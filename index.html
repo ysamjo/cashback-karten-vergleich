@@ -117,6 +117,7 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .filters-block{margin-top:18px;padding-top:15px;border-top:1px solid var(--line-soft)}
 .filters-title{font-size:.82rem;font-weight:550;color:var(--muted);margin-bottom:8px}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.filter-note{grid-column:1/-1;margin:6px 9px 0;padding:8px 10px;border-left:3px solid #c08a2e;background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:.8rem;line-height:1.5;color:#775616}
 .filter{
   display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:start;
   font-size:.9rem;cursor:pointer;border:0;border-radius:var(--radius-sm);padding:8px 9px;background:transparent;
@@ -556,7 +557,9 @@ details.more summary:hover{color:var(--accent)}
   <div class="filters-block">
   <div class="filters-title">Annahmen &amp; Filter</div>
   <div class="filters">
-    <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto-Kauf/-Verkauf (potenzielle steuerliche Implikationen)</em></label>
+    <label class="filter"><input type="checkbox" id="taxSimple"> <span>Nur steuer-einfach</span><em>ohne Krypto- oder Stablecoin-Verkauf für die Zahlung (streng — beide Verkaufsfilter zusammen)</em></label>
+    <label class="filter"><input type="checkbox" id="noCryptoSale"> <span>Ohne Krypto-Verkauf</span><em>blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen</em></label>
+    <label class="filter"><input type="checkbox" id="noStablecoinSale"> <span>Ohne Stablecoin-Verkauf</span><em>blendet Karten/Tarife aus, die Stablecoins (USDC, USDT, EURC, EURx …) für die Zahlung abbuchen/verkaufen — z. B. Solid (EUR = EURC)</em></label>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375% auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
     <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
@@ -565,6 +568,7 @@ details.more summary:hover{color:var(--accent)}
     <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1%)</a></em></label>
     <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestportfolio nicht erfüllt)</em></label>
     <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
+    <p class="filter-note"><strong>MiCA-/Steuer-Hinweis:</strong> MiCA ist Aufsichtsrecht (Lizenz, Stablecoin-Regeln), kein Steuermeldesystem. EU-Kryptoanbieter melden Transaktionen über DAC8 an die Finanzbehörden (ab 2026, erste Auswertung 2027). Gemeldet ≠ besteuert: Steuer entsteht erst bei Veräußerung/Einkünften; die Filter meiden nur Zwangsverkäufe bzw. Stablecoin-Abbuchungen je Zahlung — sie machen Karten nicht unsichtbar.</p>
   </div>
   </div>
 </section>
@@ -602,7 +606,7 @@ details.more summary:hover{color:var(--accent)}
 
 <div class="footer">
   <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ · CRO 0,035500 $ · XPL 0,024360 $ (Stand 17.12.2026, Live-Abfrage läuft)</p>
-  <p><strong>Steuer-einfach</strong> — blendet Karten aus, bei denen für die Zahlung Krypto gekauft oder verkauft wird (potenzielle steuerliche Implikationen). Cashback als Punkte/Coins ist kein Kauf/Verkauf.</p>
+  <p><strong>Steuer-/Verkaufsfilter</strong> — „Nur steuer-einfach“ blendet Karten/Tarife mit Krypto- oder Stablecoin-Verkauf für die Zahlung aus (<code>sellsCrypto</code>/<code>sellsStablecoin</code>), „Ohne Krypto-Verkauf“ nur volatile Coins (BTC, ETH …), „Ohne Stablecoin-Verkauf“ nur Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist). Cashback als Punkte/Coins ist kein Verkauf. MiCA ist Aufsichtsrecht (Lizenz/Stablecoin-Regeln), kein Steuermeldesystem; EU-Kryptoanbieter melden Transaktionen über DAC8 an die Finanzbehörden (ab 2026, erste Auswertung 2027). Gemeldet ≠ besteuert: Die Meldung löst keine Steuer aus, besteuert wird erst die Veräußerung/Einkünfte.</p>
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment über 3 Monate aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar), COCA (Lock für die Dauer der Mitgliedschaft, 30 Tage Cooldown).</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
@@ -754,7 +758,8 @@ function cashbackTokenFromCurrency(cur) {
 // Token-Menge → Euro-Wert, z. B. "500.000 FUSE ≈ 2.914 €"
 function coinUrl(symbol) {
   const p = TOKEN_PRICES[symbol];
-  return p ? `https://www.coingecko.com/de/coins/${p.id}` : null;
+  // EN-Pfad ist kanonisch: /de/coins/wpay liefert "Page not found"
+  return p ? `https://www.coingecko.com/en/coins/${p.id}` : null;
 }
 
 function coinLink(symbol) {
@@ -827,7 +832,8 @@ const cards = [
       { label: "Krypto (Wallet)", pct: 0, note: "kostenlos (Netzwerkgebühr)", crypto: true },
     ],
     funding: "SEPA (Noah): 1 € + 1% je Einzahlung · Krypto aus Wallet kostenlos (USDC/USDT/mUSD)",
-    sellsCrypto: true, // Zahlung verkauft Stablecoins; Cashback in USDC
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // Zahlung verkauft USDC/USDT (SEPA landet als USDC/USDT); Cashback in USDC
     usdDenominated: true, // Guthaben USDC/USDT und Cashback in USDC -> Währungsrisiko gegen Euro
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0.02 },
@@ -855,7 +861,7 @@ const cards = [
       { label: "Krypto", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     funding: "SEPA kostenlos (Easy Bank Transfer) · Karten-Aufladung 0%+ (je Land) · Krypto nur Netzwerkgebühr",
-    sellsCrypto: true, // Karte verkauft automatisch Krypto
+    sellsCrypto: true, // Karte verkauft automatisch volatile Coins
     pricingUrl: "https://wirexone.freshdesk.com",
     tiers: [
       { name: "Private", minBalanceEur: 25000 / EUR_USD, rate: 0.05, wpayPct: 0.05 },
@@ -888,7 +894,7 @@ const cards = [
     ],
     earn: "Nexo Earn: bis 13% auf ungenutzte Mittel (Treuestufe-abhängig)",
     funding: "SEPA → EURx (Gebühr je Land, in der App angezeigt) · Krypto-Einzahlung nur Netzwerkgebühr",
-    sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf
+    sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf (auch EURx wird nicht abgebucht)
     pricingUrl: "https://support.nexo.com",
     tiers: [
       { name: "Platinum", minBalanceEur: 5000 / EUR_USD, rate: 0.02, nexoPct: 0.10 },
@@ -1019,7 +1025,8 @@ const cards = [
     hasBands: true,
     perPurchaseCapUsd: 500, // ab 26.12.2026: je Einkauf nur 500 $ cashback-fähig
     perPurchaseCapFrom: "2026-12-26", // Datum, ab dem der Deckel je Einkauf gilt (ISO)
-    sellsCrypto: false, // zahlt aus USDC/EUR-Guthaben
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // zahlt aus EURC/USDC (EUR-Bestand ist EURC)
     // Ein Tarif = eine Zeile; der Weg dorthin per Dropdown:
     // Earn-Guthaben (30-Tage-Minimum) / FUSE-Lock (12 Mon., ~10% APY) / Abo
     // Preise für Neumitglieder ab 14.12.2026
@@ -1336,7 +1343,8 @@ const cards = [
       { label: "Stablecoin aus eigener Wallet", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     pricingUrl: "https://www.bleap.finance/de-de/card/cashback",
-    sellsCrypto: false, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // zahlt direkt aus USDC/EUR-Stablecoin-Guthaben (self-custody)
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0.01 },
     ],
@@ -1362,7 +1370,8 @@ const cards = [
       { label: "Krypto (USDT/USDC/EURC)", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     funding: "SEPA kostenlos · Krypto-Aufladung (USDT/USDC/EURC u. a.) nur Netzwerkgebühr",
-    sellsCrypto: false, // USD/EUR-Self-Custody-Balance, Zahlung daraus ohne Verkauf
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // USD/EUR-Self-Custody-Balance (Stablecoins, u. a. EURC)
     pricingUrl: "https://help.coca.xyz/support/solutions/articles/205000042710-tier-system-terms-conditions",
     curve: true,
     curveNote: "Curve: Cashback in Tierrate nur Premium+/Elite, sonst 1% (COCA-Terms ab 1.4.2026)",
@@ -1484,7 +1493,8 @@ const cards = [
       { label: "Krypto (Tria Wallet)", pct: 0, note: "kostenlos zzgl. Netzwerk/Swap", crypto: true },
     ],
     funding: "Self-custodiale Tria Wallet (Aufladung ohne Tria-Gebühr, Netzwerk/Swap des Providers möglich) · SEPA (Noah): 1 € + 0,25% je Einzahlung",
-    sellsCrypto: false, // zahlt aus Stablecoin-Balance der Self-Custody-Wallet
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // zahlt aus Stablecoin-Balance der Self-Custody-Wallet (USDT/USDC)
     pricingUrl: "https://www.tria.so/",
     hasBands: true,
     bands: {
@@ -1520,7 +1530,8 @@ const cards = [
       { label: "Krypto (USDT/USDC u. a.)", pct: 0, note: "0,15–0,75% je Asset", crypto: true },
     ],
     funding: "SEPA in EUR 0,10% + 0,50 $ (Standard) · Krypto-Einzahlung 0,15–0,75% je Asset zzgl. Netzwerk",
-    sellsCrypto: false, // zahlt aus USD-Stablecoin-Balance (Cash-Konto)
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // zahlt aus USD-Stablecoin-Balance (Cash-Konto)
     pricingUrl: "https://www.plasma.org/help/en/articles/15506768-cashback-rates-and-spend-bands-by-tier",
     hasBands: true,
     bands: {
@@ -1556,7 +1567,7 @@ const cards = [
       { label: "Bitcoin einzahlen", pct: 0, note: "nur Netzwerkgebühr", crypto: true },
     ],
     funding: "SEPA kostenlos · Bitcoin-Aufladung (Karte in EUR oder BTC zahlbar)",
-    sellsCrypto: false, // EUR-Modus ohne Kryptoverkauf; BTC-Zahlung verkauft BTC (Umschalter in App)
+    sellsCrypto: true, // optionaler BTC-Modus verkauft BTC (Umschalter in App); EUR-Modus ohne Verkauf
     pricingUrl: "https://invity.io/de/invity-card",
     variants: [
       { tier: "Basis", path: "ohne Investition", minBalanceEur: 0, rate: 0, annualFeeUsd: 4 * 12 * EUR_USD, depositNote: "kein Cashback" },
@@ -1721,7 +1732,8 @@ const cards = [
       { label: "Krypto-Einzahlung", pct: 0, note: "Nur Netzwerkgebühr", crypto: true },
     ],
     funding: "SEPA auf OKX kostenlos, ~0,1% Spread EUR→USDG · Krypto-Einzahlung nur Netzwerkgebühr",
-    sellsCrypto: false, // Zahlung in USDG/USDC direkt vom OKX-Pay-Konto (kein Verkauf je Zahlung)
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // Zahlung in USDG/USDC direkt vom OKX-Pay-Konto
     pricingUrl: "https://www.okx.com/help/okx-card-fees-and-limits",
     // Tiers nach Guthaben in EUR (VIP-Level des OKX-Kontos)
     tiers: [
@@ -1752,7 +1764,8 @@ const cards = [
       { label: "Krypto-Einzahlung auf Spot", pct: 0, note: "Nur Netzwerkgebühr (USDT/USDC)", crypto: true },
     ],
     funding: "Krypto-Einzahlung aufs Spot-Konto nur Netzwerkgebühr (USDT/USDC)",
-    sellsCrypto: false, // bei USDT/USDC-Zahlung direkt aus dem Spot-Konto; BTC/ETH-Zahlung verkauft Coins (siehe Hinweise)
+    sellsCrypto: true, // optionale BTC/ETH-Zahlung verkauft Coins (siehe Hinweise)
+    sellsStablecoin: true, // USDT/USDC-Zahlung direkt aus dem Spot-Konto
     pricingUrl: "https://www.bitmart.com/card",
     // Tiers nach Guthaben in USD (minBalance intern in EUR umgerechnet)
     tiers: [
@@ -1786,7 +1799,8 @@ const cards = [
       { label: "Krypto (Bitget Wallet)", pct: 0, note: "kostenlos, nur Netzwerkgebühr (USDT/USDC/ETH/SOL)", crypto: true },
     ],
     funding: "Krypto-Aufladung aus der Self-Custody-Bitget-Wallet kostenlos (nur Netzwerkgebühr); kein SEPA-Direktweg",
-    sellsCrypto: true, // Karte wandelt das Wallet-Guthaben bei der Zahlung in Fiat
+    sellsCrypto: true, // Karte wandelt Wallet-Guthaben (ETH/SOL …) bei der Zahlung in Fiat
+    sellsStablecoin: true, // Wallet-Guthaben kann auch USDT/USDC sein
     usdDenominated: true, // Kartenwährung USD, Guthaben in Krypto -> Währungsrisiko gegen Euro
     pricingUrl: "https://web3.bitget.com/de/card",
     // 2% Basis-Assetback auf die ersten ~200 $/Monat (Cap 4 $/Monat).
@@ -1818,7 +1832,8 @@ const cards = [
       { label: "SEPA (EUR-Konto)", pct: 0, note: "kostenlos (EUR-Konto, 29 EU-Länder)" },
     ],
     funding: "Stablecoins USD (USDT/USDC) / EUR (EURC) 1:1 ohne Pulsar-Gebühr · SEPA aufs EUR-Konto kostenlos (Netzwerk-/Exchange-Gebühren möglich)",
-    sellsCrypto: false, // zahlt aus USD/EUR-Guthaben, keine Umwandlung bei der Zahlung
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // zahlt aus Stablecoin-Konten USDT/USDC/EURC (SEPA EUR-Konto)
     pricingUrl: "https://pulsar.money",
     hasBands: true,
     // Basis-Raten (dauerhaft); Dezember-Kampagnen (Pro 4–5%, Arc bis 10%, Boni) nur in Hinweisen
@@ -1854,7 +1869,8 @@ const cards = [
       { label: "Krypto (Wallet / Oobit)", pct: 0, note: "direkt aus dem Guthaben, kein separates Aufladen" },
     ],
     funding: "Direkt aus Krypto-Guthaben (eigene Wallet oder Oobit) — kein Aufladen nötig",
-    sellsCrypto: true, // je Zahlung wird genau der Betrag verkauft
+    sellsCrypto: true, // je Zahlung wird genau der Betrag verkauft (u. a. OOB/BTC/ETH)
+    sellsStablecoin: true, // USDT-Zahlungsvariante (5%-Payout) verkauft USDT
     pricingUrl: "https://support.oobit.com/en/articles/17673770-what-are-oobit-s-fees",
     variants: [
       { tier: "OOB-Token", path: "10% bis 1.000 $/Mon (in OOB, max 100 $)", minBalanceEur: 0, rate: 0.10, cap: 100, annualFeeUsd: 0 },
@@ -1893,7 +1909,8 @@ const cards = [
       { label: "Krypto-Verkauf", pct: 0.0249, note: "~2,49% Spread bei Krypto-Verkauf", crypto: true },
     ],
     funding: "SEPA (EUR/USDC) kostenlos · Krypto-Verkauf ~2,49% Spread",
-    sellsCrypto: false, // bei EUR/USDC-Zahlung kein Verkauf je Zahlung
+    sellsCrypto: false, // EUR-Zahlung ohne Verkauf; USDC-Zahlung ist Stablecoin-Verkauf
+    sellsStablecoin: true, // USDC-Zahlung aus dem Stablecoin-Guthaben
     pricingUrl: "https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-card/coinbase-card-for-the-eu-and-uk",
     tiers: [
       { name: "Standard (EU)", minBalanceEur: 0, rate: 0 },
@@ -2036,7 +2053,8 @@ const cards = [
       { label: "USDe (Self-Custody)", pct: 0, note: "keine Aufladungsgebühr laut Anbieter" },
     ],
     funding: "USDe-Guthaben (Self-Custody) · keine Aufladungsgebühr laut Anbieter",
-    sellsCrypto: false,
+    sellsCrypto: false, // keine volatilen Coins (USDe ist Stablecoin)
+    sellsStablecoin: true, // USDe-Stablecoin-Guthaben (ausgegraut/nicht verfügbar)
     pricingUrl: "https://pay.ethena.fi/pricing",
     hasBands: true,
     bands: {
@@ -2073,7 +2091,8 @@ const cards = [
       { label: "Krypto (USDC/USDT)", pct: 0, note: "Polygon/Base/BNB/Arbitrum – nur Netzwerkgebühr", crypto: true },
     ],
     funding: "Krypto-Aufladung (USDC/USDT auf Polygon/Base/BNB/Arbitrum) nur Netzwerkgebühr · US-Bank: ACH $1 (Plus $0) / Wire $14 · Mexiko: SPEI MX$10 + 1% — kein SEPA",
-    sellsCrypto: true, // Zahlung bucht Stablecoins (USDC/USDT) vom Konto ab
+    sellsCrypto: false, // keine volatilen Coins
+    sellsStablecoin: true, // Zahlung bucht Stablecoins (USDC/USDT) vom Konto ab
     usdDenominated: true, // Karte in USD, Guthaben USDC/USDT, Cashback in USDC -> Währungsrisiko gegen Euro
     pricingUrl: "https://tangem.com/docs/en/tangem-visa-tariffs.pdf",
     variants: [
@@ -2128,7 +2147,7 @@ function getRecommendations(rows) {
     noAnnualFee: best(valid.filter(r => r.annualFeeEur === 0)),
     noTokenLock: best(valid.filter(r => r.tokenLockEur === 0)),
     curve: best(valid.filter(r => r.curve === true)),
-    noCryptoSale: best(valid.filter(r => !r.sellsCrypto)),
+    noCryptoSale: best(valid.filter(r => !r.sellsCrypto && !r.sellsStablecoin)),
     lowRiskDeduction: best(valid.filter(r => r.riskTotalEur === 0)),
   };
 }
@@ -3003,6 +3022,7 @@ function calcCard(cfg) {
     bonusNote: card.bonusNote || null,
     bonusDealUrl: card.bonusDealUrl || null,
     sellsCrypto: variant && variant.sellsCrypto != null ? variant.sellsCrypto : !!card.sellsCrypto,
+    sellsStablecoin: variant && variant.sellsStablecoin != null ? variant.sellsStablecoin : !!card.sellsStablecoin,
     requiresCreditMode: card.requiresCreditMode,
   };
 }
@@ -3114,7 +3134,7 @@ function renderRecommendations(rows) {
     ['Ohne Jahresgebühr', recs.noAnnualFee],
     ['Ohne Token-Lock', recs.noTokenLock],
     ['Mit Curve', recs.curve],
-    ['Ohne Kryptoverkauf', recs.noCryptoSale],
+    ['Ohne Krypto-/Stablecoin-Verkauf', recs.noCryptoSale],
     ['Ohne modellierten Risikoabschlag (nicht risikofrei)', recs.lowRiskDeduction],
   ];
   el.replaceChildren();
@@ -3329,6 +3349,8 @@ function render() {
   const slippage = readNumber('slippage', { max: 100 });
   const salaryAmount = readNumber('salaryAmount', { max: 20000 });
   const taxSimple = isChecked('taxSimple');
+  const noCryptoSale = isChecked('noCryptoSale');
+  const noStablecoinSale = isChecked('noStablecoinSale');
   const noFees = isChecked('noFees');
   const noStaking = isChecked('noStaking');
   const curveOnly = isChecked('curveOnly');
@@ -3342,7 +3364,7 @@ function render() {
   const calcKey = JSON.stringify({
     portfolio, spending, salary, foreign, highShare, aiShare, amazonShare, groceryShare, fxRiskInput, fxSpread,
     tokenConv, tokenTax, cashbackTax, includeBonus, reSpend, slippage, salaryAmount,
-    taxSimple, noFees, noStaking, curveOnly, showIneligible, riskProfile,
+    taxSimple, noCryptoSale, noStablecoinSale, noFees, noStaking, curveOnly, showIneligible, riskProfile,
     choiceByCard, fundingChoice, pathChoice, payoutChoice, coinRiskChoice,
     prices: Object.values(TOKEN_PRICES).map(p => p.usd),
   });
@@ -3515,7 +3537,7 @@ function render() {
 
     // Nicht verfügbare Karten (z. B. Ethena Pay) bleiben immer sichtbar und ausgegraut.
     if (!r.unavailable) {
-      if (taxSimple && r.sellsCrypto) { hiddenTax++; continue; }
+      if ((taxSimple && (r.sellsCrypto || r.sellsStablecoin)) || (noCryptoSale && r.sellsCrypto) || (noStablecoinSale && r.sellsStablecoin)) { hiddenTax++; continue; }
       if (noFees && r.annualFeeEur > 0) { hiddenFees++; continue; }
       if (noStaking && r.lockMonths > 3) { hiddenStaking++; continue; }
       if (curveOnly && r.curve !== true) { hiddenCurve++; continue; }
@@ -3576,7 +3598,7 @@ function render() {
   const counter = document.getElementById('row-count');
   if (counter) {
     const parts = [`${shown.length} von ${results.length} Tarifen`];
-    if (hiddenTax) parts.push(`${hiddenTax} wegen Steuer-Filter ausgeblendet`);
+    if (hiddenTax) parts.push(`${hiddenTax} wegen Krypto-/Stablecoin-Filter ausgeblendet`);
     if (hiddenFees) parts.push(`${hiddenFees} mit laufenden Gebühren`);
     if (hiddenStaking) parts.push(`${hiddenStaking} mit Staking über 3 Monate`);
     if (hiddenCurve) parts.push(`${hiddenCurve} ohne Cashback über Curve oder nicht hinterlegbar`);
@@ -3839,6 +3861,8 @@ function syncNumber(id) {
 
 document.getElementById('salary').addEventListener('change', safeRender);
 document.getElementById('taxSimple').addEventListener('change', safeRender);
+document.getElementById('noCryptoSale').addEventListener('change', safeRender);
+document.getElementById('noStablecoinSale').addEventListener('change', safeRender);
 document.getElementById('cashtax').addEventListener('change', safeRender);
 document.getElementById('startbonus').addEventListener('change', safeRender);
 document.getElementById('reSpend').addEventListener('change', safeRender);

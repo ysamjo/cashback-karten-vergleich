@@ -74,6 +74,7 @@ test('getRecommendations: Kategorien aus sichtbaren Zeilen', () => {
     row(500, { annualFeeEur: 100, tokenLockEur: 1000, curve: false }),
     row(400, { annualFeeEur: 0, tokenLockEur: 1000, curve: true }),
     row(300, { annualFeeEur: 0, tokenLockEur: 0, curve: false, sellsCrypto: true }),
+    row(250, { annualFeeEur: 0, tokenLockEur: 0, curve: false, sellsStablecoin: true }),
     row(200, { annualFeeEur: 0, tokenLockEur: 0, curve: true, riskTotalEur: 0 }),
   ];
   const recs = getRecommendations(rows);
@@ -83,6 +84,20 @@ test('getRecommendations: Kategorien aus sichtbaren Zeilen', () => {
   assert.equal(recs.curve.netY1, 400);
   assert.equal(recs.noCryptoSale.netY1, 500);
   assert.equal(recs.lowRiskDeduction.netY1, 200);
+});
+test('Filter: Krypto- und Stablecoin-Verkauf plus MiCA-/DAC8-Hinweis verdrahtet', () => {
+  for (const id of ['taxSimple', 'noCryptoSale', 'noStablecoinSale']) {
+    assert.ok(html.includes(`id="${id}"`), `Checkbox ${id} fehlt`);
+    assert.ok(html.includes(`document.getElementById('${id}').addEventListener('change', safeRender)`), `Listener ${id} fehlt`);
+  }
+  assert.ok(html.includes("(taxSimple && (r.sellsCrypto || r.sellsStablecoin)) || (noCryptoSale && r.sellsCrypto) || (noStablecoinSale && r.sellsStablecoin)"));
+  assert.ok(html.includes('DAC8'));
+  assert.ok(html.includes('MiCA'));
+  assert.ok(html.includes('Solid (EUR = EURC)'));
+});
+test('CoinGecko-Links: kanonischer EN-Pfad (WPAY /de/ war Page not found)', () => {
+  assert.ok(html.includes('https://www.coingecko.com/en/coins/${p.id}'));
+  assert.ok(!html.includes('https://www.coingecko.com/de/coins/${p.id}'));
 });
 
 // §4 Risikoprofile, Break-even, Szenarien
@@ -475,4 +490,32 @@ test('Karten: SumUp Lebensmittel-Rate (2%) modelliert', () => {
   assert.ok(sumup, 'SumUp fehlt');
   assert.equal(sumup.groceryRate, 0.02);
   assert.equal(sumup.monthlyCapEur, 10);
+});
+
+test('Karten: Krypto- und Stablecoin-Verkauf getrennt markiert', () => {
+  const byName = n => cards.find(c => c.name === n);
+  // Stablecoin-Karten (auch wenn sie wie EUR aussehen): Solid (EURC), MiniPay, Bleap, Tangem
+  for (const name of ['Solid', 'MiniPay', 'Bleap', 'Tria', 'OKX', 'Tangem Pay', 'Ethena Pay']) {
+    const c = byName(name);
+    assert.ok(c, `${name} fehlt`);
+    assert.equal(c.sellsStablecoin, true, `${name} sollte sellsStablecoin sein`);
+    assert.notEqual(c.sellsCrypto, true, `${name} sollte kein sellsCrypto sein`);
+  }
+  // Volatile Coins: Wirex One, Bitpanda, Invity; Trade Republic nur die Krypto-Variante
+  for (const name of ['Wirex One', 'Bitpanda Card', 'Invity']) {
+    const c = byName(name);
+    assert.equal(c.sellsCrypto, true, `${name} sollte sellsCrypto sein`);
+    assert.notEqual(c.sellsStablecoin, true, `${name} sollte kein sellsStablecoin sein`);
+  }
+  const trKrypto = byName('Trade Republic').variants.find(v => v.path === 'Saveback (Krypto)');
+  assert.equal(trKrypto.sellsCrypto, true);
+  assert.notEqual(trKrypto.sellsStablecoin, true);
+  const trEuro = byName('Trade Republic').variants.find(v => v.path === 'Saveback (Euro)');
+  assert.notEqual(trEuro.sellsCrypto, true);
+  // Beleihung ohne Verkauf
+  for (const name of ['Nexo', 'ether.fi']) {
+    const c = byName(name);
+    assert.notEqual(c.sellsCrypto, true);
+    assert.notEqual(c.sellsStablecoin, true);
+  }
 });
