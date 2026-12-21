@@ -18,11 +18,11 @@ function extractBetween(text, startMarker, endMarker) {
   return text.slice(a, b);
 }
 
-const ctx = { Intl, console, setTimeout, clearTimeout };
+const ctx = { Intl, console, setTimeout, clearTimeout, TOKEN_RISK: {} };
 vm.createContext(ctx);
 vm.runInContext(
   extractBetween(html, 'const RISK_PROFILES', 'function currentRiskProfile()') +
-  extractBetween(html, 'function currentRiskProfile()', '// Default-Abschlag') +
+  extractBetween(html, 'function currentRiskProfile()', '// Cashback-Waehrung -> Token-Symbol') +
   extractBetween(html, '// === PURE_HELPERS_BEGIN ===', '// === PURE_HELPERS_END ==='),
   ctx,
 );
@@ -31,6 +31,7 @@ const {
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
+  riskCategoryLabel, tokenRiskDefaultPct,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
 } = ctx;
@@ -224,6 +225,17 @@ test('scaleRiskInputPct: Ausgewogen = Basis, Stress = 2x, Ohne = 0, gekappt 100'
   assert.equal(scaleRiskInputPct(3, 'custom'), 3);
   assert.equal(scaleRiskInputPct(80, 'stress'), 100);
   assert.equal(scaleRiskInputPct(NaN, 'balanced'), 0);
+});
+test('XAUT ist Gold: nur gemessene Goldpreis-Volatilität, kein Emittenten-/Peg-Aufschlag', () => {
+  // 365 Tage Gold/XAUT-Tageskurse, annualisiert: 29,9 % × 0,5 → 15 % Default
+  assert.equal(tokenRiskDefaultPct('XAUT'), 15);
+  assert.equal(tokenRiskDefaultPct('AKTIEN'), 8);
+  assert.equal(riskCategoryLabel('XAUT'), 'Gold-Risiko');
+  assert.equal(riskCategoryLabel('AKTIEN'), 'Aktien-Risiko');
+  assert.equal(riskCategoryLabel('BTC'), 'Tokenrisiko');
+  assert.ok(html.includes('XAUT: { vol: 0.299'));
+  assert.ok(html.includes("assetLabel: 'Gold (XAUT)'"));
+  assert.ok(!html.includes('Goldpreis + kleines Emittenten-/Peg-Risiko'));
 });
 
 // §6 Kennzahlen getrennt
