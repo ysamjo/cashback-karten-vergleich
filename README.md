@@ -1,158 +1,134 @@
-# cashback-karten-vergleich
+# Cashback-Karten im Vergleich
 
-Statische HTML-Seite zum Vergleichen von Cashback-Karten — Krypto- und klassische Karten in einem Rechner (Cashback, Gebühren, Token-Risiko).
+Statischer Single-File-Vergleich für Cashback-Karten — klassische Karten und Krypto-/Token-Karten in einem Rechner. Die Seite berechnet pro Tarif das **Netto Jahr 1 nach Gebühren, Steuern und modelliertem Risikoabschlag**, zeigt Token-Locks und Pflichtbestände direkt auf der Karte und bietet Filter, Suche, Empfehlungen sowie einen Kombinationsrechner für bis zu drei Karten.
 
-## Eingaben
-- **Portfolio (€)** — Potentiell verfügbares Kapital (Default 0 €; nur erreichbare Tarife/Varianten werden als eigene Karten gezeigt)
-- **Haltefrist → Volatilität → Risikoabschlag auf Coin (Dropdown je Eintrag)** — kein globaler Regler mehr. Jeder Eintrag mit Token-Lock oder Token-Cashback hat ein Dropdown „Risikoabschlag auf Coin <SYMBOL>". Die Volatilität wird nicht mehr pauschal mit 365 Tagen gerechnet, sondern über die tatsächliche Haltefrist H bis zur Umwandlung in EUR/Stablecoin skaliert: **Vol(H) = Vol p. a. × √(H/365)**. H = 1 Tag bei sofort (T+1) umtauschbarem Token-Cashback; 30 Tage bei COCA (Lock während der Mitgliedschaft, Kündigung + 30 Tage Cooldown); 365 Tage bei 12-Monats-Locks (Solid FUSE, Crypto.com CRO, Plasma One XPL), bei Pflichtbeständen ohne Lockup (Wirex WPAY, Nexo NEXO, ether.fi ETHFI — 12 Monate Nutzungsdauer angesetzt), bei eToro-StockBack (12 Monate Sperre) sowie bei Oobit-Rewards (OOB/XAUT: nicht in Fiat umtauschbar, nur per Karte ausgebbar, 1 Tag bis zur Ausgabe); Trade-Republic-Sparplan (ETFs) ist jederzeit verkaufbar (T+1). Bei mehreren Rollen desselben Coins im Eintrag gilt die längste Haltefrist. Default (Profil „Ausgewogen“ = Vol(H) × 0,5): 12-Monats-Positionen FUSE 49 %, ETHFI 47 %, WPAY 53 %, NEXO 25 %, CRO 28 %, XPL 63 %; sofort umtauschbares Token-Cashback (1 Tag) z. B. BTC 1 %, ETHFI 2 %, CRO 1 %, NEXO 1 %, XPL 3 %. **COCA hat keinen Kurs** (nicht gelistet) → 50 % p. a. Standard × √(H/365) (30 Tage → 14 %). Wertpapier-Cashback (Trade Republic Saveback, eToro StockBack) läuft als `AKTIEN` mit geschätzter Vol 16 % p. a. (eToro 12 Monate → 8 %; Trade Republic T+1 → 0 %). XAUT ist Tether Gold und kein volatiler Coin: es zählt nur die gemessene Goldpreis-Volatilität der letzten 365 Tage (29,9 % p. a.), ohne Emittenten-/Peg-Aufschlag; bei Oobit (1 Tag) → 1,6 % × 0,5 = **1 % Default** (vorher 15 %). Bitpanda zahlt im Zahl-Asset → als BTC gerechnet (`cashbackTokenSymbol`, Dropdown anpassbar). Der Wert ist änderbar (0–100 % in 5er-Schritten) und gilt für Lock-Abschlag und Token-Cashback des Eintrags
-- **Monatliche Ausgaben (€)** — Kartenumsatz/Monat
-- **Netto-Gehalt / Monat (€)** — Feld direkt an der „Salary Match“-Checkbox, nur für Krak Salary Match (es zählt das **Netto-Gehalt**, nicht brutto), geprüft am 13.12.2026 gegen die Krak-Support-Seite: Satz 0,25/0,5/0,75/1 % je Guthaben-Tier, **Mindestgehalt 2.500 €/Monat** (harte Schwelle, darunter null), **max. 25.000 € anrechenbar**, Cap **250 €/Monat bzw. 3.000 €/Jahr**. Gilt u. a. in Deutschland (nicht in FR/IE/IT/NL/ES/LI); P2P- und Eigenüberweisungen zählen nicht.
-- **Anteil hohe Einkäufe am Umsatz (%)** — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt (Default 0); nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € je Einkauf, ab 26.12.2026). Hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet (nur erste 500 $ cashback-fähig)
-- **Anteile KI-Tools, Amazon, Lebensmittel (%)** — Anteile des Umsatzes für KI-/Dev-Tools (Default 0 %), Amazon.de (Default 5 %) und Lebensmittel/Supermärkte (Default 20 %). Bonus-Kategorien sind bewusst auf diese drei beschränkt; pro Karte über `aiRate` (MiniPay: 5 %), `amazonRate` (Amazon Visa: 1 % statt 0,5 %) und `groceryRate` (SumUp: 2 % Supermärkte, max. 10 €/30 Tage) hinterlegt, sonst Basisrate. Im Einzelvergleich wird der Anteil als globaler Mix gewichtet; im Kombinationsrechner kann eine Kategorie-Rate bis zum Kategorie-Budget (Anteil × Gesamtumsatz) gezielt auf einer Karte liegen, der Rest läuft zur Basisrate. Andere Sonderkategorien bleiben Hinweis, weil zu fragmentiert und nicht als feste Rate planbar (Bleap 3 % Fahrten/Lieferdienste und 20 % auf Abos, SumUp bis 5 % bei teilnehmenden Händlern nur Hinweis, MiniPay 5 % auch auf Reisen, Instabank wechselnde Monatskategorie)
-- **Slippage Krypto-Einzahlung (%)** — Spread beim Kryptokauf für die Einzahlung (Default 0,2 %); greift nur, wenn an der Karte der Einzahlungsweg Krypto gewählt ist (`crypto: true` am Funding-Eintrag) und wird auf den Jahresumsatz als Einzahlungspreis gerechnet. Wer vorhandene Coins überweist statt zu kaufen: 0 %. Beispiel Stablecoin-Weg (SEPA zu Coinbase, dort in EURC/USDC tauschen, schicken): SEPA kostenlos, EUR→EURC/USDC im Orderbuch quasi ohne Spread (Simple Convert teurer), nur kleine Netzwerkgebühr — zusammen ~0,1–0,3 % statt pauschal 1 %
-- **Risiko-Reserve** — Lock × Token-Abschlag wird in **jedem Jahr** abgezogen, aber auf den jeweils verbleibenden Restwert (der Lock schrumpft mit dem Abschlag: Jahr 1 voll, Jahr 2 auf 1 − Abschlag usw.); Lock-Ertrag ab Jahr 2 ebenfalls nur auf dem Restwert; nur der Startbonus ist einmalig. Derselbe Abschlag läuft auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE) sowie Wertpapier-Cashback (AKTIEN, Bitpanda BTC). Die Volatilität für Lock und Token-Cashback wird über die Haltefrist bis zur Umwandlung skaliert (Vol p. a. × √(H/365), H = 1 Tag bei sofortigem Umtausch, 30 Tage COCA, 365 Tage Locks/Pflichtbestände/eToro-Sperre). **Anzeige rechts oben** pro Karte: **Return / Jahr** groß in **€** (Netto Jahr 1 inkl. Willkommensprämien und Startbonus, nach allen Kosten und modelliertem Risikoabschlag), darunter **% vom Umsatz** und Ertrag ab Jahr 2; **% aufs Kapital/Jahr** steht aufklappbar unter „Details & Hinweise“. **Eingesetztes Kapital** = `max(Portfolio, Lock)` — feste Token-Stakes (COCA/CRO/FUSE/ETHFI/XPL) gelten als aus dem Portfolio finanziert und werden nicht zusätzlich addiert; Tarife oder Wege mit einem Lock über dem Portfolio zählen als nicht erreichbar. Prozent-Locks (Wirex/Nexo) sind ohnehin ≤ Portfolio
-- **Auslandsanteil (%)** — Anteil der Zahlungen in Nicht-Euro; nur darauf greift die **FX-Gebühr** (`Jahresumsatz × Auslandsanteil × FX-Satz`, Default 0 %). In **Gebühren/FX** fließen außerdem Abo/Jahresgebühr, der editierbare **Wechselkurs-Markt-Spread** (Default 0,2 %), Spread bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49 %), pauschale Kaufgebühr (z. B. Tria 0,5 %), Einzahlungskosten (inkl. Krypto-Slippage) und ggf. Kreditzins (Nexo) ein.
-- **Wechselkurs-Markt-Spread (%)** — realer EUR↔USD-Markt-Spread (Default 0,2 %, editierbar in „Erweiterte Annahmen“). Greift auf den gesamten Umsatz bei USD-Karten ohne explizite EUR→USD-FX-Gebühr (z. B. Wirex One, OKX) bzw. nur aufs Cashback bei reinem USD-Stablecoin-Cashback ohne USD-Karte (z. B. Bleap USDC, Bybit USDC). Keine Doppelzählung bei Karten mit expliziter EUR→USD-FX-Gebühr (MiniPay, Tria, BitMart, Bitget, Oobit) oder bei Token-Cashback.
-- **Währungsrisiko USD (%)** — Abschlag pro Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (`usdDenominated`: Wirex One, Tria, OKX, BitMart, MiniPay; `usdMinBalance`: Wirex One, BitMart). Zusätzlich greift es auf jedes Cashback in USD-Stablecoin (USDC/USDT/USDG/USD) auch ohne USD-Karte — z. B. Bleap (USDC), Bybit Auto-Cashback USDC, COCA mit USDC-Auszahlung (Payout-Flag `usd`); dort nur aufs Cashback, ohne Float. Eingabewert 3 % = Basis bei Profil „Ausgewogen“ (gemessene EUR/USD-Volatilität der letzten 365 Tage, Frankfurter/ECB, 17.12.2025–16.12.2026: 6,7 %, × 0,5); die Einstellung „Coin-Risiko“ skaliert ihn mit (Stress = 6 %, Ohne Abschlag = 0 %). 2025 lag die Volatilität bei 9,4 % (Spanne 16,1 %, USD in Euro −12,2 %)
-- **Umwandlung Token→EUR (%)** — Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro, Default 1 %. Greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE, AKTIEN, Bitpanda BTC), auf den Brutto-Cashback gerechnet
-- **Steuer auf Token-Cashback (%)** — Default 0 % (Kaufpreisminderung, kein Zufluss). Nach § 23 EStG fällt Steuer nur auf den Veräußerungsgewinn an: Wert bei Gutschrift = Anschaffungskosten, bei sofortiger Umwandlung ~0 Gewinn; nach 1 Jahr Haltefrist steuerfrei, Freigrenze 1.000 €/Jahr. Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird
-- **Checkbox „Steuerabzug auf Cashback"** (Default an) — zieht 26,375 % (25 % Abgeltungsteuer + Soli) vom Brutto-Cashback pro Jahr ab, nur bei `taxableCashback` (Trade Republic Saveback und eToro StockBack). Diese Cashbacks werden bei Gutschrift als Kapitalertrag versteuert (Abzug, nur Netto wird investiert); beim späteren Verkauf wird nur der Kursgewinn über dem investierten Netto-Betrag versteuert — nicht der Cashback-Betrag noch einmal. Checkbox abschalten, wenn der Sparerpauschbetrag noch frei ist (dann faktisch 0 %)
-- **Checkbox „Startboni einrechnen"** (Default an) — einmalige Willkommensprämien (Startbonus) zählen mit in die Jahressumme (Netto Jahr 1); ausgeschaltet zählen sie nicht mit (Netto = wiederkehrendes Ergebnis)
-- **Checkbox „Cashback wieder ausgeben"** (Default an) — rechnet den Re-Spending-Effekt ein, wenn das monatliche Cashback (sowie ggf. der Krak Salary-Match-Bonus) selbst wieder über die Karte ausgegeben wird (Fixpunkt `c = f(S + B + c)`, d. h. `r / (1 - r)` statt `r`, inkl. Cap- und Bänder-Prüfung; bei 8 % werden so z. B. ~8,7 %). Ausgenommen (`canRespend: false`) sind Karten mit Lock, Sparplan oder nicht direkt ausgebaren Punkten (Trade Republic, eToro, Amazon Visa, PAYBACK, Amex, Revolut, Magenta Pay, Instabank, Bybit Rewards Market). Der Re-Spend-Umsatz erhöht die Basis von FX, Spread, Kaufgebühr, Einzahlungskosten und USD-Float
-- **Dropdown „Coin-Verkauf bei Zahlung“** — eine Auswahl statt dreier kombinierbarer Checkboxen (Default: `Alle Karten anzeigen`): `Volatile Coins ausblenden` blendet Karten/Tarife mit Verkauf volatiler Coins aus (`sellsCrypto`, z. B. BTC/ETH bei Wirex One, Bitpanda, Bitget, Oobit, Trade Republic Krypto-Variante, Invity BTC-Modus), `Stablecoins ausblenden` solche mit Stablecoin-Abbuchung/-Verkauf (`sellsStablecoin`, z. B. Solid weil deren EUR-Bestand EURC ist, MiniPay, Bleap, COCA, Tria, Plasma One, OKX, BitMart, Bitget, Pulsar Money, Coinbase USDC, Tangem Pay; Flags am Karten- oder Variantenobjekt), `Beide ausblenden (steuer-einfach)` beide zusammen. Credit-/Beleihungskarten wie Nexo und ether.fi bleiben ohne Verkaufsflag. Hinweis im UI und README: Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops) — deutsche Anbieter bis 31.07.2027 ans BZSt, EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus; die Filterauswahl meidet nur Zwangsverkäufe/Abbuchungen je Zahlung, sie macht Karten nicht unsichtbar
-- **Filter „Ohne laufende Gebühren"** — blendet Zeilen mit Abo/Jahresgebühr aus (`annualFeeEur > 0`)
-- **Filter „Ohne Staking"** — blendet Zeilen mit Token-Commitment über 3 Monate aus (`lockMonths > 3`). Staking ist definiert als Bindung länger als 3 Monate: Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate. Ohne Lockup (ether.fi ETHFI „no lockups", Wirex WPAY, Nexo NEXO) und COCA (Lock für die Dauer der Mitgliedschaft, 30 Tage Cooldown) zählen nicht als Staking
-- **Sortierung** — fest nach Netto Jahr 1 (absteigend); nicht verfügbare und nicht erreichbare Tarife stehen am Ende. Die „beste Karte“-Hervorhebung und die Empfehlungsleiste (höchstes Jahresnetto, ohne Jahresgebühr, ohne Token-Lock, mit Curve, ohne Coin-Verkauf, ohne modellierten Risikoabschlag) richten sich immer nach dem höchsten positiven Netto der **sichtbaren** Ergebnisse — unabhängig von Reihenfolge und Suche. Die Anzeige ist eine Kartenliste (keine Tabelle): pro erreichbarem Tarif/einer Variante eine eigene Karte mit Tarifname prominent im Titel (z. B. „Solid · Ultra“), rechts oben „Return / Jahr“ groß in € (inkl. Startbonus und modelliertem Risikoabschlag), darunter % vom Umsatz und Ertrag ab Jahr 2, Aufschlüsselung darunter, alle Details (% aufs Kapital/Jahr, Token-Lock mit Break-even und Lock-Szenarien, Reserve, Zins, Earn, Hinweise, Curve) aufklappbar unter „Details & Hinweise“. Suche filtert nach Karten- und Tarifname; die Wege zum Tarif (z. B. Solid/ether.fi: Einlage/Abo/Lock) bleiben Auswahl an der jeweiligen Karte. Karten mit `unavailable: true` (Ethena Pay) werden ausgegraut am Ende der Liste gezeigt, nie als beste markiert und von den Filtern nicht ausgeblendet. Nicht erreichbare Tarife erscheinen nur mit dem Filter „Nicht erreichbare Tarife anzeigen“ — dann ausgegraut mit Mindestkapital/fehlendem Kapital und ohne Ranking-Berücksichtigung (strikte Prüfung, kein stiller Fallback auf den ersten Tarif).
-- **Kombinationsrechner (bis zu 3 Karten)** — verteilt den Monatsumsatz per dynamischer Programmierung (Multiple-Choice-Knapsack) auf bis zu 2 oder 3 Karten; je Karte höchstens ein Tarif bzw. eine Variante (dieselbe Karte wird nicht doppelt belegt). Zielwert wählbar: Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — jeweils **ohne einmalige Startboni**, damit Bonuskarten nicht schon mit minimalem Umsatzanteil gewinnen. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste (Netto nach Kosten und modelliertem Risikoabschlag); nur erreichbare, verfügbare Tarife, die aktiven Filter-Checkboxen (Steuer/Gebühren/Staking/Curve) gelten, die Suche ändert die Kombination nicht. Raster mit ca. ≤400 Umsatzschritten (5/10/25/50 € je nach Monatsumsatz) → Näherung; Kosten und Risikoabschläge jeder Karte sind voll eingerechnet, Vergleich mit der besten Einzelkarte.
-- **Coin-Risiko** — globaler Faktor auf die Volatilität, für Token **und** FX (Ohne 0×, Optimistisch 0,25×, Ausgewogen 0,5× Default, Vorsichtig 0,75×, Stress 1×, Individuell = Dropdowns je Karte maßgeblich). Das ist ein bewusst gewählter Szenarioparameter, keine Verlustprognose; der Risikoabschlag wird entsprechend als „fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko“ ausgewiesen. Pro Karte stehen außerdem Break-even-Kursverlust des Token-Locks (mit Vergleich zum modellierten Abschlag, bei > 100 % als „Totalverlust verkraftbar“) und isolierte Lock-Szenarien (−25 %/−50 %/−75 %) in den Details. Jahr 1 und Folgejahre werden getrennt gezeigt: Startbonus nur Jahr 1, Lock-Restwert schrumpft je Jahr um den Risikoabschlag (`L·(1−r)^(k−1)`), 3-/5-Jahres-Summen und Durchschnitte sind echte Jahressummen der Reihe.
-- **Salary Match** — aktiviert den Krak-Bonus (rechnet auf das **Netto-Gehalt**, nicht auf den Umsatz); Netto-Gehalt direkt an der Checkbox eingeben — tippen aktiviert die Checkbox gleich mit
+Kein Build, kein Backend: `index.html` läuft direkt im Browser und wird über GitHub Pages veröffentlicht.
 
-## Karten (Stand 19.12.2026)
-Krak (Kraken), Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Bleap, Crypto.com, C24, N26, Tria, Plasma One, Invity, COCA, Revolut, SumUp, Magenta Pay, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Amex Green, Amex Gold, Amex Platinum, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Instabank, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase
+**Live:** <https://ysamjo.github.io/cashback-karten-vergleich/>
 
-## Lokal testen
-`index.html` im Browser öffnen (`file://`).
+## Schnellstart
 
-Die Seite ist weiterhin eine einzelne HTML-Datei; die Schrift Figtree (SIL Open Font License, siehe `OFL.txt`) ist als WOFF2 direkt eingebettet. Der Header zeigt ohne Unterzeile die Datenbasis als Faktenzeile (Karten/Tarife, Konditionen-Stand).
+```sh
+# lokal öffnen
+open index.html          # oder: python3 -m http.server 8000
 
-Automatisierte Tests der Review-Helfer (Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Break-even/Szenarien, Folgejahre, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, Kombinationsrechner/DP) sowie eine Struktur-/Konsistenzprüfung aller Kartendaten (eindeutige Namen, Pflichtfelder, Raten 0–1, Caps ≥ 0, aufsteigende Bänder, Regressionschecks Bitget/Pulsar/Oobit) laufen ohne Build mit dem Node-Test-Runner:
+# Tests (Node 20+, keine Abhängigkeiten)
+node --test tests/review.test.js
+```
+
+## Projektstruktur
+
+| Datei | Inhalt |
+| --- | --- |
+| `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, Kartendaten (`cards`), reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` |
+| `tests/review.test.js` | 56 Node-Tests für Helper, Rechenlogik, Datenkonsistenz und Regressionsschutz |
+| `OFL.txt` | Lizenz der eingebetteten Schrift Figtree (SIL Open Font License) |
+| `README.md` | Diese Dokumentation |
+
+## Funktionen
+
+- **Kartenliste:** 39 Karten (Stand 21.12.2026), je nach Portfolio bis zu ~80 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
+- **Sichtbare Pflichtbestände:** Token-Lock bzw. Pflichtbestand stehen ohne Ausklappen direkt auf der Karte, mit Euro-Wert, Token-Menge zum Tageskurs, Haltefrist und Vol über die Haltefrist (z. B. `WPAY-Pflicht 450 € ≈ 507 WPAY`).
+- **Details aufklappbar:** Kartentyp, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Gebühren, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info.
+- **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack auf bis zu 2 oder 3 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
+- **Live-Kurse:** CoinGecko für FUSE, ETHFI, WPAY, NEXO, CRO und XPL; 12 Stunden Cache in `localStorage`, Fallback-Kurse in `TOKEN_PRICES` (Stand 17.12.2026).
+
+## Eingaben & Filter
+
+| Eingabe | Zweck |
+| --- | --- |
+| Portfolio (€) | Verfügbares Kapital; steuert erreichbare Tarife/Varianten und die Kapitalrendite |
+| Ausgaben / Monat (€) | Kartenumsatz pro Monat |
+| Auslandsanteil (%) | Anteil in Nicht-Euro; nur darauf greift die FX-Gebühr |
+| Anteil hohe Einkäufe (%) | Relevant für Deckel je Transaktion (Solid: 500 $ ab 26.12.2026) |
+| Anteile KI-Tools / Amazon / Lebensmittel (%) | Kategorie-Raten (MiniPay, Amazon Visa, SumUp) im Mix bzw. im Kombinationsrechner bis zum Kategorie-Budget |
+| Slippage Krypto-Einzahlung (%) | Spread beim Kryptokauf für die Einzahlung, nur bei Krypto-Einzahlungsweg |
+| Coin-Risiko | Szenariofaktor auf Volatilität und FX-Risiko: Ohne 0×, Optimistisch 0,25×, Ausgewogen 0,5× (Default), Vorsichtig 0,75×, Stress 1×, Individuell (Dropdowns je Karte) |
+| Währungsrisiko USD (%) | Abschlag auf USD-Cashback, USD-Float, USD-Mindesteinlage und USD-Stablecoin-Cashback (Default 3 % bei „Ausgewogen“) |
+| Wechselkurs-Markt-Spread (%) | Default 0,2 %; greift auf den Umsatz bei USD-Karten ohne explizite EUR→USD-FX-Gebühr bzw. nur aufs Cashback bei reinem USD-Stablecoin-Cashback |
+| Umwandlung Token→EUR (%) | Spread/Gebühr beim Verkauf von Token-Cashback, Default 1 % |
+| Steuer auf Token-Cashback (%) | Default 0 % (Kaufpreisminderung, Besteuerung erst auf Veräußerungsgewinn) |
+| Coin-Verkauf bei Zahlung | Filter: volatile Coins ausblenden, Stablecoins ausblenden oder beides (DAC8-Hinweis in der UI) |
+| Checkboxen | Steuerabzug Cashback (26,375 % bei Trade Republic/eToro), Startboni einrechnen, Cashback wieder ausgeben (Re-Spending), Ohne laufende Gebühren, Ohne Staking, Curve-tauglich, Nicht erreichbare Tarife anzeigen |
+| Salary Match | Krak-Bonus auf das Netto-Gehalt (Mindestgehalt 2.500 €/Monat, max. 25.000 € anrechenbar, Cap 250 €/Monat bzw. 3.000 €/Jahr) |
+
+## Rechenmodell
+
+**Netto Jahr 1** = Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus − Risikoabschlag.
+
+- **Eingesetztes Kapital** = `max(Portfolio, Lock)`. Feste Token-Stakes gelten als aus dem Portfolio finanziert und werden nicht doppelt addiert; Locks über dem Portfolio machen den Tarif nicht erreichbar.
+- **Jahr 1 vs. Folgejahre:** Startbonus zählt nur in Jahr 1. Der Lock-Restwert schrumpft jährlich um den Risikoabschlag (`L·(1−r)^(k−1)`); Lock-Ertrag und Risiko laufen auf dem jeweiligen Restwert. 3-/5-Jahres-Summen sind echte Jahressummen.
+- **Kosten:** Abo/Jahresgebühr, FX auf den Auslandsanteil (bei USD-Abrechnung auf Euro-Zahlungen), Wechselkurs-Markt-Spread, Spread bei Krypto-Verkauf, Kaufgebühr, Einzahlungsweg inkl. Fixgebühr und Slippage, Kreditzins (Nexo), Token-Umwandlung und optionale Steuer.
+- **Re-Spending:** Fixpunkt `c = f(S + B + c)` inkl. Cap- und Bänderprüfung; ausgenommen sind Karten ohne direkte Auszahlung (`canRespend: false`).
+- **Währungsrisiko USD:** Default 3 % bei „Ausgewogen“ (gemessene EUR/USD-Vol der letzten 365 Tage: 6,7 % × 0,5); skaliert mit dem Coin-Risiko-Profil.
+
+### Risikoabschlag & Haltefrist
+
+Der Risikoabschlag ist ein bewusst gewählter Szenariowert (Volatilität × Profilfaktor), **keine Verlustprognose** und keine erwartete Rendite. Die Volatilität wird über die tatsächliche Haltefrist `H` bis zur Umwandlung in EUR/Stablecoin skaliert:
+
+```
+Vol(H) = Vol p. a. × √(H / 365)
+Default-Abschlag = Vol(H) × Szenariofaktor (Ausgewogen = 0,5)
+```
+
+| Position / Coin | H | Annahme | Default (Ausgewogen) |
+| --- | ---: | --- | ---: |
+| FUSE-Lock (Solid) | 365 Tage | 12 Monate Lockup | 49 % |
+| CRO-Lock (Crypto.com) | 365 Tage | 12 Monate Lockup | 28 % |
+| XPL-Lock (Plasma One) | 365 Tage | 12 Monate Lockup | 63 % |
+| WPAY (Wirex One) | 365 Tage | Pflichtbestand ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 53 % |
+| NEXO (Nexo) | 365 Tage | Pflichtbestand ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 25 % |
+| ETHFI-Stake (ether.fi) | 365 Tage | Pflicht-Stake ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 47 % |
+| COCA | 30 Tage | Lock während Mitgliedschaft, Kündigung + 30 Tage Cooldown | 14 % (Fallback 50 % p. a.) |
+| eToro StockBack (`AKTIEN`) | 365 Tage | 12 Monate Sperre | 8 % |
+| Trade Republic Saveback (`AKTIEN`) | 1 Tag | Sparplan jederzeit verkaufbar (T+1) | 0 % |
+| Token-Cashback (BTC, ETHFI, CRO, NEXO, FUSE, XPL …) | 1 Tag | sofort (T+1) umtauschbar | z. B. BTC 1 %, ETHFI 2 %, CRO 1 %, XPL 3 % |
+| Oobit OOB / XAUT | 1 Tag | nicht in Fiat umtauschbar, nur per Karte ausgebbar (bis zur nächsten Zahlung) | OOB 3 %, XAUT 1 % |
+
+- **Mehrere Rollen desselben Coins** in einem Eintrag: maßgeblich ist die längste Haltefrist; ein Dropdown-Override gilt für den Eintrag.
+- **XAUT (Tether Gold):** nur gemessene Goldpreis-Volatilität (29,9 % p. a.), kein Emittenten-/Peg-Aufschlag. Bei Oobit mit 1 Tag Haltefrist: 29,9 % × √(1/365) = 1,6 % × 0,5 = **1 % Default**.
+- **COCA** hat keinen Kurs (nicht gelistet): 50 % p. a. Fallback, über die Haltefrist skaliert (30 Tage → 14 %).
+- **`AKTIEN`** (Trade Republic, eToro): geschätzte Vol 16 % p. a.
+
+## Daten aktualisieren
+
+Alle Kartenbedingungen stehen als JavaScript-Objekte im Array `cards` in `index.html`. Quellen sind je Karte unter `url`/`pricingUrl` hinterlegt.
+
+Wichtige Felder:
+
+- `tiers` / `variants` / `paths`: Tarife, Varianten und Wege zum Tarif (Abo, Einlage, Lock)
+- `bands`, `monthlyCap`, `cap`, `capEur`, `monthlyCapEur`: Raten und Deckel
+- `fundingOptions`: Einzahlungswege inkl. `pct`, `fixedEur`, `pctByTier`, `crypto`
+- `payouts`: wählbare Cashback-Auszahlung (`factor`, `currency`, `rate`, `cap`, `tokenSymbol`)
+- `wpayPct`, `nexoPct`, `lockEurValue`, `lock`, `lockMonths`: Token-Lock bzw. Pflichtbestand
+- `lockHoldingNote`, `cashbackHoldingDays`, `cashbackHoldingNote`: Haltefrist-Overrides
+- `cashbackTokenSymbol`, `usdDenominated`, `usdMinBalance`, `sellsCrypto`, `sellsStablecoin`: Risiko- und Filter-Flags
+- `TOKEN_PRICES` (Fallback-Kurse), `TOKEN_RISK` (gemessene Jahresvol/MaxDD/y1), `ASSET_RISK` (XAUT/AKTIEN)
+
+Reine Helper bleiben zwischen `// === PURE_HELPERS_BEGIN ===` und `// === PURE_HELPERS_END ===` DOM-frei, damit die Tests sie extrahieren können. Nach Datenänderungen `node --test tests/review.test.js` laufen lassen.
+
+## Tests
 
 ```sh
 node --test tests/review.test.js
 ```
 
-## Review-Umsetzung (Dezember 2026)
-Umgesetzt in der bestehenden Single-File-Struktur: strikte Tarif-/Weg-Eligibility statt Fallback auf den ersten Tarif (§3.1), `getBestCard(shown)` + Empfehlungsleiste (§3.2/3.3), Risikoprofile und ehrliche Risiko-Wortlaute (§4), Break-even und Lock-Szenarien (§4.2/4.3), Jahr 1 vs. Folgejahre (§5), Kapital-/Umsatzrendite getrennt und Zinseszins nur als hypothetisches Wiederanlage-Szenario in den Details (§6), Debounce plus Berechnungscache (Suche rechnet nicht neu) (§7), zentrale geklemmte Eingaben + Anteils-Warnung (§8), zentrale `Intl`-Formatierung (0 € ≠ null) (§9), Kursalter je Token und ehrliche Stand-Angaben (Konditionen ≠ Deploy-Zeit) (§10), `textContent` für Suchtext/Fehler (§11), Steuer als Modellannahme formuliert (§12), `calcCard` mit Objektparameter und reine, getestete Helfer (§13/§17).
+Abgedeckt: Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Haltefrist-Skalierung der Volatilität, Break-even/Lock-Szenarien, Jahr 1 vs. Folgejahre, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, FX-Markt-Spread, Kombinationsrechner/DP sowie Struktur- und Konsistenzprüfungen aller Kartendaten.
 
-Themen aus dem Review-Nachlauf (alle umgesetzt): Tarifschwellen heißen intern einheitlich `minBalanceEur` (EUR-Daten; Anzeige in € statt pauschal „$“ — Wirex/Nexo/BitMart waren bereits EUR-umgerechnet), Jahr-2+-Rechnung schrumpft den Lock-Restwert wie beschrieben, FX-Risiko folgt dem Risikoprofil (Basis = Ausgewogen), Break-even-Anzeige ohne 100-%-Kappung, Label „Ohne modellierten Risikoabschlag (nicht risikofrei)“, „ab Jahr 2“ nur bei Karten mit Startbonus, deutsche Profilnamen im Header, einheitliches `toLowerCase` in der Suche, sichtbares Klemmen der Eingabefelder, Kurs-Cache-Key v2 mit v1-Fallback.
+## Deployment
 
-Der Karten-Kombinationsrechner (§15.1) ist mit reinen, getesteten Helfern im `PURE_HELPERS`-Block umgesetzt (Raster `chooseComboStep`, Objective `getComboObjectiveValue`, Multiple-Choice-Knapsack `optimizeCardCombination`); Zielwerte schließen einmalige Startboni aus, die Suche löst keine Neuberechnung aus.
+1. Änderungen auf `main` pushen.
+2. GitHub Actions baut und veröffentlicht GitHub Pages (`Settings → Pages → Source: main / root`).
+3. Live-URL: <https://ysamjo.github.io/cashback-karten-vergleich/>
 
-Bewusst (noch) nicht umgesetzt: Aufteilung in `css/`+`js/`-Module und Favoriten/CSV-Export (§13.1/§15.4) — die Single-File-Struktur bleibt für GitHub Pages ohne Build funktionsfähig; lokale Logos statt Google-Favicons (§16, Rechteklärung offen); Prüfdatum je Karte (§10.3, folgt mit der nächsten Konditionen-Prüfung je Karte).
+## Karten (Stand 21.12.2026)
 
-## Dezember 2026 – Änderungen & befristete Aktionen (Stand 19.12.2026)
-Befristete Cashback-Aktionen und Neukunden-Boni fließen **nicht** in die laufenden Raten ein (sie stehen ausschließlich unter „Details & Hinweise“ je Karte). In die Berechnung einbezogen sind nur dauerhafte Raten.
+Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Crypto.com, Bleap, COCA, Revolut, C24, N26, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amex Gold, Instabank, Amex Green, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Amex Platinum, BBVA Kreditkarte, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut).
 
-- **Bitget Wallet Card** (neu, EWR/UK, in DE nur virtuell) — Self-Custody-Bitget-Wallet (kein Exchange-Konto), Mastercard Prepaid via Immersve/Monavate, Kartenwährung USD. Assetback 2 % Basis auf die ersten ~200 $ Monatsumsatz (Cap ~4 $/Monat), 3 % (Cap ~6 $) nur für Neukunden bzw. ab Monatsschwelle → nur Hinweis. Auszahlung in USDC/BTC/Gold/XAUT/US-Aktien wahlweise; 0 € Jahresgebühr (virtuelle Aktivierung 0,10 $ in 72 h, danach 10 $), 1,7 % FX auf Nicht-USD-Zahlungen (EUR-Käufe), Krypto-Umwandlung 0,05–0,2 %; Willkommensbonus bis 20 $ (befristet, nicht eingerechnet); Herausgeber ohne EU-Lizenz/MiCA-Zulassung.
-- **Solid** — neue Preise (Prime 299 $/Jahr, Ultra 1.199 $/Jahr) und ab 26.12.2026 je Einkauf nur 500 $ cashback-fähig (bestehende Locks/Abos bis Laufzeitende alte Regeln) — bereits eingearbeitet.
-- **ether.fi** — ab 8.1.2027 bei Euro-Käufen aus USDC & Co. Karten-Netzwerk-Kurs oder besser (EURC/Liquid EUR ohne Umrechnung); kein zusätzlicher Anbieter-Aufschlag (nur Hinweis).
-- **OKX (EEA)** — befristet bis 26.12.2026, 23:59 MEZ: +2 % Extra-Cashback in USDG bis 20 € (Opt-in in der App) — nur Hinweis.
-- **Tria** — seit 15.12.2026: 10 $ Karten-Guthaben (TLP) für neue Mitglieder bei Mitgliedschaftsabschluss binnen 7 Tagen (nur Kartenkäufe) — nur Hinweis; SEPA-Einzahlung über Noah 1 € + 0,25 % bereits erfasst.
-- **Bleap** — Cashback-Auszahlung erst ab 200 € qualifiziertem Umsatz in 30 Tagen (max. 5 Auszahlungen/30 Tage) — bereits in den Hinweisen.
-- **Trade Republic** — 1 % Saveback nur bei ≥ 50 €/Monat qualifizierten Sparplänen (max. 15 €/Monat); Quartalspläne zählen nicht — bereits erfasst.
-- **Bybit (EU)** — laufendes Welcome-Paket (10 % für 30 Tage bis 120 € u. a.) bleibt Aktion → nur Hinweis.
-- **Pulsar Money** (neu) — virtuelle Visa (Wirex), USD-/EUR-Konto, Stablecoin-Aufladung 1:1; Cashback als Pulsar Points (USDC-Erstattung, 120 Tage gültig). Modelliert mit den **Basis-Raten**: Free 0,5 % (dann 0,25 %), Pro 2 % (120 $/Jahr), Ultra 5 % bis 5.000 $ / 2 % bis 10.000 $ (1.200 $/Jahr, ab 17.12.). Dezember-Aktion (Pro 4–5 % bis 1.500 $, Arc bis 10 % bis 31.12., Ultra-Startbonus 400 $) = nur Hinweis, nicht eingerechnet. FX 1 % nur bei Währungsumrechnung, ATM nicht verfügbar.
-- **Oobit** (neu) — virtuelle Visa (Rain), zahlt direkt aus Krypto-Guthaben, 1 % Kartengebühr je Zahlung (min 0,25 $). Cashback 10 % in OOB (erste 1.000 $/Monat, max 100 $) — modelliert mit OOB-Tokenrisiko ~50 %; alternativ 5 % in Tether Gold/XAUT (erste 200 $/Monat, max 10 $, in Hinweisen) — XAUT mit reiner Goldpreis-Volatilität (30 % → 15 % Default, kein Emittenten-/Peg-Aufschlag). Rewards nicht auszahlbar; bis 1,5 % FX, ATM 2,5 %; OOB-Swap 1,1 % (vorher 3 %).
-- **Deblock** — bewusst **nicht** aufgenommen: kein Cashback (nur FX-/Gebührenänderungen).
-- **1inch Card** wird geschlossen (letzter empfohlener Termin 18.12.2026), **Gnosis-Pay**-Legacy-Karten ab 20.12. eingestellt — nicht als Karte geführt.
+## Hinweise & Grenzen
 
-## Auf GitHub Pages veröffentlichen
-1. Repo nach GitHub pushen
-2. Settings → Pages → Source: `main` / root
-3. URL: `https://ysamjo.github.io/cashback-karten-vergleich/`
-
-## Weitere Karten (13.12.2026)
-- **Trade Republic** — 1 % Saveback (Cap 15 €/Monat) bzw. 2 % bei Krypto-Zahlung (Cap 30 €/Monat), Pflicht: ≥ 50 €/Monat Sparplan, 2,5 % Zins aufs Guthaben; Saveback ist ein Wertpapier-Sparplan → `AKTIEN`-Risikoabschlag (geschätzt 8 %).
-- **Bitpanda Card** — 1 % nur bei Krypto-Zahlung, kein Cap, ~1,49 % Spread (`spreadPct`, fällt auf jeden Umsatz an), ATM 2 % (min. 2 €); Cashback im Zahl-Asset → als BTC (24 %) gerechnet (`cashbackTokenSymbol`).
-- **eToro Visa** — 3 % (Platinum, Cap 25 $) / 4 % (Platinum+/Diamond, Cap 50/100 $) als StockBack in Aktien, 12 Monate Sperre; StockBack → `AKTIEN`-Risikoabschlag (geschätzt 8 %). Der Club-Status ist **kostenlos ab Depotwert** (Platinum ~25k $, Platinum+ 50k $, Diamond 250k $); unterhalb der Schwelle greift das „Unlocked"-Abo (4,99 €/Monat, ~60 €/Jahr) — die Abo-Zeile wird ab 25k $ automatisch ausgeblendet (`maxBalanceEur`).
-- **Crypto.com** — Cashback in CRO mit Monatsband: Ruby 1,5 % bis 750 $, Jade 2,5 % bis 1.500 $, Icy 3,5 % bis 3.000 $ (+0,5 %), Obsidian 4,5 % bis 5.000 $ (+1 %); Stufe per Abo (39,90 / 249,90 €/Jahr) oder 12-Monats-CRO-Lock (`lockEurValue`: 450 / 4.500 / 45.000 / 450.000 €), FX 0,2 % (Icy/Obsidian 0 %). Midnight ist gratis ohne Cashback.
-- **Bleap** — 1 % in USDC bis 3.000 €/Monat (Cap 30 €/Monat), 3 % Fahrten/Lieferdienste, 20 % auf ausgewählte Abos; 0 % FX und 0 % Umwandlung; ATM frei bis 400 €/Monat; Auszahlung erst ab 200 € Alltagsumsatz/30 Tage. Self-Custody, SEPA über eigene IBAN (Monerium); Cashback in USDC → EUR/USD-Risiko aufs Cashback.
-- **Magenta Pay** (Telekom, ehem. payzy) — 1 % in Coins (100 Coins = 1 €), kein Cap, FX 2,5 % (max. 7,50 € je Zahlung), nur virtuelle Visa Debit.
-- **Bybit (EU)** — Cashback als Punkte mit EUR-Wert (5 Punkte/€; Auto-Cashback 0,002 €/Punkt = 1 %, Einlösung im Rewards Market: 13.000 Punkte = 30 € ⇒ effektiv ~1,15 %, hier gerechnet). Komplett in EUR führbar (SEPA, Zahlung aus EUR-Guthaben, kein Krypto-Verkauf), 0,5 % FX nur fremdwährungsseitig.
-- **SumUp Privatkonto** (seit Juli 2026, E-Geld ohne Einlagensicherung) — 0,5 % auf sonstige Kartenzahlungen, 2 % Supermärkte (über `groceryRate` und „Anteil Lebensmittel“ modelliert), bis 5 % bei teilnehmenden SumUp-Händlern nur Hinweis, max. 10 € Cashback/30 Tage (`monthlyCapEur`), kostenlos, kein FX-Entgelt.
-- **C24** (Smart/Plus/Max) — 0,05 % / 0,5 % bis 12 €/Monat / 1 % bis 24 €/Monat Basis-Cashback (danach 0,1/0,2 % — hier nur bis Cap), 0 / 5,90 / 9,90 € Monatsgebühr, 1 % Zinsen aufs Girokonto (alle Modelle, separat als „Zins Portfolio“ ausgewiesen), Reise-Cashback 3 % (Max 10 % einmal jährlich) nicht eingerechnet.
-- **N26** (Standard/Smart/Go/Metal/Aura) — **keine echte Kreditkarte**, sondern Debit-Mastercard (sofortige Belastung, keine Teilzahlung), hier wegen des Cashbacks mitgeführt: nur **Aura** (55 €/Monat = 660 €/Jahr) gibt 3 % auf qualifizierte Kartenzahlungen, gedeckelt bei 20 €/Monat (240 €/Jahr), ohne Bargeld/Krypto/Gaming/Überweisungen; Go/Metal haben nur einen zeitlich begrenzten 1-%-Reise-Cashback außerhalb EWR/UK/CH (Aktion max. 12 Monate, Opt-in) — nicht eingerechnet; Standard 0 €, Smart 4,90 €, Go 9,90 €, Metal 16,90 €/Monat ohne Basis-Cashback; Kartenzahlung weltweit 0 % FX, Bargeld in Fremdwährung 1,7 % (Standard/Smart) bzw. 0 % (ab Go); Aura-Extras (Amazon Prime, Google AI Pro, NordVPN, Lounges, Versicherungen, 15 Trades/Monat, eSIM) nicht eingerechnet.
-- **Tria** (Lite/Pro/Max, self-custodial Visa via Rain) — Bänder: Lite 1,5 % bis $1.000/Monat dann 0,5 %, Pro 4,5 % bis $1.000 dann 1 %, Max 6 % bis $2.000 dann 1 % (USDT); Mitgliedschaft $20/$109/$250 pro Jahr; dazu 0,5 % Kaufgebühr auf jeden Umsatz (`spendFeePct`, in Gebühren) und 1 % FX fremdwährungsseitig.
-- **Plasma One** (Standard/Premium/Platinum, XPL-Cashback) — Bänder: Standard 1 % bis $500 dann 0,1 % (frei), Premium 2 % bis $1.000 / 1 % bis $2.000 / 0,25 % danach ($600/Jahr oder 40.000 XPL für 12 Monate), Platinum 3 % bis $3.000 / 2 % bis $10.000 / 1 % danach ($2.500/Jahr oder 200.000 XPL für 12 Monate, Stand 05.12.2026); zeitlich begrenzte Boosts (eBay 10 %, Apple/Reisen bis 20 %) nicht eingerechnet.
-- **Invity** (Basis/Regelmäßig/Häufig/Extra) — Cashback in BTC: ohne Investition 0 % + 4 €/Monat; ab 240 €/Monat Auto-Investment 1 % auf Ausgaben bis 500 €/Monat (Häufig ab 480 € bis 1.000 €, Extra ab 960 € bis 2.000 €), keine Gebühr. Die 1,5-%-Aktion lief nur bis 30.11.2026.
-- **COCA** (Starter bis Elite) — Cashback 1/3/4/5/6/8 % unbegrenzt verdient, aber Claim-Capacity $15/$25/$35/$60/$140/$350 pro Monat gedeckelt (hier als `cap` gerechnet; Booster möglich); höhere Stufen nur mit gestakten COCA (300 bis 30.000, Lock-Reserve über Tokenrisiko, Kurs ~1,55 $ angesetzt); 0 % Zinsen auf EUR/EURC (5 % APY nur auf USD-Balance, hier nicht angerechnet); FX-Markup beobachtet ~1,9 %.
-- **Revolut** (Standard/Plus/Premium/Metal/Ultra) — RevPoints: 1 Punkt pro 10/10/4/2/1 €; ohne festen Euro-Wert, hier mit 1 Cent/Punkt gerechnet (0,1/0,1/0,25/0,5/1 %); Abo-Jahrespreise 0/29,99/89/155/650 € (Ultra Einführungspreis).
-- **Amazon Visa** (Openbank Pay) — 1 Amazon-Punkt je 1 € bei Amazon.de (1 %), 1 Punkt je 2 € sonst (0,5 %), 0 € Jahresgebühr, 1,5 % FX, Teilzahlung voreingestellt (18,25 % eff.). Die 50-€-Startgutschrift endete am 09.12.2026 und ist nicht eingerechnet.
-- **PAYBACK Visa** — 1 Punkt je 5 € (0,2 %), 29 €/Jahr, dafür 0 % FX und weltweit kostenlos Bargeld.
-- **PAYBACK Amex** — 1 Punkt je 3 € ≈ 0,33 %, 0 € Gebühr, 2 % FX; Referenz für klassische Punktekarten.
-- **Amex Green / Gold** — 1 MR-Punkt je € ≈ 0,5 %, 2 % FX; Green 55 €/Jahr, Gold 240 €/Jahr (trägt sich nur über die ~450 € Reise-/Shopping-Guthaben).
-- **Amex Platinum** — 1 MR-Punkt je € (~0,5 %), 720 €/Jahr (60 €/Monat), 2 % FX; Reise-/Versicherungsleistungen und Guthaben (200 € Online-Reise, 150 € Restaurant, 200 € SIXT ride u. a., zusammen bis ~650–770 €/Jahr), Lounges, Status und Reiseversicherungen nicht eingerechnet; Willkommensbonus bis zu 85.000 MR-Punkte (40.000 ab 6.000 € + 45.000 ab weiteren 4.000 € Umsatz in 6 Monaten ≈ 425 €) als Startbonus.
-- **Advanzia Mastercard Gold** — 0 € Jahresgebühr, 0 % Auslandseinsatzgebühr (Mastercard-Kurs), kein laufendes Basis-Cashback; Aktionen: 5 % Reisegutschrift über Urlaubsplus, 5 % Mietwagen.de, bis 20 % Avis, wechselnde Händler-Aktionen — nicht eingerechnet. Neukunden-Aktion 80 € (14.12.–31.12.2026, einmal zahlen bis 31.01.2027) als Startbonus; Teilzahlung voreingestellt (~24,95 % eff.).
-- **TF Bank Mastercard Gold** — 0 € Jahresgebühr, 0 % Auslandseinsatz, dauerhaft kein Basis-Cashback; 5 % Reise-Cashback über Urlaubsplus, 5 % Mietwagen.de, bis 4 % Booking.com (bis 31.12.2026), personalisierte Aktionen (max. 50 €) — nicht eingerechnet; Reiseversicherungspaket inklusive; Teilzahlung ~25,4 % eff.
-- **Ethena Pay** (ausgegraut, `unavailable: true`) — in DE/EU/UK/USA nicht verfügbar (Stand Dez 2026); virtuelle Self-Custody-Visa (USDe-Collateral), Cashback in AVAX: Standard 4 % bis $2.500 / 1 % bis $4.000 / 0 % darüber, Pro 4,5 % bis $8.000 / 2 % bis $10.000 / 1 % bis $12.000 / 0,5 % darüber (ab 10 Empfehlungen), VIP 5 % bis $20.000 / 2 % bis $30.000 / 1 % bis $40.000 / 0,5 % darüber (ab 50 Empfehlungen); keine Jahres-/Monatsgebühr, ~1 % Visa-FX, AVAX-Risiko mit Standard-Abschlag 50 % (kein Kurs gemessen).
-- **Instabank** — keine allgemeine Cashback-Rate, nur wechselnder Kategorie-Rabatt (max. 50 €/Monat, 300 €/Jahr); FX 2,49 %, Bargeld 2,69 %, 0 zinsfreie Tage (18,9 % ab Tag 1).
-- **OKX Card** (EEA, Mastercard Debit via Monavate) — Cashback in USDG nur auf USDG-Zahlungen, Auszahlung innerhalb 72h: Standard 2 % bis 50 €/Monat, VIP 1 (ab ~100k € Guthaben) 4 % bis 300 €, VIP 2 (200k €) 4,5 % bis 450 €, VIP 3 (2 Mio. €) 5 % bis 1.000 €, VIP 4+ (5 Mio. €) 10 % bis 1.000 €; 0 € Gebühr, kein FX-Aufschlag; Einzahlung SEPA kostenlos (~0,1 % Spread EUR→USDG) oder Krypto (nur Netzwerkgebühr). Kein Krypto-Verkauf je Zahlung — Zahlung erfolgt aus dem OKX-Pay-Guthaben.
-- **BitMart Card** (EEA, Visa Debit) — Cashback in USDT (Gutschrift am 15. des Folgemonats ins Spot-Konto): Regular 1 % bis 20 $/Monat, VIP 1 (ab 8.000 $) 2 % bis 200 $, VIP 2 (20.000 $) 2,5 % bis 200 $, VIP 3 (50.000 $) 3,5 % bis 750 $; virtuelle Karte kostenlos (physisch ~70 $), FX 1,3 %; Einzahlung nur Krypto (USDT/USDC, nur Netzwerkgebühr). Promo-Kategorien bis 5–5,5 % nicht eingerechnet; Zahlung in BTC/ETH verkauft Coins (steuerlich relevant), Zahlung in USDT/USDC nicht.
-- **Coinbase Card** (EU/DE) — **aktuell kein Cashback** in der EU/Deutschland (1–4 % Rewards nur für US-Kunden), daher als Referenz mit 0 % geführt; 0 € Jahresgebühr, EUR-Zahlung gebührenfrei, USDC-Zahlung ist Stablecoin-Abbuchung (`sellsStablecoin`), Krypto-Verkauf ~2,49 % Spread, SEPA-Einzahlung kostenlos.
-
-## Cashback-Auszahlung (Dropdown)
-Bei Karten mit wählbarer Auszahlungswährung erscheint direkt an der Karte das Dropdown „Cashback-Auszahlung“ (Feld `payouts`):
-- **Krak**: EUR oder BTC (beide Faktor 1)
-- **Nexo**: NEXO (volle Rate mit NEXO-Tokenrisiko-Abschlag) oder BTC (~1/4 Rate, mit BTC-Kursrisiko)
-- **Solid**: EURC (90 % Wert) oder FUSE (100 % Wert mit Tokenrisiko-Abschlag)
-- **Bybit**: Rewards Market (13.000 Punkte = 30 € ≈ 1,15 %) oder Auto-Cashback in USDC/BTC (0,002 €/Punkt = 1,0 %)
-- **COCA**: EURC oder USDC (beide Faktor 1)
-
-Ändert ein Dropdown an einer Karte die Rangfolge, animiert die Liste die Verschiebung (FLIP) und führt Viewport-Scroll sowie Fokus automatisch mit der bearbeiteten Karte mit.
-
-## Caps in Euro vs. Dollar
-Caps, die Anbieter in Euro definiert (Trade Republic 15/30 €, Bleap 30 €, OKX 50–1.000 €), stehen als `capEur`/`monthlyCapEur` und werden intern korrekt umgerechnet; Dollar-Caps (eToro, Crypto.com, Wirex, Nexo, BitMart) als `cap`/`monthlyCap`.
-
-## Bewusst nicht aufgenommen (Stand 17.12.2026)
-- **Bank Norwegian** — kostenlos + Reiseversicherung, kein Cashback.
-- **DKB Visa** — 29,88 €/Jahr, kein Cashback (nur Aktionsbonus).
-
-Advanzia Mastercard Gold, TF Bank Mastercard Gold und Amex Platinum sind jetzt aufgenommen (Aktions-Cashback zählt mit 0 % Basisrate, siehe Hinweise). Ethena Pay ist als ausgegraute Karte geführt, bis ein EU-Launch verfügbar ist.
-
-## Einzahlungswege (Auswahl an der Karte)
-Feld `fundingOptions` pro Karte: Liste aus Weg, Prozentsatz und Fixgebuehr je Einzahlung. Auswahl im Dropdown „Einzahlungsweg“ an der Karte (erscheint nur bei mehreren Wegen; **SEPA ist überall vorausgewählt**, sofern die Karte SEPA anbietet); die Kosten werden **von den Gebühren abgezogen**: Prozentsatz x Jahresumsatz + Fixgebühr x 12 (monatliche Einzahlung angenommen). Beispiele bei 3.000 EUR/Monat: Solid SEPA 0,5 % (Core) = 180 EUR/Jahr, Krak Karten-Aufladung 3,75 % = 1.353 EUR/Jahr. Bei Solid haengt der SEPA-Satz am Tarif (`pctByTier`: 0,5 % Core, 0,25 % Prime, 0 % Ultra).
-
-Die alte Textliste (Stand 13.12.2026) bleibt als Quelle der Betraege:
-
-| Karte | Einzahlungsweg | Kosten |
-| --- | --- | --- |
-| Solid | SEPA (Wirex-IBAN, EURC 1:1) · Krypto | **Bank-Einzahlung 0,5 % (Core) / 0,25 % (Prime) / 0 % (Ultra)** — erste 3 SEPA-Einzahlungen kostenlos (Aktion bis 13.12.2026) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1 % |
-| Trade Republic | SEPA aufs Verrechnungskonto | kostenlos |
-| eToro | SEPA/Echtzeit aufs Money-Konto | kostenlos |
-| Krak (Kraken) | SEPA/Instant · Karte & Apple/Google Pay · Krypto | SEPA kostenlos · Karte 0,25 € + 3,75 % · Krypto nur Netzwerkgebühr |
-| Bitpanda | SEPA · Karte/Apple Pay | 0 € (laut Anbieter) |
-| Wirex One | SEPA (Easy Bank Transfer) · Karten-Aufladung · Krypto | SEPA kostenlos · Karte 0 %+ je Land · Krypto nur Netzwerkgebühr |
-| Nexo | SEPA → EURx · Krypto | Gebühr je Land im App · Krypto nur Netzwerkgebühr |
-| Magenta Pay | Karten-Aufladung (Visa/MC) · SEPA | beide kostenlos (SEPA bis 3 Werktage) |
-| Bleap | SEPA (Monerium) · Krypto-Transfer | kostenlos · Netzwerkgebühr |
-| MiniPay | SEPA (Noah, landet als USDC/USDT) · Krypto aus Wallet | 1 € + 1 % je Einzahlung (laut MiniPay-FAQ) · Netzwerkgebühr |
-| Tria | SEPA (Noah) · Krypto (Tria Wallet) | 1 € + 0,25 % je Einzahlung · Netzwerk/Swap |
-| Instabank | kein Aufladen, Monatsrechnung per SEPA | Auszahlung aus Kreditrahmen 2,69 % |
-| Bybit | SEPA · Karte/Apple-Google Pay · Krypto | SEPA kostenlos · Karte 1,1 %, Apple/Google Pay 1,8 % + 0,24 € · Krypto nur Netzwerkgebühr |
-| ether.fi Cash | SEPA → USDC · Krypto (Bridge) · MoonPay | 0,90 € + 0,15 % · nur Gas, Bridge 0,03 % · MoonPay-Gebühr im Checkout |
-| PAYBACK Amex / Amex Green / Gold | kein Aufladen, Monatsrechnung per Lastschrift | — |
-
-Damit sind alle 15 Karten abgedeckt.
-
-FX-Gebühren gelten nur auf den eingestellten Auslandsanteil; `spreadPct` (Bitpanda) immer.
-
-## Solid: Cashback-Auszahlung EURC oder FUSE
-Per Dropdown („Cashback-Auszahlung") an der Solid-Karte wählbar (`payouts` an der Karte): **EURC** = 90 % Wert (`factor: 0.9`), man bekommt nur 90 % des Cashbacks ausgezahlt — Default. **FUSE** = 100 % Wert (`factor: 1`), dafür wird der gemessene FUSE-Abschlag (49 %) auf das FUSE-Cashback in jedem Jahr abgezogen (Aufschlüsselung „Tokenrisiko Cashback"). Währungspill und % -Wert-Anzeige folgen der Auswahl.
-
-## Solid: drei Wege pro Tier
-Solid lässt sich pro Tier (Prime/Ultra) über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $, 30-Tage-Minimum) erreichen. Der Deckel je Einkauf (500 $) gilt erst ab 26.12.2026 (`perPurchaseCapUsd` + `perPurchaseCapFrom`). Der Weg wird an der Karte per Auswahlfeld („Weg zum Tarif“) gewählt und die Karte rechnet sich neu; sortiert wird über alle Karten. Token-Locks und Pflichtbestände stehen mit Euro-Betrag, Token-Menge (z. B. „WPAY-Pflicht 450 € ≈ Tokenmenge zum Tageskurs“) und Haltefrist jetzt ohne Aufklappen direkt auf der Karte; unter „Details & Hinweise“ zusätzlich mit Abschlag, Restwert und Haltefrist-Hinweis.
-
-Kurse: Die Seite lädt `fuse-network-token`, `ether-fi`, `wpay`, `nexo`, `crypto-com-chain` und `plasma` (XPL) in einem Aufruf von der CoinGecko-API, cached das Ergebnis 12 Stunden in `localStorage` (Rate-Limit-Schutz; 12-Stunden-Intervall reicht) und rechnet die Locks damit in Euro um. Bei fehlgeschlagener Abfrage gilt der Cache, sonst die Fallback-Kurse in `TOKEN_PRICES` (Stand 17.12.2026); die Fußzeile nennt Quelle und Zeitpunkt.
-
-## Daten aktualisieren
-Alle Kartenbedingungen sind als JavaScript-Objekte im `<script>`-Block von `index.html` (Array `cards`). Quellen sind in jedem Objekt unter `url`/`pricingUrl` hinterlegt. Jede Karte hat `cardType` (z. B. „Visa Debit“, „Visa Platinum Debit“, „American Express Platinum (Charge-Karte)“); der Wert erscheint unter „Details & Hinweise“ als Zeile „Kartentyp“.
+- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 17.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
+- **Modellcharakter:** Risikoabschläge sind Szenarien, keine Prognosen. Haltefristen ohne Lockup (WPAY, NEXO, ETHFI) sind mit 12 Monaten Nutzungsdauer angenommen; Oobit-Rewards sind nicht in Fiat umtauschbar.
+- **Steuer:** § 23 EStG, Kaufpreisminderung, Freigrenze 1.000 €/Jahr und 1-Jahres-Haltefrist sind modellhaft vereinfacht; Trade Republic/eToro werden mit 26,375 % Kapitalertragsteuer als Modellabzug gerechnet.
+- **Datenschutz:** Alles läuft im Browser. Externe Verbindungen nur zu CoinGecko (Token-Kurse) und Google-Favicons (Anbieterlogos, `referrerpolicy="no-referrer"`); keine Tracking-Cookies.
+- **Bewusst nicht umgesetzt:** Aufteilung in CSS/JS-Module, Favoriten/CSV-Export, lokale Logos statt Google-Favicons.
