@@ -2487,6 +2487,10 @@ const FORMAT = {
   eurExact: new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }),
   percent: new Intl.NumberFormat('de-DE', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 }),
   number: new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 }),
+  int: new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 }),
+  vol: new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 }),
+  fixed1: new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  fixed2: new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
 };
 
 function fmtEur(val, strong) {
@@ -2663,7 +2667,7 @@ function calcCard(cfg) {
       cashbackRateDisplay = bands
         .map(b => b.upto === Infinity
           ? pct(b.rate) + ' darüber'
-          : pct(b.rate) + ' bis ' + Math.round(b.upto).toLocaleString('de-DE') + ' $')
+          : pct(b.rate) + ' bis ' + FORMAT.int.format(Math.round(b.upto)) + ' $')
         .join(' · ');
       if (bands[0] && Number.isFinite(bands[0].upto)) topRateSpendEur = bands[0].upto / EUR_USD;
     }
@@ -2763,13 +2767,13 @@ function calcCard(cfg) {
     cashbackRateDisplay += ` · Cap ${Math.round(activeCapIsEur ? activeCap / EUR_USD : activeCap)} ${activeCapIsEur ? '€' : '$'}/Monat`;
   }
   if (topRateSpendEur != null) {
-    cashbackRateDisplay += ` · Höchstrate bis ${Math.round(topRateSpendEur).toLocaleString('de-DE')} €/Monat`;
+    cashbackRateDisplay += ` · Höchstrate bis ${FORMAT.int.format(Math.round(topRateSpendEur))} €/Monat`;
   }
   if (salaryMatchDisplay) {
     cashbackRateDisplay += salaryMatchDisplay;
   }
   if (reSpendBoostEur >= 0.5) {
-    cashbackRateDisplay += ` · inkl. +${Math.round(reSpendBoostEur).toLocaleString('de-DE')} €/J Re-Spending`;
+    cashbackRateDisplay += ` · inkl. +${FORMAT.int.format(Math.round(reSpendBoostEur))} €/J Re-Spending`;
   }
 
   const cashbackBruttoYearUsd = cashbackPerMonthUsd * 12;
@@ -2909,7 +2913,7 @@ function calcCard(cfg) {
     fundingCostEur += fundingBaseYearEur * Math.min(100, Math.max(0, slippagePct || 0)) / 100;
   }
   const fundingLabel = fundingOpt
-    ? fundingOpt.label + (fundingPct > 0 ? ` (${(fundingPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })}%)` : '')
+    ? fundingOpt.label + (fundingPct > 0 ? ` (${FORMAT.number.format(fundingPct * 100)}%)` : '')
     : null;
 
   // annualFee in $ → €
@@ -3209,7 +3213,7 @@ function calcCard(cfg) {
 // fmtEur/pct/fmtPct: siehe PURE_HELPERS-Block (zentrale FORMAT-Formatter, ß 9)
 function fmtTokenLock(val) {
   if (!val || val <= 0) return '<span class="muted">—</span>';
-  return `<span class="token-lock num">${Math.round(val).toLocaleString('de-DE')} €</span>`;
+  return `<span class="token-lock num">${FORMAT.int.format(Math.round(val))} €</span>`;
 }
 
 function feeSubLabel(r) {
@@ -3288,8 +3292,8 @@ function isChecked(id) {
   return !!(el && el.checked);
 }
 
-const eur0 = v => Math.round(v).toLocaleString('de-DE') + ' €';
-const eurPlain = v => Math.round(v).toLocaleString('de-DE');
+const eur0 = v => FORMAT.int.format(Math.round(v)) + ' €';
+const eurPlain = v => FORMAT.int.format(Math.round(v));
 
 // Freitext (Suche) ausschliesslich per textContent ausgeben (§11, kein innerHTML mit User-Eingabe)
 function showEmptyResults(main, query) {
@@ -3389,7 +3393,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
     return;
   }
   comboHasResult = true;
-  const fmtVal = v => `${Math.round(v).toLocaleString('de-DE')} € ${objective.suffix}`;
+  const fmtVal = v => `${FORMAT.int.format(Math.round(v))} € ${objective.suffix}`;
   const count = result.parts.length;
   const headline = document.createElement('div');
   headline.className = 'combo-headline';
@@ -3413,7 +3417,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
     const alloc = document.createElement('div');
     alloc.className = 'combo-part-alloc';
     const share = spendingEur > 0 ? Math.round(part.monthlyEur / spendingEur * 100) : 0;
-    alloc.textContent = `${Math.round(part.monthlyEur).toLocaleString('de-DE')} €/Monat (${share}% vom Umsatz)`;
+    alloc.textContent = `${FORMAT.int.format(Math.round(part.monthlyEur))} €/Monat (${share}% vom Umsatz)`;
     const val = document.createElement('div');
     val.className = 'combo-part-val';
     val.textContent = fmtVal(part.value);
@@ -3422,7 +3426,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
     const addCat = (label, rate, sharePct) => {
       if (rate == null || !(sharePct > 0) || !(part.monthlyEur > 0) || !(spendingEur > 0)) return;
       const used = Math.min(part.monthlyEur, spendingEur * sharePct / 100);
-      if (used > 0.5) catBits.push(`${Math.round(used).toLocaleString('de-DE')} € ${label} @ ${pct(rate)}`);
+      if (used > 0.5) catBits.push(`${FORMAT.int.format(Math.round(used))} € ${label} @ ${pct(rate)}`);
     };
     addCat('Lebensmittel', part.row.groceryRate, part.row.grocerySharePct);
     addCat('KI-Tools', part.row.aiRate, part.row.aiSharePct);
@@ -3445,7 +3449,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
   } else if (single) {
     const delta = result.total - single.value;
     const singleName = `${single.row.name}${single.row.tierName ? ` · ${single.row.tierName}` : ''}`;
-    cmp.textContent = `Beste Einzelkarte: ${singleName} (${fmtVal(single.value)}) · Vorteil der Kombination: + ${Math.round(delta).toLocaleString('de-DE')} € ${objective.suffix}`;
+    cmp.textContent = `Beste Einzelkarte: ${singleName} (${fmtVal(single.value)}) · Vorteil der Kombination: + ${FORMAT.int.format(Math.round(delta))} € ${objective.suffix}`;
   }
   out.appendChild(cmp);
   if (result.total <= 0) {
@@ -3461,7 +3465,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
   const stepRounded = result.sliceEur != null
     ? Math.round(result.sliceEur * 100) / 100
     : 0;
-  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${stepRounded.toLocaleString('de-DE')} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden je Karte höchstens bis zu ihrem Budget aus dem Gesamtumsatz mit der Kategorie-Rate gerechnet, der Rest mit der Basisrate. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
+  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${FORMAT.int.format(stepRounded)} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden je Karte höchstens bis zu ihrem Budget aus dem Gesamtumsatz mit der Kategorie-Rate gerechnet, der Rest mit der Basisrate. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
   out.appendChild(note);
 }
 
@@ -3557,7 +3561,7 @@ function render() {
   for (const card of cards) {
     const belowThreshold = (card.variants || [])
       .filter(v => v.maxBalanceEur != null && portfolio >= v.maxBalanceEur)
-      .map(v => `${v.tier} · ${v.path} — erst unter ${Math.round(v.maxBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert nötig`);
+      .map(v => `${v.tier} · ${v.path} — erst unter ${FORMAT.int.format(Math.round(v.maxBalanceEur * EUR_USD))} $ Depotwert nötig`);
 
     const opts = optionsFor(card).map((o, i) => ({ ...o, index: i }));
     // Strikte Eligibility (§3.1): kein 0,5-€-Toleranz-Fallback mehr. Ohne
@@ -3701,11 +3705,11 @@ function render() {
       r.condLabel = chosen.label;
       r.condReq = pathPicked.req
         || (pathPicked.minBalanceEur
-          ? `Einlage ${Math.round(pathPicked.minBalanceEur * EUR_USD).toLocaleString('de-DE')} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
+          ? `Einlage ${FORMAT.int.format(Math.round(pathPicked.minBalanceEur * EUR_USD))} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
           : (pathPicked.annualFeeUsd
-            ? `Abo ${pathPicked.annualFeeUsd.toLocaleString('de-DE')} $/Jahr`
+            ? `Abo ${FORMAT.int.format(pathPicked.annualFeeUsd)} $/Jahr`
             : (pathPicked.lock
-              ? `${pathPicked.lock.amount.toLocaleString('de-DE')} ${pathPicked.lock.symbol} gestakt`
+              ? `${FORMAT.int.format(pathPicked.lock.amount)} ${pathPicked.lock.symbol} gestakt`
               : 'ohne Bedingung')));
     } else {
       r.condLabel = chosen.label;
@@ -3714,8 +3718,8 @@ function render() {
       r.condReq = chosen.note || (lockMin > 0 && lockMin >= minBal
         ? `Token-Lock ${chosen.obj.lockEurValue > 0 ? '' : '~'}${eur0(lockMin)}`
         : (chosen.minEur > 0
-          ? `ab ${Math.round(chosen.minEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert`
-          : (chosen.maxEur ? `nur unter ${Math.round(chosen.maxEur * EUR_USD).toLocaleString('de-DE')} $ Depotwert` : 'ohne Bedingung')));
+          ? `ab ${FORMAT.int.format(Math.round(chosen.minEur * EUR_USD))} $ Depotwert`
+          : (chosen.maxEur ? `nur unter ${FORMAT.int.format(Math.round(chosen.maxEur * EUR_USD))} $ Depotwert` : 'ohne Bedingung')));
     }
 
     // Nicht verfügbare Karten (z. B. Ethena Pay) bleiben immer sichtbar und ausgegraut.
@@ -3794,23 +3798,36 @@ function render() {
     counter.textContent = parts.join(' · ');
   }
 
-  // Offene Details wiederherstellen und Änderungen merken.
+  // Offene Details wiederherstellen und Änderungen merken. Das Detail-Markup
+  // wird erst beim Öffnen erzeugt (data-lazy) — ein Neu-Rendern der Liste muss
+  // es also nur für die bereits offenen Karten bauen.
+  rowsByEntry = new Map();
+  for (const r of shown) rowsByEntry.set(r.entryId || r.cardName2, r);
   main.querySelectorAll('details.more').forEach(d => {
     const name = d.dataset.card;
     if (openCards.has(name)) d.open = true;
     d.addEventListener('toggle', () => {
-      if (d.open) openCards.add(name); else openCards.delete(name);
+      if (d.open) { openCards.add(name); hydrateDetails(d); } else { openCards.delete(name); }
     });
   });
 }
 
+// Nachladen der Detail-Inhalte beim Öffnen (siehe cardDetailsHtml).
+let rowsByEntry = new Map();
+function hydrateDetails(detailsEl) {
+  const grid = detailsEl.querySelector('.detail-grid[data-lazy]');
+  if (!grid) return;
+  const row = rowsByEntry.get(detailsEl.dataset.card);
+  grid.removeAttribute('data-lazy');
+  if (row) grid.innerHTML = cardDetailsHtml(row);
+}
+
 function cardHtml(r, isBest) {
-  const feeSub = feeSubLabel(r);
   const neg = r.netY1 < 0;
-  const open = openCards.has(r.entryId || r.name) ? ' open' : '';
+  const isOpen = openCards.has(r.entryId || r.name);
 
   const lockRiskDetail = r.riskReserveEur > 0
-    ? `${Math.round(r.lockRiskPct * 100)}%${r.lockHoldingVolPct != null ? `, Vol ${(r.lockHoldingVolPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })}% über ${holdingPeriodLabel(r.lockHoldingDays)}` : ''}`
+    ? `${Math.round(r.lockRiskPct * 100)}%${r.lockHoldingVolPct != null ? `, Vol ${FORMAT.vol.format(r.lockHoldingVolPct * 100)}% über ${holdingPeriodLabel(r.lockHoldingDays)}` : ''}`
     : '';
   const selects = [];
   let shownLockRisk = false, shownPayoutRisk = false, shownFxRisk = false;
@@ -3857,10 +3874,10 @@ function cardHtml(r, isBest) {
       ladder.sort((a, b) => a - b);
       const holdLabel = holdingPeriodLabel(c.holdingDays);
       const effVol = c.holdingVolPct != null
-        ? (c.holdingVolPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })
+        ? FORMAT.vol.format(c.holdingVolPct * 100)
         : null;
       const baseVol = c.volPct != null
-        ? (c.volPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })
+        ? FORMAT.vol.format(c.volPct * 100)
         : null;
       const holdingText = `Haltefrist ${holdLabel}${c.holdingNote ? ` (${c.holdingNote})` : ''}`;
       const optLabel = p => {
@@ -3889,23 +3906,15 @@ function cardHtml(r, isBest) {
     }
   }
 
-  const detail = (k, v) => v ? `<div><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
-
-  const lockHtml = r.tokenLockEur > 0
-    ? `${fmtEur(r.tokenLockEur)}${r.lockAmount && r.lockSymbol ? `<span class="sub">${Math.round(r.lockAmount).toLocaleString('de-DE')} ${coinLink(r.lockSymbol)}</span>` : ''}`
-    : null;
-  const reserveHtml = r.riskReserveEur > 0
-    ? `<span class="sub">Abschlag ${Math.round(r.lockRiskPct * 100)}%${r.lockHoldingVolPct != null ? ` (Vol ${(r.lockHoldingVolPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })}% über ${holdingPeriodLabel(r.lockHoldingDays)})` : ''} → −${eurPlain(r.riskReserveEur)} €/Jahr · Restwert ${eurPlain(r.lockResidualEur)} €${r.lockHoldingNote ? ` · Haltefrist: ${r.lockHoldingNote}` : ''}</span>`
-    : '';
   const lockVisibleHtml = r.tokenLockEur > 0
     ? `<div class="lock-visible">
-        <span><span class="k">${r.lockSymbol && r.lockMonths === 0 ? `${r.lockSymbol}-Pflicht` : `${r.lockSymbol || 'Token'}-Lock`}</span> <b>${fmtEur(r.tokenLockEur)}</b>${r.lockAmount && r.lockSymbol ? `<span class="sub">≈ ${Math.round(r.lockAmount).toLocaleString('de-DE')} ${r.lockSymbol}</span>` : ''}</span>
-        <span class="sub">Haltefrist bis Umwandlung: <b>${holdingPeriodLabel(r.lockHoldingDays)}</b>${r.lockHoldingNote ? ` — ${r.lockHoldingNote}` : ''}${r.lockHoldingVolPct != null ? ` · Vol über Haltefrist ${(r.lockHoldingVolPct * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })}%` : ''}</span>
+        <span><span class="k">${r.lockSymbol && r.lockMonths === 0 ? `${r.lockSymbol}-Pflicht` : `${r.lockSymbol || 'Token'}-Lock`}</span> <b>${fmtEur(r.tokenLockEur)}</b>${r.lockAmount && r.lockSymbol ? `<span class="sub">≈ ${FORMAT.int.format(Math.round(r.lockAmount))} ${r.lockSymbol}</span>` : ''}</span>
+        <span class="sub">Haltefrist bis Umwandlung: <b>${holdingPeriodLabel(r.lockHoldingDays)}</b>${r.lockHoldingNote ? ` — ${r.lockHoldingNote}` : ''}${r.lockHoldingVolPct != null ? ` · Vol über Haltefrist ${FORMAT.vol.format(r.lockHoldingVolPct * 100)}%` : ''}</span>
       </div>`
     : '';
   const logoHtml = r.logoUrl ? `<img class="card-logo" src="${r.logoUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (r.logoDomain ? `<img class="card-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(r.logoDomain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
-  const pct1 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
-  const pct2 = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+  const pct1 = v => FORMAT.fixed1.format(v) + '%';
+  const pct2 = v => FORMAT.fixed2.format(v) + '%';
   const signed0 = v => `${v < 0 ? '−' : ''}${eur0(Math.abs(v))}`;
   // §6: Kapital- und Umsatzrendite getrennt, ohne Zinseszins in der Hauptansicht
   // (die wäre ein hypothetisches Wiederanlage-Szenario, s. Details).
@@ -3990,12 +3999,32 @@ function cardHtml(r, isBest) {
       ${!shownFxRisk && r.fxRiskEur > 0 ? `<span>Währungsrisiko <b>−${eur0(r.fxRiskEur)}</b></span>` : ''}
     </div>` : ''}
 
-    <details class="more" data-card="${r.entryId || r.cardName2}"${open}>
+    <details class="more" data-card="${r.entryId || r.cardName2}"${isOpen ? ' open' : ''}>
       <summary>Details &amp; Hinweise</summary>
-      <div class="detail-grid">
+      <div class="detail-grid"${isOpen ? '' : ' data-lazy="1"'}>${isOpen ? cardDetailsHtml(r) : ''}</div>
+    </details>
+  </article>`;
+}
+
+// Detail-Inhalte einer Karte: rund die Haelfte des HTML und der DOM-Knoten der
+// Liste. Sie werden deshalb erst gerendert, wenn "Details & Hinweise" geoeffnet
+// ist (oder beim Oeffnen nachgeladen) - das haelt Neuberechnungen schnell.
+function cardDetailsHtml(r) {
+  const feeSub = feeSubLabel(r);
+  const detail = (k, v) => v ? `<div><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
+  const lockHtml = r.tokenLockEur > 0
+    ? `${fmtEur(r.tokenLockEur)}${r.lockAmount && r.lockSymbol ? `<span class="sub">${FORMAT.int.format(Math.round(r.lockAmount))} ${coinLink(r.lockSymbol)}</span>` : ''}`
+    : null;
+  const reserveHtml = r.riskReserveEur > 0
+    ? `<span class="sub">Abschlag ${Math.round(r.lockRiskPct * 100)}%${r.lockHoldingVolPct != null ? ` (Vol ${FORMAT.vol.format(r.lockHoldingVolPct * 100)}% ueber ${holdingPeriodLabel(r.lockHoldingDays)})` : ''} → −${eurPlain(r.riskReserveEur)} €/Jahr · Restwert ${eurPlain(r.lockResidualEur)} €${r.lockHoldingNote ? ` · Haltefrist: ${r.lockHoldingNote}` : ''}</span>`
+    : '';
+  const pct1 = v => FORMAT.fixed1.format(v) + '%';
+  const pct2 = v => FORMAT.fixed2.format(v) + '%';
+  const signed0 = v => `${v < 0 ? '−' : ''}${eur0(Math.abs(v))}`;
+  return `
         ${r.cardType ? detail('Kartentyp', r.cardType) : ''}
         ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)}% Wert` : ''}</span>`)}
-        ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${r.bonusEur.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
+        ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${FORMAT.number.format(r.bonusEur)} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
         ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Tokenrisiko im Netto</span>` : '') : null)}
         ${r.usdDenominated ? detail('Währungsrisiko USD', `−${eur0(r.fxRiskEur)}<span class="sub">${pct1(r.fxRiskPct)}/Jahr auf ${['Cashback', r.usdFloatEur > 0 ? `Ø Float ${eur0(r.usdFloatEur)}` : null, r.usdMinBalanceEur > 0 ? `Einlage ${eur0(r.usdMinBalanceEur)}` : null].filter(Boolean).join(' + ')} (Basis ${eur0(r.fxRiskBaseEur)}, EUR/USD-Schwankung)</span>`) : ''}
         ${r.taxableCashback ? detail('Steuerabzug Cashback', `−${eur0(r.cashbackTaxEur)}<span class="sub">${pct1(r.cashbackTaxPct)}/Jahr auf Saveback — Verkauf des Sparplans später nur auf den Gewinn, nicht auf den Cashback-Betrag</span>`) : ''}
@@ -4025,9 +4054,7 @@ function cardHtml(r, isBest) {
           ? `${r.condLabel}${r.condReq ? `<span class="sub">${r.condReq}</span>` : ''}` : null)}
         ${r.earn ? `<div class="full"><div class="k">Earn &amp; Co. (nicht eingerechnet, Geld gebunden)</div><div class="v">${r.earn}</div></div>` : ''}
         ${r.notes || r.variantNote || r.curveNote ? `<div class="full"><div class="k">Hinweise</div><div class="v notes">${r.notes || ''}${r.variantNote ? `<br>${r.variantNote}` : ''}${r.curveNote ? `<br>${r.curveUrl ? `<a class="coin-link" href="${r.curveUrl}" target="_blank" rel="noopener">${r.curveNote} ↗</a>` : r.curveNote}` : ''}</div></div>` : ''}
-      </div>
-    </details>
-  </article>`;
+  `;
 }
 
 // === STEUERUNG: Suche + Sortier-Buttons ===

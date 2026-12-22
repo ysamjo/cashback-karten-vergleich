@@ -109,6 +109,16 @@ Wichtige Felder:
 
 Reine Helper bleiben zwischen `// === PURE_HELPERS_BEGIN ===` und `// === PURE_HELPERS_END ===` DOM-frei, damit die Tests sie extrahieren können. Nach Datenänderungen `node --test tests/review.test.js` laufen lassen.
 
+## Performance
+
+Jede Eingabe rechnet bis zu ~80 Tarifzeilen neu. Dafür gilt:
+
+- **Detail-Inhalte sind lazy:** `cardHtml()` schreibt nur Kopf, Rate-Zeile und Aufschlüsselung; die `details.more`-Inhalte kommen aus `cardDetailsHtml()` und werden erst beim Aufklappen eingefügt (`hydrateDetails()`, `data-lazy`). Das spart rund die Hälfte des HTML und der DOM-Knoten.
+- **Formatierung ohne `toLocaleString()`:** Zahlen laufen über die gecachten `FORMAT`-Formatter (`int`, `vol`, `fixed1`, `fixed2`, `number`). `Number#toLocaleString('de-DE')` erzeugt pro Aufruf einen neuen Intl-Formatter und war der teuerste Einzelposten beim Rendern.
+- **Rechen-Cache:** unveränderte Eingaben werden über `calcKey` gecacht; die Suche filtert nur.
+
+Gemessen (Chromium headless, 1440×900, Tippen in den Eingaben): Rendern + Layout ~167 ms → ~95 ms, Long-Task-Summe pro Tipp-Serie ~1,8 s → ~1,0 s, DOM-Knoten ~7.300 → ~4.100. Nach Änderungen am Rendering erneut mit `node --test tests/review.test.js` prüfen.
+
 ## Tests
 
 ```sh
