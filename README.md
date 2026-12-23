@@ -21,15 +21,15 @@ node --test tests/review.test.js
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, Kartendaten (`cards`), reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` |
-| `tests/review.test.js` | 56 Node-Tests für Helper, Rechenlogik, Datenkonsistenz und Regressionsschutz |
+| `tests/review.test.js` | 67 Node-Tests für Helper, Rechenlogik, Datenkonsistenz und Regressionsschutz |
 | `OFL.txt` | Lizenz der eingebetteten Schrift Figtree (SIL Open Font License) |
 | `README.md` | Diese Dokumentation |
 
 ## Funktionen
 
-- **Kartenliste:** 39 Karten (Stand 21.12.2026), je nach Portfolio bis zu ~80 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
+- **Kartenliste:** 43 Karten (Stand 23.12.2026), je nach Portfolio bis zu 85 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
 - **Sichtbare Pflichtbestände:** Token-Lock bzw. Pflichtbestand stehen ohne Ausklappen direkt auf der Karte, mit Euro-Wert, Token-Menge zum Tageskurs, Haltefrist und Vol über die Haltefrist (z. B. `WPAY-Pflicht 450 € ≈ 507 WPAY`).
-- **Details aufklappbar:** Kartentyp, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Gebühren, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info.
+- **Details aufklappbar:** Kartentyp, Status & Datenstand (`lifecycleStatus`, `lastVerified`), KYC & Self-Custody, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Ausstellungsgebühr (einmalig), Gebühren inkl. weiterer strukturierter Gebühren, Bedingungen, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info. Fehlende Angaben erscheinen als „nicht erfasst“ statt als 0.
 - **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack auf bis zu 2 oder 3 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
 - **Live-Kurse:** CoinGecko für FUSE, ETHFI, WPAY, NEXO, CRO und XPL; 12 Stunden Cache in `localStorage`, Fallback-Kurse in `TOKEN_PRICES` (Stand 17.12.2026).
 
@@ -56,11 +56,11 @@ Alle Eingaben, Filter, Risiko-/Verkaufsauswahl und Combo-Optionen werden als URL
 
 ## Rechenmodell
 
-**Netto Jahr 1** = Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus − Risikoabschlag.
+**Netto Jahr 1** = Cashback − Gebühren/FX (inkl. einmaliger Ausstellungsgebühr) − Steuern/Umwandlung + Lock-Ertrag + Startbonus − Risikoabschlag.
 
 - **Eingesetztes Kapital** = `max(Portfolio, Lock)`. Feste Token-Stakes gelten als aus dem Portfolio finanziert und werden nicht doppelt addiert; Locks über dem Portfolio machen den Tarif nicht erreichbar.
-- **Jahr 1 vs. Folgejahre:** Startbonus zählt nur in Jahr 1. Der Lock-Restwert schrumpft jährlich um den Risikoabschlag (`L·(1−r)^(k−1)`); Lock-Ertrag und Risiko laufen auf dem jeweiligen Restwert. 3-/5-Jahres-Summen sind echte Jahressummen.
-- **Kosten:** Abo/Jahresgebühr, FX auf den Auslandsanteil (bei USD-Abrechnung auf Euro-Zahlungen), Wechselkurs-Markt-Spread, Spread bei Krypto-Verkauf, Kaufgebühr, Einzahlungsweg inkl. Fixgebühr und Slippage, Kreditzins (Nexo), Token-Umwandlung und optionale Steuer.
+- **Jahr 1 vs. Folgejahre:** Startbonus und Ausstellungsgebühr zählen nur in Jahr 1 (`card_issuance` → `issuanceFeeUsd`); ab Jahr 2 fallen beide Einmaleffekte weg. Der Lock-Restwert schrumpft jährlich um den Risikoabschlag (`L·(1−r)^(k−1)`); Lock-Ertrag und Risiko laufen auf dem jeweiligen Restwert. 3-/5-Jahres-Summen sind echte Jahressummen.
+- **Kosten:** Abo/Jahresgebühr, einmalige Ausstellungsgebühr (Jahr 1), FX auf den Auslandsanteil (bei USD-Abrechnung auf Euro-Zahlungen), Wechselkurs-Markt-Spread, Spread bei Krypto-Verkauf, Kaufgebühr, Einzahlungsweg inkl. Fixgebühr und Slippage, Kreditzins (Nexo), Token-Umwandlung und optionale Steuer.
 - **Re-Spending:** Fixpunkt `c = f(S + B + c)` inkl. Cap- und Bänderprüfung; ausgenommen sind Karten ohne direkte Auszahlung (`canRespend: false`).
 - **Währungsrisiko USD:** Default 3 % bei „Ausgewogen“ (gemessene EUR/USD-Vol der letzten 365 Tage: 6,7 % × 0,5); skaliert mit dem Coin-Risiko-Profil.
 
@@ -105,6 +105,11 @@ Wichtige Felder:
 - `wpayPct`, `nexoPct`, `lockEurValue`, `lock`, `lockMonths`: Token-Lock bzw. Pflichtbestand
 - `lockHoldingNote`, `cashbackHoldingDays`, `cashbackHoldingNote`: Haltefrist-Overrides
 - `cashbackTokenSymbol`, `usdDenominated`, `usdMinBalance`, `sellsCrypto`, `sellsStablecoin`: Risiko- und Filter-Flags
+- `issuanceFeeUsd`: einmalige Ausstellungsgebühr in USD (Karten-, Tier- oder Variantenebene; nur Jahr 1). Fehlt der Wert, gilt „nicht erfasst“ — nicht 0.
+- `lifecycleStatus` (`active`, `paused`, `closed`, `unavailable`) und `lastVerified` (ISO-Datum, Default `DATA_VERIFIED_DEFAULT` = 17.12.2026): Status und Prüfdatum je Karte
+- `selfCustody`, `kyc`, `kycLevel`, `kycDocs`, `proofOfAddressRequirement` (`required` / `conditional` / `false`), `sourceOfFundsChecks`: strukturierte KYC- und Self-Custody-Angaben
+- `otherFees`, `conditions`: weitere strukturierte Gebühren und Bedingungen (fehlende Werte als „nicht erfasst“)
+- `fxFee: null`: FX-Gebühr nicht erfasst (im Modell 0, aber in der Karte als „FX nicht erfasst“ ausgewiesen)
 - `TOKEN_PRICES` (Fallback-Kurse), `TOKEN_RISK` (gemessene Jahresvol/MaxDD/y1), `ASSET_RISK` (XAUT/AKTIEN)
 
 Reine Helper bleiben zwischen `// === PURE_HELPERS_BEGIN ===` und `// === PURE_HELPERS_END ===` DOM-frei, damit die Tests sie extrahieren können. Nach Datenänderungen `node --test tests/review.test.js` laufen lassen.
@@ -125,7 +130,7 @@ Gemessen (Chromium headless, 1440×900, Tippen in den Eingaben): Rendern + Layou
 node --test tests/review.test.js
 ```
 
-Abgedeckt: Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Haltefrist-Skalierung der Volatilität, Break-even/Lock-Szenarien, Jahr 1 vs. Folgejahre, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, FX-Markt-Spread, Kombinationsrechner/DP sowie Struktur- und Konsistenzprüfungen aller Kartendaten.
+Abgedeckt: Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Haltefrist-Skalierung der Volatilität, Break-even/Lock-Szenarien, Jahr 1 vs. Folgejahre inkl. einmaliger Ausstellungsgebühr, Kennzahlen, Debounce, Eingabevalidierung, Formatierung, FX-Markt-Spread, Kombinationsrechner/DP sowie Struktur- und Konsistenzprüfungen aller Kartendaten (inkl. Status, KYC-Flags und Ausstellungsgebühren).
 
 ## Deployment
 
@@ -133,13 +138,13 @@ Abgedeckt: Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Haltefrist-Skali
 2. GitHub Actions baut und veröffentlicht GitHub Pages (`Settings → Pages → Source: main / root`).
 3. Live-URL: <https://ysamjo.github.io/cashback-karten-vergleich/>
 
-## Karten (Stand 21.12.2026)
+## Karten (Stand 23.12.2026)
 
-Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Crypto.com, Bleap, COCA, Revolut, C24, N26, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amex Gold, Instabank, Amex Green, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Amex Platinum, BBVA Kreditkarte, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut).
+Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Crypto.com, Bleap, COCA, Revolut, C24, N26, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amex Gold, Instabank, Amex Green, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Amex Platinum, BBVA Kreditkarte, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Kast (Standard/Premium/Private), MetaMask Card, RedotPay Virtual Card, RedotPay Card.
 
 ## Hinweise & Grenzen
 
-- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 17.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
+- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 23.12.2026; Bestandskarten 17.12.2026, neue Karten mit individuellem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
 - **Modellcharakter:** Risikoabschläge sind Szenarien, keine Prognosen. Haltefristen ohne Lockup (WPAY, NEXO, ETHFI) sind mit 12 Monaten Nutzungsdauer angenommen; Oobit-Rewards sind nicht in Fiat umtauschbar.
 - **Steuer:** § 23 EStG, Kaufpreisminderung, Freigrenze 1.000 €/Jahr und 1-Jahres-Haltefrist sind modellhaft vereinfacht; Trade Republic/eToro werden mit 26,375 % Kapitalertragsteuer als Modellabzug gerechnet.
 - **Datenschutz:** Alles läuft im Browser. Externe Verbindungen nur zu CoinGecko (Token-Kurse) und Google-Favicons (Anbieterlogos, `referrerpolicy="no-referrer"`); keine Tracking-Cookies.

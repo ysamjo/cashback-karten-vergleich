@@ -36,6 +36,7 @@ const {
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
   clampSettingNumber, buildSettingsQuery,
+  resolveIssuanceFee, isUsdPayoutCurrency, formatDateDe,
 } = ctx;
 
 // URL-Parameter der Einstellungen
@@ -54,6 +55,33 @@ test('buildSettingsQuery: nur von Default abweichende Werte, sauber kodiert', ()
   assert.equal(buildSettingsQuery({ ...defaults, portfolio: '5000' }, defaults), '?portfolio=5000');
   assert.equal(buildSettingsQuery({ ...defaults, cashtax: '0', q: 'N26' }, defaults), '?cashtax=0&q=N26');
   assert.ok(buildSettingsQuery({ ...defaults, q: 'a b' }, defaults).includes('q=a%20b'));
+});
+test('formatDateDe: ISO-Datum -> deutsches Format, ungültig -> nicht erfasst', () => {
+  assert.equal(formatDateDe('2026-12-23'), '23.12.2026');
+  assert.equal(formatDateDe(''), 'nicht erfasst');
+  assert.equal(formatDateDe(null), 'nicht erfasst');
+  assert.equal(formatDateDe('23.12.2026'), 'nicht erfasst');
+});
+test('isUsdPayoutCurrency: erkennt USD, Stablecoins und mUSD', () => {
+  for (const cur of ['USD', 'USDC', 'USDT', 'USDG', 'mUSD', 'USD (Karten-Gutschrift)', 'usdc']) {
+    assert.equal(isUsdPayoutCurrency(cur), true, cur);
+  }
+  for (const cur of ['EUR', 'EURC', 'BTC', 'CRO', 'Kein Cashback (5 $ Startbonus)', '', null]) {
+    assert.equal(isUsdPayoutCurrency(cur), false, String(cur));
+  }
+});
+test('resolveIssuanceFee: Variante vor Tier vor Karte, 0 ist erfasst, null nicht', () => {
+  const fee = (card, tier, variant) => {
+    const r = resolveIssuanceFee(card, tier, variant);
+    return [r.recorded, r.usd];
+  };
+  assert.deepEqual(fee({ issuanceFeeUsd: 5 }, { issuanceFeeUsd: 7 }, { issuanceFeeUsd: 9 }), [true, 9]);
+  assert.deepEqual(fee({ issuanceFeeUsd: 5 }, { issuanceFeeUsd: 7 }, {}), [true, 7]);
+  assert.deepEqual(fee({ issuanceFeeUsd: 5 }, {}, {}), [true, 5]);
+  assert.deepEqual(fee({ issuanceFeeUsd: 5 }, { issuanceFeeUsd: 0 }, {}), [true, 0]);
+  assert.deepEqual(fee({ issuanceFeeUsd: 0 }, {}, {}), [true, 0]);
+  assert.deepEqual(fee({}, {}, null), [false, 0]);
+  assert.deepEqual(fee({ issuanceFeeUsd: -3 }, {}, null), [true, 0]);
 });
 test('URL-Parameter: Einstellungen werden beim Laden gelesen und bei Änderung geschrieben', () => {
   assert.ok(html.includes("applySettingsFromUrl(location.search)"));
@@ -243,6 +271,29 @@ test('calculateLongTermReturns: Lock schrumpft mit dem Risikoabschlag (Jahr 2/3)
 test('calculateLongTermReturns: Startbonus nur Jahr 1, auch mit Lock', () => {
   const r = calculateLongTermReturns(480, 100, 1000, 0.5, 0);
   assert.ok(Math.abs(r.year2 - 130) < 1e-9, `year2=${r.year2}`);
+});
+test('calculateLongTermReturns: Ausstellungsgebühr mindert nur Jahr 1', () => {
+  // netY1 = 100 (nach 12 € Ausstellungsgebühr); ab Jahr 2 entfällt die Einmalgebühr → 112
+  const r = calculateLongTermReturns(100, 0, 0, 0, 0, 12);
+  assert.equal(r.year1, 100);
+  assert.equal(r.netRecurringEur, 112);
+  assert.equal(r.year2, 112);
+  assert.equal(r.total3Years, 324);
+  assert.equal(r.total5Years, 548);
+});
+test('calculateLongTermReturns: Startbonus + Ausstellungsgebühr zusammen', () => {
+  // netY1 = 80 inkl. 50 Bonus und 12 Gebühr; ab Jahr 2: 80 − 50 + 12 = 42
+  const r = calculateLongTermReturns(80, 50, 0, 0, 0, 12);
+  assert.equal(r.year1, 80);
+  assert.equal(r.netRecurringEur, 42);
+});
+test('calcCard: Ausstellungsgebühr ist in Jahr 1 und im 3-Jahres-Wert verdrahtet', () => {
+  assert.ok(html.includes('const issuance = resolveIssuanceFee(card, tier, variant);'));
+  assert.ok(html.includes('const totalFeesEur = annualFeeEur + issuanceFeeEur +'));
+  assert.ok(html.includes('calculateLongTermReturns(netY1Eur, bonusEur, tokenLockEur, lockRiskPct, lockYieldPct, issuanceFeeEur)'));
+  assert.ok(html.includes('const payoutUsd = payoutOpt && payoutOpt.usd != null'));
+  assert.ok(html.includes('isUsdPayoutCurrency(payoutCur)'));
+  assert.ok(html.includes("detail('Ausstellung (einmalig)', issuanceHtml)"));
 });
 
 // §4 FX-Basis skaliert mit dem Risikoprofil (Ausgewogen = Basis)
@@ -663,5 +714,87 @@ test('Karten: Krypto- und Stablecoin-Verkauf getrennt markiert', () => {
     const c = byName(name);
     assert.notEqual(c.sellsCrypto, true);
     assert.notEqual(c.sellsStablecoin, true);
+  }
+});
+
+test('Karten: neue DE-Karten (Kast, MetaMask, RedotPay) modelliert', () => {
+  const byName = n => cards.find(c => c.name === n);
+  const kast = byName('Kast');
+  assert.ok(kast, 'Kast fehlt');
+  assert.equal(kast.variants.length, 3);
+  assert.deepEqual(Array.from(kast.variants, v => v.rate), [0.015, 0.02, 0.03]);
+  assert.deepEqual(Array.from(kast.variants, v => v.cap), [30, 200, 1200]);
+  assert.deepEqual(Array.from(kast.variants, v => v.annualFeeUsd), [0, 1000, 10000]);
+  assert.deepEqual(Array.from(kast.variants, v => v.issuanceFeeUsd), [90, 0, 0]);
+  assert.equal(kast.fxFee, 0.0175);
+  assert.equal(kast.cashbackCurrency, 'USD (Karten-Gutschrift)');
+  assert.equal(kast.canRespend, false);
+  assert.equal(kast.selfCustody, false);
+  assert.equal(kast.kyc, true);
+  assert.equal(kast.proofOfAddressRequirement, 'conditional');
+  assert.equal(kast.sourceOfFundsChecks, true);
+  assert.equal(kast.lastVerified, '2026-12-20');
+
+  const mm = byName('MetaMask Card');
+  assert.ok(mm, 'MetaMask Card fehlt');
+  assert.equal(mm.tiers[0].rate, 0.01);
+  assert.equal(mm.cashbackCurrency, 'mUSD');
+  assert.equal(mm.issuanceFeeUsd, 0);
+  assert.equal(mm.fxFee, 0.01);
+  assert.equal(mm.selfCustody, true);
+  assert.equal(mm.kyc, true);
+  assert.equal(mm.lastVerified, '2026-11-26');
+
+  const rv = byName('RedotPay Virtual Card');
+  assert.ok(rv, 'RedotPay Virtual Card fehlt');
+  assert.equal(rv.tiers[0].rate, 0);
+  assert.equal(rv.issuanceFeeUsd, 10);
+  assert.equal(rv.fxFee, null);
+  assert.equal(rv.bonusEur, undefined, 'Willkommensbonus darf nicht eingerechnet sein');
+  assert.equal(rv.kyc, true);
+  assert.equal(rv.proofOfAddressRequirement, 'required');
+  assert.equal(rv.url, 'https://www.redotpay.com/');
+  assert.notEqual(rv.isRef, true);
+  assert.equal(rv.lastVerified, '2026-12-22');
+
+  const rc = byName('RedotPay Card');
+  assert.ok(rc, 'RedotPay Card fehlt');
+  assert.equal(rc.issuanceFeeUsd, 100);
+  assert.equal(rc.fxFee, 0.012);
+  assert.equal(rc.fxOnEur, true);
+  assert.equal(rc.bonusEur, undefined);
+  assert.equal(rc.lastVerified, '2026-12-22');
+});
+
+test('Karten: Ausstellungsgebühren, Status und KYC-Felder der Bestandskarten', () => {
+  const byName = n => cards.find(c => c.name === n);
+  assert.equal(byName('Krak (Kraken)').issuanceFeeUsd, 0);
+  assert.equal(byName('Coinbase').issuanceFeeUsd, 0);
+  assert.equal(byName('ether.fi').issuanceFeeUsd, 0);
+  assert.equal(byName('COCA').issuanceFeeUsd, 0);
+  assert.equal(byName('Bitget Wallet Card').issuanceFeeUsd, 10);
+  const cdc = byName('Crypto.com');
+  const midnight = cdc.variants.find(v => v.tier === 'Midnight' && v.annualFeeUsd === 0);
+  assert.ok(Math.abs(midnight.issuanceFeeUsd - 4.99 * 1.16) < 1e-9);
+  for (const v of cdc.variants.filter(v => v.tier !== 'Midnight')) {
+    assert.ok(Math.abs(v.issuanceFeeUsd - 24.99 * 1.16) < 1e-9, `${v.tier}: ${v.issuanceFeeUsd}`);
+  }
+  assert.equal(cdc.sourceOfFundsChecks, true);
+  assert.equal(cdc.proofOfAddressRequirement, 'required');
+  assert.equal(byName('Ethena Pay').lifecycleStatus, 'unavailable');
+  assert.equal(byName('Tangem Pay').lifecycleStatus, 'unavailable');
+  assert.equal(byName('Krak (Kraken)').lifecycleStatus, 'active');
+  // Struktur-Konvention für alle Karten: bekannte Werte haben gültige Typen.
+  const statuses = new Set(['active', 'paused', 'closed', 'unavailable']);
+  for (const c of cards) {
+    if (c.lifecycleStatus != null) assert.ok(statuses.has(c.lifecycleStatus), `${c.name}: Status ${c.lifecycleStatus}`);
+    if (c.issuanceFeeUsd != null) assert.ok(Number.isFinite(c.issuanceFeeUsd) && c.issuanceFeeUsd >= 0, `${c.name}: issuanceFeeUsd`);
+    if (c.kyc != null) assert.equal(typeof c.kyc, 'boolean', `${c.name}: kyc`);
+    if (c.selfCustody != null) assert.equal(typeof c.selfCustody, 'boolean', `${c.name}: selfCustody`);
+    if (c.sourceOfFundsChecks != null) assert.equal(typeof c.sourceOfFundsChecks, 'boolean', `${c.name}: sourceOfFundsChecks`);
+    if (c.proofOfAddressRequirement != null) {
+      assert.ok(['required', 'conditional', false].includes(c.proofOfAddressRequirement), `${c.name}: POA ${c.proofOfAddressRequirement}`);
+    }
+    if (c.lastVerified != null) assert.match(c.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${c.name}: lastVerified`);
   }
 });
