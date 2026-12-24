@@ -36,7 +36,7 @@ const {
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
   clampSettingNumber, buildSettingsQuery,
-  resolveIssuanceFee, isUsdPayoutCurrency, formatDateDe,
+  resolveIssuanceFee, isUsdPayoutCurrency, formatDateDe, activeBands,
 } = ctx;
 
 // URL-Parameter der Einstellungen
@@ -797,4 +797,17 @@ test('Karten: Ausstellungsgebühren, Status und KYC-Felder der Bestandskarten', 
     }
     if (c.lastVerified != null) assert.match(c.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${c.name}: lastVerified`);
   }
+});
+
+test('Solid: Core-Band 250 $ und datumsgesteuerte Bänder ab 21.01.2027', () => {
+  const solid = cards.find(c => c.name === 'Solid');
+  assert.ok(solid, 'Solid fehlt');
+  const before = Date.parse('2027-01-20T23:59:59');
+  const after = Date.parse('2027-01-21T00:00:00');
+  assert.equal(activeBands(solid, 'Core', null, before)[0].upto, 250);
+  assert.equal(activeBands(solid, 'Prime', null, before)[0].upto, 2000);
+  assert.equal(activeBands(solid, 'Ultra', null, before)[0].upto, 4000);
+  assert.equal(activeBands(solid, 'Prime', null, after)[0].upto, 1250);
+  assert.equal(activeBands(solid, 'Ultra', null, after)[0].upto, 3000);
+  assert.equal(activeBands(solid, 'Core', null, after)[0].upto, 250);
 });

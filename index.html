@@ -1102,6 +1102,13 @@ const cards = [
     hasBands: true,
     perPurchaseCapUsd: 500, // ab 26.12.2026: je Einkauf nur 500 $ cashback-fähig
     perPurchaseCapFrom: "2026-12-26", // Datum, ab dem der Deckel je Einkauf gilt (ISO)
+    // Ab 21.01.2027: Prime-Band 2.000 → 1.250 $, Ultra 4.000 → 3.000 $
+    bandChanges: [
+      { from: "2027-01-21", tiers: {
+        Prime: [{ upto: 1250, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
+        Ultra: [{ upto: 3000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }],
+      }},
+    ],
     sellsCrypto: false, // keine volatilen Coins
     sellsStablecoin: true, // zahlt aus EURC/USDC (EUR-Bestand ist EURC)
     // Ein Tarif = eine Zeile; der Weg dorthin per Dropdown:
@@ -1139,7 +1146,7 @@ const cards = [
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
     interestNote: "Earn ~4,5%, aber nicht kartenverfügbar",
     funding: "SEPA 0,5% (Core), 0,25% (Prime), 0% (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1%",
-    notes: "Kein Monats-Cap; Core 3% nur auf die ersten 250 $/Monat (seit 22.12.2026), ab 21.01.2027 Prime 1.250 $ / Ultra 3.000 $; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); Cashback in FUSE 100% (Standard) oder USD/EUR/BTC 90%, Abholung über Claim rewards; FX vom $-Guthaben 2% / 0,75% / 0%; Swap 1% / 0,25% (0,5% ab 21.01.2027) / 0%",
+    notes: "Kein Monats-Cap; Core 3% nur auf die ersten 250 $/Monat (seit 22.12.2026), ab 21.01.2027 automatisch Prime 1.250 $ / Ultra 3.000 $; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); Cashback in FUSE 100% (Standard) oder USD/EUR/BTC 90%, Abholung über Claim rewards; FX vom $-Guthaben 2% / 0,75% / 0%; Swap 1% / 0,25% (0,5% ab 21.01.2027) / 0%",
     requiresSalary: false,
   },
   {
@@ -2163,7 +2170,7 @@ const cards = [
     name: "Ethena Pay",
     cardType: "Visa Kreditkarte (virtuell, Self-Custody)",
     unavailable: true,
-    unavailableNote: "In DE/EU/UK/USA nicht verfügbar (Stand Dez 2026)",
+    unavailableNote: "In DE/EU/UK/USA nicht verfügbar (Stand Dez 2026); EU/UK-Start angekündigt (Wirex, Q1 2027, erste Märkte ab Januar 2027)",
     curve: false,
     curveNote: "Curve: nicht verfügbar",
     url: "https://pay.ethena.fi/",
@@ -2194,7 +2201,7 @@ const cards = [
     interestAPY: 0,
     interestNote: "Daily Boost 5–6% APY auf USDe (nicht kartenverfügbar)",
     earn: "Daily Boost: 5% (Standard) / 6% APY auf USDe (Pro/VIP), nicht kartenverfügbar",
-    notes: "In DE/EU/UK/USA aktuell NICHT verfügbar (Stand Dez 2026, MiCAR/BaFin; live in 48 Ländern v. a. Asien/LatAm/MENA). Virtuelle Self-Custody-Visa-Kreditkarte (USDe-Collateral), Cashback in AVAX (täglich nach Settlement); keine Jahres-/Monatsgebühr; ~1% Visa-FX bei Nicht-USD-Zahlungen; Käufe unter $1, ATM, Krypto-Käufe, Glücksspiel, Gutscheine und P2P ohne Cashback; AVAX-Kursrisiko",
+    notes: "In DE/EU/UK/USA aktuell NICHT verfügbar (Stand Dez 2026, MiCAR/BaFin; live in 48 Ländern v. a. Asien/LatAm/MENA). Angekündigt am 23.12.2026: Wirex-Partnerschaft für UK/EU/APAC — virtuelle/physische Karten, USD/EUR/GBP-Konten mit IBAN, lokale Banktransfers, Start Q1 2027 (erste Märkte ab Januar 2027), USDe bleibt Self-Custody auf Avalanche; EUR/GBP-Karten laut Wirex bis zu 2% FX-Ersparnis; Gebühren noch nicht veröffentlicht. Virtuelle Self-Custody-Visa-Kreditkarte (USDe-Collateral), Cashback in AVAX (täglich nach Settlement); keine Jahres-/Monatsgebühr; ~1% Visa-FX bei Nicht-USD-Zahlungen; Käufe unter $1, ATM, Krypto-Käufe, Glücksspiel, Gutscheine und P2P ohne Cashback; AVAX-Kursrisiko",
     selfCustody: true,
     lifecycleStatus: "unavailable",
     requiresSalary: false,
@@ -2842,6 +2849,23 @@ function buildSettingsQuery(values, defaults) {
   return parts.length ? '?' + parts.join('&') : '';
 }
 
+// Bänder einer Tarifstufe inkl. datumsgesteuerter Änderungen (bandChanges,
+// z. B. Solid: Prime 1.250 $ / Ultra 3.000 $ ab 21.01.2027).
+function activeBands(card, tierName, variant, nowMs) {
+  const key = (variant && variant.bandKey) || tierName;
+  let bands = card.bands ? card.bands[key] : null;
+  if (!bands) return null;
+  if (Array.isArray(card.bandChanges)) {
+    const now = nowMs != null ? nowMs : Date.now();
+    for (const ch of card.bandChanges) {
+      if (!ch || !ch.from || !ch.tiers) continue;
+      const from = new Date(ch.from + 'T00:00:00').getTime();
+      if (Number.isFinite(from) && now >= from && ch.tiers[key]) bands = ch.tiers[key];
+    }
+  }
+  return bands;
+}
+
 // === PURE_HELPERS_END ===
 
 // Deckel je Einkauf (perPurchaseCapUsd) gilt erst ab optionalem Datum perPurchaseCapFrom
@@ -2945,7 +2969,7 @@ function calcCard(cfg) {
 
   if (card.hasBands) {
     // ether.fi / Tria / Plasma One: Bänder
-    const bands = card.bands[(variant && variant.bandKey) || tierName];
+    const bands = activeBands(card, tierName, variant);
     if (bands) {
       nominalRate = bands[0] ? bands[0].rate : 0;
       rawMonthCashback = (spendEur) => calcBandCashband(bands, spendEur, highSharePct, activePerPurchaseCapUsd(card));
