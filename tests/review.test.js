@@ -1041,12 +1041,18 @@ test('Oobit: Haltefrist-Hinweis je Payout (OOB nicht verkaufbar, XAUT schon)', (
   assert.match(oob.cashbackHoldingNote, /nicht in Fiat umtauschbar/);
   assert.match(xaut.cashbackHoldingNote, /verkaufbar/);
   assert.equal(oobit.cashbackHoldingNote, undefined, 'Hinweis darf nicht mehr kartenweit gelten');
+  // 1–3 Tage pending bis zur Gutschrift + bis zur nächsten Zahlung (1 Tag) = 4 Tage
+  assert.equal(oobit.cashbackHoldingDays, 4);
+  assert.equal(oob.cashbackHoldingDays, 4);
+  assert.equal(xaut.cashbackHoldingDays, 4);
+  assert.match(oob.cashbackHoldingNote, /1–3 Tage pending/);
+  assert.match(xaut.cashbackHoldingNote, /1–3 Tage pending/);
 });
 
-test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a. × √(1/365))', () => {
+test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a. über Haltefrist)', () => {
   assert.equal(cashbackTokenFromCurrency('OOB'), 'OOB');
   assert.equal(cashbackTokenFromCurrency('XAUT'), 'XAUT');
   assert.equal(cashbackTokenFromCurrency('USDT'), null);
-  // 1 Tag Haltefrist: 50 % p. a. × √(1/365) × 0,5 = 2,6 % → gerundet 3 %
-  assert.equal(tokenRiskDefaultPct('OOB', 1), 3);
+  // 4 Tage Haltefrist: 50 % p. a. × √(4/365) × 0,5 = 5,2 % → gerundet 5 %
+  assert.equal(tokenRiskDefaultPct('OOB', 4), 5);
 });
