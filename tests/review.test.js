@@ -764,6 +764,11 @@ test('Krypto-Filter in eigenem, einklappbarem Kasten mit Status-Pill', () => {
   }
   assert.ok(box.includes('DAC8-Meldung'), 'DAC8-Hinweis sollte in der Krypto-Box liegen');
   assert.ok(html.includes("document.getElementById('cryptoSummary')"), 'Status-Pill wird nicht aktualisiert');
+  assert.ok(box.includes('id="noStakingBox"'), 'noStakingBox ID fehlt für Ausgrauen');
+  assert.ok(html.includes('noStakingEl.disabled = !holdCrypto;'), 'noStaking muss bei Krypto aus deaktiviert werden');
+  assert.ok(html.includes('noStakingEl.checked = true;'), 'noStaking muss bei Krypto aus gesetzt werden');
+  assert.ok(html.includes("noStakingBox.classList.toggle('is-off', !holdCrypto)"), 'noStakingBox muss ausgegraut werden');
+  assert.ok(html.includes('stakingEl.checked = stakingEl.dataset.prev === \'true\';'), 'vorheriger Staking-Status wird wiederhergestellt');
 });
 
 test('„Krypto halten möglich" aus: Coin-Risiko-Dropdowns und Token-Lock-Zeile entfallen', () => {

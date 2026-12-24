@@ -147,6 +147,11 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .filter-select > em{grid-column:1;font-style:normal;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
 .filter-select select:disabled{background:#f2f1ed;color:#9a978f;cursor:not-allowed}
 .filter-select.is-off > label,.filter-select.is-off > em{color:#9a978f}
+.filter input[type="checkbox"]:disabled{border-color:#c9c7c0;background-color:#f2f1ed;cursor:not-allowed}
+.filter input[type="checkbox"]:disabled:checked{border-color:#c2c0b8;background-color:#c2c0b8}
+.filter.is-off{cursor:not-allowed}
+.filter.is-off:hover{background:transparent}
+.filter.is-off > span:not(.salary-amount),.filter.is-off > em{color:#9a978f}
 /* Krypto-Filter in eigenem, einklappbarem Kasten */
 .crypto-box{
   margin:2px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);
@@ -633,7 +638,7 @@ details.more summary:hover{color:var(--accent)}
           </select>
           <em>blendet Karten/Tarife aus, die Cashback in Kryptocoins oder Stablecoins auszahlen — z. B. ether.fi (ETHFI), Tria (USDT)</em>
         </div>
-        <label class="filter crypto-staking"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment ab 1 Monat (Lock/Stake gebunden, inkl. 30 Tage Cooldown)</em></label>
+        <label class="filter crypto-staking" id="noStakingBox"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment ab 1 Monat (Lock/Stake gebunden, inkl. 30 Tage Cooldown)</em></label>
         <p class="filter-note"><strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
       </div>
     </div>
@@ -3964,13 +3969,23 @@ function render() {
   const saleFilter = !holdCrypto ? 'strict' : (saleFilterEl && SALE_FILTERS.includes(saleFilterEl.value) ? saleFilterEl.value : 'all');
   const cashbackFilter = !holdCrypto ? 'strict' : (cashbackFilterEl && CASHBACK_FILTERS.includes(cashbackFilterEl.value) ? cashbackFilterEl.value : 'all');
   const noFees = isChecked('noFees');
-  const noStaking = isChecked('noStaking');
+  const noStakingEl = document.getElementById('noStaking');
+  if (noStakingEl) {
+    noStakingEl.disabled = !holdCrypto;
+    if (!holdCrypto) {
+      if (noStakingEl.dataset.prev == null) noStakingEl.dataset.prev = String(noStakingEl.checked);
+      noStakingEl.checked = true;
+    }
+  }
+  const noStakingBox = document.getElementById('noStakingBox');
+  if (noStakingBox) noStakingBox.classList.toggle('is-off', !holdCrypto);
+  const noStaking = !holdCrypto ? true : isChecked('noStaking');
   const cryptoSummaryEl = document.getElementById('cryptoSummary');
   if (cryptoSummaryEl) {
     let summaryText = 'Alle erlaubt';
     let summaryClass = 'crypto-summary';
     if (!holdCrypto) {
-      summaryText = noStaking ? 'Ohne Krypto · ohne Staking' : 'Ohne Krypto (nur EUR/Punkte)';
+      summaryText = 'Ohne Krypto (nur EUR/Punkte)';
       summaryClass = 'crypto-summary is-off';
     } else {
       const parts = [];
@@ -4616,6 +4631,10 @@ document.getElementById('holdCrypto').addEventListener('change', () => {
       const el = document.getElementById(id);
       if (el && el.dataset.prev) el.value = el.dataset.prev;
     }
+    const stakingEl = document.getElementById('noStaking');
+    if (stakingEl && stakingEl.dataset.prev != null) {
+      stakingEl.checked = stakingEl.dataset.prev === 'true';
+    }
   }
   safeRender();
 });
@@ -4623,7 +4642,12 @@ document.getElementById('cashtax').addEventListener('change', safeRender);
 document.getElementById('startbonus').addEventListener('change', safeRender);
 document.getElementById('reSpend').addEventListener('change', safeRender);
 document.getElementById('noFees').addEventListener('change', safeRender);
-document.getElementById('noStaking').addEventListener('change', safeRender);
+document.getElementById('noStaking').addEventListener('change', () => {
+  const hold = document.getElementById('holdCrypto');
+  const el = document.getElementById('noStaking');
+  if (hold && hold.checked && el) el.dataset.prev = String(el.checked);
+  safeRender();
+});
 document.getElementById('curveOnly').addEventListener('change', safeRender);
 document.getElementById('showIneligible').addEventListener('change', safeRender);
 document.getElementById('riskProfile').addEventListener('change', () => { safeRender(); });
