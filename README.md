@@ -27,11 +27,11 @@ node --test tests/review.test.js
 
 ## Funktionen
 
-- **Kartenliste:** 43 Karten (Stand 23.12.2026), je nach Portfolio bis zu 85 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
+- **Kartenliste:** 43 Karten (Stand 24.12.2026), je nach Portfolio bis zu 85 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
 - **Sichtbare Pflichtbestände:** Token-Lock bzw. Pflichtbestand stehen ohne Ausklappen direkt auf der Karte, mit Euro-Wert, Token-Menge zum Tageskurs, Haltefrist und Vol über die Haltefrist (z. B. `WPAY-Pflicht 450 € ≈ 507 WPAY`).
 - **Details aufklappbar:** Kartentyp, Status & Datenstand (`lifecycleStatus`, `lastVerified`), KYC & Self-Custody, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Ausstellungsgebühr (einmalig), Gebühren inkl. weiterer strukturierter Gebühren, Bedingungen, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info. Fehlende Angaben erscheinen als „nicht erfasst“ statt als 0.
 - **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack auf bis zu 2 oder 3 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
-- **Live-Kurse:** CoinGecko für FUSE, ETHFI, WPAY, NEXO, CRO und XPL; 12 Stunden Cache in `localStorage`, Fallback-Kurse in `TOKEN_PRICES` (Stand 17.12.2026).
+- **Live-Kurse:** CoinGecko für FUSE, ETHFI, WPAY, NEXO, CRO und XPL; 12 Stunden Cache in `localStorage`, Fallback-Kurse in `TOKEN_PRICES` (Stand 24.12.2026).
 
 ## Eingaben & Filter
 
@@ -138,13 +138,13 @@ Abgedeckt: Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Haltefrist-Skali
 2. GitHub Actions baut und veröffentlicht GitHub Pages (`Settings → Pages → Source: main / root`).
 3. Live-URL: <https://ysamjo.github.io/cashback-karten-vergleich/>
 
-## Karten (Stand 23.12.2026)
+## Karten (Stand 24.12.2026)
 
 Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Crypto.com, Bleap, COCA, Revolut, C24, N26, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amex Gold, Instabank, Amex Green, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase, Advanzia Mastercard Gold, TF Bank Mastercard Gold, Amex Platinum, BBVA Kreditkarte, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Kast (Standard/Premium/Private), MetaMask Card, RedotPay Virtual Card, RedotPay Card.
 
 ## Hinweise & Grenzen
 
-- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 23.12.2026; Bestandskarten 17.12.2026, neue Karten mit individuellem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
+- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 24.12.2026; Bestandskarten 17.12.2026, neue Karten mit individuellem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
 - **Modellcharakter:** Risikoabschläge sind Szenarien, keine Prognosen. Haltefristen ohne Lockup (WPAY, NEXO, ETHFI) sind mit 12 Monaten Nutzungsdauer angenommen; Oobit-Rewards sind nicht in Fiat umtauschbar.
 - **Steuer:** § 23 EStG, Kaufpreisminderung, Freigrenze 1.000 €/Jahr und 1-Jahres-Haltefrist sind modellhaft vereinfacht; Trade Republic/eToro werden mit 26,375 % Kapitalertragsteuer als Modellabzug gerechnet.
 - **Datenschutz:** Alles läuft im Browser. Externe Verbindungen nur zu CoinGecko (Token-Kurse) und Google-Favicons (Anbieterlogos, `referrerpolicy="no-referrer"`); keine Tracking-Cookies.

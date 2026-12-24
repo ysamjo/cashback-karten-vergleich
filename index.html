@@ -438,7 +438,7 @@ details.more summary:hover{color:var(--accent)}
     </div>
     <div class="fact">
       <dt>Konditionen geprüft</dt>
-      <dd data-stand>23.12.2026</dd>
+      <dd data-stand>24.12.2026</dd>
     </div>
   </dl>
 </header>
@@ -634,7 +634,7 @@ details.more summary:hover{color:var(--accent)}
   <p><strong>Solid</strong> — 3/4/5% auf die ersten 250/2.000/4.000 $ Monatsumsatz (Core seit 22.12.2026: 250 $ statt 500 $; ab 21.01.2027 Prime 1.250 $ / Ultra 3.000 $), danach 1%, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo (299 / 1.199 $/Jahr), 12-Monats-FUSE-Lock (250.000 / 1.000.000 FUSE) oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (2 / 0,75 / 0%). Cashback wahlweise in FUSE (100%, Standard) oder USD/EUR/BTC (90%), Abholung über „Claim rewards“ im Rewards-Tab.</p>
   <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0% = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375% (25% Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
-  <div class="disclaimer">Alle Daten ohne Gewähr — Stand <span data-stand>17.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
+  <div class="disclaimer">Alle Daten ohne Gewähr — Stand <span data-stand>24.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
 </div>
 
 <section class="panel combo-panel" aria-label="Kombinationsrechner">
@@ -828,7 +828,7 @@ function tokenAmountFromEur(symbol, eurVal) {
   return Math.round((eurVal * EUR_USD) / p.usd);
 }
 
-const DATA_VERIFIED_DEFAULT = "2026-12-17"; // globaler Datenstand; Karten können per lastVerified abweichen
+const DATA_VERIFIED_DEFAULT = "2026-12-24"; // globaler Datenstand; Karten können per lastVerified abweichen
 const cards = [
   {
     name: "Krak (Kraken)",
@@ -4867,7 +4867,7 @@ async function loadTokenPrices() {
 // Init
 // Drei getrennte Zeitangaben (§10.3): Konditionen-Prüfdatum ist eine
 // fachliche Aussage und folgt NICHT aus Datei-/Deploy-Zeit (lastModified).
-const DATA_ASOF = "17.12.2026"; // Kartenkonditionen geprüft
+const DATA_ASOF = "24.12.2026"; // Kartenkonditionen geprüft
 function applyStandDate() {
   document.querySelectorAll('[data-stand]').forEach(el => { el.textContent = DATA_ASOF; });
 }
