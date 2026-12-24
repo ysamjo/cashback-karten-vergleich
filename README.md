@@ -84,7 +84,8 @@ Default-Abschlag = Vol(H) × Szenariofaktor (Ausgewogen = 0,5)
 | COCA | 30 Tage | Lock während Mitgliedschaft, Kündigung + 30 Tage Cooldown | 14 % (Fallback 50 % p. a.) |
 | eToro StockBack (`AKTIEN`) | 365 Tage | 12 Monate Sperre | 8 % |
 | Trade Republic Saveback (`AKTIEN`) | 1 Tag | Sparplan jederzeit verkaufbar (T+1) | 0 % |
-| Token-Cashback (BTC, ETHFI, CRO, NEXO, FUSE, XPL …) | 1 Tag | sofort (T+1) umtauschbar | z. B. BTC 1 %, ETHFI 2 %, CRO 1 %, XPL 3 % |
+| Token-Cashback (BTC, CRO, NEXO, FUSE, XPL …) | 1 Tag | sofort (T+1) umtauschbar | z. B. BTC 1 %, CRO 1 %, XPL 3 % |
+| ETHFI-Cashback (ether.fi) | 7 Tage | 7-Tage-Lock nach Clearing, danach manueller Claim ab 5 $ | 7 % |
 | Oobit OOB / XAUT | 1 Tag | nicht in Fiat umtauschbar, nur per Karte ausgebbar (bis zur nächsten Zahlung) | OOB 3 %, XAUT 1 % |
 
 - **Mehrere Rollen desselben Coins** in einem Eintrag: maßgeblich ist die längste Haltefrist; ein Dropdown-Override gilt für den Eintrag.

@@ -692,7 +692,7 @@ test('Default: Anteil Lebensmittel 20%', () => {
 test('Karten: Krypto- und Stablecoin-Verkauf getrennt markiert', () => {
   const byName = n => cards.find(c => c.name === n);
   // Stablecoin-Karten (auch wenn sie wie EUR aussehen): Solid (EURC), MiniPay, Bleap, Tangem
-  for (const name of ['Solid', 'MiniPay', 'Bleap', 'Tria', 'OKX', 'Tangem Pay', 'Ethena Pay']) {
+  for (const name of ['Solid', 'MiniPay', 'Bleap', 'Tria', 'OKX', 'Tangem Pay', 'Ethena Pay', 'ether.fi']) {
     const c = byName(name);
     assert.ok(c, `${name} fehlt`);
     assert.equal(c.sellsStablecoin, true, `${name} sollte sellsStablecoin sein`);
@@ -710,11 +710,21 @@ test('Karten: Krypto- und Stablecoin-Verkauf getrennt markiert', () => {
   const trEuro = byName('Trade Republic').variants.find(v => v.path === 'Saveback (Euro)');
   assert.notEqual(trEuro.sellsCrypto, true);
   // Beleihung ohne Verkauf
-  for (const name of ['Nexo', 'ether.fi']) {
+  for (const name of ['Nexo']) {
     const c = byName(name);
     assert.notEqual(c.sellsCrypto, true);
     assert.notEqual(c.sellsStablecoin, true);
   }
+});
+
+test('ether.fi: Cashback nur ETHFI mit 7-Tage-Lock, kein Stablecoin-Cashback', () => {
+  const c = cards.find(x => x.name === 'ether.fi');
+  assert.ok(c, 'ether.fi fehlt');
+  assert.equal(c.cashbackCurrency, 'ETHFI');
+  assert.equal(c.cashbackHoldingDays, 7);
+  assert.match(c.cashbackHoldingNote, /7 Tage Lock/);
+  assert.equal(c.sellsStablecoin, true, 'Direct Pay gibt Stablecoins aus');
+  assert.notEqual(c.sellsCrypto, true, 'Borrow Mode verkauft keine volatilen Coins');
 });
 
 test('Karten: neue DE-Karten (Kast, MetaMask, RedotPay) modelliert', () => {
