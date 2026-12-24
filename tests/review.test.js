@@ -820,3 +820,15 @@ test('Solid: EUR-Auszahlung ohne Währungsrisiko USD, USD-Option markiert', () =
   assert.equal(solid.payouts.find(p => /USD/.test(p.label)).usd, true);
   assert.equal(isUsdPayoutCurrency(solid.payouts[0].currency), false);
 });
+
+test('Payout-Optionen: gemischte USD/EUR-Labels haben explizites usd-Flag', () => {
+  for (const c of cards) {
+    for (const p of c.payouts || []) {
+      const s = `${p.label} ${p.currency}`;
+      if (/USD/.test(s) && /EUR/.test(s)) {
+        assert.equal(typeof p.usd, 'boolean', `${c.name}: ${p.label} braucht usd-Flag`);
+      }
+    }
+  }
+  assert.ok(!cards.some(c => c.name === 'Advanzia Mastercard Gold'), 'Advanzia ohne Cashback muss entfernt sein');
+});
