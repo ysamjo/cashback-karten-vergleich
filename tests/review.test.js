@@ -750,7 +750,7 @@ test('Karten: neue DE-Karten (Kast, MetaMask, RedotPay) modelliert', () => {
   assert.equal(rv.tiers[0].rate, 0);
   assert.equal(rv.issuanceFeeUsd, 10);
   assert.equal(rv.fxFee, null);
-  assert.equal(rv.bonusEur, undefined, 'Willkommensbonus darf nicht eingerechnet sein');
+  assert.ok(Math.abs(rv.bonusEur - 5 / 1.16) < 1e-9, 'RedotPay Virtual: 5 $ Startbonus einrechnen');
   assert.equal(rv.kyc, true);
   assert.equal(rv.proofOfAddressRequirement, 'required');
   assert.equal(rv.url, 'https://www.redotpay.com/');
@@ -762,7 +762,7 @@ test('Karten: neue DE-Karten (Kast, MetaMask, RedotPay) modelliert', () => {
   assert.equal(rc.issuanceFeeUsd, 100);
   assert.equal(rc.fxFee, 0.012);
   assert.equal(rc.fxOnEur, true);
-  assert.equal(rc.bonusEur, undefined);
+  assert.ok(Math.abs(rc.bonusEur - 5 / 1.16) < 1e-9, 'RedotPay Card: 5 $ Startbonus einrechnen');
   assert.equal(rc.lastVerified, '2026-12-22');
 });
 

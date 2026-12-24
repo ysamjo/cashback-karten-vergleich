@@ -2309,7 +2309,9 @@ const cards = [
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0 },
     ],
-    cashbackCurrency: "Kein Cashback (5 $ Startbonus, nicht eingerechnet)",
+    cashbackCurrency: "Kein Cashback",
+    bonusEur: 5 / EUR_USD,
+    bonusNote: "5 $ Willkommensbonus (einmalig)",
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -2318,12 +2320,12 @@ const cards = [
     fxFee: null, // nicht erfasst
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Virtuelle Visa-Debitkarte in USD; 0% Cashback, 5 $ Willkommensbonus (einmalig, nicht eingerechnet); einmalige Ausstellungsgebühr 10 $ (nicht erstattbar); KYC mit Ausweis, Selfie und Adressnachweis erforderlich; FX- und ATM-Gebühren für die virtuelle Karte nicht erfasst; Ausgabe in 100+ Ländern, Online-Zahlung in Minuten, Apple/Google Pay",
+    notes: "Virtuelle Visa-Debitkarte in USD; 0% Cashback, 5 $ Willkommensbonus (einmalig, in Jahr 1 eingerechnet); einmalige Ausstellungsgebühr 10 $ (nicht erstattbar); KYC mit Ausweis, Selfie und Adressnachweis erforderlich; FX- und ATM-Gebühren für die virtuelle Karte nicht erfasst; Ausgabe in 100+ Ländern, Online-Zahlung in Minuten, Apple/Google Pay",
     requiresSalary: false,
     conditions: [
       "KYC mit Ausweis, Selfie und Adressnachweis vor Kartenwahl",
       "Ausstellung 10 $ einmalig, nicht erstattbar",
-      "0% Cashback; 5 $ Willkommensbonus einmalig (nicht eingerechnet)",
+      "0% Cashback; 5 $ Willkommensbonus einmalig",
     ],
     otherFees: { "FX": "nicht erfasst", "ATM": "nicht erfasst" },
     selfCustody: null, // Quelle: nicht erfasst
