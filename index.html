@@ -195,9 +195,10 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
   margin-top:9px;padding:10px 12px;border:1px solid #e6d6b6;background:var(--amber-soft);
   border-radius:var(--radius-sm);font-size:.84rem;color:#775616;line-height:1.5;
 }
-.eligibility-badge,.unavailable-badge,.paused-badge{
+.eligibility-badge,.unavailable-badge,.paused-badge,.change-badge{
   display:inline-block;margin-left:4px;font-size:.78rem;font-weight:600;border-radius:6px;padding:2px 8px;vertical-align:middle;line-height:1.35;
 }
+.change-badge{color:#78500f;background:var(--amber-soft);border:1px dashed #e0c79a}
 .eligibility-badge,.paused-badge{color:#78500f;background:var(--amber-soft);border:1px solid #e6d6b6}
 .unavailable-badge{color:#8c2d24;background:#fbeceb;border:1px solid #efc9c5}
 .card.card-moved{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 26px rgba(23,33,27,.14)}
@@ -1071,13 +1072,13 @@ const cards = [
     // ausgewählten Kategorien (Reisen, Gesundheit, Steuern/Versorger, Luxus-Schmuck/Uhren), sonst 2%
     // — hier konservativ 2% im ersten Band ab 08.02.2027 (Bestandskunden). VIP unverändert.
     bandChanges: [
-      { from: "2027-01-08", tiers: {
+      { from: "2027-01-08", note: "Luxe EUR/CHF 3% nur bis 2.500 $, Pinnacle 3% bis 12.000 $ / 1% bis 20.000 $", tiers: {
         "Luxe (199 $/J)": [{ upto: 2500, rate: 0.03 }, { upto: 6000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
         "Luxe (Einlage)": [{ upto: 2500, rate: 0.03 }, { upto: 6000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
         "Pinnacle (Einlage)": [{ upto: 12000, rate: 0.03 }, { upto: 20000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
         "Pinnacle (999 $/J)": [{ upto: 12000, rate: 0.03 }, { upto: 20000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
       }},
-      { from: "2027-02-08", tiers: {
+      { from: "2027-02-08", note: "Core: 3% nur in ausgewählten Kategorien, sonst 2% (Neukunden ab 08.01.2027)", tiers: {
         "Core": [{ upto: 800, rate: 0.02 }, { upto: 1500, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
       }},
     ],
@@ -2840,6 +2841,28 @@ function activeBands(card, tierName, variant, nowMs) {
   return bands;
 }
 
+// Anstehende Bänderwechsel (bandChanges mit from in der Zukunft), z. B. ether.fi
+// ab 08.01.2027 (Luxe/Pinnacle) und ab 08.02.2027 (Core 2 %). Liefert je Datum
+// einen Eintrag mit optionalem Hinweistext, chronologisch sortiert.
+function upcomingBandChanges(card, nowMs) {
+  if (!card || !Array.isArray(card.bandChanges)) return [];
+  const now = nowMs != null ? nowMs : Date.now();
+  const byDate = new Map();
+  for (const ch of card.bandChanges) {
+    if (!ch || !ch.from) continue;
+    const from = new Date(ch.from + 'T00:00:00').getTime();
+    if (!Number.isFinite(from) || from <= now) continue;
+    if (byDate.has(ch.from)) {
+      if (ch.note) byDate.set(ch.from, ch.note);
+      continue;
+    }
+    byDate.set(ch.from, ch.note || null);
+  }
+  return [...byDate.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([from, note]) => ({ from, note }));
+}
+
 // === PURE_HELPERS_END ===
 
 // Deckel je Einkauf (perPurchaseCapUsd) gilt erst ab optionalem Datum perPurchaseCapFrom
@@ -3356,6 +3379,7 @@ function calcCard(cfg) {
     unavailableNote: card.unavailableNote || null,
     lifecycleStatus: card.lifecycleStatus || (card.unavailable ? 'unavailable' : 'active'),
     lastVerified: card.lastVerified || DATA_VERIFIED_DEFAULT,
+    upcomingChanges: upcomingBandChanges(card),
     selfCustody: card.selfCustody != null ? !!card.selfCustody : null,
     kyc: card.kyc != null ? !!card.kyc : null,
     kycLevel: card.kycLevel || null,
@@ -4256,7 +4280,7 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${(r.upcomingChanges || []).map(ch => `<span class="change-badge" title="${ch.note ? ch.note.replace(/"/g, '&quot;') : 'Anstehende Konditionsänderung laut Anbieter'}">ab ${formatDateDe(ch.from)}</span>`).join('')}</div>
         ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
@@ -4354,6 +4378,7 @@ function cardDetailsHtml(r) {
   return `
         ${r.cardType ? detail('Kartentyp', r.cardType) : ''}
         ${detail('Status & Datenstand', `${statusLabels[r.lifecycleStatus] || 'nicht erfasst'} · zuletzt geprüft ${formatDateDe(r.lastVerified)}`)}
+        ${detail('Anstehende Änderungen', (r.upcomingChanges || []).map(ch => `ab ${formatDateDe(ch.from)}${ch.note ? `: ${ch.note}` : ''}`).join(' · '))}
         ${detail('KYC & Self-Custody', kycHtml)}
         ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)}% Wert` : ''}</span>`)}
         ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${FORMAT.number.format(r.bonusEur)} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}

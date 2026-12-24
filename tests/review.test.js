@@ -36,7 +36,7 @@ const {
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
   clampSettingNumber, buildSettingsQuery,
-  resolveIssuanceFee, isUsdPayoutCurrency, formatDateDe, activeBands,
+  resolveIssuanceFee, isUsdPayoutCurrency, formatDateDe, activeBands, upcomingBandChanges,
 } = ctx;
 
 // URL-Parameter der Einstellungen
@@ -820,6 +820,22 @@ test('Solid: Core-Band 250 $ und datumsgesteuerte Bänder ab 21.01.2027', () => 
   assert.equal(activeBands(solid, 'Prime', null, after)[0].upto, 1250);
   assert.equal(activeBands(solid, 'Ultra', null, after)[0].upto, 3000);
   assert.equal(activeBands(solid, 'Core', null, after)[0].upto, 250);
+});
+
+test('upcomingBandChanges: nur zukünftige Wechsel, chronologisch, Hinweis je Datum', () => {
+  const efi = cards.find(c => c.name === 'ether.fi');
+  const before = Date.parse('2026-12-24T00:00:00');
+  const up = upcomingBandChanges(efi, before);
+  assert.deepEqual(Array.from(up, u => u.from), ['2027-01-08', '2027-02-08']);
+  assert.match(up[0].note, /Luxe/);
+  assert.match(up[1].note, /Core/);
+  // nach dem ersten Datum bleibt nur der zweite Wechsel übrig
+  const mid = upcomingBandChanges(efi, Date.parse('2027-01-08T00:00:00'));
+  assert.deepEqual(Array.from(mid, u => u.from), ['2027-02-08']);
+  // nach allen Wechseln: leer; Karten ohne bandChanges: leer
+  assert.equal(upcomingBandChanges(efi, Date.parse('2027-03-01T00:00:00')).length, 0);
+  assert.equal(upcomingBandChanges(cards.find(c => c.name === 'SumUp'), before).length, 0);
+  assert.deepEqual(Array.from(upcomingBandChanges({ bandChanges: [{ from: '2027-05-01', tiers: {} }, { from: '2027-05-01', note: 'doppelt', tiers: {} }] }, before), u => u.from), ['2027-05-01']);
 });
 
 test('ether.fi: EUR-Bänder ab 08.01.2027 (Luxe/Pinnacle) und Core 2 % ab 08.02.2027', () => {
