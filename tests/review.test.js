@@ -811,3 +811,12 @@ test('Solid: Core-Band 250 $ und datumsgesteuerte Bänder ab 21.01.2027', () => 
   assert.equal(activeBands(solid, 'Ultra', null, after)[0].upto, 3000);
   assert.equal(activeBands(solid, 'Core', null, after)[0].upto, 250);
 });
+
+test('Solid: EUR-Auszahlung ohne Währungsrisiko USD, USD-Option markiert', () => {
+  const solid = cards.find(c => c.name === 'Solid');
+  assert.ok(solid);
+  assert.equal(solid.usdDenominated, undefined);
+  assert.equal(solid.payouts[0].usd, false);
+  assert.equal(solid.payouts.find(p => /USD/.test(p.label)).usd, true);
+  assert.equal(isUsdPayoutCurrency(solid.payouts[0].currency), false);
+});
