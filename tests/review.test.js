@@ -836,3 +836,13 @@ test('Payout-Optionen: gemischte USD/EUR-Labels haben explizites usd-Flag', () =
 test('Karten ohne Cashback (Advanzia, TF Bank) sind entfernt', () => {
   assert.ok(!cards.some(c => /Advanzia|TF Bank/.test(c.name)));
 });
+
+test('Oobit: Haltefrist-Hinweis je Payout (OOB nicht verkaufbar, XAUT schon)', () => {
+  const oobit = cards.find(c => c.name === 'Oobit');
+  assert.ok(oobit, 'Oobit fehlt');
+  const oob = oobit.payouts.find(p => /OOB/.test(p.currency));
+  const xaut = oobit.payouts.find(p => /XAUT/.test(p.currency));
+  assert.match(oob.cashbackHoldingNote, /nicht in Fiat umtauschbar/);
+  assert.match(xaut.cashbackHoldingNote, /verkaufbar/);
+  assert.equal(oobit.cashbackHoldingNote, undefined, 'Hinweis darf nicht mehr kartenweit gelten');
+});

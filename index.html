@@ -1996,13 +1996,14 @@ const cards = [
     cashbackCurrency: "OOB",
     cashbackTokenSymbol: "OOB", // OOB-Token, kein Kurs gemessen -> Risiko-Abschlag 50%
     cashbackHoldingDays: 1,
-    cashbackHoldingNote: "nicht in Fiat umtauschbar, nur per Karte ausgebbar (bis zur nächsten Zahlung)",
-    // Reward-Währung in der App wählbar: OOB (10%) oder 5% bei USDT-Zahlung
-    // (EEA: XAUT, US: USDT). Rate und Cap hängen am Auszahlungsweg.
+    // Haltefrist/Hinweis gilt nur für OOB (nicht in Fiat umtauschbar); XAUT ist
+    // ein Gold-Token und jederzeit verkaufbar (T+1) -> Hinweis je Payout.
     payouts: [
       { label: "OOB · 10%", factor: 1, currency: "OOB", tokenSymbol: "OOB", rate: 0.10, cap: 100,
+        cashbackHoldingDays: 1, cashbackHoldingNote: "OOB nicht in Fiat umtauschbar, nur per Karte ausgebbar (bis zur nächsten Zahlung)",
         note: "10% in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $ Cashback)" },
       { label: "XAUT · 5% (EEA)", factor: 1, currency: "XAUT", rate: 0.05, cap: 10,
+        cashbackHoldingDays: 1, cashbackHoldingNote: "Gold-Token, jederzeit verkaufbar (T+1)",
         note: "5% in Tether Gold bei Zahlung mit USDT (erste 200 $/Monat, max 10 $)" },
       { label: "USDT · 5% (US)", factor: 1, currency: "USDT", usd: true, rate: 0.05, cap: 10,
         note: "5% in USDT für US-Residents (erste 200 $/Monat, max 10 $); im EEA zahlt Oobit stattdessen XAUT" },
@@ -3091,11 +3092,14 @@ function calcCard(cfg) {
       ? `${lockMonths} Monate Lockup`
       : 'kein Lockup — jederzeit verfügbar; 12 Monate nur als Nutzungsdauer angenommen (Modell)'))
     : null;
+  const cardHoldDays = payoutOpt && payoutOpt.cashbackHoldingDays != null
+    ? payoutOpt.cashbackHoldingDays
+    : card.cashbackHoldingDays;
   const cashbackHoldingDays = cashbackToken
-    ? (card.cashbackHoldingDays != null ? card.cashbackHoldingDays : HOLDING_DEFAULT_DAYS)
+    ? (cardHoldDays != null ? cardHoldDays : HOLDING_DEFAULT_DAYS)
     : 0;
   const cashbackHoldingNote = cashbackToken
-    ? (card.cashbackHoldingNote || (cashbackHoldingDays <= HOLDING_DEFAULT_DAYS
+    ? ((payoutOpt && payoutOpt.cashbackHoldingNote) || card.cashbackHoldingNote || (cashbackHoldingDays <= HOLDING_DEFAULT_DAYS
       ? 'sofort in Fiat/Stablecoin umtauschbar (T+1)'
       : null))
     : null;
