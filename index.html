@@ -145,6 +145,8 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .filter-select:hover{background:transparent}
 .filter-select > label{grid-column:1;font-weight:550;font-size:.9rem;line-height:1.35;color:var(--ink)}
 .filter-select > em{grid-column:1;font-style:normal;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
+.filter-select select:disabled{background:#f2f1ed;color:#9a978f;cursor:not-allowed}
+.filter-select.is-off > label,.filter-select.is-off > em{color:#9a978f}
 .salary-amount{display:inline-flex;align-items:center;gap:6px;justify-self:start}
 .salary-amount input[type="number"]{
   width:100px;padding:5px 9px;border:1px solid #cfd8d0;border-radius:8px;background:#fff;
@@ -571,7 +573,8 @@ details.more summary:hover{color:var(--accent)}
   <div class="filters-block">
   <div class="filters-title">Annahmen &amp; Filter</div>
   <div class="filters">
-    <div class="filter filter-select">
+    <label class="filter"><input type="checkbox" id="holdCrypto" checked> <span>Krypto halten möglich</span><em>aus = nichts mit Coins: beide Dropdowns stehen fest auf „Beide ausblenden" und sind ausgegraut (nur EUR, Punkte, Aktien/Sparplan)</em></label>
+    <div class="filter filter-select" id="saleFilterBox">
       <label for="saleFilter">Coin-Verkauf bei Zahlung</label>
       <select id="saleFilter">
         <option value="all" selected>Alle Karten anzeigen</option>
@@ -581,7 +584,7 @@ details.more summary:hover{color:var(--accent)}
       </select>
       <em>blendet Karten/Tarife aus, die bei der Zahlung Kryptocoins verkaufen oder Stablecoins abbuchen — z. B. Solid (EUR-Bestand ist EURC)</em>
     </div>
-    <div class="filter filter-select">
+    <div class="filter filter-select" id="cashbackFilterBox">
       <label for="cashbackFilter">Erhalt des Cashbacks</label>
       <select id="cashbackFilter">
         <option value="all" selected>Alle Karten anzeigen</option>
@@ -637,7 +640,7 @@ details.more summary:hover{color:var(--accent)}
 
 <div class="footer">
   <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ · CRO 0,035500 $ · XPL 0,024360 $ (Stand 17.12.2026, Live-Abfrage läuft)</p>
-  <p><strong>Verkaufsfilter</strong> — Dropdown „Coin-Verkauf bei Zahlung“ (eine Auswahl statt Kombination, Standard „Alle Karten anzeigen“): „Kryptocoins ausblenden“ blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen (<code>sellsCrypto</code>), „Stablecoins ausblenden“ solche mit Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist; <code>sellsStablecoin</code>), „Beide ausblenden (steuer-einfach)“ beide zusammen. Cashback als Punkte/Coins ist kein Verkauf. <strong>Cashback-Filter</strong> — Dropdown „Erhalt des Cashbacks“ mit denselben vier Optionen, greift aber auf die Auszahlungswährung: „Kryptocoins ausblenden“ verbirgt Karten/Tarife, die in volatilen Coins auszahlen (ETHFI, CRO, XPL, BTC, NEXO, FUSE, OOB …), „Stablecoins ausblenden“ solche mit USDC, USDT, USDG, mUSD, EURC/EURx (auch COCA mit „Stablecoins (USD/EUR)“), „Beide ausblenden“ zeigt nur EUR, Punkte, Aktien/Sparplan. Maßgeblich ist die gewählte Auszahlungsoption — wer bei Solid auf EUR stellt, bleibt sichtbar. Klassifikation: <code>cashbackKind(row)</code>. <strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
+  <p><strong>Verkaufsfilter</strong> — Dropdown „Coin-Verkauf bei Zahlung“ (eine Auswahl statt Kombination, Standard „Alle Karten anzeigen“): „Kryptocoins ausblenden“ blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen (<code>sellsCrypto</code>), „Stablecoins ausblenden“ solche mit Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist; <code>sellsStablecoin</code>), „Beide ausblenden (steuer-einfach)“ beide zusammen. Cashback als Punkte/Coins ist kein Verkauf. <strong>Cashback-Filter</strong> — Dropdown „Erhalt des Cashbacks“ mit denselben vier Optionen, greift aber auf die Auszahlungswährung: „Kryptocoins ausblenden“ verbirgt Karten/Tarife, die in volatilen Coins auszahlen (ETHFI, CRO, XPL, BTC, NEXO, FUSE, OOB …), „Stablecoins ausblenden“ solche mit USDC, USDT, USDG, mUSD, EURC/EURx (auch COCA mit „Stablecoins (USD/EUR)“), „Beide ausblenden“ zeigt nur EUR, Punkte, Aktien/Sparplan. Maßgeblich ist die gewählte Auszahlungsoption — wer bei Solid auf EUR stellt, bleibt sichtbar. Klassifikation: <code>cashbackKind(row)</code>. <strong>„Krypto halten möglich“</strong> — Checkbox (Standard an) über beiden Dropdowns: aus heißt „nichts mit Coins“, dann stehen beide Filter fest auf „Beide ausblenden“ und sind ausgegraut (die zuletzt gewählte Option kommt beim Wiedereinschalten zurück). <strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment ab 1 Monat aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate, COCA mit Lock während der Mitgliedschaft und 30 Tagen Cooldown = 1 Monat). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar). ether.fi bucht Cashback erst nach einem 7-tägigen Lock als ETHFI ins Vault (manueller Claim ab 5 $) — das ist kein Staking, verlängert aber die Haltefrist.</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
@@ -3900,10 +3903,23 @@ function render() {
   const reSpend = isChecked('reSpend');
   const slippage = readNumber('slippage', { max: 100 });
   const salaryAmount = readNumber('salaryAmount', { max: 20000 });
+  // "Krypto halten möglich": aus => beide Dropdowns fest auf "Beide ausblenden", ausgegraut.
+  const holdCrypto = isChecked('holdCrypto');
   const saleFilterEl = document.getElementById('saleFilter');
-  const saleFilter = saleFilterEl && SALE_FILTERS.includes(saleFilterEl.value) ? saleFilterEl.value : 'all';
   const cashbackFilterEl = document.getElementById('cashbackFilter');
-  const cashbackFilter = cashbackFilterEl && CASHBACK_FILTERS.includes(cashbackFilterEl.value) ? cashbackFilterEl.value : 'all';
+  for (const [el, boxId] of [[saleFilterEl, 'saleFilterBox'], [cashbackFilterEl, 'cashbackFilterBox']]) {
+    if (el) {
+      el.disabled = !holdCrypto;
+      if (!holdCrypto) {
+        if (el.dataset.prev == null) el.dataset.prev = el.value; // fuer das Wiedereinschalten merken
+        el.value = 'strict';
+      }
+    }
+    const box = document.getElementById(boxId);
+    if (box) box.classList.toggle('is-off', !holdCrypto);
+  }
+  const saleFilter = !holdCrypto ? 'strict' : (saleFilterEl && SALE_FILTERS.includes(saleFilterEl.value) ? saleFilterEl.value : 'all');
+  const cashbackFilter = !holdCrypto ? 'strict' : (cashbackFilterEl && CASHBACK_FILTERS.includes(cashbackFilterEl.value) ? cashbackFilterEl.value : 'all');
   const noFees = isChecked('noFees');
   const noStaking = isChecked('noStaking');
   const curveOnly = isChecked('curveOnly');
@@ -4507,6 +4523,25 @@ function syncNumber(id) {
 document.getElementById('salary').addEventListener('change', safeRender);
 document.getElementById('saleFilter').addEventListener('change', safeRender);
 document.getElementById('cashbackFilter').addEventListener('change', safeRender);
+// Auswahl merken, damit sie beim Wieder-Einschalten von "Krypto halten möglich" zurueckkommt.
+for (const id of ['saleFilter', 'cashbackFilter']) {
+  const el = document.getElementById(id);
+  if (!el) continue;
+  el.addEventListener('change', () => {
+    const hold = document.getElementById('holdCrypto');
+    if (hold && hold.checked) el.dataset.prev = el.value;
+  });
+}
+document.getElementById('holdCrypto').addEventListener('change', () => {
+  const hold = document.getElementById('holdCrypto');
+  if (hold && hold.checked) {
+    for (const id of ['saleFilter', 'cashbackFilter']) {
+      const el = document.getElementById(id);
+      if (el && el.dataset.prev) el.value = el.dataset.prev;
+    }
+  }
+  safeRender();
+});
 document.getElementById('cashtax').addEventListener('change', safeRender);
 document.getElementById('startbonus').addEventListener('change', safeRender);
 document.getElementById('reSpend').addEventListener('change', safeRender);
@@ -4528,7 +4563,7 @@ for (const id of ['comboObjective', 'comboMaxCards']) {
 const URL_SETTING_IDS = [
   'portfolio', 'spending', 'foreign', 'highshare', 'aishare', 'amazonshare', 'groceryshare',
   'slippage', 'fxrisk', 'fxspread', 'tokenconv', 'tokentax', 'salaryAmount',
-  'riskProfile', 'saleFilter', 'cashbackFilter', 'comboObjective', 'comboMaxCards',
+  'riskProfile', 'holdCrypto', 'saleFilter', 'cashbackFilter', 'comboObjective', 'comboMaxCards',
   'cashtax', 'startbonus', 'reSpend', 'noFees', 'noStaking', 'curveOnly', 'showIneligible', 'salary',
 ];
 

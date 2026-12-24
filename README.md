@@ -50,6 +50,7 @@ node --test tests/review.test.js
 | Steuer auf Token-Cashback (%) | Default 0 % (Kaufpreisminderung, Besteuerung erst auf Veräußerungsgewinn) |
 | Coin-Verkauf bei Zahlung | Filter: Kryptocoins ausblenden, Stablecoins ausblenden oder beides (DAC8-Hinweis in der UI) |
 | Erhalt des Cashbacks | Filter mit denselben vier Optionen, aber auf die Auszahlungswährung bezogen (Kryptocoins wie ETHFI/CRO/XPL, Stablecoins wie USDC/USDT, beides) |
+| Krypto halten möglich | Checkbox (Standard an) über beiden Dropdowns: aus = beide Filter fest auf „Beide ausblenden“, ausgegraut; vorherige Auswahl kommt beim Wiedereinschalten zurück |
 | Checkboxen | Steuerabzug Cashback (26,375 % bei Trade Republic/eToro), Startboni einrechnen, Cashback wieder ausgeben (Re-Spending), Ohne laufende Gebühren, Ohne Staking (Token-Commitment ab 1 Monat, inkl. 30 Tage Cooldown), Curve-tauglich, Nicht erreichbare Tarife anzeigen |
 | Salary Match | Krak-Bonus auf das Netto-Gehalt (Mindestgehalt 2.500 €/Monat, max. 25.000 € anrechenbar, Cap 250 €/Monat bzw. 3.000 €/Jahr) |
 

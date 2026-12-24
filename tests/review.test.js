@@ -737,6 +737,22 @@ test('Filter-Wording vereinheitlicht: beide Dropdowns „Alle Karten anzeigen“
   }
 });
 
+test('Checkbox „Krypto halten möglich“: Standard an, aus => beide Dropdowns auf „strict“ und deaktiviert', () => {
+  assert.ok(html.includes('<input type="checkbox" id="holdCrypto" checked>'));
+  assert.ok(html.includes('Krypto halten möglich'));
+  assert.ok(html.includes("holdCrypto"), 'Checkbox-ID fehlt');
+  assert.ok(html.includes("const holdCrypto = isChecked('holdCrypto');"));
+  assert.ok(html.includes('el.disabled = !holdCrypto;'));
+  assert.ok(html.includes("el.value = 'strict';"));
+  assert.ok(html.includes("!holdCrypto ? 'strict' :"));
+  assert.ok(html.includes("box.classList.toggle('is-off', !holdCrypto)"));
+  assert.ok(html.includes('el.dataset.prev'), 'vorherige Auswahl wird gemerkt');
+  assert.ok(html.includes('id="saleFilterBox"') && html.includes('id="cashbackFilterBox"'));
+  assert.ok(html.includes("document.getElementById('holdCrypto').addEventListener('change'"));
+  assert.ok(html.includes("'riskProfile', 'holdCrypto', 'saleFilter', 'cashbackFilter'"), 'URL-Parameter fehlt');
+  assert.ok(html.includes('.filter-select select:disabled{'), 'Disabled-Style fehlt');
+});
+
 test('Risiko-Hinweis sitzt in der Coin-Risiko-Spalte statt als Vollbreiten-Balken', () => {
   // Der Kasten wird in den Select-Block des Coin-Risiko-Dropdowns eingesetzt
   assert.ok(html.includes("selects[last] = selects[last].replace(/<\\/div>$/, `${riskHintHtml}</div>`)"));
