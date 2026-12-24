@@ -822,6 +822,31 @@ test('Solid: Core-Band 250 $ und datumsgesteuerte Bänder ab 21.01.2027', () => 
   assert.equal(activeBands(solid, 'Core', null, after)[0].upto, 250);
 });
 
+test('ether.fi: EUR-Bänder ab 08.01.2027 (Luxe/Pinnacle) und Core 2 % ab 08.02.2027', () => {
+  const efi = cards.find(c => c.name === 'ether.fi');
+  assert.ok(efi, 'ether.fi fehlt');
+  const before = Date.parse('2027-01-07T23:59:59');
+  const jan = Date.parse('2027-01-08T00:00:00');
+  const feb = Date.parse('2027-02-08T00:00:00');
+  // heute (vor 08.01.2027): Pinnacle 16.000/26.000, Luxe 3.000
+  assert.deepEqual(Array.from(activeBands(efi, 'Pinnacle (Einlage)', null, before), b => b.upto), [16000, 26000, Infinity]);
+  assert.equal(activeBands(efi, 'Luxe (Einlage)', null, before)[0].upto, 3000);
+  // ab 08.01.2027
+  assert.deepEqual(Array.from(activeBands(efi, 'Pinnacle (Einlage)', null, jan), b => b.upto), [12000, 20000, Infinity]);
+  assert.deepEqual(Array.from(activeBands(efi, 'Pinnacle (999 $/J)', null, jan), b => b.upto), [12000, 20000, Infinity]);
+  assert.deepEqual(Array.from(activeBands(efi, 'Luxe (199 $/J)', null, jan), b => b.upto), [2500, 6000, Infinity]);
+  assert.deepEqual(Array.from(activeBands(efi, 'Luxe (Einlage)', null, jan), b => b.upto), [2500, 6000, Infinity]);
+  // Core: Schwellen bleiben, Rate im ersten Band ab 08.02.2027 auf 2 %
+  assert.equal(activeBands(efi, 'Core', null, jan)[0].rate, 0.03);
+  assert.equal(activeBands(efi, 'Core', null, feb)[0].rate, 0.02);
+  assert.equal(activeBands(efi, 'Core', null, feb)[0].upto, 800);
+  // VIP unverändert
+  assert.deepEqual(
+    Array.from(activeBands(efi, 'VIP', null, feb)),
+    Array.from(activeBands(efi, 'VIP', null, before)),
+  );
+});
+
 test('Solid: EUR-Auszahlung ohne Währungsrisiko USD, USD-Option markiert', () => {
   const solid = cards.find(c => c.name === 'Solid');
   assert.ok(solid);

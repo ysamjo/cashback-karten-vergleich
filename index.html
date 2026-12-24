@@ -1051,13 +1051,13 @@ const cards = [
         { upto: Infinity, rate: 0.001 },
       ],
       "Pinnacle (Einlage)": [
-        { upto: 6000, rate: 0.03 },
-        { upto: 12000, rate: 0.01 },
+        { upto: 16000, rate: 0.03 },
+        { upto: 26000, rate: 0.01 },
         { upto: Infinity, rate: 0.001 },
       ],
       "Pinnacle (999 $/J)": [
-        { upto: 6000, rate: 0.03 },
-        { upto: 12000, rate: 0.01 },
+        { upto: 16000, rate: 0.03 },
+        { upto: 26000, rate: 0.01 },
         { upto: Infinity, rate: 0.001 },
       ],
       "VIP": [
@@ -1066,8 +1066,23 @@ const cards = [
         { upto: Infinity, rate: 0.005 },
       ],
     },
+    // Ab 08.01.2027 (Help Center, Stand 09.12.2026): Luxe EUR/CHF 3% bis 2.500 $ (vorher 3.000) und
+    // Pinnacle 3% bis 12.000 $ / 1% bis 20.000 $ (vorher 16.000 / 26.000). Core: 3% nur noch in
+    // ausgewählten Kategorien (Reisen, Gesundheit, Steuern/Versorger, Luxus-Schmuck/Uhren), sonst 2%
+    // — hier konservativ 2% im ersten Band ab 08.02.2027 (Bestandskunden). VIP unverändert.
+    bandChanges: [
+      { from: "2027-01-08", tiers: {
+        "Luxe (199 $/J)": [{ upto: 2500, rate: 0.03 }, { upto: 6000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
+        "Luxe (Einlage)": [{ upto: 2500, rate: 0.03 }, { upto: 6000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
+        "Pinnacle (Einlage)": [{ upto: 12000, rate: 0.03 }, { upto: 20000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
+        "Pinnacle (999 $/J)": [{ upto: 12000, rate: 0.03 }, { upto: 20000, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
+      }},
+      { from: "2027-02-08", tiers: {
+        "Core": [{ upto: 800, rate: 0.02 }, { upto: 1500, rate: 0.01 }, { upto: Infinity, rate: 0.001 }],
+      }},
+    ],
     lockHoldingNote: "Staking ohne Lockup, Unstaking dauert bis zu 14 Tage (sETHFI) — 12 Monate nur als Nutzungsdauer angenommen (Modell)",
-    notes: "Einlage = Liquid-Vault im Cash-Konto (USD-Wert, verzinst, jederzeit abziehbar, kein Verbrauch); Luxe alternativ 5K Punkte, 30k ETHFI oder 199 $/Jahr, Pinnacle oder 999 $/Jahr. Ab 8.1.2027 gilt bei Euro-Käufen aus USDC & Co. der Karten-Netzwerk-Kurs oder besser (EURC/Liquid EUR ohne Umrechnung) — kein neuer Anbieter-Aufschlag, nur Referenzkurs. Ausstellung erste virtuelle Karte kostenlos; physische Karte Core 60 $ inkl. Versand, Luxe/Pinnacle 100 $, VIP kostenlos; Zusatz-Virtualkarte 10 $.",
+    notes: "Einlage = Liquid-Vault im Cash-Konto (USD-Wert, verzinst, jederzeit abziehbar, kein Verbrauch); Luxe alternativ 5K Punkte, 30k ETHFI oder 199 $/Jahr, Pinnacle oder 999 $/Jahr. Ab 8.1.2027 gilt bei Euro-Käufen aus USDC & Co. der Karten-Netzwerk-Kurs oder besser (EURC/Liquid EUR ohne Umrechnung) — kein neuer Anbieter-Aufschlag, nur Referenzkurs. Ebenfalls ab 8.1.2027: Luxe EUR/CHF 3% nur bis 2.500 $ (vorher 3.000 $), Pinnacle 3% bis 12.000 $ / 1% bis 20.000 $ (vorher 16.000/26.000 $), VIP unverändert. Core ab 8.2.2027 (Neukunden ab 8.1.2027): 3% nur in ausgewählten Kategorien (Reisen, Gesundheit, Steuern/Versorger, Luxus-Schmuck & Uhren), sonst 2% — hier mit 2% gerechnet. Ausstellung erste virtuelle Karte kostenlos; physische Karte Core 60 $ inkl. Versand, Luxe/Pinnacle 100 $, VIP kostenlos; Zusatz-Virtualkarte 10 $.",
     selfCustody: false,
     kyc: true,
     kycLevel: "basic",
