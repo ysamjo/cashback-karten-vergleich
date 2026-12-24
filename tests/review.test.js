@@ -21,8 +21,8 @@ function extractBetween(text, startMarker, endMarker) {
 const ctx = { Intl, console, setTimeout, clearTimeout, TOKEN_RISK: {} };
 vm.createContext(ctx);
 vm.runInContext(
-  extractBetween(html, 'const RISK_PROFILES', 'function currentRiskProfile()') +
-  extractBetween(html, 'function currentRiskProfile()', '// Anlage-Waehrung -> Risiko-Symbol') +
+  extractBetween(html, 'const TOKEN_RISK_FALLBACK', 'function currentRiskProfile()') +
+  extractBetween(html, 'function currentRiskProfile()', '// Token-Menge') +
   extractBetween(html, '// === PURE_HELPERS_BEGIN ===', '// === PURE_HELPERS_END ==='),
   ctx,
 );
@@ -32,7 +32,7 @@ const {
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
-  riskCategoryLabel, tokenRiskDefaultPct, tokenRiskDiscount,
+  riskCategoryLabel, tokenRiskDefaultPct, tokenRiskDiscount, cashbackTokenFromCurrency,
   holdingDaysFromMonths, holdingPeriodVol, holdingPeriodLabel,
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
@@ -1041,4 +1041,12 @@ test('Oobit: Haltefrist-Hinweis je Payout (OOB nicht verkaufbar, XAUT schon)', (
   assert.match(oob.cashbackHoldingNote, /nicht in Fiat umtauschbar/);
   assert.match(xaut.cashbackHoldingNote, /verkaufbar/);
   assert.equal(oobit.cashbackHoldingNote, undefined, 'Hinweis darf nicht mehr kartenweit gelten');
+});
+
+test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a. × √(1/365))', () => {
+  assert.equal(cashbackTokenFromCurrency('OOB'), 'OOB');
+  assert.equal(cashbackTokenFromCurrency('XAUT'), 'XAUT');
+  assert.equal(cashbackTokenFromCurrency('USDT'), null);
+  // 1 Tag Haltefrist: 50 % p. a. × √(1/365) × 0,5 = 2,6 % → gerundet 3 %
+  assert.equal(tokenRiskDefaultPct('OOB', 1), 3);
 });
