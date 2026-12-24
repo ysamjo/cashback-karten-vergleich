@@ -185,8 +185,8 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .salary-amount .unit{font-size:.82rem}
 
 /* Suche + Ergebnisstand */
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
-.toolbar .search{flex:0 1 320px;min-width:0}
+.toolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.toolbar .search{flex:0 0 240px;min-width:0}
 .toolbar input[type="search"]{
   width:100%;padding:10px 14px 10px 38px;border:1px solid #cfd8d0;border-radius:var(--radius-sm);
   font-size:.92rem;font-family:inherit;background:#fff no-repeat 13px center/15px 15px;
@@ -196,7 +196,7 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .toolbar input[type="search"]::placeholder{color:#7b877f}
 .toolbar input[type="search"]:hover{border-color:#aebbb1}
 .toolbar input[type="search"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-#row-count{font-size:.84rem;color:var(--muted);margin:0 0 0 auto;text-align:right;flex:1 1 auto;min-width:180px;line-height:1.45}
+#row-count{font-size:.8rem;color:var(--muted);margin:0 0 0 auto;text-align:right;flex:1 1 0;min-width:0;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Empfehlungen: Kennzahlenband statt Kartenkästchen */
 #recommendations{
@@ -422,9 +422,9 @@ details.more summary:hover{color:var(--accent)}
   .filter > span:not(.salary-amount){font-size:.86rem}
   .filter > em{font-size:.78rem}
   .salary-amount input[type="number"]{width:88px;font-size:.86rem}
-  .toolbar{gap:8px;margin-bottom:10px}
+  .toolbar{flex-wrap:wrap;gap:8px;margin-bottom:10px}
   .toolbar .search{flex:1 1 100%}
-  #row-count{text-align:left;margin:0;font-size:.8rem}
+  #row-count{text-align:left;margin:0;font-size:.8rem;white-space:normal;overflow:visible;text-overflow:clip}
   #recommendations{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding:12px 0}
   .card{padding:14px 14px 12px;border-radius:14px;margin-bottom:10px}
   .card-top{flex-wrap:wrap;gap:10px 14px}
