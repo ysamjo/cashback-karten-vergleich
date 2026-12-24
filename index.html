@@ -630,8 +630,8 @@ details.more summary:hover{color:var(--accent)}
   <p><strong>KI-Tools, Amazon und Lebensmittel</strong> — Anteile deines Umsatzes für KI-/Dev-Tools (z. B. ChatGPT, Claude, Cursor), Amazon.de und Lebensmittel/Supermärkte. Bonus-Kategorien sind bewusst auf diese drei beschränkt: <code>aiRate</code> (MiniPay: 5%), <code>amazonRate</code> (Amazon Visa: 1% statt 0,5% auf Amazon.de) und <code>groceryRate</code> (SumUp: 2% Supermärkte, im Monats-Cap enthalten). Ohne Angabe (0%) zählt nur die Basisrate. Im Kombinationsrechner darf eine Karte mit passender Kategorie-Rate bis zum Kategorie-Budget (Anteil × Gesamtumsatz) auf dieser Kategorie rechnen, der Rest zur Basisrate — so kann z. B. der Lebensmittel-Anteil gezielt auf SumUp liegen, während der übrige Umsatz auf einer anderen Karte läuft. Andere Sonderkategorien bleiben Hinweis, weil nicht einheitlich und nicht als feste Rate planbar: Bleap 3% Fahrten/Lieferdienste und 20% auf ausgewählte Abos, SumUp bis 5% bei teilnehmenden Händlern (nur Hinweis), MiniPay 5% auch auf Reisen, Instabank wechselnde Monatskategorie.</p>
   <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0% Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5%, Tria 1%, BitMart 1,3%) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Bei USD-Karten ohne explizite EUR→USD-FX-Gebühr (z. B. Wirex One, OKX) wird stattdessen der editierbare <em>Wechselkurs-Markt-Spread</em> (Default 0,2%) auf den Umsatz gerechnet; bei reinem USD-Stablecoin-Cashback ohne USD-Karte nur auf das Cashback. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49%), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5%), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7%, gewählter Szenario-Abschlag 3% (2025 lag die Volatilität bei 9,4%). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
-  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USDC-Familie (90% Wert) oder FUSE (100%) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
-  <p><strong>Solid</strong> — 3/4/5% auf die ersten 500/2.000/4.000 $ Monatsumsatz, danach 1%, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo, 12-Monats-FUSE-Lock oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (1,5 / 0,75 / 0%).</p>
+  <p><strong>Cashback-Währungen</strong> — Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI · Solid: USD/EUR/BTC (90% Wert) oder FUSE (100%, Standard) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
+  <p><strong>Solid</strong> — 3/4/5% auf die ersten 250/2.000/4.000 $ Monatsumsatz (Core seit 22.12.2026: 250 $ statt 500 $; ab 21.01.2027 Prime 1.250 $ / Ultra 3.000 $), danach 1%, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo (299 / 1.199 $/Jahr), 12-Monats-FUSE-Lock (250.000 / 1.000.000 FUSE) oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (2 / 0,75 / 0%). Cashback wahlweise in FUSE (100%, Standard) oder USD/EUR/BTC (90%), Abholung über „Claim rewards“ im Rewards-Tab.</p>
   <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0% = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375% (25% Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
   <div class="disclaimer">Alle Daten ohne Gewähr — Stand <span data-stand>17.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
@@ -1091,11 +1091,14 @@ const cards = [
     earn: "Earn: USD/EUR/FUSE-Vaults, variabel (soFUSE bis 20% APY); Yield Boost +2/+3% mit Prime/Ultra",
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
     // Cashback-Bänder in $ pro Monat, danach 1% — kein Monats-Cap (seit 09.12.2026)
+    // Core-Band seit 22.12.2026: 250 $ (vorher 500 $)
+    // Prime/Ultra-Bänder ab 21.01.2027: 1.250 / 3.000 $ (vorher 2.000 / 4.000 $)
     bands: {
-      Core: [{ upto: 500, rate: 0.03 }, { upto: Infinity, rate: 0.01 }],
+      Core: [{ upto: 250, rate: 0.03 }, { upto: Infinity, rate: 0.01 }],
       Prime: [{ upto: 2000, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
       Ultra: [{ upto: 4000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }],
     },
+    lastVerified: "2026-12-22",
     hasBands: true,
     perPurchaseCapUsd: 500, // ab 26.12.2026: je Einkauf nur 500 $ cashback-fähig
     perPurchaseCapFrom: "2026-12-26", // Datum, ab dem der Deckel je Einkauf gilt (ISO)
@@ -1118,24 +1121,25 @@ const cards = [
       { name: "Core", minBalanceEur: 0, rate: null, annualFee: 0 },
     ],
     tierChoice: true,
-    cashbackCurrency: "EURC (90% Wert)",
-    // Auszahlung in EURC (oder USDC/USDT/BTC): man bekommt nur 90% ausgezahlt
+    cashbackCurrency: "USD/EUR/BTC (90% Wert)",
+    // Auszahlung in USD/EUR/BTC: 90% Wert (10% gehen in den FUSE-Referral-Pool)
     cashbackFactor: 0.9,
-    // Cashback-Auszahlung wählbar: EURC (man bekommt nur 90%) oder
-    // FUSE (100% Wert, dafür Tokenrisiko-Abschlag auf das FUSE-Cashback)
+    // Cashback-Auszahlung wählbar (seit 09.12.2026): FUSE (Standard, 100% Wert,
+    // keine Gebühr, paid as FUSE on Base) oder USD/EUR/BTC (90% Wert);
+    // Auszahlung erst über „Claim rewards“ im Rewards-Tab
     payouts: [
-      { label: "EURC (90% Wert)", factor: 0.9, currency: "EURC (90% Wert)", note: "man bekommt nur 90% des Cashbacks ausgezahlt" },
-      { label: "FUSE (100%)", factor: 1, currency: "FUSE", note: "100% Wert in FUSE, dafür Tokenrisiko-Abschlag aufs Cashback" },
+      { label: "USD/EUR/BTC (90% Wert)", factor: 0.9, currency: "USD/EUR/BTC (90% Wert)", note: "USD/EUR als soUSD/soEURC, BTC als WBTC — 90% Wert (10% für den Referral-Pool)" },
+      { label: "FUSE (100%)", factor: 1, currency: "FUSE", note: "Standard, 100% Wert in FUSE (Base), dafür Tokenrisiko-Abschlag aufs Cashback" },
     ],
     monthlyCap: null, // kein Cap
     tokenLockPct: 0, // Lock nur über Varianten
     tokenName: null,
     annualFee: 0,
-    fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 1,5 / 0,75 / 0%
+    fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 2 / 0,75 / 0% (Core seit 22.12.2026: 2%, vorher 1,5%)
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
     interestNote: "Earn ~4,5%, aber nicht kartenverfügbar",
     funding: "SEPA 0,5% (Core), 0,25% (Prime), 0% (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1%",
-    notes: "Kein Monats-Cap; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); bei EURC-Auszahlung bekommt man nur 90% des Cashbacks (in FUSE 100%)",
+    notes: "Kein Monats-Cap; Core 3% nur auf die ersten 250 $/Monat (seit 22.12.2026), ab 21.01.2027 Prime 1.250 $ / Ultra 3.000 $; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); Cashback in FUSE 100% (Standard) oder USD/EUR/BTC 90%, Abholung über Claim rewards; FX vom $-Guthaben 2% / 0,75% / 0%; Swap 1% / 0,25% (0,5% ab 21.01.2027) / 0%",
     requiresSalary: false,
   },
   {
