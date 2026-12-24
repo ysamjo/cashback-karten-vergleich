@@ -170,6 +170,7 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .crypto-box-grid > .crypto-master{grid-column:1/-1;border-bottom:1px solid var(--line-soft);border-radius:0;padding-bottom:10px;margin-bottom:4px}
 .crypto-box-grid > .crypto-staking{grid-column:1/-1;margin-top:2px}
 .crypto-box-grid > .filter-note{margin:8px 0 0}
+.crypto-box-divider{margin:12px 0;padding-top:12px;border-top:1px solid var(--line-soft)}
 .salary-amount{display:inline-flex;align-items:center;gap:6px;justify-self:start}
 .salary-amount input[type="number"]{
   width:100px;padding:5px 9px;border:1px solid #cfd8d0;border-radius:8px;background:#fff;
@@ -539,7 +540,7 @@ details.more summary:hover{color:var(--accent)}
 
   <details class="crypto-box" id="otherFilterBox">
     <summary>
-      <span class="crypto-title">Sonstige Filter &amp; Annahmen</span>
+      <span class="crypto-title">Sonstige Filter &amp; erweiterte Annahmen</span>
       <span class="crypto-summary" id="otherSummary">Defaults aktiv</span>
     </summary>
     <div class="crypto-box-body">
@@ -552,16 +553,7 @@ details.more summary:hover{color:var(--accent)}
         <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestkapital nicht erfüllt)</em></label>
         <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
       </div>
-    </div>
-  </details>
-
-  <details class="crypto-box advanced-inputs" id="advancedInputsBox">
-    <summary>
-      <span class="crypto-title">Erweiterte Annahmen (Risiko, Steuern, Sonderfälle)</span>
-      <span class="crypto-summary">Defaults aktiv</span>
-    </summary>
-    <div class="crypto-box-body">
-    <div class="inputs">
+      <div class="inputs crypto-box-divider">
       <div class="input-group">
         <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
         <div class="value-row">
