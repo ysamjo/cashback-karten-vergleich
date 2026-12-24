@@ -832,3 +832,7 @@ test('Payout-Optionen: gemischte USD/EUR-Labels haben explizites usd-Flag', () =
   }
   assert.ok(!cards.some(c => c.name === 'Advanzia Mastercard Gold'), 'Advanzia ohne Cashback muss entfernt sein');
 });
+
+test('Karten ohne Cashback (Advanzia, TF Bank) sind entfernt', () => {
+  assert.ok(!cards.some(c => /Advanzia|TF Bank/.test(c.name)));
+});
