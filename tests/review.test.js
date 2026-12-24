@@ -753,6 +753,19 @@ test('Checkbox „Krypto halten möglich“: Standard an, aus => beide Dropdowns
   assert.ok(html.includes('.filter-select select:disabled{'), 'Disabled-Style fehlt');
 });
 
+test('Krypto-Filter in eigenem, einklappbarem Kasten mit Status-Pill', () => {
+  const m = html.match(/<details class="crypto-box" id="cryptoFilterBox">[\s\S]*?<\/details>/);
+  assert.ok(m, 'cryptoFilterBox details-Element fehlt');
+  const box = m[0];
+  assert.ok(!/^<details[^>]*\bopen\b/.test(box), 'Krypto-Box soll standardmäßig eingeklappt sein');
+  assert.ok(box.includes('id="cryptoSummary"'), 'Live-Status-Pill fehlt');
+  for (const id of ['holdCrypto', 'saleFilter', 'cashbackFilter', 'noStaking']) {
+    assert.ok(box.includes(`id="${id}"`), `${id} sollte in der Krypto-Box liegen`);
+  }
+  assert.ok(box.includes('DAC8-Meldung'), 'DAC8-Hinweis sollte in der Krypto-Box liegen');
+  assert.ok(html.includes("document.getElementById('cryptoSummary')"), 'Status-Pill wird nicht aktualisiert');
+});
+
 test('„Krypto halten möglich" aus: Coin-Risiko-Dropdowns und Token-Lock-Zeile entfallen', () => {
   assert.ok(html.includes('function cryptoHoldAllowed()'));
   assert.ok(html.includes("const showCrypto = cryptoHoldAllowed();"));
