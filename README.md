@@ -48,8 +48,9 @@ node --test tests/review.test.js
 | Wechselkurs-Markt-Spread (%) | Default 0,2 %; greift auf den Umsatz bei USD-Karten ohne explizite EUR→USD-FX-Gebühr bzw. nur aufs Cashback bei reinem USD-Stablecoin-Cashback |
 | Umwandlung Token→EUR (%) | Spread/Gebühr beim Verkauf von Token-Cashback, Default 1 % |
 | Steuer auf Token-Cashback (%) | Default 0 % (Kaufpreisminderung, Besteuerung erst auf Veräußerungsgewinn) |
-| Coin-Verkauf bei Zahlung | Filter: volatile Coins ausblenden, Stablecoins ausblenden oder beides (DAC8-Hinweis in der UI) |
-| Checkboxen | Steuerabzug Cashback (26,375 % bei Trade Republic/eToro), Startboni einrechnen, Cashback wieder ausgeben (Re-Spending), Ohne laufende Gebühren, Ohne Staking, Curve-tauglich, Nicht erreichbare Tarife anzeigen |
+| Coin-Verkauf bei Zahlung | Filter: Kryptocoins ausblenden, Stablecoins ausblenden oder beides (DAC8-Hinweis in der UI) |
+| Erhalt des Cashbacks | Filter mit denselben vier Optionen, aber auf die Auszahlungswährung bezogen (Kryptocoins wie ETHFI/CRO/XPL, Stablecoins wie USDC/USDT, beides) |
+| Checkboxen | Steuerabzug Cashback (26,375 % bei Trade Republic/eToro), Startboni einrechnen, Cashback wieder ausgeben (Re-Spending), Ohne laufende Gebühren, Ohne Staking (Token-Commitment ab 1 Monat, inkl. 30 Tage Cooldown), Curve-tauglich, Nicht erreichbare Tarife anzeigen |
 | Salary Match | Krak-Bonus auf das Netto-Gehalt (Mindestgehalt 2.500 €/Monat, max. 25.000 € anrechenbar, Cap 250 €/Monat bzw. 3.000 €/Jahr) |
 
 Alle Eingaben, Filter, Risiko-/Verkaufsauswahl und Combo-Optionen werden als URL-Parameter gespiegelt (z. B. `?portfolio=5000&spending=1500&riskProfile=conservative&q=N26`); nur vom Default abweichende Werte erscheinen in der Adresse. Beim Öffnen eines solchen Links werden die Einstellungen übernommen.

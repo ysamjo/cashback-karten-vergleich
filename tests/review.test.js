@@ -203,7 +203,7 @@ test('Filter: Dropdown Coin-Verkauf bei Zahlung plus DAC8-Hinweis (was/wann) ver
   for (const value of ['all', 'noCrypto', 'noStablecoin', 'strict']) {
     assert.ok(html.includes(`<option value="${value}"`), `Option ${value} fehlt`);
   }
-  assert.ok(html.includes('Volatile Coins ausblenden (BTC, ETH …)'));
+  assert.ok(html.includes('Kryptocoins ausblenden (BTC, ETH …)'));
   assert.ok(html.includes('Stablecoins ausblenden (USDC, EURC …)'));
   assert.ok(html.includes('Beide ausblenden (steuer-einfach)'));
   assert.ok(html.includes("document.getElementById('saleFilter').addEventListener('change', safeRender)"));
@@ -721,6 +721,20 @@ test('isHiddenByCashbackFilter: volatile Coins und Stablecoins getrennt ausblend
   assert.equal(isHiddenByCashbackFilter('strict', coin), true);
   assert.equal(isHiddenByCashbackFilter('strict', stable), true);
   assert.equal(isHiddenByCashbackFilter('strict', fiat), false);
+});
+
+test('Filter-Wording vereinheitlicht: beide Dropdowns „Alle Karten anzeigen“ + „Kryptocoins ausblenden“', () => {
+  assert.ok(html.includes('Kryptocoins ausblenden (BTC, ETHFI …)'));
+  assert.ok(!html.includes('Volatile Coins ausblenden'), 'alte Formulierung im Verkaufsfilter entfernt');
+  assert.ok(!html.includes('Alle Währungen anzeigen'), 'Cashback-Filter nutzt dieselbe Startoption');
+  const selects = html.match(/<select id="(saleFilter|cashbackFilter)">[\s\S]*?<\/select>/g) || [];
+  assert.equal(selects.length, 2, 'beide Dropdowns fehlen');
+  for (const s of selects) {
+    assert.ok(s.includes('<option value="all" selected>Alle Karten anzeigen</option>'), 'gleiche Startoption');
+    assert.ok(s.includes('<option value="noCrypto">Kryptocoins ausblenden'), 'gleiche Coin-Option');
+    assert.ok(s.includes('<option value="noStablecoin">Stablecoins ausblenden'), 'gleiche Stablecoin-Option');
+    assert.ok(s.includes('<option value="strict">Beide ausblenden'), 'gleiche Beide-Option');
+  }
 });
 
 test('Risiko-Hinweis sitzt in der Coin-Risiko-Spalte statt als Vollbreiten-Balken', () => {

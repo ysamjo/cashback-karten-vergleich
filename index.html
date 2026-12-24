@@ -575,21 +575,21 @@ details.more summary:hover{color:var(--accent)}
       <label for="saleFilter">Coin-Verkauf bei Zahlung</label>
       <select id="saleFilter">
         <option value="all" selected>Alle Karten anzeigen</option>
-        <option value="noCrypto">Volatile Coins ausblenden (BTC, ETH …)</option>
+        <option value="noCrypto">Kryptocoins ausblenden (BTC, ETH …)</option>
         <option value="noStablecoin">Stablecoins ausblenden (USDC, EURC …)</option>
         <option value="strict">Beide ausblenden (steuer-einfach)</option>
       </select>
-      <em>blendet Karten/Tarife aus, die bei der Zahlung volatile Coins verkaufen oder Stablecoins abbuchen — z. B. Solid (EUR-Bestand ist EURC)</em>
+      <em>blendet Karten/Tarife aus, die bei der Zahlung Kryptocoins verkaufen oder Stablecoins abbuchen — z. B. Solid (EUR-Bestand ist EURC)</em>
     </div>
     <div class="filter filter-select">
       <label for="cashbackFilter">Erhalt des Cashbacks</label>
       <select id="cashbackFilter">
-        <option value="all" selected>Alle Währungen anzeigen</option>
+        <option value="all" selected>Alle Karten anzeigen</option>
         <option value="noCrypto">Kryptocoins ausblenden (BTC, ETHFI …)</option>
         <option value="noStablecoin">Stablecoins ausblenden (USDC, USDT …)</option>
         <option value="strict">Beide ausblenden (nur EUR/Punkte)</option>
       </select>
-      <em>blendet Karten/Tarife aus, deren Cashback in volatilen Coins oder Stablecoins ausgezahlt wird — z. B. ether.fi (ETHFI), Tria (USDT)</em>
+      <em>blendet Karten/Tarife aus, die Cashback in Kryptocoins oder Stablecoins auszahlen — z. B. ether.fi (ETHFI), Tria (USDT)</em>
     </div>
     <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375% auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
     <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
@@ -637,7 +637,7 @@ details.more summary:hover{color:var(--accent)}
 
 <div class="footer">
   <p id="price-note"><strong>Token-Kurse</strong> — FUSE 0,006760 $ · ETHFI 0,355 $ · WPAY 0,955 $ · NEXO 0,525 $ · CRO 0,035500 $ · XPL 0,024360 $ (Stand 17.12.2026, Live-Abfrage läuft)</p>
-  <p><strong>Verkaufsfilter</strong> — Dropdown „Coin-Verkauf bei Zahlung“ (eine Auswahl statt Kombination, Standard „Alle Karten anzeigen“): „Volatile Coins ausblenden“ blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen (<code>sellsCrypto</code>), „Stablecoins ausblenden“ solche mit Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist; <code>sellsStablecoin</code>), „Beide ausblenden (steuer-einfach)“ beide zusammen. Cashback als Punkte/Coins ist kein Verkauf. <strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
+  <p><strong>Verkaufsfilter</strong> — Dropdown „Coin-Verkauf bei Zahlung“ (eine Auswahl statt Kombination, Standard „Alle Karten anzeigen“): „Kryptocoins ausblenden“ blendet Karten/Tarife aus, die volatile Coins (BTC, ETH …) für die Zahlung verkaufen (<code>sellsCrypto</code>), „Stablecoins ausblenden“ solche mit Stablecoins (USDC, USDT, EURC, EURx … — z. B. Solid, deren EUR-Bestand EURC ist; <code>sellsStablecoin</code>), „Beide ausblenden (steuer-einfach)“ beide zusammen. Cashback als Punkte/Coins ist kein Verkauf. <strong>Cashback-Filter</strong> — Dropdown „Erhalt des Cashbacks“ mit denselben vier Optionen, greift aber auf die Auszahlungswährung: „Kryptocoins ausblenden“ verbirgt Karten/Tarife, die in volatilen Coins auszahlen (ETHFI, CRO, XPL, BTC, NEXO, FUSE, OOB …), „Stablecoins ausblenden“ solche mit USDC, USDT, USDG, mUSD, EURC/EURx (auch COCA mit „Stablecoins (USD/EUR)“), „Beide ausblenden“ zeigt nur EUR, Punkte, Aktien/Sparplan. Maßgeblich ist die gewählte Auszahlungsoption — wer bei Solid auf EUR stellt, bleibt sichtbar. Klassifikation: <code>cashbackKind(row)</code>. <strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
   <p><strong>Ohne laufende Gebühren</strong> — blendet Tarife mit Abo oder Jahresgebühr aus. <strong>Ohne Staking</strong> — blendet Tarife mit Token-Commitment ab 1 Monat aus (Solid FUSE-Lock 12 Monate, Crypto.com CRO-Lock 12 Monate, Plasma One XPL-Lock 12 Monate, COCA mit Lock während der Mitgliedschaft und 30 Tagen Cooldown = 1 Monat). Kein Staking in diesem Sinn: ether.fi ETHFI (Stake ohne Lockup), Wirex WPAY und Nexo NEXO (Pflichtbestand, jederzeit verfügbar). ether.fi bucht Cashback erst nach einem 7-tägigen Lock als ETHFI ins Vault (manueller Claim ab 5 $) — das ist kein Staking, verlängert aber die Haltefrist.</p>
   <p><strong>Einzahlung</strong> — Weg, wie du Guthaben auf die Karte bringst, und dessen Kosten je Jahr. Nur bei geprüften Karten im Dropdown wählbar.</p>
   <p><strong>Anteil hohe Einkäufe am Umsatz</strong> — Anteil des Umsatzes, der auf Einkäufe über 500 € entfällt. Nur für Karten mit Deckel je Transaktion relevant (Solid: 500 $ ≈ 431 € ab 26.12.2026); hohe Einkäufe werden als 1.000-€-Einkäufe gerechnet, von denen nur die ersten 500 $ Cashback bringen.</p>
