@@ -1125,7 +1125,7 @@ const cards = [
     perPurchaseCapFrom: "2026-12-26", // Datum, ab dem der Deckel je Einkauf gilt (ISO)
     // Ab 21.01.2027: Prime-Band 2.000 → 1.250 $, Ultra 4.000 → 3.000 $
     bandChanges: [
-      { from: "2027-01-21", tiers: {
+      { from: "2027-01-21", note: "Prime 4% nur bis 1.250 $ statt 2.000 $, Ultra 5% bis 3.000 $ statt 4.000 $", tiers: {
         Prime: [{ upto: 1250, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
         Ultra: [{ upto: 3000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }],
       }},
