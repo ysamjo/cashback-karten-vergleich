@@ -2353,7 +2353,9 @@ const cards = [
     tiers: [
       { name: "Standard", minBalanceEur: 0, rate: 0 },
     ],
-    cashbackCurrency: "Kein Cashback (5 $ Startbonus, nicht eingerechnet)",
+    cashbackCurrency: "Kein Cashback",
+    bonusEur: 5 / EUR_USD,
+    bonusNote: "5 $ Willkommensbonus (einmalig)",
     monthlyCap: null,
     tokenLockPct: 0,
     tokenName: null,
@@ -2363,12 +2365,12 @@ const cards = [
     fxOnEur: true, // USD-Karte: EUR-Zahlungen sind Fremdwährung
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "Physische Visa-Debitkarte in USD; 0% Cashback, 5 $ Willkommensbonus (einmalig, nicht eingerechnet); einmalige Ausstellungsgebühr 100 $ (nicht erstattbar); 1,2% Fremdwährungsgebühr (EUR-Käufe auf USD-Karte), 1% Krypto-Umwandlungsgebühr beim Bezahlen; ATM 2% bis 10.000 $/Monat, darüber 3%; KYC mit Ausweis, Selfie und Adressnachweis; Apple/Google Pay",
+    notes: "Physische Visa-Debitkarte in USD; 0% Cashback, 5 $ Willkommensbonus (einmalig, in Jahr 1 eingerechnet); einmalige Ausstellungsgebühr 100 $ (nicht erstattbar); 1,2% Fremdwährungsgebühr (EUR-Käufe auf USD-Karte), 1% Krypto-Umwandlungsgebühr beim Bezahlen; ATM 2% bis 10.000 $/Monat, darüber 3%; KYC mit Ausweis, Selfie und Adressnachweis; Apple/Google Pay",
     requiresSalary: false,
     conditions: [
       "KYC mit Ausweis, Selfie und Adressnachweis vor Kartenwahl",
       "Ausstellung 100 $ einmalig, nicht erstattbar",
-      "0% Cashback; 5 $ Willkommensbonus einmalig (nicht eingerechnet)",
+      "0% Cashback; 5 $ Willkommensbonus einmalig",
       "Physische Karte nicht in jedem Land verfügbar",
     ],
     otherFees: {
@@ -4207,9 +4209,7 @@ function cardHtml(r, isBest) {
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
     r.annualFeeEur > 0 ? `<span class="neg">Abo −${eur0(r.annualFeeEur / 12)} €/Monat (${eur0(r.annualFeeEur)}/Jahr)</span>` : '',
-    r.issuanceFeeEur > 0 ? `<span class="neg">Ausstellung −${eur0(r.issuanceFeeEur)} einmalig (Jahr 1)</span>` : '',
     r.lockYieldNetEur > 0 ? `<span class="pos">Lock-Ertrag + ${eur0(r.lockYieldNetEur)}/J</span>` : '',
-    r.bonusEur > 0 ? `<span class="pos">Startbonus + ${eur0(r.bonusEur)}</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko −${eur0(r.riskTotalEur)}/J</span>` : '',
   ].filter(Boolean);
   const rateEqHtml = (m && m.spendEur > 0 && !r.unavailable) ? `<div class="rate-eq">
