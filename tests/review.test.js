@@ -753,13 +753,21 @@ test('Checkbox „Krypto halten möglich“: Standard an, aus => beide Dropdowns
   assert.ok(html.includes('.filter-select select:disabled{'), 'Disabled-Style fehlt');
 });
 
+test('„Krypto halten möglich" aus: Coin-Risiko-Dropdowns und Token-Lock-Zeile entfallen', () => {
+  assert.ok(html.includes('function cryptoHoldAllowed()'));
+  assert.ok(html.includes("const showCrypto = cryptoHoldAllowed();"));
+  assert.ok(html.includes('if (showCrypto && r.coinRisk && r.coinRisk.length) {'), 'Coin-Risiko-Selects nur mit Krypto');
+  assert.ok(html.includes('const lockVisibleHtml = showCrypto && r.tokenLockEur > 0'), 'Token-Lock-Zeile nur mit Krypto');
+  assert.ok(html.includes('const hasCoinRiskSelect = showCrypto && r.coinRisk && r.coinRisk.length > 0;'));
+});
+
 test('Risiko-Hinweis sitzt in der Coin-Risiko-Spalte statt als Vollbreiten-Balken', () => {
   // Der Kasten wird in den Select-Block des Coin-Risiko-Dropdowns eingesetzt
   assert.ok(html.includes("selects[last] = selects[last].replace(/<\\/div>$/, `${riskHintHtml}</div>`)"));
+  assert.ok(html.includes("riskHintHtml && !hasCoinRiskSelect ? riskHintHtml : ''"), 'Fallback ohne Coin-Risiko-Spalte');
   // Der alte Vollbreiten-Balken (breakdown breakdown-risk) ist entfernt
   assert.ok(!html.includes('breakdown breakdown-risk'), 'alter Vollbreiten-Risikobalken darf nicht mehr existieren');
-  // Fallback ohne Coin-Risiko-Dropdown (z. B. nur FX-Risiko) bleibt erhalten
-  assert.ok(html.includes("riskHintHtml && !(r.coinRisk && r.coinRisk.length) ? riskHintHtml : ''"));
+
 });
 
 test('Ohne Staking: Grenze 1 Monat, COCA (30 Tage Cooldown) fällt mit hinein', () => {

@@ -4213,7 +4213,15 @@ function hydrateDetails(detailsEl) {
   if (row) grid.innerHTML = cardDetailsHtml(row);
 }
 
+// "Krypto halten möglich" (Checkbox, Default an): aus => Coin-Risiko-Dropdowns und
+// Token-Lock-Zeile werden gar nicht erst gerendert (kein Coin, kein Coins-Risiko).
+function cryptoHoldAllowed() {
+  const el = document.getElementById('holdCrypto');
+  return !el || el.checked;
+}
+
 function cardHtml(r, isBest) {
+  const showCrypto = cryptoHoldAllowed();
   const neg = r.netY1 < 0;
   const isOpen = openCards.has(r.entryId || r.name);
 
@@ -4257,7 +4265,7 @@ function cardHtml(r, isBest) {
     if (r.payoutRiskEur > 0) shownPayoutRisk = true;
   }
 
-  if (r.coinRisk && r.coinRisk.length) {
+  if (showCrypto && r.coinRisk && r.coinRisk.length) {
     for (const c of r.coinRisk) {
       const ladder = [];
       for (let p = 0; p <= 100; p += 5) ladder.push(p);
@@ -4306,13 +4314,14 @@ function cardHtml(r, isBest) {
       ${!shownPayoutRisk && r.payoutRiskEur > 0 ? ` · ${riskCategoryLabel(r.cashbackToken)} Cashback <b>−${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)}%${r.cashbackToken ? ` ${r.cashbackToken}` : ''}${r.cashbackHoldingDays ? `, Haltefrist ${holdingPeriodLabel(r.cashbackHoldingDays)}` : ''})` : ''}
       ${!shownFxRisk && r.fxRiskEur > 0 ? ` · Währungsrisiko <b>−${eur0(r.fxRiskEur)}</b>` : ''}
       </span></div>` : '';
-  if (riskHintHtml && r.coinRisk && r.coinRisk.length && selects.length) {
+  const hasCoinRiskSelect = showCrypto && r.coinRisk && r.coinRisk.length > 0;
+  if (riskHintHtml && hasCoinRiskSelect && selects.length) {
     // In die Spalte des Coin-Risiko-Dropdowns einsetzen (letzter Select-Block)
     const last = selects.length - 1;
     selects[last] = selects[last].replace(/<\/div>$/, `${riskHintHtml}</div>`);
   }
 
-  const lockVisibleHtml = r.tokenLockEur > 0
+  const lockVisibleHtml = showCrypto && r.tokenLockEur > 0
     ? `<div class="lock-visible">
         <span><span class="k">${r.lockSymbol && r.lockMonths === 0 ? `${r.lockSymbol}-Pflicht` : `${r.lockSymbol || 'Token'}-Lock`}</span> <b>${fmtEur(r.tokenLockEur)}</b>${r.lockAmount && r.lockSymbol ? `<span class="sub">≈ ${FORMAT.int.format(Math.round(r.lockAmount))} ${r.lockSymbol}</span>` : ''}</span>
         <span class="sub">Haltefrist bis Umwandlung: <b>${holdingPeriodLabel(r.lockHoldingDays)}</b>${r.lockHoldingNote ? ` — ${r.lockHoldingNote}` : ''}${r.lockHoldingVolPct != null ? ` · Vol über Haltefrist ${FORMAT.vol.format(r.lockHoldingVolPct * 100)}%` : ''}</span>
@@ -4397,7 +4406,7 @@ function cardHtml(r, isBest) {
     </div>
 
     ${selects.length ? `<div class="selects">${selects.join('')}</div>` : ''}
-    ${riskHintHtml && !(r.coinRisk && r.coinRisk.length) ? riskHintHtml : ''}
+    ${riskHintHtml && !hasCoinRiskSelect ? riskHintHtml : ''}
 
     <details class="more" data-card="${r.entryId || r.cardName2}"${isOpen ? ' open' : ''}>
       <summary>Details &amp; Hinweise</summary>
