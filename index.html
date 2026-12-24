@@ -4277,8 +4277,15 @@ function render() {
   const counter = document.getElementById('row-count');
   if (counter) {
     const parts = [`${shown.length} von ${results.length} Tarifen`];
-    if (hiddenTax) parts.push(`${hiddenTax} wegen Verkaufsfilter ausgeblendet`);
-    if (hiddenCashback) parts.push(`${hiddenCashback} wegen Cashback-Filter ausgeblendet`);
+    const hiddenCrypto = hiddenTax + hiddenCashback;
+    if (hiddenTax && hiddenCashback) {
+      parts.push(`${hiddenCrypto} wegen Krypto-Filter ausgeblendet`);
+      counter.title = `Davon ${hiddenTax} wegen Verkaufsfilter, ${hiddenCashback} wegen Cashback-Filter`;
+    } else {
+      counter.removeAttribute('title');
+      if (hiddenTax) parts.push(`${hiddenTax} wegen Verkaufsfilter ausgeblendet`);
+      if (hiddenCashback) parts.push(`${hiddenCashback} wegen Cashback-Filter ausgeblendet`);
+    }
     if (hiddenFees) parts.push(`${hiddenFees} mit laufenden Gebühren`);
     if (hiddenStaking) parts.push(`${hiddenStaking} mit Staking ab 1 Monat`);
     if (hiddenCurve) parts.push(`${hiddenCurve} ohne Cashback über Curve oder nicht hinterlegbar`);
