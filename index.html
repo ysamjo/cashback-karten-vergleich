@@ -89,19 +89,8 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .input-group input[type="number"]:focus{outline:none;background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .unit{font-size:.9rem;font-weight:550;color:var(--muted);flex:none}
 .input-group .hint{font-size:.82rem;color:var(--muted);margin-top:7px;line-height:1.45;overflow-wrap:anywhere}
-.advanced-inputs{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:12px}
-.advanced-inputs summary{
-  cursor:pointer;font-weight:550;font-size:.86rem;color:var(--accent);list-style:none;
-  display:inline-flex;align-items:center;gap:8px;padding:4px 0;border-radius:6px;user-select:none;
-}
-.advanced-inputs summary::-webkit-details-marker{display:none}
-.advanced-inputs summary::before{
-  content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
-  transform:rotate(-45deg);transition:transform .15s;margin-top:-2px;flex:none;
-}
-.advanced-inputs[open] summary::before{transform:rotate(45deg);margin-top:2px}
-.advanced-inputs summary:hover{text-decoration:underline;text-underline-offset:2px}
-.advanced-inputs[open] summary{margin-bottom:14px}
+.advanced-inputs{margin-top:0;border-top:0;padding-top:0}
+.advanced-inputs .inputs{margin-top:0}
 .input-group select,.cond-select,.combo-field select,.filter-select select{
   padding:9px 30px 9px 11px;border:1px solid #cfd8d0;border-radius:var(--radius-sm);
   font-size:.9rem;font-family:inherit;background-color:#fbfcfa;color:var(--ink);cursor:pointer;
@@ -115,7 +104,7 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .input-group select:focus,.cond-select:focus,.combo-field select:focus,.filter-select select:focus{outline:none;background-color:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 /* Filter */
-.filters-block{margin-top:18px;padding-top:15px;border-top:1px solid var(--line-soft)}
+.filters-block{margin-top:18px;padding-top:15px;border-top:1px solid var(--line-soft);display:grid;gap:8px}
 .filters-title{font-size:.82rem;font-weight:550;color:var(--muted);margin-bottom:8px}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .filter-note{grid-column:1/-1;margin:6px 9px 0;padding:8px 10px;border-left:3px solid #c08a2e;background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:.8rem;line-height:1.5;color:#775616}
@@ -154,7 +143,7 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .filter.is-off > span:not(.salary-amount),.filter.is-off > em{color:#9a978f}
 /* Krypto-Filter in eigenem, einklappbarem Kasten */
 .crypto-box{
-  margin:2px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  margin:0;border:1px solid var(--line);border-radius:var(--radius-sm);
   background:var(--surface-soft);overflow:hidden;
 }
 .crypto-box summary{
@@ -420,8 +409,7 @@ details.more summary:hover{color:var(--accent)}
   .input-group input[type="number"]{padding:7px 9px;font-size:1.12rem;border-radius:9px}
   .input-group select,.cond-select,.combo-field select,.filter-select select{font-size:.86rem;padding-top:8px;padding-bottom:8px}
   .input-group .hint{font-size:.78rem;line-height:1.4;margin-top:5px}
-  .advanced-inputs{margin-top:12px;padding-top:10px}
-  .advanced-inputs summary{font-size:.82rem;min-height:44px}
+  .advanced-inputs{margin-top:0;padding-top:0}
   .filters-block{margin-top:12px;padding-top:10px}
   .filters-title{font-size:.78rem;margin-bottom:4px}
   .filters{grid-template-columns:1fr;gap:0}
@@ -516,8 +504,65 @@ details.more summary:hover{color:var(--accent)}
     </div>
   </div>
 
-  <details class="advanced-inputs">
-    <summary>Erweiterte Annahmen (Risiko, Steuern, Sonderfälle — Defaults aktiv)</summary>
+  <div class="filters-block">
+  <details class="crypto-box" id="cryptoFilterBox">
+    <summary>
+      <span class="crypto-title">Krypto-Filter &amp; DAC8</span>
+      <span class="crypto-summary" id="cryptoSummary">Alle erlaubt</span>
+    </summary>
+    <div class="crypto-box-body">
+      <div class="crypto-box-grid">
+        <label class="filter crypto-master"><input type="checkbox" id="holdCrypto" checked> <span>Krypto halten möglich</span><em>aus = nichts mit Coins: beide Dropdowns stehen fest auf „Beide ausblenden" und sind ausgegraut (nur EUR, Punkte, Aktien/Sparplan)</em></label>
+        <div class="filter filter-select" id="saleFilterBox">
+          <label for="saleFilter">Coin-Verkauf bei Zahlung</label>
+          <select id="saleFilter">
+            <option value="all" selected>Alle Karten anzeigen</option>
+            <option value="noCrypto">Kryptocoins ausblenden (BTC, ETH …)</option>
+            <option value="noStablecoin">Stablecoins ausblenden (USDC, EURC …)</option>
+            <option value="strict">Beide ausblenden (steuer-einfach)</option>
+          </select>
+          <em>blendet Karten/Tarife aus, die bei der Zahlung Kryptocoins verkaufen oder Stablecoins abbuchen — z. B. Solid (EUR-Bestand ist EURC)</em>
+        </div>
+        <div class="filter filter-select" id="cashbackFilterBox">
+          <label for="cashbackFilter">Erhalt des Cashbacks</label>
+          <select id="cashbackFilter">
+            <option value="all" selected>Alle Karten anzeigen</option>
+            <option value="noCrypto">Kryptocoins ausblenden (BTC, ETHFI …)</option>
+            <option value="noStablecoin">Stablecoins ausblenden (USDC, USDT …)</option>
+            <option value="strict">Beide ausblenden (nur EUR/Punkte)</option>
+          </select>
+          <em>blendet Karten/Tarife aus, die Cashback in Kryptocoins oder Stablecoins auszahlen — z. B. ether.fi (ETHFI), Tria (USDT)</em>
+        </div>
+        <label class="filter crypto-staking" id="noStakingBox"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment ab 1 Monat (Lock/Stake gebunden, inkl. 30 Tage Cooldown)</em></label>
+        <p class="filter-note"><strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="crypto-box" id="otherFilterBox">
+    <summary>
+      <span class="crypto-title">Sonstige Filter &amp; Annahmen</span>
+      <span class="crypto-summary" id="otherSummary">Defaults aktiv</span>
+    </summary>
+    <div class="crypto-box-body">
+      <div class="filters">
+        <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375% auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
+        <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
+        <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
+        <label class="filter"><input type="checkbox" id="noFees"> <span>Ohne laufende Gebühren</span><em>kein Abo / keine Jahresgebühr</em></label>
+        <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1%)</a></em></label>
+        <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestkapital nicht erfüllt)</em></label>
+        <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
+      </div>
+    </div>
+  </details>
+
+  <details class="crypto-box advanced-inputs" id="advancedInputsBox">
+    <summary>
+      <span class="crypto-title">Erweiterte Annahmen (Risiko, Steuern, Sonderfälle)</span>
+      <span class="crypto-summary">Defaults aktiv</span>
+    </summary>
+    <div class="crypto-box-body">
     <div class="inputs">
       <div class="input-group">
         <label for="highshare">Anteil hohe Einkäufe am Umsatz</label>
@@ -606,52 +651,8 @@ details.more summary:hover{color:var(--accent)}
         <div class="hint">0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit. Die steuerliche Behandlung (z. B. Kaufpreisminderung vs. Zufluss, § 23 EStG nur auf den Gewinn beim Verkauf) und ein späterer Verkauf sind gesondert zu beurteilen. Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
       </div>
     </div>
-  </details>
-
-  <div class="filters-block">
-  <div class="filters-title">Annahmen &amp; Filter</div>
-  <details class="crypto-box" id="cryptoFilterBox">
-    <summary>
-      <span class="crypto-title">Krypto-Filter &amp; DAC8</span>
-      <span class="crypto-summary" id="cryptoSummary">Alle erlaubt</span>
-    </summary>
-    <div class="crypto-box-body">
-      <div class="crypto-box-grid">
-        <label class="filter crypto-master"><input type="checkbox" id="holdCrypto" checked> <span>Krypto halten möglich</span><em>aus = nichts mit Coins: beide Dropdowns stehen fest auf „Beide ausblenden" und sind ausgegraut (nur EUR, Punkte, Aktien/Sparplan)</em></label>
-        <div class="filter filter-select" id="saleFilterBox">
-          <label for="saleFilter">Coin-Verkauf bei Zahlung</label>
-          <select id="saleFilter">
-            <option value="all" selected>Alle Karten anzeigen</option>
-            <option value="noCrypto">Kryptocoins ausblenden (BTC, ETH …)</option>
-            <option value="noStablecoin">Stablecoins ausblenden (USDC, EURC …)</option>
-            <option value="strict">Beide ausblenden (steuer-einfach)</option>
-          </select>
-          <em>blendet Karten/Tarife aus, die bei der Zahlung Kryptocoins verkaufen oder Stablecoins abbuchen — z. B. Solid (EUR-Bestand ist EURC)</em>
-        </div>
-        <div class="filter filter-select" id="cashbackFilterBox">
-          <label for="cashbackFilter">Erhalt des Cashbacks</label>
-          <select id="cashbackFilter">
-            <option value="all" selected>Alle Karten anzeigen</option>
-            <option value="noCrypto">Kryptocoins ausblenden (BTC, ETHFI …)</option>
-            <option value="noStablecoin">Stablecoins ausblenden (USDC, USDT …)</option>
-            <option value="strict">Beide ausblenden (nur EUR/Punkte)</option>
-          </select>
-          <em>blendet Karten/Tarife aus, die Cashback in Kryptocoins oder Stablecoins auszahlen — z. B. ether.fi (ETHFI), Tria (USDT)</em>
-        </div>
-        <label class="filter crypto-staking" id="noStakingBox"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment ab 1 Monat (Lock/Stake gebunden, inkl. 30 Tage Cooldown)</em></label>
-        <p class="filter-note"><strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
-      </div>
     </div>
   </details>
-  <div class="filters">
-    <label class="filter"><input type="checkbox" id="cashtax" checked> <span>Steuerabzug auf Cashback</span><em>26,375% auf TR-Saveback &amp; eToro-StockBack (aus, wenn Sparerpauschbetrag frei)</em></label>
-    <label class="filter"><input type="checkbox" id="startbonus" checked> <span>Startboni einrechnen</span><em>einmalige Willkommensprämien zählen mit in die Jahressumme</em></label>
-    <label class="filter"><input type="checkbox" id="reSpend" checked> <span>Cashback wieder ausgeben</span><em>Re-Spending über die Karte (r/(1−r) bis Cap; nicht bei Lock/Sparplan/Punkten)</em></label>
-    <label class="filter"><input type="checkbox" id="noFees"> <span>Ohne laufende Gebühren</span><em>kein Abo / keine Jahresgebühr</em></label>
-    <label class="filter"><input type="checkbox" id="curveOnly"> <span>Curve-tauglich</span><em>Cashback auch über Curve · <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">Curve testen ↗ (Ref, 30 Tage 1%)</a></em></label>
-    <label class="filter"><input type="checkbox" id="showIneligible"> <span>Nicht erreichbare Tarife anzeigen</span><em>ausgegraut, nicht im Ranking (Mindestkapital nicht erfüllt)</em></label>
-    <label class="filter"><input type="checkbox" id="salary" checked> <span>Salary Match</span><span class="salary-amount"><input type="number" id="salaryAmount" value="0" min="0" max="20000" step="100" aria-label="Netto-Gehalt pro Monat in Euro"><span class="unit">€/Monat</span></span><em>Netto-Gehalt auf Krak (Bonus): 0,25–1%, ab 2.500 €, max. 250 €/Monat</em></label>
-  </div>
   </div>
 </section>
 
@@ -4007,6 +4008,24 @@ function render() {
   }
   const curveOnly = isChecked('curveOnly');
   const showIneligible = isChecked('showIneligible');
+  const otherSummaryEl = document.getElementById('otherSummary');
+  if (otherSummaryEl) {
+    const otherParts = [];
+    if (cashbackTax === 0) otherParts.push('ohne Steuerabzug');
+    if (!includeBonus) otherParts.push('ohne Startboni');
+    if (!reSpend) otherParts.push('ohne Re-Spending');
+    if (noFees) otherParts.push('ohne Gebühren');
+    if (curveOnly) otherParts.push('Curve-tauglich');
+    if (showIneligible) otherParts.push('inkl. nicht erreichbare');
+    if (salary && salaryAmount > 0) otherParts.push(`Gehalt ${eur0(salaryAmount)}`);
+    if (otherParts.length) {
+      otherSummaryEl.textContent = otherParts.join(' · ');
+      otherSummaryEl.className = 'crypto-summary is-restricted';
+    } else {
+      otherSummaryEl.textContent = 'Defaults aktiv';
+      otherSummaryEl.className = 'crypto-summary';
+    }
+  }
   const riskProfile = currentRiskProfile();
   const fxRisk = scaleRiskInputPct(fxRiskInput, riskProfile);
   const sharesCheck = validateSpendingShares({ aiShare, amazonShare, groceryShare });

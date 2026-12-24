@@ -771,6 +771,18 @@ test('Krypto-Filter in eigenem, einklappbarem Kasten mit Status-Pill', () => {
   assert.ok(html.includes('stakingEl.checked = stakingEl.dataset.prev === \'true\';'), 'vorheriger Staking-Status wird wiederhergestellt');
 });
 
+test('Alle drei Filter-/Annahmen-Kästen auf einer Ebene, eingeklappt und gleich gestaltet', () => {
+  for (const id of ['cryptoFilterBox', 'otherFilterBox', 'advancedInputsBox']) {
+    const re = new RegExp(`<details class="crypto-box[^"]*" id="${id}">`);
+    assert.ok(re.test(html), `${id} sollte als gleich gestalteter .crypto-box Kasten eingeklappt sein`);
+  }
+  const idxCrypto = html.indexOf('id="cryptoFilterBox"');
+  const idxOther = html.indexOf('id="otherFilterBox"');
+  const idxAdv = html.indexOf('id="advancedInputsBox"');
+  assert.ok(idxCrypto > 0 && idxCrypto < idxOther && idxOther < idxAdv, 'Reihenfolge: Krypto, Sonstige, Erweiterte');
+  assert.ok(html.includes("document.getElementById('otherSummary')"), 'otherSummary wird nicht aktualisiert');
+});
+
 test('„Krypto halten möglich" aus: Coin-Risiko-Dropdowns und Token-Lock-Zeile entfallen', () => {
   assert.ok(html.includes('function cryptoHoldAllowed()'));
   assert.ok(html.includes("const showCrypto = cryptoHoldAllowed();"));
