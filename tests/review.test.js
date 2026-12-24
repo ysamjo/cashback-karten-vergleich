@@ -28,6 +28,7 @@ vm.runInContext(
 );
 const {
   isEligible, getBestCard, getRecommendations, isHiddenBySaleFilter, breakEvenTokenDrop,
+  cashbackKind, isHiddenByCashbackFilter,
   generateLockScenarios, calculateLongTermReturns, calculateReturnMetrics,
   validateSpendingShares, categoryAdjustedRate, debounce, readNumber, fmtEur, fmtPct,
   calculateRiskDiscount, scaleRiskInputPct, calcFxMarketSpread,
@@ -481,7 +482,9 @@ test('Wechselkurs-Markt-Spread Eingabefeld und Verdrahtung vorhanden', () => {
 test('Risikoprofil-Select und Ineligible-Filter vorhanden, kein Sortier-Select', () => {
   assert.ok(html.includes('id="riskProfile"'));
   assert.ok(html.includes('<label for="riskProfile">Coin-Risiko</label>'));
-  assert.ok(html.includes('Risikoabschlag · fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko'));
+  assert.ok(html.includes('class="risk-hint"'), 'Risiko-Hinweis-Kasten fehlt');
+  assert.ok(html.includes('Szenario-Summe Risikoabschlag (fiktiver Wertverlust aus dem gewählten Coin-Risiko'));
+  assert.ok(html.includes('<span class="risk-hint-tag">Hinweis</span>'));
   assert.ok(html.includes('id="showIneligible"'));
   assert.ok(html.includes('getBestCard(shown)'));
   assert.ok(!html.includes('id="sort"'), 'Sortier-Select ist entfernt');
@@ -687,6 +690,71 @@ test('Karten: SumUp Lebensmittel-Rate (2%) modelliert', () => {
 });
 test('Default: Anteil Lebensmittel 20%', () => {
   assert.ok(html.includes('id="groceryshare" value="20"'));
+});
+
+test('isHiddenByCashbackFilter: volatile Coins und Stablecoins getrennt ausblendbar', () => {
+  assert.ok(html.includes("const CASHBACK_FILTERS = ['all', 'noCrypto', 'noStablecoin', 'strict']"));
+  // Klassifikation aus der Zeilen-Währung (vm-Objekte -> einfache Arrays)
+  const kind = r => { const k = cashbackKind(r); return [k.cryptoCoin, k.stablecoin]; };
+  assert.deepEqual(kind({ cashbackCurrency: 'ETHFI' }), [true, false]);
+  assert.deepEqual(kind({ cashbackCurrency: 'USDT' }), [false, true]);
+  assert.deepEqual(kind({ cashbackCurrency: 'USDC/BTC/Gold/US-Aktien (wahlweise)' }), [true, true]);
+  assert.deepEqual(kind({ cashbackCurrency: 'EUR (Cashback)' }), [false, false]);
+  assert.deepEqual(kind({ cashbackCurrency: 'Punkte (1 P. = 1 ct)' }), [false, false]);
+  assert.deepEqual(kind({ cashbackCurrency: 'Sparplan (Wertpapiere)' }), [false, false]);
+  assert.deepEqual(kind({ cashbackCurrency: 'Aktien (StockBack)', cashbackToken: 'AKTIEN' }), [false, false]);
+  assert.deepEqual(kind({ cashbackCurrency: 'USD (Karten-Gutschrift)' }), [false, false]);
+  assert.deepEqual(kind({ cashbackCurrency: 'Stablecoins (USD/EUR)' }), [false, true]);
+  // Token-Symbol schlägt die Anzeige-Währung
+  assert.deepEqual(kind({ cashbackCurrency: 'Coin', cashbackToken: 'CRO' }), [true, false]);
+  // Filter
+  const coin = { cashbackCurrency: 'ETHFI' };
+  const stable = { cashbackCurrency: 'USDT' };
+  const fiat = { cashbackCurrency: 'EUR (Cashback)' };
+  for (const f of ['all', undefined, 'quatsch']) {
+    for (const r of [coin, stable, fiat]) assert.equal(isHiddenByCashbackFilter(f, r), false);
+  }
+  assert.equal(isHiddenByCashbackFilter('noCrypto', coin), true);
+  assert.equal(isHiddenByCashbackFilter('noCrypto', stable), false);
+  assert.equal(isHiddenByCashbackFilter('noStablecoin', stable), true);
+  assert.equal(isHiddenByCashbackFilter('noStablecoin', coin), false);
+  assert.equal(isHiddenByCashbackFilter('strict', coin), true);
+  assert.equal(isHiddenByCashbackFilter('strict', stable), true);
+  assert.equal(isHiddenByCashbackFilter('strict', fiat), false);
+});
+
+test('Risiko-Hinweis sitzt in der Coin-Risiko-Spalte statt als Vollbreiten-Balken', () => {
+  // Der Kasten wird in den Select-Block des Coin-Risiko-Dropdowns eingesetzt
+  assert.ok(html.includes("selects[last] = selects[last].replace(/<\\/div>$/, `${riskHintHtml}</div>`)"));
+  // Der alte Vollbreiten-Balken (breakdown breakdown-risk) ist entfernt
+  assert.ok(!html.includes('breakdown breakdown-risk'), 'alter Vollbreiten-Risikobalken darf nicht mehr existieren');
+  // Fallback ohne Coin-Risiko-Dropdown (z. B. nur FX-Risiko) bleibt erhalten
+  assert.ok(html.includes("riskHintHtml && !(r.coinRisk && r.coinRisk.length) ? riskHintHtml : ''"));
+});
+
+test('Ohne Staking: Grenze 1 Monat, COCA (30 Tage Cooldown) fällt mit hinein', () => {
+  assert.ok(html.includes('const STAKING_MIN_MONTHS = 1'), 'Staking-Grenze 1 Monat');
+  assert.ok(html.includes('r.lockMonths >= STAKING_MIN_MONTHS'), 'Filter nutzt die 1-Monats-Grenze');
+  const coca = cards.find(c => c.name === 'COCA');
+  assert.ok(coca, 'COCA fehlt');
+  const cocaLocks = coca.variants.filter(v => v.lock || v.lockMonths != null);
+  assert.ok(cocaLocks.length >= 4, 'COCA-Lock-Tarife fehlen');
+  for (const v of cocaLocks) {
+    const months = v.lockMonths != null ? v.lockMonths : (v.lock.lockMonths || 0);
+    assert.ok(months >= 1, `COCA ${v.tier}: Lock-Monate ${months}`);
+  }
+  assert.equal(coca.variants.find(v => v.tier === 'Starter').lock, undefined, 'COCA Starter bleibt ohne Lock');
+  // Pflichtbestände ohne Lockup bleiben draußen
+  for (const name of ['Nexo', 'Wirex One', 'ether.fi']) {
+    const c = cards.find(x => x.name === name);
+    assert.ok(c, `${name} fehlt`);
+    const months = (c.tiers || []).flatMap(t => [t.lockMonths || 0, (t.lock && t.lock.lockMonths) || 0])
+      .concat((c.variants || []).map(v => v.lockMonths || 0));
+    assert.ok(months.every(m => m < 1), `${name} sollte ohne Lockup bleiben`);
+  }
+  // 12-Monats-Locks bleiben erfasst
+  const solid = cards.find(c => c.name === 'Solid');
+  assert.ok(solid.tiers.some(t => (t.paths || []).some(p => p.lock && p.lock.lockMonths >= 1)));
 });
 
 test('Karten: Krypto- und Stablecoin-Verkauf getrennt markiert', () => {
