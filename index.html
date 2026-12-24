@@ -171,6 +171,8 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .crypto-box-grid > .crypto-staking{grid-column:1/-1;margin-top:2px}
 .crypto-box-grid > .filter-note{margin:8px 0 0}
 .crypto-box-divider{margin:12px 0;padding-top:12px;border-top:1px solid var(--line-soft)}
+.crypto-inputs.is-off label,.crypto-inputs.is-off .hint,.crypto-inputs.is-off .unit{color:#9a978f}
+.crypto-inputs.is-off input:disabled,.crypto-inputs.is-off select:disabled{background:#f2f1ed;color:#9a978f;cursor:not-allowed}
 .salary-amount{display:inline-flex;align-items:center;gap:6px;justify-self:start}
 .salary-amount input[type="number"]{
   width:100px;padding:5px 9px;border:1px solid #cfd8d0;border-radius:8px;background:#fff;
@@ -535,6 +537,46 @@ details.more summary:hover{color:var(--accent)}
         <label class="filter crypto-staking" id="noStakingBox"><input type="checkbox" id="noStaking"> <span>Ohne Staking</span><em>kein Token-Commitment ab 1 Monat (Lock/Stake gebunden, inkl. 30 Tage Cooldown)</em></label>
         <p class="filter-note"><strong>DAC8-Meldung:</strong> Kryptoanbieter melden für 2026 erstmals Name, Adresse, Steuer-ID und Geburtsdatum sowie je Coin aggregiert Käufe, Verkäufe, Tausch, Bezahlen mit Krypto und Transfers (inkl. Staking, Mining, Airdrops). Deutsche Anbieter: bis 31.07.2027 ans BZSt; EU-Austausch bis 30.09.2027. Die Meldung selbst löst keine Steuer aus.</p>
       </div>
+      <div class="inputs crypto-box-divider crypto-inputs" id="cryptoInputsBox">
+        <div class="input-group">
+          <label for="slippage">Slippage Krypto-Einzahlung</label>
+          <div class="value-row">
+            <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
+            <span class="unit">%</span>
+          </div>
+          <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0%</div>
+        </div>
+        <div class="input-group">
+          <label for="riskProfile">Coin-Risiko</label>
+          <div class="value-row">
+            <select id="riskProfile" aria-label="Coin-Risiko">
+              <option value="none">Ohne Abschlag (0%)</option>
+              <option value="optimistic">Optimistisch (Vol × 0,25)</option>
+              <option value="balanced" selected>Ausgewogen (Vol × 0,50)</option>
+              <option value="conservative">Vorsichtig (Vol × 0,75)</option>
+              <option value="stress">Stress (Vol × 1,00)</option>
+              <option value="custom">Individuell (Dropdowns je Karte)</option>
+            </select>
+          </div>
+          <div class="hint">Bewusst gewählter Szenariofaktor auf die gemessene Volatilität (Token und FX) — keine Verlustprognose. Eigene Dropdowns je Karte haben Vorrang.</div>
+        </div>
+        <div class="input-group">
+          <label for="tokenconv">Umwandlung Token→EUR</label>
+          <div class="value-row">
+            <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
+            <span class="unit">%</span>
+          </div>
+          <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1% (Spanne 0,5–2% je Börse)</div>
+        </div>
+        <div class="input-group">
+          <label for="tokentax">Steuer auf Token-Cashback</label>
+          <div class="value-row">
+            <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
+            <span class="unit">%</span>
+          </div>
+          <div class="hint">0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit. Die steuerliche Behandlung (z. B. Kaufpreisminderung vs. Zufluss, § 23 EStG nur auf den Gewinn beim Verkauf) und ein späterer Verkauf sind gesondert zu beurteilen. Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
+        </div>
+      </div>
     </div>
   </details>
 
@@ -587,14 +629,6 @@ details.more summary:hover{color:var(--accent)}
         <div class="hint">Anteil deines Umsatzes für Lebensmittel/Supermärkte — Bonus nur bei Karten mit Lebensmittel-Rate (SumUp: 2% Supermärkte, im Monats-Cap enthalten)</div>
       </div>
       <div class="input-group">
-        <label for="slippage">Slippage Krypto-Einzahlung</label>
-        <div class="value-row">
-          <input type="number" id="slippage" value="0.2" min="0" max="100" step="0.1">
-          <span class="unit">%</span>
-        </div>
-        <div class="hint">Spread beim Kryptokauf für die Einzahlung — nur bei Einzahlungsweg Krypto; vorhandene Coins überweisen = 0%</div>
-      </div>
-      <div class="input-group">
         <label for="fxrisk">Währungsrisiko USD</label>
         <div class="value-row">
           <input type="number" id="fxrisk" value="3" min="0" max="100" step="1">
@@ -609,36 +643,6 @@ details.more summary:hover{color:var(--accent)}
           <span class="unit">%</span>
         </div>
         <div class="hint">Realer Wechselkurs-/Markt-Spread bei EUR↔USD-Umwandlung — greift auf den gesamten Umsatz bei USD-Karten ohne explizite EUR→USD-FX-Gebühr (z. B. Wirex One, OKX) bzw. nur aufs Cashback bei USD-Stablecoin-Cashback ohne USD-Karte (z. B. Bleap USDC, Bybit USDC). Nicht doppelt bei MiniPay, Tria, BitMart, Bitget oder Oobit. Default 0,2% (typ. Spanne 0,1–0,5%)</div>
-      </div>
-      <div class="input-group">
-        <label for="riskProfile">Coin-Risiko</label>
-        <div class="value-row">
-          <select id="riskProfile" aria-label="Coin-Risiko">
-            <option value="none">Ohne Abschlag (0%)</option>
-            <option value="optimistic">Optimistisch (Vol × 0,25)</option>
-            <option value="balanced" selected>Ausgewogen (Vol × 0,50)</option>
-            <option value="conservative">Vorsichtig (Vol × 0,75)</option>
-            <option value="stress">Stress (Vol × 1,00)</option>
-            <option value="custom">Individuell (Dropdowns je Karte)</option>
-          </select>
-        </div>
-        <div class="hint">Bewusst gewählter Szenariofaktor auf die gemessene Volatilität (Token und FX) — keine Verlustprognose. Eigene Dropdowns je Karte haben Vorrang.</div>
-      </div>
-      <div class="input-group">
-        <label for="tokenconv">Umwandlung Token→EUR</label>
-        <div class="value-row">
-          <input type="number" id="tokenconv" value="1" min="0" max="100" step="0.1">
-          <span class="unit">%</span>
-        </div>
-        <div class="hint">Spread/Gebühr beim Verkauf des Cashback-Tokens in Euro — greift nur bei Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE). Default 1% (Spanne 0,5–2% je Börse)</div>
-      </div>
-      <div class="input-group">
-        <label for="tokentax">Steuer auf Token-Cashback</label>
-        <div class="value-row">
-          <input type="number" id="tokentax" value="0" min="0" max="100" step="1">
-          <span class="unit">%</span>
-        </div>
-        <div class="hint">0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit. Die steuerliche Behandlung (z. B. Kaufpreisminderung vs. Zufluss, § 23 EStG nur auf den Gewinn beim Verkauf) und ein späterer Verkauf sind gesondert zu beurteilen. Persönlichen Satz eintragen, wenn der Zufluss als Einkünfte behandelt wird</div>
       </div>
     </div>
     </div>
@@ -3970,6 +3974,14 @@ function render() {
   }
   const noStakingBox = document.getElementById('noStakingBox');
   if (noStakingBox) noStakingBox.classList.toggle('is-off', !holdCrypto);
+  const cryptoInputsBox = document.getElementById('cryptoInputsBox');
+  if (cryptoInputsBox) {
+    cryptoInputsBox.classList.toggle('is-off', !holdCrypto);
+    for (const id of ['slippage', 'riskProfile', 'tokenconv', 'tokentax']) {
+      const el = document.getElementById(id);
+      if (el) el.disabled = !holdCrypto;
+    }
+  }
   const noStaking = !holdCrypto ? true : isChecked('noStaking');
   const cryptoSummaryEl = document.getElementById('cryptoSummary');
   if (cryptoSummaryEl) {

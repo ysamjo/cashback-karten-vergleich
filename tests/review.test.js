@@ -777,11 +777,17 @@ test('Zwei gleich gestaltete, eingeklappte Kästen: Krypto-Filter und zusammenge
     assert.ok(re.test(html), `${id} sollte als gleich gestalteter .crypto-box Kasten eingeklappt sein`);
   }
   assert.ok(!html.includes('id="advancedInputsBox"'), 'advancedInputsBox sollte in otherFilterBox zusammengefasst sein');
+  const mc = html.match(/<details class="crypto-box" id="cryptoFilterBox">[\s\S]*?<\/details>/);
+  assert.ok(mc, 'cryptoFilterBox fehlt');
+  for (const id of ['slippage', 'riskProfile', 'tokenconv', 'tokentax']) {
+    assert.ok(mc[0].includes(`id="${id}"`), `${id} sollte in cryptoFilterBox liegen`);
+  }
   const m = html.match(/<details class="crypto-box" id="otherFilterBox">[\s\S]*?<\/details>/);
   assert.ok(m, 'otherFilterBox fehlt');
-  for (const id of ['cashtax', 'noFees', 'highshare', 'riskProfile', 'tokentax']) {
+  for (const id of ['cashtax', 'noFees', 'highshare', 'fxrisk', 'fxspread']) {
     assert.ok(m[0].includes(`id="${id}"`), `${id} sollte in otherFilterBox liegen`);
   }
+  assert.ok(html.includes("cryptoInputsBox.classList.toggle('is-off', !holdCrypto)"), 'cryptoInputsBox muss bei Krypto aus ausgegraut werden');
   assert.ok(html.indexOf('id="cryptoFilterBox"') < html.indexOf('id="otherFilterBox"'), 'Reihenfolge: Krypto zuerst, dann Sonstige/Erweiterte');
   assert.ok(html.includes("document.getElementById('otherSummary')"), 'otherSummary wird nicht aktualisiert');
 });
