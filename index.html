@@ -4527,7 +4527,7 @@ function cardHtml(r, isBest) {
   const m = r.monthlyRateEq;
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
-    r.annualFeeEur > 0 ? `<span class="neg">Abo −${eur0(r.annualFeeEur / 12)} €/Monat (${eur0(r.annualFeeEur)}/Jahr)</span>` : '',
+    r.annualFeeEur > 0 ? `<span class="neg">Abo −${eur0(r.annualFeeEur / 12)}/Monat (${eur0(r.annualFeeEur)}/Jahr)</span>` : '',
     r.lockYieldNetEur > 0 ? `<span class="pos">Lock-Ertrag + ${eur0(r.lockYieldNetEur)}/J</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko −${eur0(r.riskTotalEur)}/J</span>` : '',
   ].filter(Boolean);
@@ -4557,7 +4557,7 @@ function cardHtml(r, isBest) {
         ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
-        <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.annualFeeEur > 0 ? `<span class="pill fee-pill">Abo ${eur0(r.annualFeeEur / 12)} €/Monat · ${eur0(r.annualFeeEur)} €/Jahr</span>` : ''}${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
+        <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.annualFeeEur > 0 ? `<span class="pill fee-pill">Abo ${eur0(r.annualFeeEur / 12)}/Monat · ${eur0(r.annualFeeEur)}/Jahr</span>` : ''}${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
       </div>
       <div class="net">
         <div class="net-label">Return / Jahr <span>nach modelliertem Risikoabschlag${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
@@ -4572,7 +4572,7 @@ function cardHtml(r, isBest) {
     <div class="breakdown">
       <span>Cashback <b>${eur0(r.cashbackBruttoEur)}</b></span>
       ${r.feesEur <= 0 ? `<span>Gebühren/FX <b>−0 €</b></span>` : [
-        r.annualFeeEur > 0 ? `<span>Abo <b class="neg">−${eur0(r.annualFeeEur)}</b>/Jahr <span class="sub">· ${eur0(r.annualFeeEur / 12)} €/Monat</span></span>` : '',
+        r.annualFeeEur > 0 ? `<span>Abo <b class="neg">−${eur0(r.annualFeeEur)}</b>/Jahr <span class="sub">· ${eur0(r.annualFeeEur / 12)}/Monat</span></span>` : '',
         r.issuanceFeeEur > 0 ? `<span>Ausstellung <b class="neg">−${eur0(r.issuanceFeeEur)}</b> <span class="sub">einmalig (Jahr 1)</span></span>` : '',
         r.spendFeeYearEur > 0 ? `<span>Kaufgebühr <b class="neg">−${eur0(r.spendFeeYearEur)}</b> <span class="sub">${pct(r.spendFeePct)}</span></span>` : '',
         r.fxOnlyYearEur > 0 ? `<span>${r.fxOnEur ? "FX (EUR→USD)" : "FX"} <b class="neg">−${eur0(r.fxOnlyYearEur)}</b> <span class="sub">${pct(r.fxFeePct)}</span></span>` : '',
