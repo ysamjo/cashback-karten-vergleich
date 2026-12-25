@@ -691,7 +691,7 @@ details.more summary:hover{color:var(--accent)}
     <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10% APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20%“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5%) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
     <p><strong>Beispiel Wirex One</strong> (Elite, Portfolio 15.000 €, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.080 € Cashback − 72 € FX-Spread (0,2% Markt-Spread) − 239 € Token-Reserve (WPAY 3% × 53%) − 142 € Währungsrisiko USD = <strong>627 € pro Jahr</strong> (Reserve und Spread wirken jedes Jahr, also auch ab Jahr 2).<br>
     <strong>Beispiel Solid</strong> (FUSE-Lock, Ultra, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.620 € Cashback + 297 € Lock-Ertrag − 2.856 € Reserve (5.828 € Lock × 49%) ≈ <strong>−938 € pro Jahr</strong>.</p>
-    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid, SumUp und Magenta Pay. Mit Einschränkung (im Filter „Curve-tauglich“ enthalten): Bybit (keine Umbuchungen per ReFi/GBIT), Magenta Pay (keine Coins nur bei Curve + PayPal) und Amazon Visa (über Curve nur 0,5% überall, auch auf Amazon.de statt 1%). Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1% Cashback)</a></p>
+    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid, SumUp und Magenta Pay. Mit Einschränkung (im Filter „Curve-tauglich“ enthalten): Bybit (keine Umbuchungen per ReFi/GBIT), Magenta Pay (keine Coins nur bei Curve + PayPal) und Amazon Visa (über Curve nur 0,5% überall, auch auf Amazon.de statt 1%). Bybit ist ohne Krypto nutzbar: SEPA aufs EUR-Guthaben, Zahlung direkt in EUR, kein Coin-Verkauf. Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1% Cashback)</a></p>
   </div>
 </details>
 
@@ -1250,8 +1250,8 @@ const cards = [
   {
     name: "Bybit",
     cardType: "Mastercard Debit",
-    curve: "caveat",
-    curveNote: "Curve: ReFi/GBIT-Umbuchungen ohne Cashback (Bybit-FAQ)",
+    curve: true,
+    curveNote: "Curve: funktioniert; ReFi/GBIT-Umbuchungen ohne Cashback (Bybit-FAQ)",
     curveUrl: "https://www.bybit.eu/en-EU/help-center/article/FAQ-Bybit-Card-Rewards",
     url: "https://www.bybit.eu/de-EU/cards",
     fundingOptions: [
