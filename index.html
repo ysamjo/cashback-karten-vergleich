@@ -698,7 +698,7 @@ details.more summary:hover{color:var(--accent)}
 </div>
 
 <section class="panel combo-panel" aria-label="Kombinationsrechner">
-  <h2>Kombinationsrechner — bis zu 3 Karten</h2>
+  <h2>Kombinationsrechner — bis zu 4 Karten</h2>
   <div class="combo-controls">
     <label class="combo-field">Zielwert
       <select id="comboObjective" aria-label="Zielwert der Kombination">
@@ -712,11 +712,12 @@ details.more summary:hover{color:var(--accent)}
       <select id="comboMaxCards" aria-label="Maximale Kartenanzahl">
         <option value="2">bis zu 2 Karten</option>
         <option value="3" selected>bis zu 3 Karten</option>
+        <option value="4">bis zu 4 Karten</option>
       </select>
     </label>
     <button type="button" class="combo-run ts-button" id="comboRun"><span>Beste Kombination berechnen</span></button>
   </div>
-  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 3 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden nur bis zu ihrem Budget aus dem Gesamtumsatz auf Karten mit passender Kategorie-Rate angerechnet (z. B. 20% Lebensmittel auf SumUp); der Rest läuft zur Basisrate. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
+  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 4 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden nur bis zu ihrem Budget aus dem Gesamtumsatz auf Karten mit passender Kategorie-Rate angerechnet (z. B. 20% Lebensmittel auf SumUp); der Rest läuft zur Basisrate. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
   <div id="comboResult" class="combo-result" aria-live="polite"></div>
 </section>
 
@@ -3911,7 +3912,7 @@ function runCombo() {
   const objEl = document.getElementById('comboObjective');
   const objectiveKey = objEl && COMBO_OBJECTIVES[objEl.value] ? objEl.value : 'netY1NoBonus';
   const maxEl = document.getElementById('comboMaxCards');
-  const maxCards = Math.min(3, Math.max(1, Math.floor(Number(maxEl && maxEl.value) || 2)));
+  const maxCards = Math.min(4, Math.max(1, Math.floor(Number(maxEl && maxEl.value) || 2)));
   const rows = state.rows.slice();
   const spendingEur = state.spending;
   const runId = ++comboRunSeq;
