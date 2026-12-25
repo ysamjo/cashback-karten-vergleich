@@ -564,6 +564,20 @@ test('optimizeCardCombination: verteilt auf drei Karten mit Caps', () => {
   assert.equal(res2.parts.length, 2);
   assert.equal(res2.total, 24);
 });
+test('optimizeCardCombination: verteilt auf vier Karten (maxCards=4)', () => {
+  // Vier Karten mit Cap je 100 Einheiten-€: je 2 Einheiten à 50 € (100 € Cap) bei 8 %,
+  // danach 1 %. Bei 8 Einheiten muss die 4er-Kombination gewinnen.
+  const v = [0];
+  for (let i = 1; i <= 8; i++) v.push(i <= 2 ? 8 * i : 16 + 1 * (i - 2));
+  const groups = ['A', 'B', 'C', 'D'].map(id => ({ id, variants: [{ id, values: v }] }));
+  const res4 = optimizeCardCombination(groups, 8, 4);
+  assert.equal(res4.parts.length, 4);
+  assert.deepEqual(Array.from(res4.parts.map(p => p.units)), [2, 2, 2, 2]);
+  const res3 = optimizeCardCombination(groups, 8, 3);
+  assert.equal(res3.parts.length, 3);
+  assert.ok(res4.total > res3.total);
+});
+
 test('optimizeCardCombination: Gleichstand bevorzugt weniger Karten, k=1 = volle Summe', () => {
   const flat = [0, 5, 10, 15, 20];
   const res = optimizeCardCombination([
