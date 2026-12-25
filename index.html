@@ -677,7 +677,7 @@ details.more summary:hover{color:var(--accent)}
     <p><strong>Lock-Ertrag ist eine Schätzung</strong> — FUSE (~10% APY) ist nicht offiziell veröffentlicht (Solid nennt nur „bis zu 20%“ für den soFUSE-Vault, der aktuelle Wert steht nur in der App). CRO-Sätze (8,5/9,5%) stammen von der Level-Up-Seite. Beide variabel und im Coin gezahlt.</p>
     <p><strong>Beispiel Wirex One</strong> (Elite, Portfolio 15.000 €, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.080 € Cashback − 72 € FX-Spread (0,2% Markt-Spread) − 239 € Token-Reserve (WPAY 3% × 53%) − 142 € Währungsrisiko USD = <strong>627 € pro Jahr</strong> (Reserve und Spread wirken jedes Jahr, also auch ab Jahr 2).<br>
     <strong>Beispiel Solid</strong> (FUSE-Lock, Ultra, 3.000 € Umsatz/Monat, ohne Re-Spending): 1.620 € Cashback + 297 € Lock-Ertrag − 2.856 € Reserve (5.828 € Lock × 49%) ≈ <strong>−938 € pro Jahr</strong>.</p>
-    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid. Mit Einschränkung (nicht im Filter „Curve-tauglich“): Bybit und Magenta Pay. Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1% Cashback)</a></p>
+    <p><strong>Curve</strong> — belegt ohne Cashback über Curve: Trade Republic, MiniPay, ether.fi; Amex lässt sich nicht hinterlegen. Belegt mit Cashback: Nexo, Crypto.com, Solid, SumUp und Magenta Pay. Mit Einschränkung (im Filter „Curve-tauglich“ enthalten): Bybit (keine Umbuchungen per ReFi/GBIT), Magenta Pay (keine Coins nur bei Curve + PayPal) und Amazon Visa (über Curve nur 0,5% überall, auch auf Amazon.de statt 1%). Details stehen je Karte unter „Details &amp; Hinweise“. <a href="https://www.curve.com/join#RDWW276D" target="_blank" rel="noopener sponsored">Zu Curve ↗ (Ref, 30 Tage 1% Cashback)</a></p>
   </div>
 </details>
 
@@ -1377,6 +1377,7 @@ const cards = [
     name: "Amazon Visa",
     cardType: "Visa Kreditkarte (Revolving)",
     curve: true,
+    curveNote: "Curve: funktioniert, aber über Curve nur 0,5% überall — auch auf Amazon.de (kein 1%-Amazon-Bonus)",
     url: "https://www.openbankpay.com/de-de/amazon/",
     logoDomain: "amazon.de", // Favicon: Amazon statt Openbank (Kartenaussteller)
     fundingOptions: [
@@ -1778,6 +1779,8 @@ const cards = [
   {
     name: "SumUp",
     cardType: "Mastercard Debit",
+    curve: true,
+    curveNote: "Curve: kompatibel (Mastercard Debit), Cashback bleibt EUR",
     url: "https://www.sumup.com/de-de/privat/",
     fundingOptions: [
       { label: "SEPA", pct: 0, note: "kostenlos (aufs SumUp-Konto)" },
@@ -1804,7 +1807,7 @@ const cards = [
   {
     name: "Magenta Pay",
     cardType: "Visa Debit (virtuell)",
-    curve: "caveat",
+    curve: true,
     curveNote: "Curve: funktioniert; keine Coins nur bei Curve + PayPal (Magenta-Pay-Hilfe)",
     curveUrl: "https://de.support.magenta.pay/hc/de-de/articles/21741368752017-Bei-welchen-Transaktionen-kann-man-keine-Coins-verdienen",
     url: "https://www.telekom.de/hilfe/magenta-pay",
@@ -2525,7 +2528,10 @@ function cashbackKind(row) {
   if (!row) return { cryptoCoin: false, stablecoin: false };
   const cur = String(row.cashbackCurrency || '');
   const token = row.cashbackToken ? String(row.cashbackToken) : '';
-  const cryptoCoin = (!!token && token !== 'AKTIEN') || VOLATILE_COIN_CURRENCY_RE.test(cur);
+  // Magenta-Pay-Coins sind 1:1 an den Euro gebunden (100 Coins = 1 €) und damit
+  // kein volatiler Coin; "Coins" allein reicht als Krypto-Signal nicht.
+  const eurPeggedCoins = /100\s*=\s*1\s*€/.test(cur);
+  const cryptoCoin = (!!token && token !== 'AKTIEN') || (!eurPeggedCoins && VOLATILE_COIN_CURRENCY_RE.test(cur));
   const stablecoin = STABLECOIN_CURRENCY_RE.test(cur) || (!!token && STABLECOIN_CURRENCY_RE.test(token));
   return { cryptoCoin, stablecoin };
 }
