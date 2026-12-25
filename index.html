@@ -245,6 +245,20 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .net-big-row{display:flex;align-items:baseline;justify-content:flex-end;gap:2px 10px;flex-wrap:wrap}
 .net-big{font-size:1.85rem;font-weight:650;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
 .net-big.neg{color:var(--red)}
+.net-tip{position:relative;display:inline-flex}
+.net-tip>.net-big{cursor:help;border-bottom:1px dotted var(--line);outline:none}
+.net-derive{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:max-content;max-width:min(340px,80vw);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:.78rem;line-height:1.5;text-align:left;white-space:normal;font-weight:400;letter-spacing:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease}
+.net-tip:hover .net-derive,.net-tip:focus .net-derive,.net-tip:focus-within .net-derive{opacity:1;visibility:visible}
+.net-derive .d-title{font-weight:650;font-size:.8rem;margin-bottom:6px}
+.net-derive .d-row{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.net-derive .d-row b{font-weight:600;white-space:nowrap}
+.net-derive .d-row.neg b{color:var(--red)}
+.net-derive .d-row.pos b{color:var(--accent)}
+.net-derive .d-row.sum{border-top:1px solid var(--line-soft);margin-top:5px;padding-top:5px}
+.net-derive .d-row.sum.total{border-top-color:var(--line);font-weight:650}
+.net-derive .d-sub{padding-left:12px;color:var(--muted);font-size:.74rem}
+.net-derive .d-sub .d-row{gap:12px}
+.net-derive .d-note{margin-top:6px;color:var(--muted);font-size:.72rem}
 .net-sub{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.4}
 .muted{color:var(--muted)}
 .pill{display:inline-block;font-size:.78rem;color:var(--muted);background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:6px;padding:2px 8px;line-height:1.4}
@@ -4459,6 +4473,44 @@ function cardHtml(r, isBest) {
   if (r.bonusEur > 0 && r.netRecurringEur != null) returnParts.push(`ab Jahr 2: ${signed0(r.netRecurringEur)}/Jahr`);
   const returnHtml = returnParts.length ? `<div class="net-sub">${returnParts.join(' · ')}</div>` : '';
 
+  // Herleitung des Return/Jahr-Betrags als Hover-Tooltip (netY1 = Cashback −
+  // Gebühren/Steuern/Umwandlung + Lock-Ertrag + Startbonus − Risikoabschlag).
+  const dRow = (label, val, cls = '') => `<div class="d-row${cls ? ' ' + cls : ''}"><span>${label}</span><b>${val}</b></div>`;
+  const dSub = (label, val, cls = '') => `<div class="d-sub">${dRow(label, val, cls)}</div>`;
+  const dMoney = (v, sign) => `${sign === '+' ? '+' : '−'}${eur0(Math.abs(v))}`;
+  const deriveRows = [];
+  deriveRows.push(dRow('Cashback (brutto, Jahr 1)', dMoney(r.cashbackBruttoEur, '+'), 'pos'));
+  if (r.feesEur > 0) {
+    deriveRows.push(dRow('Gebühren/FX', dMoney(r.feesEur, '−'), 'neg'));
+    if (r.annualFeeEur > 0) deriveRows.push(dSub('· Abo', dMoney(r.annualFeeEur, '−'), 'neg'));
+    if (r.issuanceFeeEur > 0) deriveRows.push(dSub('· Ausstellung (einmalig)', dMoney(r.issuanceFeeEur, '−'), 'neg'));
+    if (r.spendFeeYearEur > 0) deriveRows.push(dSub(`· Kaufgebühr (${pct(r.spendFeePct)})`, dMoney(r.spendFeeYearEur, '−'), 'neg'));
+    if (r.fxOnlyYearEur > 0) deriveRows.push(dSub(`· ${r.fxOnEur ? 'FX EUR→USD' : 'FX'} (${pct(r.fxFeePct)})`, dMoney(r.fxOnlyYearEur, '−'), 'neg'));
+    if (r.fxMarketSpreadYearEur > 0) deriveRows.push(dSub('· FX-Spread', dMoney(r.fxMarketSpreadYearEur, '−'), 'neg'));
+    if (r.spreadYearEur > 0) deriveRows.push(dSub(`· Spread (${pct(r.spreadPct)})`, dMoney(r.spreadYearEur, '−'), 'neg'));
+    if (r.fundingCostEur > 0) deriveRows.push(dSub('· Einzahlung', dMoney(r.fundingCostEur, '−'), 'neg'));
+    if (r.creditInterestEur > 0) deriveRows.push(dSub('· Kreditzins', dMoney(r.creditInterestEur, '−'), 'neg'));
+  }
+  if (r.cashbackTaxEur > 0) deriveRows.push(dRow('Steuer Cashback', dMoney(r.cashbackTaxEur, '−'), 'neg'));
+  if (r.cashbackTokenConvEur > 0) deriveRows.push(dRow(`Umwandlung Token→EUR (${pct1(r.tokenConvPct)})`, dMoney(r.cashbackTokenConvEur, '−'), 'neg'));
+  if (r.cashbackTokenTaxEur > 0) deriveRows.push(dRow(`Steuer Token-Cashback (${pct1(r.tokenTaxPct)})`, dMoney(r.cashbackTokenTaxEur, '−'), 'neg'));
+  if (r.lockYieldNetEur > 0) deriveRows.push(dRow('Lock-Ertrag', dMoney(r.lockYieldNetEur, '+'), 'pos'));
+  if (r.bonusEur > 0) deriveRows.push(dRow('Startbonus (einmalig)', dMoney(r.bonusEur, '+'), 'pos'));
+  deriveRows.push(dRow('Netto nach Kosten', signed0(r.netAfterCostsY1), 'sum'));
+  if (r.riskTotalEur > 0) {
+    deriveRows.push(dRow('Risikoabschlag (Szenario)', dMoney(r.riskTotalEur, '−'), 'neg'));
+    if (r.riskReserveEur > 0) deriveRows.push(dSub(`· Tokenrisiko Lock (${r.lockSymbol || r.tokenName || 'Token'})`, dMoney(r.riskReserveEur, '−'), 'neg'));
+    if (r.payoutRiskEur > 0) deriveRows.push(dSub(`· ${riskCategoryLabel(r.cashbackToken)} Cashback${r.cashbackToken ? ` (${r.cashbackToken})` : ''}`, dMoney(r.payoutRiskEur, '−'), 'neg'));
+    if (r.fxRiskEur > 0) deriveRows.push(dSub('· Währungsrisiko (USD)', dMoney(r.fxRiskEur, '−'), 'neg'));
+  }
+  deriveRows.push(dRow('Return / Jahr (Jahr 1)', signed0(r.netY1), 'sum total'));
+  const deriveHtml = `<div class="net-derive" role="tooltip">
+      <div class="d-title">So wird der Betrag gerechnet</div>
+      ${deriveRows.join('')}
+      ${r.interestEur > 0 ? `<div class="d-note">Zins Portfolio +${eur0(r.interestEur)} ist nicht enthalten.</div>` : ''}
+      <div class="d-note">Jahr 1, Beträge gerundet.</div>
+    </div>`;
+
   const m = r.monthlyRateEq;
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
@@ -4496,7 +4548,7 @@ function cardHtml(r, isBest) {
       </div>
       <div class="net">
         <div class="net-label">Return / Jahr <span>nach modelliertem Risikoabschlag${r.bonusEur > 0 ? ' · inkl. Startbonus' : ''}</span></div>
-        <div class="net-big-row"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span></div>
+        <div class="net-big-row"><span class="net-tip" tabindex="0" aria-label="Return pro Jahr, Rechnung anzeigen"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${deriveHtml}</span></div>
         ${returnHtml}
       </div>
     </div>
