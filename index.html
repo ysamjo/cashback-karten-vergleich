@@ -3542,6 +3542,8 @@ function calcCard(cfg) {
     nominalRate,
     capBandLossEur: Math.max(0, spendBaseEur * nominalRate - (cashbackBruttoYearUsd / EUR_USD)),
     capBandLabel: card.hasBands ? 'Stufen/Cap' : (activeCap != null ? 'Cap' : 'Deckel'),
+    // Monats-Cap in Euro für die Titelzeile (activeCap ist USD bzw. EUR×EUR_USD)
+    capEurPerMonth: activeCap != null ? activeCap / EUR_USD : null,
     payoutFactorLossEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) * (1 - factor)),
     monthlyRateEq,
     salaryMatchYearEur: salaryMatchEur * 12,
@@ -4540,9 +4542,13 @@ function cardHtml(r, isBest) {
     </div>`;
 
   const m = r.monthlyRateEq;
+  // Monats-Cap gehört in die Titelzeile (wie bei C24), nicht als eigener
+  // Verlust-Chip in die Rate-Zeile. Steht er schon im Tarifnamen, nicht doppeln.
+  const capEurTxt = r.capEurPerMonth != null ? eur0(r.capEurPerMonth) : null;
+  const capInTierName = !!(capEurTxt && r.tierName && r.tierName.includes(String(Math.round(r.capEurPerMonth))));
+  const capTitleHtml = (capEurTxt && !capInTierName) ? `<span class="tier-name">· bis ${capEurTxt}/Monat</span>` : '';
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
-    m && m.capBandLossEur > 0.5 ? `<span class="neg">${m.capBandLabel || 'Cap'} −${eur0(m.capBandLossEur * 12)}/J</span>` : '',
     r.annualFeeEur > 0 ? `<span class="neg">Abo −${eur0(r.annualFeeEur / 12)}/Monat (${eur0(r.annualFeeEur)}/Jahr)</span>` : '',
     r.lockYieldNetEur > 0 ? `<span class="pos">Lock-Ertrag + ${eur0(r.lockYieldNetEur)}/J</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko −${eur0(r.riskTotalEur)}/J</span>` : '',
@@ -4569,7 +4575,7 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.titleWarning ? `<span class="title-warning">${r.titleWarning}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${(r.upcomingChanges || []).map(ch => `<span class="change-badge" title="${ch.note ? ch.note.replace(/"/g, '&quot;') : 'Anstehende Konditionsänderung laut Anbieter'}">ab ${formatDateDe(ch.from)}</span>`).join('')}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${capTitleHtml}${r.titleWarning ? `<span class="title-warning">${r.titleWarning}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${(r.upcomingChanges || []).map(ch => `<span class="change-badge" title="${ch.note ? ch.note.replace(/"/g, '&quot;') : 'Anstehende Konditionsänderung laut Anbieter'}">ab ${formatDateDe(ch.from)}</span>`).join('')}</div>
         ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}

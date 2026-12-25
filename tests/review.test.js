@@ -1072,8 +1072,9 @@ test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a.
 });
 
 test('Reale Rate / Monat: Cap wird nicht in realPct eingerechnet, sondern separat ausgewiesen', () => {
-  // UI-Verdrahtung: Cap-Verlust steht separat in rateExtras
-  assert.match(html, /capBandLossEur > 0\.5 \? `<span class="neg">\$\{m\.capBandLabel \|\| 'Cap'\} −\$\{eur0\(m\.capBandLossEur \* 12\)\}\/J<\/span>`/);
+  // UI-Verdrahtung: Cap sitzt in der Titelzeile, nicht mehr als Verlust-Chip in der Rate-Zeile
+  assert.doesNotMatch(html, /capBandLossEur > 0\.5/);
+  assert.match(html, /const capTitleHtml = \(capEurTxt && !capInTierName\)/);
   // Echte monthlyRateEq-Logik aus index.html gegen eToro-Platinum-Zahlen (3 %, 25 $/Monat Cap, 26,375 % Steuer) ausführen
   const match = html.match(/const monthlyRateEq = monthlySpending > 0 \? \(\(\) => \{[\s\S]*?\}\)\(\) : null;/);
   assert.ok(match, 'monthlyRateEq-Block fehlt in index.html');
