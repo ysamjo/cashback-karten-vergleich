@@ -1070,3 +1070,39 @@ test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a.
   // 4 Tage Haltefrist: 50 % p. a. × √(4/365) × 0,5 = 5,2 % → gerundet 5 %
   assert.equal(tokenRiskDefaultPct('OOB', 4), 5);
 });
+
+test('Reale Rate / Monat: Cap wird nicht in realPct eingerechnet, sondern separat ausgewiesen', () => {
+  // UI-Verdrahtung: Cap-Verlust steht separat in rateExtras
+  assert.match(html, /capBandLossEur > 0\.5 \? `<span class="neg">\$\{m\.capBandLabel \|\| 'Cap'\} −\$\{eur0\(m\.capBandLossEur \* 12\)\}\/J<\/span>`/);
+  // Echte monthlyRateEq-Logik aus index.html gegen eToro-Platinum-Zahlen (3 %, 25 $/Monat Cap, 26,375 % Steuer) ausführen
+  const match = html.match(/const monthlyRateEq = monthlySpending > 0 \? \(\(\) => \{[\s\S]*?\}\)\(\) : null;/);
+  assert.ok(match, 'monthlyRateEq-Block fehlt in index.html');
+  const fn = new Function(
+    'monthlySpending', 'baseCashbackMonthUsd', 'EUR_USD', 'factor', 'nominalRate',
+    'card', 'activeCap', 'calcFxMarketSpread', 'usdCard', 'payoutUsd', 'cryptoCashbackToken',
+    'fxMarketSpreadPct', 'fxFeePct', 'fxShare', 'spreadPct', 'fundingPct', 'fundingOpt',
+    'slippagePct', 'cashbackTaxPct', 'tokenConvPct', 'tokenTaxPct',
+    `${match[0]}; return monthlyRateEq;`,
+  );
+  const m = fn(
+    4000, // 4.000 €/Monat Umsatz
+    25,   // 25 $/Monat Cap
+    1.16, // EUR/USD
+    1,    // Auszahlungsfaktor 100 %
+    0.03, // 3 % StockBack
+    { hasBands: false, spendFeePct: 0, requiresCreditMode: false, creditInterest: 0, taxableCashback: true },
+    25,   // activeCap = 25 $
+    calcFxMarketSpread,
+    false, false, false,
+    0, 0, 0, 0, 0, null, 0,
+    26.375, // Kapitalertragsteuer
+    0, 0,
+  );
+  assert.ok(m, 'monthlyRateEq ist null');
+  // 3,00 % × (1 − 0,26375) = 2,20875 % (nicht durch das 25-$-Cap gedrückt)
+  assert.ok(Math.abs(m.realPct - 2.20875) < 0.01, `realPct sollte ~2,21 % sein, ist ${m.realPct}`);
+  assert.ok(Math.abs((m.cashbackTaxEur / m.spendEur) * 100 - 0.79125) < 0.01, `Steuer sollte ~0,79 % sein, ist ${(m.cashbackTaxEur / m.spendEur) * 100}`);
+  // Cap-Verlust wird separat geführt (120 € ungedeckelt − 21,55 € gecappt ≈ 98,45 €/Monat)
+  assert.ok(Math.abs(m.capBandLossEur - (120 - 25 / 1.16)) < 0.01, `capBandLossEur unerwartet: ${m.capBandLossEur}`);
+  assert.equal(m.capBandLabel, 'Cap');
+});

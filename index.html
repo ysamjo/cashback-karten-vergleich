@@ -3440,14 +3440,18 @@ function calcCard(cfg) {
   const monthlyRate = capitalBaseEur > 0 ? monthlyNetEur / capitalBaseEur : null;
   const annualEffRate = (monthlyRate != null && monthlyRate > -1) ? Math.pow(1 + monthlyRate, 12) - 1 : null;
 
-  // Reine Monatsbetrachtung ohne Re-Spending: alles auf Basis von monthlySpending.
+  // Reine Monatsbetrachtung ohne Re-Spending und ohne Cap/Stufen-Deckel:
+  // Die reale Rate zeigt die echte prozentuale Auszahlung pro Euro Umsatz innerhalb der Rate;
+  // Cap-/Stufen-Verluste werden separat ausgewiesen und bleiben im Gesamt-Netto berücksichtigt.
   const monthlyRateEq = monthlySpending > 0 ? (() => {
     const spendEur = monthlySpending;
     const rawBeforeFactorEur = baseCashbackMonthUsd / EUR_USD;
     const cardCashbackEur = rawBeforeFactorEur * factor;
-    const capBandLossEur = Math.max(0, monthlySpending * nominalRate - rawBeforeFactorEur);
+    const uncappedBeforeFactorEur = monthlySpending * nominalRate;
+    const uncappedCashbackEur = uncappedBeforeFactorEur * factor;
+    const capBandLossEur = Math.max(0, uncappedBeforeFactorEur - rawBeforeFactorEur);
     const capBandLabel = card.hasBands ? "Stufen/Cap" : (activeCap != null ? "Cap" : "Deckel");
-    const payoutFactorLossEur = Math.max(0, rawBeforeFactorEur * (1 - factor));
+    const payoutFactorLossEur = Math.max(0, uncappedBeforeFactorEur * (1 - factor));
     const spendFeeEur = monthlySpending * (card.spendFeePct || 0);
     const fxOnlyEur = monthlySpending * (fxFeePct * fxShare);
     const fxMarketSpreadEur = calcFxMarketSpread({
@@ -3456,16 +3460,16 @@ function calcCard(cfg) {
       payoutUsd,
       cryptoCashbackToken,
       spendEur: monthlySpending,
-      cashbackEur: cardCashbackEur,
+      cashbackEur: uncappedCashbackEur,
       spreadPct: fxMarketSpreadPct,
     }).amountEur;
     const spreadEur = monthlySpending * spreadPct;
     const fundingEur = monthlySpending * (fundingPct + ((fundingOpt && fundingOpt.crypto) ? Math.min(100, Math.max(0, slippagePct || 0)) / 100 : 0)) + (fundingOpt && fundingOpt.fixedEur ? fundingOpt.fixedEur : 0);
     const creditInterestEur = (card.requiresCreditMode && card.creditInterest) ? (monthlySpending * 0.5 * card.creditInterest) / 12 : 0;
-    const cashbackTaxEur = card.taxableCashback ? cardCashbackEur * (Math.min(100, Math.max(0, cashbackTaxPct || 0)) / 100) : 0;
-    const tokenConvEur = cryptoCashbackToken ? cardCashbackEur * (Math.min(100, Math.max(0, tokenConvPct || 0)) / 100) : 0;
-    const tokenTaxEur = cryptoCashbackToken ? cardCashbackEur * (Math.min(100, Math.max(0, tokenTaxPct || 0)) / 100) : 0;
-    const realPct = ((cardCashbackEur - spendFeeEur - fxOnlyEur - fxMarketSpreadEur - spreadEur - fundingEur - creditInterestEur - cashbackTaxEur - tokenConvEur - tokenTaxEur) / monthlySpending) * 100;
+    const cashbackTaxEur = card.taxableCashback ? uncappedCashbackEur * (Math.min(100, Math.max(0, cashbackTaxPct || 0)) / 100) : 0;
+    const tokenConvEur = cryptoCashbackToken ? uncappedCashbackEur * (Math.min(100, Math.max(0, tokenConvPct || 0)) / 100) : 0;
+    const tokenTaxEur = cryptoCashbackToken ? uncappedCashbackEur * (Math.min(100, Math.max(0, tokenTaxPct || 0)) / 100) : 0;
+    const realPct = ((uncappedCashbackEur - spendFeeEur - fxOnlyEur - fxMarketSpreadEur - spreadEur - fundingEur - creditInterestEur - cashbackTaxEur - tokenConvEur - tokenTaxEur) / monthlySpending) * 100;
     return {
       spendEur,
       nominalRate,
@@ -4527,6 +4531,7 @@ function cardHtml(r, isBest) {
   const m = r.monthlyRateEq;
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
+    m && m.capBandLossEur > 0.5 ? `<span class="neg">${m.capBandLabel || 'Cap'} −${eur0(m.capBandLossEur * 12)}/J</span>` : '',
     r.annualFeeEur > 0 ? `<span class="neg">Abo −${eur0(r.annualFeeEur / 12)}/Monat (${eur0(r.annualFeeEur)}/Jahr)</span>` : '',
     r.lockYieldNetEur > 0 ? `<span class="pos">Lock-Ertrag + ${eur0(r.lockYieldNetEur)}/J</span>` : '',
     r.riskTotalEur > 0 ? `<span class="risk">Risiko −${eur0(r.riskTotalEur)}/J</span>` : '',
