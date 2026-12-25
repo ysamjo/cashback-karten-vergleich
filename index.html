@@ -223,10 +223,11 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
   margin-top:9px;padding:10px 12px;border:1px solid #e6d6b6;background:var(--amber-soft);
   border-radius:var(--radius-sm);font-size:.84rem;color:#775616;line-height:1.5;
 }
-.eligibility-badge,.unavailable-badge,.paused-badge,.change-badge{
+.eligibility-badge,.unavailable-badge,.paused-badge,.change-badge,.title-warning{
   display:inline-block;margin-left:4px;font-size:.78rem;font-weight:600;border-radius:6px;padding:2px 8px;vertical-align:middle;line-height:1.35;
 }
 .change-badge{color:#78500f;background:var(--amber-soft);border:1px dashed #e0c79a}
+.title-warning{color:#8c2d24;background:#fbeceb;border:1px solid #efc9c5}
 .eligibility-badge,.paused-badge{color:#78500f;background:var(--amber-soft);border:1px solid #e6d6b6}
 .unavailable-badge{color:#8c2d24;background:#fbeceb;border:1px solid #efc9c5}
 .card.card-moved{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 26px rgba(23,33,27,.14)}
@@ -2213,9 +2214,13 @@ const cards = [
     funding: "Abrechnung über kostenloses BBVA-Girokonto (DE-IBAN)",
     sellsCrypto: false,
     pricingUrl: "https://www.bbva.de/",
+    titleWarning: "5% nur auf Onlinezahlungen",
     variants: [
-      { tier: "Standard", path: "0 € Grundgebühr ab 500 €/Monat Umsatz (sonst 2 €/Monat)", minBalanceEur: 0, rate: 0.05, annualFeeUsd: 0 },
+      { tier: "Standard", path: "5% Cashback (max. 25 €/Monat)", minBalanceEur: 0, rate: 0.05, annualFeeUsd: 0 },
     ],
+    // 2 €/Monat Grundgebühr, wenn der Monatsumsatz 500 € nicht übersteigt
+    // (erste 6 Monate frei; im Rechner als volles Jahr gerechnet)
+    monthlyFeeBelow: { eur: 2, spendEur: 500 },
     cashbackCurrency: "EUR",
     canRespend: false,
     monthlyCapEur: 25,
@@ -2225,7 +2230,7 @@ const cards = [
     fxFee: 0,
     interestAPY: 0,
     interestNote: "Girokonto: 4,25% p. a. für 4 Monate bis 100.000 € (danach ~2,5% p. a.)",
-    notes: "<strong>WICHTIG: 5% CASHBACK NUR AUF ONLINEZAHLUNGEN!</strong><br>Echte Mastercard-Kreditkarte (dynamischer CVV); im Vergleich vereinfacht als 5% auf alle Ausgaben gerechnet (max. 25 €/Monat), tatsächlich gelten die 5% Cashback nur auf Online- & Reiseausgaben in den ersten 6 Monaten (max. 25 €/Monat = 150 € gesamt), danach 0% Basis-Cashback; erste 6 Monate kostenlos, danach 0 € ab 500 €/Monat Umsatz (sonst 2 €/Monat); 0% FX weltweit; Voraussetzung i. d. R. mind. 6 Monate bestehendes BBVA-Girokonto (Debitkarte separat: 4,25% für 4 Monate, max. 60 €)",
+    notes: "Echte Mastercard-Kreditkarte (dynamischer CVV); im Vergleich vereinfacht als 5% auf alle Ausgaben gerechnet (max. 25 €/Monat), tatsächlich gelten die 5% Cashback nur auf Online- & Reiseausgaben in den ersten 6 Monaten (max. 25 €/Monat = 150 € gesamt), danach 0% Basis-Cashback; erste 6 Monate kostenlos, danach 0 € über 500 €/Monat Umsatz (sonst 2 €/Monat); 0% FX weltweit; Voraussetzung i. d. R. mind. 6 Monate bestehendes BBVA-Girokonto (Debitkarte separat: 4,25% für 4 Monate, max. 60 €)",
     requiresSalary: false,
   },
   {
@@ -3352,7 +3357,12 @@ function calcCard(cfg) {
     : null;
 
   // annualFee in $ → €; Ausstellungsgebühr einmalig (Jahr 1), nicht wiederkehrend
-  const annualFeeEur = annualFee / EUR_USD;
+  // Monatsgebühr unterhalb einer Umsatzschwelle (BBVA: 2 €/Monat, wenn der
+  // Monatsumsatz 500 € nicht übersteigt). Die 6 Freimonate im Start sind hier
+  // nicht gegengerechnet (Jahr 1 daher um bis zu 12 € zu pessimistisch).
+  const feeBelowCfg = card.monthlyFeeBelow;
+  const monthlyFeeBelowEur = feeBelowCfg && monthlySpending <= feeBelowCfg.spendEur ? feeBelowCfg.eur * 12 : 0;
+  const annualFeeEur = annualFee / EUR_USD + monthlyFeeBelowEur;
   const issuanceFeeEur = issuanceFeeUsdEff / EUR_USD;
   const spendFeeYearEur = (annualSpendEur + reSpendBoostEur) * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5%), inkl. Re-Spend-Umsatz
   // Lock-Ertrag: wird im Token gezahlt -> mit demselben Tokenrisiko abwerten (bei 0% Risiko voll, bei 100% wertlos)
@@ -3520,6 +3530,7 @@ function calcCard(cfg) {
     // Anbieter-Logo als Favicon (Google s2); Default = Host der Kartenseite ohne www.
     logoDomain: card.logoDomain || (() => { try { return new URL(card.url).hostname.replace(/^www\./, ''); } catch { return null; } })(),
     logoUrl: card.logoUrl || null, // explizites Logo (schlägt Favicon), z. B. MiniPay
+    titleWarning: card.titleWarning || null,
     tierName: tierDisplay,
     depositNote: tier.depositNote || null,
     tier,
@@ -4558,7 +4569,7 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${(r.upcomingChanges || []).map(ch => `<span class="change-badge" title="${ch.note ? ch.note.replace(/"/g, '&quot;') : 'Anstehende Konditionsänderung laut Anbieter'}">ab ${formatDateDe(ch.from)}</span>`).join('')}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${r.titleWarning ? `<span class="title-warning">${r.titleWarning}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${(r.upcomingChanges || []).map(ch => `<span class="change-badge" title="${ch.note ? ch.note.replace(/"/g, '&quot;') : 'Anstehende Konditionsänderung laut Anbieter'}">ab ${formatDateDe(ch.from)}</span>`).join('')}</div>
         ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
