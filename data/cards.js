@@ -80,6 +80,9 @@ const cards = [
       { name: "Standard", minBalanceEur: 0, rate: 0.02 },
     ],
     cashbackCurrency: "USDC (EWR)",
+    // MiniPay: Cashback wird erst nach 30–60 Tagen gutgeschrieben
+    cashbackHoldingDays: 45,
+    cashbackHoldingNote: "Cashback kommt nach 30–60 Tagen (Mitte angesetzt)",
     aiRate: 0.05, // 5% auf KI-/Dev-Tools (sonst Basisrate); Reisen ebenfalls 5%, hier nicht gerechnet
     monthlyCap: 100, // $/Monat Cashback-Cap
     annualFee: 0,
@@ -659,6 +662,9 @@ const cards = [
       { tier: "Elite", path: "8% (Claim)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
     ],
     cashbackCurrency: "Stablecoins (USD/EUR)",
+    // COCA: Rewards sind 14 Tage "Pending" (Refund-/Anti-Fraud-Check), erst danach claimbar
+    cashbackHoldingDays: 14,
+    cashbackHoldingNote: "14 Tage Pending (Refund-/Anti-Fraud-Check), danach claimbar bis zur monatlichen Claim-Capacity",
     lockHoldingNote: "Lock für die Dauer der Mitgliedschaft, Freigabe nach Kündigung + 30 Tage Cooldown",
     // Cashback-Auszahlung wählbar: EURC (Euro-Stablecoin) oder USDC (USD-Stablecoin)
     payouts: [
@@ -792,6 +798,9 @@ const cards = [
       { tier: "Max", path: "6% bis $2.000 Umsatz/Monat", minBalanceEur: 0, annualFeeUsd: 250 },
     ],
     cashbackCurrency: "USDT",
+    // Tria: Auszahlung in Batches, kein fester Termin (Claim-Fenster ca. 1 Woche)
+    cashbackHoldingDays: 14,
+    cashbackHoldingNote: "Distribution in Batches (kein fester Termin), danach im Claim-Fenster (ca. 1 Woche) abholen",
     usdDenominated: true, // Cashback in USDT (USD) -> Währungsrisiko gegen Euro
     monthlyCap: null,
     annualFee: 0,
@@ -832,6 +841,9 @@ const cards = [
       { tier: "Platinum", path: "XPL-Lock (200.000 XPL, 12 Monate)", minBalanceEur: 0, annualFeeUsd: 0, lock: { symbol: "XPL", amount: 200000, lockMonths: 12 }, depositNote: "200.000 XPL für 12 Monate gesperrt" },
     ],
     cashbackCurrency: "XPL",
+    // Plasma One: wöchentliche Auszahlung in XPL
+    cashbackHoldingDays: 7,
+    cashbackHoldingNote: "wöchentliche Auszahlung (bis zu 7 Tage Wartezeit)",
     monthlyCap: null,
     annualFee: 0,
     fxFee: 0.02,
@@ -1126,6 +1138,9 @@ const cards = [
       { tier: "Ultra", path: "bis 5% · 1.200 $/Jahr", minBalanceEur: 0, annualFeeUsd: 1200 },
     ],
     cashbackCurrency: "USDC (Pulsar Points)",
+    // Pulsar: wöchentliche Gutschrift der Points, Einlösung als USDC-Erstattung
+    cashbackHoldingDays: 7,
+    cashbackHoldingNote: "wöchentliche Gutschrift, Einlösung als USDC-Erstattung",
     // 100-%-Erstattung kostet 125 statt 100 Points je 1 $ → 80 % Wert
     cashbackFactor: 0.8,
     monthlyCap: null,

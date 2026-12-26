@@ -1390,3 +1390,28 @@ test('data/cards.js: keine Altlasten (tokenLockPct/tokenName/wpayPct/nexoPct/loc
   assert.ok(cardsSrc.includes('pctByTier: { Core: 0.005'), 'Solid pctByTier Objekt fehlt');
   assert.ok(cardsSrc.includes('pctByTier: { Standard: 0.001, Premium: 0.001, Platinum: 0 }'), 'Plasma One pctByTier fehlt');
 });
+
+test('Haltedauer Token-Cashback: Pending- und Claim-Fristen gesetzt, kein Lock daraus', () => {
+  const byName = Object.fromEntries(cards.map(c => [c.name, c]));
+  const erwartet = {
+    'Solid': 14,        // 14 Tage Pending, dann Claim rewards
+    'COCA': 14,         // 14 Tage Pending (Refund-/Anti-Fraud-Check)
+    'ether.fi': 7,      // 7 Tage Lock nach Clearing, dann claimbar
+    'Plasma One': 7,    // wöchentliche Auszahlung
+    'Pulsar Money': 7,  // wöchentliche Gutschrift
+    'MiniPay': 45,      // Cashback nach 30-60 Tagen
+    'Tria': 14,         // Batch-Distributionen, kein fester Termin
+    'Oobit': 4,         // 1-3 Tage pending + Zahltag
+  };
+  for (const [name, days] of Object.entries(erwartet)) {
+    assert.equal(byName[name].cashbackHoldingDays, days, `${name}: Haltedauer`);
+    const note = byName[name].cashbackHoldingNote || (byName[name].payouts || []).map(p => p.cashbackHoldingNote).find(Boolean);
+    assert.ok(note, `${name}: Hinweistext zur Haltedauer fehlt`);
+  }
+  // Haltedauer des Cashbacks ist kein Token-Lock: der FUSE-Lock fuer Prime/Ultra bleibt 12 Monate
+  const solid = byName['Solid'];
+  const fuseLock = solid.tiers.flatMap(t => t.paths || []).find(p => p.lock && p.lock.symbol === 'FUSE');
+  assert.ok(fuseLock, 'Solid FUSE-Lock-Pfad fehlt');
+  assert.equal(fuseLock.lock.lockMonths, 12);
+  assert.ok(solid.cashbackHoldingDays < 365, 'Cashback-Haltedauer darf den Lock nicht ersetzen');
+});
