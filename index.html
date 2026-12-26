@@ -3261,7 +3261,6 @@ function cardHtml(r, isBest) {
       <div class="d-title">So wird der Betrag gerechnet</div>
       ${deriveRows.join('')}
       ${r.interestEur > 0 ? `<div class="d-note">Zins Portfolio +${eur0(r.interestEur)} ist nicht enthalten.</div>` : ''}
-      <div class="d-note">Jahr 1, Beträge gerundet.</div>
     </div>`;
 
   const m = r.monthlyRateEq;
