@@ -1169,6 +1169,7 @@ const cards = [
       { tier: "OOB-Token", path: "10% (Auszahlung in OOB)", minBalanceEur: 0, rate: 0.10, cap: 100, annualFeeUsd: 0 },
     ],
     cashbackCurrency: "OOB",
+    // Alle Payouts sind USD-denominiert (OOB, XAUT/Gold, USDT) -> EUR/USD-Währungsrisiko
     cashbackTokenSymbol: "OOB", // OOB-Token, kein Kurs gemessen -> Risiko-Abschlag 50%
     // Rewards sind 1–3 Tage pending (Bestätigung nach Zahlungsabschluss) und danach
     // bis zur nächsten Zahlung (1 Tag) gebunden: 3 + 1 = 4 Tage.
@@ -1176,10 +1177,10 @@ const cards = [
     // Haltefrist/Hinweis gilt nur für OOB (nicht in Fiat umtauschbar); XAUT ist
     // ein Gold-Token und jederzeit verkaufbar (T+1) -> Hinweis je Payout.
     payouts: [
-      { label: "OOB · 10%", factor: 1, currency: "OOB", tokenSymbol: "OOB", rate: 0.10, cap: 100,
+      { label: "OOB · 10%", factor: 1, currency: "OOB", tokenSymbol: "OOB", usd: true, rate: 0.10, cap: 100,
         cashbackHoldingDays: 4, cashbackHoldingNote: "1–3 Tage pending bis zur Gutschrift + bis zur nächsten Zahlung (1 Tag); OOB nicht in Fiat umtauschbar, nur per Karte ausgebbar",
         note: "10% in OOB bei Zahlung mit OOB (erste 1.000 $/Monat, max 100 $ Cashback)" },
-      { label: "XAUT · 5% (EEA)", factor: 1, currency: "XAUT", rate: 0.05, cap: 10,
+      { label: "XAUT · 5% (EEA)", factor: 1, currency: "XAUT", usd: true, rate: 0.05, cap: 10,
         cashbackHoldingDays: 4, cashbackHoldingNote: "1–3 Tage pending bis zur Gutschrift + bis zur nächsten Zahlung (1 Tag); Gold-Token, jederzeit verkaufbar (T+1)",
         note: "5% in Tether Gold bei Zahlung mit USDT (erste 200 $/Monat, max 10 $)" },
       { label: "USDT · 5% (US)", factor: 1, currency: "USDT", usd: true, rate: 0.05, cap: 10,
