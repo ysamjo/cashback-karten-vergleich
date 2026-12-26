@@ -2242,6 +2242,8 @@ function calcCard(cfg) {
     capBandLabel: card.hasBands ? 'Stufen/Cap' : (activeCap != null ? 'Cap' : 'Deckel'),
     // Monats-Cap in Euro für die Titelzeile (activeCap ist USD bzw. EUR×EUR_USD)
     capEurPerMonth: activeCap != null ? activeCap / EUR_USD : null,
+    capPerMonth: activeCap != null ? (activeCapIsEur ? activeCap / EUR_USD : activeCap) : null,
+    capIsEur: activeCapIsEur,
     payoutFactorLossEur: Math.max(0, (cashbackBruttoYearUsd / EUR_USD) * (1 - factor)),
     monthlyRateEq,
     salaryMatchYearEur: salaryMatchEur * 12,
@@ -3264,11 +3266,13 @@ function cardHtml(r, isBest) {
     </div>`;
 
   const m = r.monthlyRateEq;
-  // Monats-Cap gehört in die Titelzeile (wie bei C24), nicht als eigener
-  // Verlust-Chip in die Rate-Zeile. Steht er schon im Tarifnamen, nicht doppeln.
-  const capEurTxt = r.capEurPerMonth != null ? eur0(r.capEurPerMonth) : null;
-  const capInTierName = !!(capEurTxt && r.tierName && r.tierName.includes(String(Math.round(r.capEurPerMonth))));
-  const capTitleHtml = (capEurTxt && !capInTierName) ? `<span class="tier-name">· bis ${capEurTxt}/Monat</span>` : '';
+  // Monats-Cap gehört in die Titelzeile, nicht als eigener Verlust-Chip in die
+  // Rate-Zeile. Einheitliche Schreibweise für alle Karten: "· bis 25 €/Monat"
+  // bzw. "· bis 100 $/Monat" — die Tarifnamen enthalten keine Cap-Angaben mehr.
+  const capTitleTxt = r.capPerMonth != null
+    ? `bis ${r.capIsEur ? eur0(r.capPerMonth) : FORMAT.int.format(Math.round(r.capPerMonth)) + ' $'}/Monat`
+    : null;
+  const capTitleHtml = capTitleTxt ? `<span class="tier-name">· ${capTitleTxt}</span>` : '';
   const rateExtras = [
     r.salaryMatchYearEur > 0 ? `<span class="pos">Salary Match ${pct(r.salaryMatchRate)} (+ ${eur0(r.salaryMatchYearEur)}/J)</span>` : '',
     r.annualFeeEur > 0 ? `<span class="neg">Abo −${eur0(r.annualFeeEur / 12)}/Monat (${eur0(r.annualFeeEur)}/Jahr)</span>` : '',

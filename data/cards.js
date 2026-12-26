@@ -647,12 +647,12 @@ const cards = [
     curveNote: "Curve: Cashback in Tierrate nur Premium+/Elite, sonst 1% (COCA-Terms ab 1.4.2026)",
     curveUrl: "https://help.coca.xyz/support/solutions/articles/205000042710-tier-system-terms-conditions",
     variants: [
-      { tier: "Starter", path: "1% (Claim bis $15/Monat)", minBalanceEur: 0, rate: 0.01, cap: 15, annualFeeUsd: 0 },
-      { tier: "Standard", path: "3% (Claim bis $25/Monat)", minBalanceEur: 0, rate: 0.03, cap: 25, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 300, priceUsd: 1.55, lockMonths: 1 }, depositNote: "300 COCA gestakt (~470 $)" },
-      { tier: "Standard+", path: "4% (Claim bis $35/Monat)", minBalanceEur: 0, rate: 0.04, cap: 35, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 1000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "1.000 COCA gestakt (~1.500 $)" },
-      { tier: "Premium", path: "5% (Claim bis $60/Monat)", minBalanceEur: 0, rate: 0.05, cap: 60, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 3000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "3.000 COCA gestakt (~4.700 $)" },
-      { tier: "Premium+", path: "6% (Claim bis $140/Monat)", minBalanceEur: 0, rate: 0.06, cap: 140, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 10000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "10.000 COCA gestakt (~15.000 $)" },
-      { tier: "Elite", path: "8% (Claim bis $350/Monat)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
+      { tier: "Starter", path: "1% (Claim)", minBalanceEur: 0, rate: 0.01, cap: 15, annualFeeUsd: 0 },
+      { tier: "Standard", path: "3% (Claim)", minBalanceEur: 0, rate: 0.03, cap: 25, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 300, priceUsd: 1.55, lockMonths: 1 }, depositNote: "300 COCA gestakt (~470 $)" },
+      { tier: "Standard+", path: "4% (Claim)", minBalanceEur: 0, rate: 0.04, cap: 35, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 1000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "1.000 COCA gestakt (~1.500 $)" },
+      { tier: "Premium", path: "5% (Claim)", minBalanceEur: 0, rate: 0.05, cap: 60, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 3000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "3.000 COCA gestakt (~4.700 $)" },
+      { tier: "Premium+", path: "6% (Claim)", minBalanceEur: 0, rate: 0.06, cap: 140, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 10000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "10.000 COCA gestakt (~15.000 $)" },
+      { tier: "Elite", path: "8% (Claim)", minBalanceEur: 0, rate: 0.08, cap: 350, annualFeeUsd: 0, lock: { symbol: "COCA", amount: 30000, priceUsd: 1.55, lockMonths: 1 }, depositNote: "30.000 COCA gestakt (~47.000 $)" },
     ],
     cashbackCurrency: "Stablecoins (USD/EUR)",
     lockHoldingNote: "Lock für die Dauer der Mitgliedschaft, Freigabe nach Kündigung + 30 Tage Cooldown",
@@ -721,8 +721,8 @@ const cards = [
     pricingUrl: "https://www.c24.de/preise",
     variants: [
       { tier: "Smart", path: "0,05% Basis", minBalanceEur: 0, rate: 0.0005, annualFeeEur: 0, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
-      { tier: "Plus", path: "0,5% bis 12 €/Monat", minBalanceEur: 0, rate: 0.005, capEur: 12, annualFeeEur: 5.90 * 12, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
-      { tier: "Max", path: "1% bis 24 €/Monat", minBalanceEur: 0, rate: 0.01, capEur: 24, annualFeeEur: 9.90 * 12, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Plus", path: "0,5%", minBalanceEur: 0, rate: 0.005, capEur: 12, annualFeeEur: 5.90 * 12, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Max", path: "1%", minBalanceEur: 0, rate: 0.01, capEur: 24, annualFeeEur: 9.90 * 12, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
     ],
     cashbackCurrency: "EUR (Cashback)",
     monthlyCap: null,
@@ -750,7 +750,7 @@ const cards = [
       { tier: "Smart", path: "kein Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 4.90 * 12 },
       { tier: "Go", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 9.90 * 12 },
       { tier: "Metal", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 16.90 * 12 },
-      { tier: "Aura", path: "3% bis 20 €/Monat", minBalanceEur: 0, rate: 0.03, capEur: 20, annualFeeEur: 55 * 12 },
+      { tier: "Aura", path: "3%", minBalanceEur: 0, rate: 0.03, capEur: 20, annualFeeEur: 55 * 12 },
     ],
     cashbackCurrency: "EUR (Cashback)",
     monthlyCap: null,
@@ -783,9 +783,9 @@ const cards = [
       Max: [{ upto: 2000, rate: 0.06 }, { upto: Infinity, rate: 0.01 }],
     },
     variants: [
-      { tier: "Lite", path: "1,5% bis $1.000/Monat", minBalanceEur: 0, annualFeeUsd: 20 },
-      { tier: "Pro", path: "4,5% bis $1.000/Monat", minBalanceEur: 0, annualFeeUsd: 109 },
-      { tier: "Max", path: "6% bis $2.000/Monat", minBalanceEur: 0, annualFeeUsd: 250 },
+      { tier: "Lite", path: "1,5% bis $1.000 Umsatz/Monat", minBalanceEur: 0, annualFeeUsd: 20 },
+      { tier: "Pro", path: "4,5% bis $1.000 Umsatz/Monat", minBalanceEur: 0, annualFeeUsd: 109 },
+      { tier: "Max", path: "6% bis $2.000 Umsatz/Monat", minBalanceEur: 0, annualFeeUsd: 250 },
     ],
     cashbackCurrency: "USDT",
     usdDenominated: true, // Cashback in USDT (USD) -> Währungsrisiko gegen Euro
@@ -851,9 +851,9 @@ const cards = [
     pricingUrl: "https://invity.io/de/invity-card",
     variants: [
       { tier: "Basis", path: "ohne Investition", minBalanceEur: 0, rate: 0, annualFeeEur: 4 * 12, depositNote: "kein Cashback" },
-      { tier: "Regelmäßig", path: "1% bis 500 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 5, annualFeeUsd: 0, depositNote: "ab 240 €/Monat Auto-Investment" },
-      { tier: "Häufig", path: "1% bis 1.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 10, annualFeeUsd: 0, depositNote: "ab 480 €/Monat Auto-Investment" },
-      { tier: "Extra", path: "1% bis 2.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 20, annualFeeUsd: 0, depositNote: "ab 960 €/Monat Auto-Investment" },
+      { tier: "Regelmäßig", path: "1%", minBalanceEur: 0, rate: 0.01, capEur: 5, annualFeeUsd: 0, depositNote: "ab 240 €/Monat Auto-Investment" },
+      { tier: "Häufig", path: "1%", minBalanceEur: 0, rate: 0.01, capEur: 10, annualFeeUsd: 0, depositNote: "ab 480 €/Monat Auto-Investment" },
+      { tier: "Extra", path: "1%", minBalanceEur: 0, rate: 0.01, capEur: 20, annualFeeUsd: 0, depositNote: "ab 960 €/Monat Auto-Investment" },
     ],
     cashbackCurrency: "BTC",
     monthlyCap: null,
@@ -1147,7 +1147,7 @@ const cards = [
     sellsStablecoin: true, // USDT-Zahlungsvariante (5%-Payout) verkauft USDT
     pricingUrl: "https://support.oobit.com/en/articles/17673770-what-are-oobit-s-fees",
     variants: [
-      { tier: "OOB-Token", path: "10% bis 1.000 $/Mon (in OOB, max 100 $)", minBalanceEur: 0, rate: 0.10, cap: 100, annualFeeUsd: 0 },
+      { tier: "OOB-Token", path: "10% (Auszahlung in OOB)", minBalanceEur: 0, rate: 0.10, cap: 100, annualFeeUsd: 0 },
     ],
     cashbackCurrency: "OOB",
     cashbackTokenSymbol: "OOB", // OOB-Token, kein Kurs gemessen -> Risiko-Abschlag 50%
@@ -1253,7 +1253,7 @@ const cards = [
     pricingUrl: "https://www.bbva.de/",
     titleWarning: "5% nur auf Onlinezahlungen",
     variants: [
-      { tier: "Standard", path: "5% Cashback (max. 25 €/Monat)", minBalanceEur: 0, rate: 0.05, annualFeeUsd: 0 },
+      { tier: "Standard", path: "5% Cashback", minBalanceEur: 0, rate: 0.05, annualFeeUsd: 0 },
     ],
     // 2 €/Monat Grundgebühr, wenn der Monatsumsatz 500 € nicht übersteigt
     // (erste 6 Monate frei; im Rechner als volles Jahr gerechnet)
@@ -1326,8 +1326,8 @@ const cards = [
     usdDenominated: true, // Karte in USD, Guthaben USDC/USDT, Cashback in USDC -> Währungsrisiko gegen Euro
     pricingUrl: "https://tangem.com/docs/en/tangem-visa-tariffs.pdf",
     variants: [
-      { tier: "Basic", path: "kostenlos · 1% bis $100/Monat", minBalanceEur: 0, rate: 0.01, cap: 100, annualFeeUsd: 0 },
-      { tier: "Plus", path: "$29,99/Monat · 2% bis $300/Monat", minBalanceEur: 0, rate: 0.02, cap: 300, annualFeeUsd: 29.99 * 12, depositNote: "frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode" },
+      { tier: "Basic", path: "kostenlos · 1%", minBalanceEur: 0, rate: 0.01, cap: 100, annualFeeUsd: 0 },
+      { tier: "Plus", path: "$29,99/Monat · 2%", minBalanceEur: 0, rate: 0.02, cap: 300, annualFeeUsd: 29.99 * 12, depositNote: "frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode" },
     ],
     cashbackCurrency: "USDC",
     monthlyCap: null,
@@ -1357,9 +1357,9 @@ const cards = [
     usdDenominated: true, // Karte/Gutschrift in USD
     pricingUrl: "https://www.kast.xyz/en",
     variants: [
-      { tier: "Standard", path: "1,5% (Cap 30 $/Monat)", minBalanceEur: 0, rate: 0.015, cap: 30, annualFeeUsd: 0, issuanceFeeUsd: 90 },
-      { tier: "Premium", path: "2% (Cap 200 $/Monat · 1.000 $/Jahr)", minBalanceEur: 0, rate: 0.02, cap: 200, annualCap: 1000, annualFeeUsd: 1000, issuanceFeeUsd: 0 },
-      { tier: "Private", path: "3% (Cap 1.200 $/Monat · 10.000 $/Jahr)", minBalanceEur: 0, rate: 0.03, cap: 1200, annualCap: 10000, annualFeeUsd: 10000, issuanceFeeUsd: 0 },
+      { tier: "Standard", path: "1,5%", minBalanceEur: 0, rate: 0.015, cap: 30, annualFeeUsd: 0, issuanceFeeUsd: 90 },
+      { tier: "Premium", path: "2%", minBalanceEur: 0, rate: 0.02, cap: 200, annualCap: 1000, annualFeeUsd: 1000, issuanceFeeUsd: 0 },
+      { tier: "Private", path: "3%", minBalanceEur: 0, rate: 0.03, cap: 1200, annualCap: 10000, annualFeeUsd: 10000, issuanceFeeUsd: 0 },
     ],
     cashbackCurrency: "USD (Karten-Gutschrift)",
     canRespend: false,

@@ -1157,7 +1157,7 @@ test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a.
 test('Reale Rate / Monat: Cap wird nicht in realPct eingerechnet, sondern separat ausgewiesen (echtes calcCard)', () => {
   // UI-Verdrahtung: Cap sitzt in der Titelzeile, nicht mehr als Verlust-Chip in der Rate-Zeile
   assert.doesNotMatch(html, /capBandLossEur > 0\.5/);
-  assert.match(html, /const capTitleHtml = \(capEurTxt && !capInTierName\)/);
+  assert.match(html, /const capTitleHtml = capTitleTxt \? `<span class="tier-name">· \$\{capTitleTxt\}<\/span>` : '';/);
   const etoro = cards.find(c => c.name === 'eToro Visa');
   const plat = etoro.variants.find(v => v.tier === 'Platinum');
   const res = calcCard({
