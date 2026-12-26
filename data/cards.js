@@ -508,7 +508,7 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     funding: "kein Aufladen — Rechnung per Lastschrift (Teilzahlung voreingestellt, 18,25% eff.)",
-    notes: "1 Punkt je 1 € bei Amazon.de, 1 Punkt je 2 € sonst; Punkte nur bei Amazon einlösbar; Bargeld 3,9%; Startgutschrift-Aktion (50 €) endete am 09.12.2026 und ist nicht eingerechnet",
+    notes: "1 Punkt je 1 € bei Amazon.de, 1 Punkt je 2 € sonst; Punkte nur bei Amazon einlösbar (Gutschrift monatlich mit der Abrechnung); Bargeld 3,9%; Startgutschrift-Aktion (50 €) endete am 09.12.2026 und ist nicht eingerechnet",
     requiresSalary: false,
   },
   {
@@ -535,7 +535,7 @@ const cards = [
     interestAPY: 0,
     interestNote: "kein Zins",
     funding: "kein Aufladen — Rechnung per Lastschrift",
-    notes: "1 Punkt je 5 € (≈ 0,2%); 29 €/Jahr; dafür 0% FX und weltweit kostenlos Bargeld",
+    notes: "1 Punkt je 5 € (≈ 0,2%); 29 €/Jahr; dafür 0% FX und weltweit kostenlos Bargeld; Punkte werden monatlich mit der Abrechnung gutgeschrieben",
     requiresSalary: false,
   },
   {
@@ -564,7 +564,7 @@ const cards = [
     fxFee: 0.02, // 2% Fremdwährung
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "1 Punkt je 3 € (≈ 0,33%); 2% nur bei Fremdwährung; Punkte statt Cash",
+    notes: "1 Punkt je 3 € (≈ 0,33%); 2% nur bei Fremdwährung; Punkte statt Cash; werden monatlich zum Abrechnungstermin auf das PAYBACK-Konto übertragen",
     requiresSalary: false,
   },
   {
@@ -961,7 +961,7 @@ const cards = [
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "Charge-Karte, keine Zinsen",
-    notes: "1 MR-Punkt je € (~0,5%); 240 €/Jahr — trägt sich nur über ~450 € Guthaben/Reisen",
+    notes: "1 MR-Punkt je € (~0,5%); 240 €/Jahr — trägt sich nur über ~450 € Guthaben/Reisen; Punkte werden monatlich mit der Abrechnung gutgeschrieben",
     requiresSalary: false,
   },
   {
@@ -1011,7 +1011,7 @@ const cards = [
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "kein Zins",
-    notes: "1 MR-Punkt je € (~0,5%); 55 €/Jahr; 2% nur bei Fremdwährung",
+    notes: "1 MR-Punkt je € (~0,5%); 55 €/Jahr; 2% nur bei Fremdwährung; Punkte werden monatlich mit der Abrechnung gutgeschrieben",
     requiresSalary: false,
   },
   {
