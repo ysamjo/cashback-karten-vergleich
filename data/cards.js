@@ -319,6 +319,10 @@ const cards = [
     ],
     tierChoice: true,
     cashbackCurrency: "EUR (soEURC, 90% Wert)",
+    // Solid hält Cashback 14 Tage nach dem Einkauf als "Pending" (Refund-Schutz),
+    // erst danach "Ready to claim" im Rewards-Tab — auch bei FUSE (Standard).
+    cashbackHoldingDays: 14,
+    cashbackHoldingNote: "14 Tage Pending nach dem Einkauf, danach manuell über „Claim rewards“ abholbar",
     // Auszahlung in EUR/USD/BTC: 90% Wert (10% gehen in den FUSE-Referral-Pool)
     // EUR ist keine USD-Währung -> kein Währungsrisiko USD (Karte läuft in EURC)
     cashbackFactor: 0.9,
