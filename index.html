@@ -691,7 +691,7 @@ details.more summary:hover{color:var(--accent)}
 <details class="help">
   <summary>So wird gerechnet — Begriffe erklärt</summary>
   <div class="body">
-    <p class="calc-formula"><strong>Return / Jahr</strong> (rechts oben) = Netto inkl. Willkommensprämien in <strong>€</strong> — der Zusatz <strong>nach modelliertem Risikoabschlag</strong> steht nur dort, wo ein Abschlag anfällt · Jahr 1 inkl. Startbonus, darunter <strong>% vom Umsatz</strong> und Ertrag ab Jahr 2 · <strong>% aufs Kapital/Jahr</strong> aufklappbar unter „Details &amp; Hinweise“</p>
+    <p class="calc-formula"><strong>Return nach erstem Jahr</strong> (rechts oben) = Netto inkl. Willkommensprämien in <strong>€</strong> — der Zusatz <strong>nach modelliertem Risikoabschlag</strong> steht nur dort, wo ein Abschlag anfällt · Jahr 1 inkl. Startbonus, darunter <strong>% vom Umsatz</strong> und Ertrag ab Jahr 2 · <strong>% aufs Kapital/Jahr</strong> aufklappbar unter „Details &amp; Hinweise“</p>
     <ul>
       <li><strong>Kalkulierte Erträge und Kosten vor Risikoabschlag:</strong> Cashback − Gebühren/FX − Steuern/Umwandlung + Lock-Ertrag + Startbonus = <strong>Netto nach Kosten</strong>. Auch diese Posten sind Annahmen, keine Garantien.</li>
       <li><strong>Risikoabschlag (fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-/Gold-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität („Coin-Risiko“ oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Die Volatilität wird über die tatsächliche Haltefrist bis zur Umwandlung in EUR/Stablecoin skaliert: Vol(H) = Vol p. a. × √(H/365). Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; einmalige Posten (Startbonus und Ausstellungsgebühr) gelten nur im Jahr 1 (die Anzeige oben ist Jahr 1 inkl. Startbonus und Ausstellungsgebühr). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
@@ -3256,7 +3256,7 @@ function cardHtml(r, isBest) {
     if (r.payoutRiskEur > 0) deriveRows.push(dSub(`· ${riskCategoryLabel(r.cashbackToken)} Cashback${r.cashbackToken ? ` (${r.cashbackToken})` : ''}`, dMoney(r.payoutRiskEur, '−'), 'neg'));
     if (r.fxRiskEur > 0) deriveRows.push(dSub('· Währungsrisiko (USD)', dMoney(r.fxRiskEur, '−'), 'neg'));
   }
-  deriveRows.push(dRow('Return / Jahr (Jahr 1)', signed0(r.netY1), 'sum total'));
+  deriveRows.push(dRow('Return nach erstem Jahr', signed0(r.netY1), 'sum total'));
   const deriveHtml = `<div class="net-derive" role="tooltip">
       <div class="d-title">So wird der Betrag gerechnet</div>
       ${deriveRows.join('')}
@@ -3305,8 +3305,8 @@ function cardHtml(r, isBest) {
         <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.annualFeeEur > 0 ? `<span class="pill fee-pill">Abo ${eur0(r.annualFeeEur / 12)}/Monat · ${eur0(r.annualFeeEur)}/Jahr</span>` : ''}${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
       </div>
       <div class="net">
-        <div class="net-label">Return / Jahr${(() => { const sub = [r.riskTotalEur > 0 ? 'nach modelliertem Risikoabschlag' : '', r.bonusEur > 0 ? 'inkl. Startbonus' : ''].filter(Boolean).join(' · '); return sub ? ` <span>${sub}</span>` : ''; })()}</div>
-        <div class="net-big-row"><span class="net-tip" tabindex="0" aria-label="Return pro Jahr, Rechnung anzeigen"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${deriveHtml}</span></div>
+        <div class="net-label">Return nach erstem Jahr${(() => { const sub = [r.riskTotalEur > 0 ? 'nach modelliertem Risikoabschlag' : '', r.bonusEur > 0 ? 'inkl. Startbonus' : ''].filter(Boolean).join(' · '); return sub ? ` <span>${sub}</span>` : ''; })()}</div>
+        <div class="net-big-row"><span class="net-tip" tabindex="0" aria-label="Return nach erstem Jahr, Rechnung anzeigen"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${deriveHtml}</span></div>
         ${returnHtml}
       </div>
     </div>
