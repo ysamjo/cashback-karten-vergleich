@@ -21,8 +21,8 @@ node --test tests/review.test.js
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` (Kartendaten werden extern geladen, s. u.) |
-| `data/cards.js` | Kartendaten: Array `cards` (41 Karten), als klassisches Skript vor dem Hauptskript geladen und nach `globalThis.CARDS` exportiert; eigene Konstanten `EUR_USD` (muss zu `index.html` passen, Test prüft das) und `FUSE_PRICE_USD` |
-| `tests/review.test.js` | 67 Node-Tests für Helper, Rechenlogik, Datenkonsistenz und Regressionsschutz |
+| `data/cards.js` | Kartendaten: Array `cards` (41 Karten), als klassisches Skript vor dem Hauptskript geladen und nach `globalThis.CARDS` exportiert; exportiert `EUR_USD` (`globalThis.EUR_USD`, einzige Quelle — `index.html` übernimmt sie) sowie `FUSE_PRICE_USD` |
+| `tests/review.test.js` | 96 Node-Tests für Helper, `calcCard`, Rechenlogik, Datenkonsistenz, Smoke-Tests und Regressionsschutz |
 | `OFL.txt` | Lizenz der eingebetteten Schrift Figtree (SIL Open Font License) |
 | `README.md` | Diese Dokumentation |
 
@@ -31,7 +31,7 @@ node --test tests/review.test.js
 - **Kartenliste:** 41 Karten (Stand 24.12.2026), je nach Portfolio bis zu 83 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
 - **Sichtbare Pflichtbestände:** Token-Lock bzw. Pflichtbestand stehen ohne Ausklappen direkt auf der Karte, mit Euro-Wert, Token-Menge zum Tageskurs, Haltefrist und Vol über die Haltefrist (z. B. `WPAY-Pflicht 450 € ≈ 507 WPAY`).
 - **Details aufklappbar:** Kartentyp, Status & Datenstand (`lifecycleStatus`, `lastVerified`), KYC & Self-Custody, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Ausstellungsgebühr (einmalig), Gebühren inkl. weiterer strukturierter Gebühren, Bedingungen, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info. Fehlende Angaben erscheinen als „nicht erfasst“ statt als 0.
-- **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack auf bis zu 2 oder 3 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
+- **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack (Pareto-Frontier mit gemeinsamem `Portfolio`-Kapitalbudget) auf bis zu 4 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
 - **Live-Kurse:** CoinGecko für FUSE, ETHFI, WPAY, NEXO, CRO und XPL; 12 Stunden Cache in `localStorage`, Fallback-Kurse in `TOKEN_PRICES` (Stand 24.12.2026).
 
 ## Eingaben & Filter
@@ -84,16 +84,16 @@ Default-Abschlag = Vol(H) × Szenariofaktor (Ausgewogen = 0,5)
 | WPAY (Wirex One) | 365 Tage | Pflichtbestand ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 53 % |
 | NEXO (Nexo) | 365 Tage | Pflichtbestand ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 25 % |
 | ETHFI-Stake (ether.fi) | 365 Tage | Pflicht-Stake ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 47 % |
-| COCA | 30 Tage | Lock während Mitgliedschaft, Kündigung + 30 Tage Cooldown | 14 % (Fallback 50 % p. a.) |
+| COCA | 30 Tage | Lock während Mitgliedschaft, Kündigung + 30 Tage Cooldown | 14 % (Fallback 100 % Vol p. a.) |
 | eToro StockBack (`AKTIEN`) | 365 Tage | 12 Monate Sperre | 8 % |
 | Trade Republic Saveback (`AKTIEN`) | 1 Tag | Sparplan jederzeit verkaufbar (T+1) | 0 % |
 | Token-Cashback (BTC, CRO, NEXO, FUSE, XPL …) | 1 Tag | sofort (T+1) umtauschbar | z. B. BTC 1 %, CRO 1 %, XPL 3 % |
 | ETHFI-Cashback (ether.fi) | 7 Tage | 7-Tage-Lock nach Clearing, danach manueller Claim ab 5 $ | 7 % |
-| Oobit OOB / XAUT | 1 Tag | nicht in Fiat umtauschbar, nur per Karte ausgebbar (bis zur nächsten Zahlung) | OOB 3 %, XAUT 1 % |
+| Oobit OOB / XAUT | 4 Tage | 1–3 Tage pending + bis zur nächsten Zahlung (1 Tag); OOB nicht in Fiat umtauschbar | OOB 5 % (Fallback 100 % Vol p. a.), XAUT 2 % |
 
 - **Mehrere Rollen desselben Coins** in einem Eintrag: maßgeblich ist die längste Haltefrist; ein Dropdown-Override gilt für den Eintrag.
-- **XAUT (Tether Gold):** nur gemessene Goldpreis-Volatilität (29,9 % p. a.), kein Emittenten-/Peg-Aufschlag. Bei Oobit mit 1 Tag Haltefrist: 29,9 % × √(1/365) = 1,6 % × 0,5 = **1 % Default**.
-- **COCA** hat keinen Kurs (nicht gelistet): 50 % p. a. Fallback, über die Haltefrist skaliert (30 Tage → 14 %).
+- **XAUT (Tether Gold):** nur gemessene Goldpreis-Volatilität (29,9 % p. a.), kein Emittenten-/Peg-Aufschlag. Bei Oobit mit 4 Tagen Haltefrist: 29,9 % × √(4/365) = 3,1 % × 0,5 ≈ **2 %** (bzw. 1 % bei 1 Tag).
+- **COCA und OOB** haben keinen Kurs (nicht gelistet): 100 % Vol p. a. Fallback (`TOKEN_RISK_FALLBACK = 1.0`), über Haltefrist und Risikoprofil skaliert (bei Ausgewogen: COCA 30 Tage → 14 %, OOB 4 Tage → 5 %; bei Ohne Abschlag → 0 %; bei Stress → 29 % / 10 %).
 - **`AKTIEN`** (Trade Republic, eToro): geschätzte Vol 16 % p. a.
 
 ## Daten aktualisieren
@@ -103,15 +103,15 @@ Alle Kartenbedingungen stehen als JavaScript-Objekte im Array `cards` in `data/c
 Wichtige Felder:
 
 - `tiers` / `variants` / `paths`: Tarife, Varianten und Wege zum Tarif (Abo, Einlage, Lock)
-- `bands`, `monthlyCap`, `cap`, `capEur`, `monthlyCapEur`: Raten und Deckel
+- `bands`, `monthlyCap`, `monthlyCapEur`, `annualCap`, `annualCapEur`, `cap`, `capEur`: Raten, Monats- und Jahresdeckel
 - `bandChanges`: datumsgesteuerte Bänderwechsel mit `from` (ISO) und `tiers` (z. B. Solid ab 21.01.2027, ether.fi Luxe/Pinnacle ab 08.01.2027 und Core 2 % ab 08.02.2027)
-- `fundingOptions`: Einzahlungswege inkl. `pct`, `fixedEur`, `pctByTier`, `crypto`
-- `payouts`: wählbare Cashback-Auszahlung (`factor`, `currency`, `rate`, `cap`, `tokenSymbol`)
-- `wpayPct`, `nexoPct`, `lockEurValue`, `lock`, `lockMonths`: Token-Lock bzw. Pflichtbestand
+- `fundingOptions`: Einzahlungswege inkl. `pct`, `fixedEur`, `pctByTier` (Objekt `{ Tier: Satz }`), `fixedEurByTier`, `crypto`
+- `payouts`: wählbare Cashback-Auszahlung (`factor`, `currency`, `rate`, `cap`, `annualCap`, `tokenSymbol`)
+- `lock`: einheitliches Lock-/Pflichtbestand-Schema `{ symbol, amount | eurValue | portfolioPct, priceUsd?, yieldPct?, yieldEstimated?, lockMonths? }`
 - `lockHoldingNote`, `cashbackHoldingDays`, `cashbackHoldingNote`: Haltefrist-Overrides
 - `cashbackTokenSymbol`, `usdDenominated`, `usdMinBalance`, `sellsCrypto`, `sellsStablecoin`: Risiko- und Filter-Flags
-- `issuanceFeeUsd`: einmalige Ausstellungsgebühr in USD (Karten-, Tier- oder Variantenebene; nur Jahr 1). Fehlt der Wert, gilt „nicht erfasst“ — nicht 0.
-- `lifecycleStatus` (`active`, `paused`, `closed`, `unavailable`) und `lastVerified` (ISO-Datum, Default `DATA_VERIFIED_DEFAULT` = 17.12.2026): Status und Prüfdatum je Karte
+- `annualFeeEur` / `annualFeeUsd` und `issuanceFeeEur` / `issuanceFeeUsd`: laufende und einmalige Gebühren direkt in EUR oder USD. Fehlt die Ausstellungsgebühr, gilt „nicht erfasst“ — nicht 0.
+- `lifecycleStatus` (`active`, `paused`, `closed`, `unavailable`) und `lastVerified` (ISO-Datum, Default `DATA_VERIFIED_DEFAULT` = 24.12.2026): Status und Prüfdatum je Karte
 - `selfCustody`, `kyc`, `kycLevel`, `kycDocs`, `proofOfAddressRequirement` (`required` / `conditional` / `false`), `sourceOfFundsChecks`: strukturierte KYC- und Self-Custody-Angaben
 - `otherFees`, `conditions`: weitere strukturierte Gebühren und Bedingungen (fehlende Werte als „nicht erfasst“)
 - `fxFee: null`: FX-Gebühr nicht erfasst (im Modell 0, aber in der Karte als „FX nicht erfasst“ ausgewiesen)
