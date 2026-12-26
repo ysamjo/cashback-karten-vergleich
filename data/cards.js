@@ -3,8 +3,9 @@
 // (<script src="data/cards.js"></script>) und in den Tests per Node gelesen.
 // Stand: 24.12.2026 — Quellen stehen je Karte in notes/curveNote/pricingUrl.
 (function () {
-  // Muss mit EUR_USD in index.html übereinstimmen (Test prüft das).
+  // Einzige Quelle für EUR_USD (index.html übernimmt globalThis.EUR_USD).
   const EUR_USD = 1.16;
+  globalThis.EUR_USD = EUR_USD;
   // Startwert für FUSE-Locks (index.html überschreibt die Kurse live per CoinGecko).
   const FUSE_PRICE_USD = 0.00676;
 
@@ -44,8 +45,6 @@ const cards = [
     salaryCapEur: 250, // max. 250 €/Monat bzw. 3.000 €/Jahr
     salaryMaxCountedEur: 25000, // anrechenbar sind max. 25.000 € Netto-Gehalt pro Monat
     monthlyCap: null, // kein Cap veröffentlicht
-    tokenLockPct: 0, // % des Portfolios
-    tokenName: null,
     annualFee: 0,
     issuanceFeeUsd: 0,
     fxFee: 0, // %
@@ -83,8 +82,6 @@ const cards = [
     cashbackCurrency: "USDC (EWR)",
     aiRate: 0.05, // 5% auf KI-/Dev-Tools (sonst Basisrate); Reisen ebenfalls 5%, hier nicht gerechnet
     monthlyCap: 100, // $/Monat Cashback-Cap
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.015, // 1,5% FX-Gebühr auf Nicht-USD-Zahlungen (also auch EUR→USD)
     fxOnEur: true,
@@ -106,16 +103,14 @@ const cards = [
     sellsCrypto: true, // Karte verkauft automatisch volatile Coins
     pricingUrl: "https://wirexone.freshdesk.com",
     tiers: [
-      { name: "Private", minBalanceEur: 25000 / EUR_USD, rate: 0.05, wpayPct: 0.05 },
-      { name: "Elite", minBalanceEur: 2500 / EUR_USD, rate: 0.03, wpayPct: 0.03 },
-      { name: "Standard", minBalanceEur: 0, rate: 0, wpayPct: 0 },
+      { name: "Private", minBalanceEur: 25000 / EUR_USD, rate: 0.05, lock: { symbol: "WPAY", portfolioPct: 0.05, lockMonths: 0 } },
+      { name: "Elite", minBalanceEur: 2500 / EUR_USD, rate: 0.03, lock: { symbol: "WPAY", portfolioPct: 0.03, lockMonths: 0 } },
+      { name: "Standard", minBalanceEur: 0, rate: 0 },
     ],
     cashbackCurrency: "USD",
     usdDenominated: true, // Guthaben & Cashback komplett in USD -> Währungsrisiko gegen Euro
     usdMinBalance: true, // Mindesteinlage für Elite/Private in USD-Guthaben
     monthlyCap: 300, // $/Monat Auszahlungscap
-    tokenLockPct: null, // wird pro Tier aus wpayPct berechnet; WPAY-Pflicht ohne Lockup (kein Mindesttermin) -> lockMonths 0
-    tokenName: "WPAY",
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0, // Earn-Zins nur mit Bindung, nicht sofort kartenverfügbar
@@ -140,10 +135,10 @@ const cards = [
     sellsCrypto: false, // Kredit-Modus: Beleihung statt Verkauf (auch EURx wird nicht abgebucht)
     pricingUrl: "https://support.nexo.com",
     tiers: [
-      { name: "Platinum", minBalanceEur: 5000 / EUR_USD, rate: 0.02, nexoPct: 0.10 },
-      { name: "Gold", minBalanceEur: 1000 / EUR_USD, rate: 0.015, nexoPct: 0.05 },
-      { name: "Silver", minBalanceEur: 100 / EUR_USD, rate: 0.01, nexoPct: 0.01 },
-      { name: "Base", minBalanceEur: 0, rate: 0, nexoPct: 0 },
+      { name: "Platinum", minBalanceEur: 5000 / EUR_USD, rate: 0.02, lock: { symbol: "NEXO", portfolioPct: 0.10, lockMonths: 0 } },
+      { name: "Gold", minBalanceEur: 1000 / EUR_USD, rate: 0.015, lock: { symbol: "NEXO", portfolioPct: 0.05, lockMonths: 0 } },
+      { name: "Silver", minBalanceEur: 100 / EUR_USD, rate: 0.01, lock: { symbol: "NEXO", portfolioPct: 0.01, lockMonths: 0 } },
+      { name: "Base", minBalanceEur: 0, rate: 0 },
     ],
     cashbackCurrency: "NEXO",
     // Cashback-Auszahlung wählbar: volle Rate in NEXO (Tokenrisiko) oder ~1/4 in BTC
@@ -152,8 +147,6 @@ const cards = [
       { label: "BTC (~1/4 Rate)", factor: 0.25, currency: "BTC", note: "Auszahlung in BTC (~1/4 der NEXO-Rate, mit BTC-Kursrisiko statt NEXO-Risiko)" },
     ],
     monthlyCap: 200, // $/Monat
-    tokenLockPct: null, // pro Tier aus nexoPct; NEXO nicht gesperrt (Loyalty Account) -> lockMonths 0
-    tokenName: "NEXO",
     annualFee: 0,
     fxFee: 0.002, // 0,2% Wochentag (vereinfacht)
     interestAPY: 0, // 10,5% gibt es nur als Fixterm — dabei ist das Guthaben gesperrt
@@ -185,17 +178,17 @@ const cards = [
     // Ein Tarif = eine Zeile; der Weg dorthin (Einlage / Abo / Staking) ist ein zweites Dropdown
     tiers: [
       { name: "Luxe", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
-        { path: "Einlage 15.000 $", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0, bandKey: "Luxe (Einlage)" },
+        { path: "Einlage 15.000 $", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0, bandKey: "Luxe (Einlage)", req: "Einlage 15.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
         { path: "Abo 199 $/Jahr", annualFeeUsd: 199, bandKey: "Luxe (199 $/J)" },
         { path: "Staking 30k ETHFI", annualFeeUsd: 0, bandKey: "Luxe (Einlage)", lock: { symbol: "ETHFI", amount: 30000, lockMonths: 0 } },
       ]},
       { name: "Pinnacle", minBalanceEur: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
-        { path: "Einlage 100.000 $", minBalanceEur: 100000 / EUR_USD, annualFeeUsd: 0, bandKey: "Pinnacle (Einlage)" },
+        { path: "Einlage 100.000 $", minBalanceEur: 100000 / EUR_USD, annualFeeUsd: 0, bandKey: "Pinnacle (Einlage)", req: "Einlage 100.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
         { path: "Abo 999 $/Jahr", annualFeeUsd: 999, bandKey: "Pinnacle (999 $/J)" },
         { path: "Staking 150k ETHFI", annualFeeUsd: 0, bandKey: "Pinnacle (Einlage)", lock: { symbol: "ETHFI", amount: 150000, lockMonths: 0 } },
       ]},
       { name: "VIP", minBalanceEur: 0, rate: null, annualFee: 0, pinnacle: true, paths: [
-        { path: "Einlage 500.000 $", minBalanceEur: 500000 / EUR_USD, annualFeeUsd: 0, bandKey: "VIP" },
+        { path: "Einlage 500.000 $", minBalanceEur: 500000 / EUR_USD, annualFeeUsd: 0, bandKey: "VIP", req: "Einlage 500.000 $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)" },
         { path: "Staking 500k ETHFI", annualFeeUsd: 0, bandKey: "VIP", lock: { symbol: "ETHFI", amount: 500000, lockMonths: 0 } },
       ]},
       { name: "Core", minBalanceEur: 0, rate: null, annualFee: 0 },
@@ -206,8 +199,6 @@ const cards = [
     cashbackHoldingNote: "7 Tage Lock nach Clearing, dann manuell claimbar (ab 5 $)",
     lastVerified: "2026-12-24",
     monthlyCap: null,
-    tokenLockPct: 0, // 0 bei Cash/Deposit/199$-Weg
-    tokenName: null,
     annualFee: null, // pro Tier
     fxFee: 0,
     interestAPY: 0, // eETH-Staking ist Sicherheiten für den Credit-Modus, nicht kartenverfügbar
@@ -283,7 +274,7 @@ const cards = [
     isRef: true,
     logoDomain: "solid.xyz",
     fundingOptions: [
-      { label: "SEPA", pctByTier: true, note: "0,5% Core · 0,25% Prime · 0% Ultra" },
+      { label: "SEPA", pctByTier: { Core: 0.005, Prime: 0.0025, Ultra: 0 }, note: "0,5% Core · 0,25% Prime · 0% Ultra" },
       { label: "Krypto (Fuse)", pct: 0, note: "kostenlos", crypto: true },
       { label: "Krypto (Chain)", pct: 0.0005, note: "0,03–0,1%", crypto: true },
     ],
@@ -316,12 +307,12 @@ const cards = [
     tiers: [
       { name: "Ultra", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
         { path: "Earn (75k $)", minBalanceEur: 75000 / EUR_USD, annualFeeUsd: 0, req: "Earn-Guthaben 75.000 $ (30-Tage-Schnitt)" },
-        { path: "FUSE-Lock", annualFeeUsd: 0, req: "1.000.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10, lockMonths: 12 } },
+        { path: "FUSE-Lock", annualFeeUsd: 0, req: "1.000.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 1000000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10, yieldEstimated: true, lockMonths: 12 } },
         { path: "Abo 1.199 $/Jahr", annualFeeUsd: 1199 },
       ]},
       { name: "Prime", minBalanceEur: 0, rate: null, annualFee: 0, paths: [
         { path: "Earn (15k $)", minBalanceEur: 15000 / EUR_USD, annualFeeUsd: 0, req: "Earn-Guthaben 15.000 $ (30-Tage-Schnitt)" },
-        { path: "FUSE-Lock", annualFeeUsd: 0, req: "250.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10, lockMonths: 12 } },
+        { path: "FUSE-Lock", annualFeeUsd: 0, req: "250.000 FUSE gestakt, 12 Monate gebunden", lock: { symbol: "FUSE", amount: 250000, priceUsd: FUSE_PRICE_USD, yieldPct: 0.10, yieldEstimated: true, lockMonths: 12 } },
         { path: "Abo 299 $/Jahr", annualFeeUsd: 299 },
       ]},
       { name: "Core", minBalanceEur: 0, rate: null, annualFee: 0 },
@@ -341,8 +332,6 @@ const cards = [
       { label: "FUSE (100%)", factor: 1, currency: "FUSE", note: "Standard in der App, 100% Wert in FUSE (Base), dafür Tokenrisiko-Abschlag aufs Cashback" },
     ],
     monthlyCap: null, // kein Cap
-    tokenLockPct: 0, // Lock nur über Varianten
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // €-Käufe aus €-Guthaben ohne FX; vom $-Guthaben 2 / 0,75 / 0% (Core seit 22.12.2026: 2%, vorher 1,5%)
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
@@ -381,8 +370,6 @@ const cards = [
       { label: "Auto-Cashback BTC", factor: 13000 / 15000, currency: "BTC", canRespend: true, note: "Automatisch als BTC (0,002 EUR/Punkt = 1,0%)" },
     ],
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.005, // 0,5% nur bei Fremdwährungs-Zahlung; EUR aus EUR-Guthaben ohne FX
     interestAPY: 0, // Auto-Interest, niedrig/unklar
@@ -418,8 +405,6 @@ const cards = [
     cashbackHoldingNote: "Sparplan jederzeit verkaufbar (T+1)",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // keine Fremdwährungsgebühr
     interestAPY: 0.025, // 2,5% p. a. aufs Guthaben
@@ -446,8 +431,6 @@ const cards = [
     cashbackCurrency: "Krypto (Zahl-Asset)",
     cashbackTokenSymbol: "BTC", // Auszahlung im Zahl-Asset — hier als BTC gerechnet (Dropdown anpassbar)
     monthlyCap: null, // kein Cap
-    tokenLockPct: 0, // kein Token nötig
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // keine Fremdwährungsgebühr
     spreadPct: 0.0149, // Spread beim Krypto-Verkauf für die Zahlung (immer fällig)
@@ -475,15 +458,13 @@ const cards = [
       { tier: "Platinum", path: "3% StockBack", minBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 0 },
       { tier: "Platinum+", path: "4% StockBack", minBalanceEur: 50000 / EUR_USD, rate: 0.04, cap: 50, annualFeeUsd: 0 },
       { tier: "Diamond", path: "4% StockBack", minBalanceEur: 250000 / EUR_USD, rate: 0.04, cap: 100, annualFeeUsd: 0 },
-      { tier: "Unlocked", path: "3% StockBack", minBalanceEur: 0, maxBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeUsd: 59.88 * EUR_USD }, // Zugang unter 25k $ Depotwert per Abo (Gebühr in Aufschlüsselung/Details, nicht im Titel)
+      { tier: "Unlocked", path: "3% StockBack", minBalanceEur: 0, maxBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeEur: 59.88 }, // Zugang unter 25k $ Depotwert per Abo (Gebühr in Aufschlüsselung/Details, nicht im Titel)
     ],
     cashbackCurrency: "Aktien (StockBack)",
     cashbackHoldingDays: 365,
     cashbackHoldingNote: "12 Monate Sperre (StockBack)",
     canRespend: false,
     monthlyCap: null, // Cap pro Stufe
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // keine Fremdwährungsgebühr
     interestAPY: 0, // Zins gilt aufs Trading-Guthaben, nicht auf das Karten-Konto
@@ -511,8 +492,6 @@ const cards = [
     cashbackCurrency: "Amazon-Punkte",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.015, // 1,5% außerhalb der Euro-Zone
     interestAPY: 0,
@@ -540,9 +519,7 @@ const cards = [
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
-    annualFee: 29 * EUR_USD, // 29 €/Jahr
+    annualFeeEur: 29, // 29 €/Jahr
     fxFee: 0, // 0% Fremdwährungsgebühr
     interestAPY: 0,
     interestNote: "kein Zins",
@@ -572,8 +549,6 @@ const cards = [
     cashbackCurrency: "Punkte (1 P. = 1 ct)",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.02, // 2% Fremdwährung
     interestAPY: 0,
@@ -605,19 +580,17 @@ const cards = [
     fxPerTier: { Midnight: 0.002, Ruby: 0.002, Jade: 0.002, Icy: 0, Obsidian: 0 },
     // Stufen per Abo oder 12-Monats-CRO-Lock (Wert in Euro)
     variants: [
-      { tier: "Midnight", path: "gratis, 0%", minBalanceEur: 0, annualFeeUsd: 0, issuanceFeeUsd: 4.99 * EUR_USD },
-      { tier: "Ruby", path: "Abo (39,90 €/J)", minBalanceEur: 0, annualFeeUsd: 39.9 * EUR_USD, issuanceFeeUsd: 24.99 * EUR_USD },
-      { tier: "Ruby", path: "CRO-Lock (450 €)", minBalanceEur: 0, lockEurValue: 450, lockMonths: 12, issuanceFeeUsd: 24.99 * EUR_USD },
-      { tier: "Jade", path: "Abo (249,90 €/J)", minBalanceEur: 0, annualFeeUsd: 249.9 * EUR_USD, issuanceFeeUsd: 24.99 * EUR_USD },
-      { tier: "Jade", path: "CRO-Lock (4.500 €)", minBalanceEur: 0, lockEurValue: 4500, lockMonths: 12, issuanceFeeUsd: 24.99 * EUR_USD },
-      { tier: "Icy", path: "CRO-Lock (45.000 €)", minBalanceEur: 0, lockEurValue: 45000, lockYieldPct: 0.085, lockMonths: 12, issuanceFeeUsd: 24.99 * EUR_USD },
-      { tier: "Obsidian", path: "CRO-Lock (450.000 €)", minBalanceEur: 0, lockEurValue: 450000, lockYieldPct: 0.095, lockMonths: 12, issuanceFeeUsd: 24.99 * EUR_USD },
+      { tier: "Midnight", path: "gratis, 0%", minBalanceEur: 0, annualFeeEur: 0, issuanceFeeEur: 4.99 },
+      { tier: "Ruby", path: "Abo (39,90 €/J)", minBalanceEur: 0, annualFeeEur: 39.9, issuanceFeeEur: 24.99 },
+      { tier: "Ruby", path: "CRO-Lock (450 €)", minBalanceEur: 0, lock: { symbol: "CRO", eurValue: 450, lockMonths: 12 }, issuanceFeeEur: 24.99 },
+      { tier: "Jade", path: "Abo (249,90 €/J)", minBalanceEur: 0, annualFeeEur: 249.9, issuanceFeeEur: 24.99 },
+      { tier: "Jade", path: "CRO-Lock (4.500 €)", minBalanceEur: 0, lock: { symbol: "CRO", eurValue: 4500, lockMonths: 12 }, issuanceFeeEur: 24.99 },
+      { tier: "Icy", path: "CRO-Lock (45.000 €)", minBalanceEur: 0, lock: { symbol: "CRO", eurValue: 45000, yieldPct: 0.085, lockMonths: 12 }, issuanceFeeEur: 24.99 },
+      { tier: "Obsidian", path: "CRO-Lock (450.000 €)", minBalanceEur: 0, lock: { symbol: "CRO", eurValue: 450000, yieldPct: 0.095, lockMonths: 12 }, issuanceFeeEur: 24.99 },
     ],
     sellsCrypto: false,
     cashbackCurrency: "CRO",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.002, // EU/UK; Icy/Obsidian 0%
     interestAPY: 0,
@@ -650,8 +623,6 @@ const cards = [
     cashbackCurrency: "USDC",
     // 3% auf Fahrten/Lieferdienste nur als Hinweis in notes (Bonus-Kategorien beschränkt auf KI-Tools)
     monthlyCapEur: 30, // 1% auf max. 3.000 €/Monat
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // 0% FX und 0% Umwandlung
     interestAPY: 0,
@@ -691,8 +662,6 @@ const cards = [
       { label: "USDC", factor: 1, currency: "USDC", usd: true, note: "Auszahlung als USD-Stablecoin (USDC), EUR/USD-Risiko" },
     ],
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.019, // beobachteter FX-Markup ~1,9% (Test) auf Fremdwährungsumsatz
     interestAPY: 0,
@@ -721,18 +690,16 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://revolut.com/de-DE/our-pricing-plans",
     variants: [
-      { tier: "Standard", path: "1 Punkt pro 10 €", minBalanceEur: 0, rate: 0.001, annualFeeUsd: 0 },
-      { tier: "Plus", path: "1 Punkt pro 10 €", minBalanceEur: 0, rate: 0.001, annualFeeUsd: 29.99 * EUR_USD },
-      { tier: "Premium", path: "1 Punkt pro 4 €", minBalanceEur: 0, rate: 0.0025, annualFeeUsd: 89 * EUR_USD },
-      { tier: "Metal", path: "1 Punkt pro 2 €", minBalanceEur: 0, rate: 0.005, annualFeeUsd: 155 * EUR_USD },
-      { tier: "Ultra", path: "1 Punkt pro 1 €", minBalanceEur: 0, rate: 0.01, annualFeeUsd: 650 * EUR_USD },
+      { tier: "Standard", path: "1 Punkt pro 10 €", minBalanceEur: 0, rate: 0.001, annualFeeEur: 0 },
+      { tier: "Plus", path: "1 Punkt pro 10 €", minBalanceEur: 0, rate: 0.001, annualFeeEur: 29.99 },
+      { tier: "Premium", path: "1 Punkt pro 4 €", minBalanceEur: 0, rate: 0.0025, annualFeeEur: 89 },
+      { tier: "Metal", path: "1 Punkt pro 2 €", minBalanceEur: 0, rate: 0.005, annualFeeEur: 155 },
+      { tier: "Ultra", path: "1 Punkt pro 1 €", minBalanceEur: 0, rate: 0.01, annualFeeEur: 650 },
     ],
     fxPerTier: { Standard: 0.01, Plus: 0.005, Premium: 0.005, Metal: 0, Ultra: 0 },
     cashbackCurrency: "RevPoints",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.01,
     interestAPY: 0,
@@ -753,14 +720,12 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://www.c24.de/preise",
     variants: [
-      { tier: "Smart", path: "0,05% Basis", minBalanceEur: 0, rate: 0.0005, annualFeeUsd: 0, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
-      { tier: "Plus", path: "0,5% bis 12 €/Monat", minBalanceEur: 0, rate: 0.005, capEur: 12, annualFeeUsd: 5.90 * 12 * EUR_USD, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
-      { tier: "Max", path: "1% bis 24 €/Monat", minBalanceEur: 0, rate: 0.01, capEur: 24, annualFeeUsd: 9.90 * 12 * EUR_USD, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Smart", path: "0,05% Basis", minBalanceEur: 0, rate: 0.0005, annualFeeEur: 0, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Plus", path: "0,5% bis 12 €/Monat", minBalanceEur: 0, rate: 0.005, capEur: 12, annualFeeEur: 5.90 * 12, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
+      { tier: "Max", path: "1% bis 24 €/Monat", minBalanceEur: 0, rate: 0.01, capEur: 24, annualFeeEur: 9.90 * 12, interestAPY: 0.01, interestNote: "1% Zinsen aufs Girokonto" },
     ],
     cashbackCurrency: "EUR (Cashback)",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0.01,
@@ -781,16 +746,14 @@ const cards = [
     sellsCrypto: false,
     pricingUrl: "https://n26.com/de-de/preise",
     variants: [
-      { tier: "Standard", path: "kostenlos · kein Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 0 },
-      { tier: "Smart", path: "kein Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 4.90 * 12 * EUR_USD },
-      { tier: "Go", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 9.90 * 12 * EUR_USD },
-      { tier: "Metal", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeUsd: 16.90 * 12 * EUR_USD },
-      { tier: "Aura", path: "3% bis 20 €/Monat", minBalanceEur: 0, rate: 0.03, capEur: 20, annualFeeUsd: 55 * 12 * EUR_USD },
+      { tier: "Standard", path: "kostenlos · kein Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 0 },
+      { tier: "Smart", path: "kein Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 4.90 * 12 },
+      { tier: "Go", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 9.90 * 12 },
+      { tier: "Metal", path: "kein Basis-Cashback", minBalanceEur: 0, rate: 0, annualFeeEur: 16.90 * 12 },
+      { tier: "Aura", path: "3% bis 20 €/Monat", minBalanceEur: 0, rate: 0.03, capEur: 20, annualFeeEur: 55 * 12 },
     ],
     cashbackCurrency: "EUR (Cashback)",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // Kartenzahlung in Fremdwährung ohne N26-Aufschlag (Mastercard-Kurs)
     interestAPY: 0,
@@ -827,8 +790,6 @@ const cards = [
     cashbackCurrency: "USDT",
     usdDenominated: true, // Cashback in USDT (USD) -> Währungsrisiko gegen Euro
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.01, // 1% Visa-FX auf Nicht-USD-Käufe
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Käufe an (EUR→USD)
@@ -845,7 +806,7 @@ const cards = [
     cardType: "Visa Signature (Standard/Premium), Visa Infinite (Platinum)",
     url: "https://www.plasma.org/personal",
     fundingOptions: [
-      { label: "SEPA", pct: 0.001, fixedEur: 0.5, note: "0,10% + 0,50 $ (Platinum frei)" },
+      { label: "SEPA", pctByTier: { Standard: 0.001, Premium: 0.001, Platinum: 0 }, fixedEurByTier: { Standard: 0.5 / EUR_USD, Premium: 0.5 / EUR_USD, Platinum: 0 }, note: "0,10% + 0,50 $ (Platinum frei)" },
       { label: "Krypto (USDT/USDC u. a.)", pct: 0, note: "0,15–0,75% je Asset", crypto: true },
     ],
     funding: "SEPA in EUR 0,10% + 0,50 $ (Standard) · Krypto-Einzahlung 0,15–0,75% je Asset zzgl. Netzwerk",
@@ -868,8 +829,6 @@ const cards = [
     ],
     cashbackCurrency: "XPL",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.02,
     interestAPY: 0,
@@ -891,15 +850,13 @@ const cards = [
     sellsCrypto: true, // optionaler BTC-Modus verkauft BTC (Umschalter in App); EUR-Modus ohne Verkauf
     pricingUrl: "https://invity.io/de/invity-card",
     variants: [
-      { tier: "Basis", path: "ohne Investition", minBalanceEur: 0, rate: 0, annualFeeUsd: 4 * 12 * EUR_USD, depositNote: "kein Cashback" },
+      { tier: "Basis", path: "ohne Investition", minBalanceEur: 0, rate: 0, annualFeeEur: 4 * 12, depositNote: "kein Cashback" },
       { tier: "Regelmäßig", path: "1% bis 500 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 5, annualFeeUsd: 0, depositNote: "ab 240 €/Monat Auto-Investment" },
       { tier: "Häufig", path: "1% bis 1.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 10, annualFeeUsd: 0, depositNote: "ab 480 €/Monat Auto-Investment" },
       { tier: "Extra", path: "1% bis 2.000 € Ausgaben", minBalanceEur: 0, rate: 0.01, capEur: 20, annualFeeUsd: 0, depositNote: "ab 960 €/Monat Auto-Investment" },
     ],
     cashbackCurrency: "BTC",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0,
@@ -926,8 +883,6 @@ const cards = [
     groceryRate: 0.02,
     cashbackCurrency: "EUR (Cashback)",
     monthlyCapEur: 10, // max. 10 € Cashback je 30 Tage
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0, // kein eigenes FX-Entgelt laut Preisverzeichnis
     interestAPY: 0,
@@ -957,8 +912,6 @@ const cards = [
     cashbackInternalCurrency: true, // kein Krypto-Coin, sondern Telekom-internes Guthaben (1:1 EUR)
     canRespend: false,
     monthlyCap: null, // kein Cap, nur Monatslimit 15.000 €
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.025, // max. 7,50 € je Transaktion
     interestAPY: 0,
@@ -984,9 +937,7 @@ const cards = [
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
-    annualFee: 240 * EUR_USD, // 240 €/Jahr
+    annualFeeEur: 240, // 240 €/Jahr
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "Charge-Karte, keine Zinsen",
@@ -1007,9 +958,8 @@ const cards = [
     ],
     cashbackCurrency: "Rechnungsrabatt (Kategorie)",
     canRespend: false,
-    monthlyCap: 50, // max. 50 €/Monat, zusätzlich 300 €/Jahr
-    tokenLockPct: 0,
-    tokenName: null,
+    monthlyCapEur: 50, // max. 50 €/Monat, zusätzlich 300 €/Jahr
+    annualCapEur: 300,
     annualFee: 0,
     fxFee: 0.0249,
     interestAPY: 0,
@@ -1037,9 +987,7 @@ const cards = [
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
-    annualFee: 55 * EUR_USD, // 55 €/Jahr
+    annualFeeEur: 55, // 55 €/Jahr
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "kein Zins",
@@ -1070,8 +1018,6 @@ const cards = [
     cashbackCurrency: "USDG",
     usdDenominated: true, // Cashback in USDG (USD-Stablecoin) -> Währungsrisiko gegen Euro
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0,
@@ -1102,8 +1048,6 @@ const cards = [
     usdDenominated: true, // Guthaben-Tiers & Cashback in USDT (USD) -> Währungsrisiko gegen Euro
     usdMinBalance: true, // VIP-Mindesteinlage in USD/USDT-Guthaben
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.013, // 1,3% FX
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an (EUR→USD)
@@ -1134,8 +1078,6 @@ const cards = [
     ],
     cashbackCurrency: "USDC/BTC/Gold/US-Aktien (wahlweise)",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.017, // 1,7% auf Nicht-USD-Zahlungen (veröffentlichte USD-Programme)
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an
@@ -1183,8 +1125,6 @@ const cards = [
     // 100-%-Erstattung kostet 125 statt 100 Points je 1 $ → 80 % Wert
     cashbackFactor: 0.8,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.01, // 1% nur bei Währungsumrechnung; EUR aus EUR-Guthaben = 0%
     interestAPY: 0,
@@ -1227,8 +1167,6 @@ const cards = [
         note: "5% in USDT für US-Residents (erste 200 $/Monat, max 10 $); im EEA zahlt Oobit stattdessen XAUT" },
     ],
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.015, // bis 1,5% auf Nicht-USD-Zahlungen
     fxOnEur: true, // USD-Abrechnung: FX fällt bereits auf Euro-Zahlungen an
@@ -1256,8 +1194,6 @@ const cards = [
     ],
     cashbackCurrency: "Kein Cashback (EU)",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0,
@@ -1295,9 +1231,7 @@ const cards = [
     cashbackCurrency: "Membership Rewards",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
-    annualFee: 720 * EUR_USD, // 720 €/Jahr (60 €/Monat)
+    annualFeeEur: 720, // 720 €/Jahr (60 €/Monat)
     fxFee: 0.02,
     interestAPY: 0,
     interestNote: "Charge-Karte, keine Zinsen",
@@ -1327,8 +1261,6 @@ const cards = [
     cashbackCurrency: "EUR",
     canRespend: false,
     monthlyCapEur: 25,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0,
     interestAPY: 0,
@@ -1363,11 +1295,11 @@ const cards = [
       { tier: "VIP", path: "5% bis $20.000 (ab 50 Empfehlungen)", minBalanceEur: 0, annualFeeUsd: 0, depositNote: "ab 50 qualifizierten Empfehlungen" },
     ],
     cashbackCurrency: "AVAX",
+    usdDenominated: true,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.01, // ~1% Visa-FX bei Nicht-USD-Zahlungen (durchgereicht)
+    fxOnEur: true,
     interestAPY: 0,
     interestNote: "Daily Boost 5% (Standard, bis 5.000 $) / 6% (Pro bis 100.000 $, VIP bis 1.000.000 $) auf USDe, nicht kartenverfügbar",
     earn: "Daily Boost: 5% APY (Standard) bzw. 6% (Pro/VIP) auf USDe bis zum Boost-Cap (5.000 / 100.000 / 1.000.000 $), mind. 1 Kartenzahlung pro Kalendermonat; nicht kartenverfügbar",
@@ -1399,10 +1331,9 @@ const cards = [
     ],
     cashbackCurrency: "USDC",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.015, // Visa-Wechselkurs + 1,5% bei Nicht-USD-Zahlungen
+    fxOnEur: true,
     interestAPY: 0,
     interestNote: "kein Zins",
     notes: "In DE/EU nicht verfügbar (US + ausgewählte Länder in LATAM/APAC/MEA/Afrika, Stand Dez 2026; Stand Tarife 30.10.2026). Visa von Rain/Paera LLC (USA), nur mit Tangem Wallet nutzbar; Guthaben USDC/USDT (Self-Custody), Zahlung in USD; Cashback in USDC: Basic 1% (Cap $100/Monat), Plus 2% (Cap $300/Monat, $29,99/Monat, frei ab $4.500 Umsatz/Monat oder $65.000 im Yield Mode); Prestige (4%, Cap $1.000/Monat, $999/Jahr) und Erst-Umsatz-Boost (5/10/15% auf die ersten $500) nur Waitlist/„coming soon“ — nicht eingerechnet; Willkommensbonus bis $75 nur „coming soon“ — nicht eingerechnet; FX Visa-Kurs + 1,5%; ATM 4% (Basic) / 2% (Plus); physische Karte $28,82–$79,94 (Plus erste frei); kein SEPA für die Karte, nur US-ACH/Wire, MXN-SPEI oder Krypto; EEA-Kontoinhaber (Card/USD) können seit App-Update 20.12.2026 ein EUR-Konto mit SEPA-Aufladung über MoonPay öffnen — Karte selbst weiterhin nicht in DE/EU; $30 Dispute-Gebühr; Casinos/Glücksspiel/Liquor-Shops gesperrt",
@@ -1427,14 +1358,12 @@ const cards = [
     pricingUrl: "https://www.kast.xyz/en",
     variants: [
       { tier: "Standard", path: "1,5% (Cap 30 $/Monat)", minBalanceEur: 0, rate: 0.015, cap: 30, annualFeeUsd: 0, issuanceFeeUsd: 90 },
-      { tier: "Premium", path: "2% (Cap 200 $/Monat · 1.000 $/Jahr)", minBalanceEur: 0, rate: 0.02, cap: 200, annualFeeUsd: 1000, issuanceFeeUsd: 0 },
-      { tier: "Private", path: "3% (Cap 1.200 $/Monat · 10.000 $/Jahr)", minBalanceEur: 0, rate: 0.03, cap: 1200, annualFeeUsd: 10000, issuanceFeeUsd: 0 },
+      { tier: "Premium", path: "2% (Cap 200 $/Monat · 1.000 $/Jahr)", minBalanceEur: 0, rate: 0.02, cap: 200, annualCap: 1000, annualFeeUsd: 1000, issuanceFeeUsd: 0 },
+      { tier: "Private", path: "3% (Cap 1.200 $/Monat · 10.000 $/Jahr)", minBalanceEur: 0, rate: 0.03, cap: 1200, annualCap: 10000, annualFeeUsd: 10000, issuanceFeeUsd: 0 },
     ],
     cashbackCurrency: "USD (Karten-Gutschrift)",
     canRespend: false,
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     fxFee: 0.0175, // 0,5–1,75% je Währung; hier Maximalwert
     fxOnEur: true, // USD-Abrechnung: EUR-Käufe fallen unter Non-USD-FX
@@ -1482,8 +1411,6 @@ const cards = [
     ],
     cashbackCurrency: "mUSD",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     issuanceFeeUsd: 0,
     fxFee: 0.01, // 1% Fremdwährungs-/Cross-Border-Gebühr
@@ -1534,8 +1461,6 @@ const cards = [
     bonusEur: 5 / EUR_USD,
     bonusNote: "5 $ Willkommensbonus (einmalig)",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     issuanceFeeUsd: 10,
     fxFee: null, // nicht erfasst
@@ -1580,8 +1505,6 @@ const cards = [
     bonusEur: 5 / EUR_USD,
     bonusNote: "5 $ Willkommensbonus (einmalig)",
     monthlyCap: null,
-    tokenLockPct: 0,
-    tokenName: null,
     annualFee: 0,
     issuanceFeeUsd: 100,
     fxFee: 0.012,

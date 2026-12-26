@@ -688,10 +688,10 @@ details.more summary:hover{color:var(--accent)}
       <li><strong>Risikoabschlag (fiktiver Wertverlust basierend auf dem gewählten Coin-Risiko):</strong> Tokenrisiko Lock + Tokenrisiko Cashback (bzw. Aktien-/Gold-Risiko) + Währungsrisiko USD. Der Abschlag ist ein bewusst gewählter Szenariofaktor auf die Volatilität („Coin-Risiko“ oben, Default „Ausgewogen“ = Vol × 0,5) — Volatilität ist kein erwarteter Wertverlust. Die Volatilität wird über die tatsächliche Haltefrist bis zur Umwandlung in EUR/Stablecoin skaliert: Vol(H) = Vol p. a. × √(H/365). Netto nach Kosten − Risikoabschlag = <strong>Ergebnis im Szenario</strong>. Im Jahr 2+ gelten dieselben wiederkehrenden Posten — Risikoabschlag <strong>und</strong> Lock-Ertrag laufen auf dem jeweils verbleibenden Lock-Restwert; einmalige Posten (Startbonus und Ausstellungsgebühr) gelten nur im Jahr 1 (die Anzeige oben ist Jahr 1 inkl. Startbonus und Ausstellungsgebühr). Der Guthabenzins auf sofort kartenverfügbares Guthaben („Zins Portfolio“) wird separat ausgewiesen und ist nicht im Netto enthalten.</li>
       <li><strong>Rendite aufs Kapital vs. Umsatz (§6):</strong> Kapitalrendite = Netto ÷ <strong>eingesetztes Kapital</strong> (<code>max(Portfolio, Lock)</code> — feste Token-Stakes wie COCA/CRO/FUSE/ETHFI/XPL gelten als aus dem Portfolio finanziert und werden nicht zusätzlich addiert; Tarife oder Wege mit Lock über dem Portfolio zählen als nicht erreichbar; Prozent-Locks Wirex/Nexo sind ohnehin ≤ Portfolio). Umsatzrendite = Netto ÷ Jahresumsatz. Eine Zinseszins-Anzeige steht nur noch als hypothetisches Wiederanlage-Szenario in den Details — Cashback wächst nicht automatisch mit dem Kapital.</li>
       <li><strong>Jahr 1 vs. Folgejahre:</strong> Hat eine Karte einen Startbonus, gewinnt sie im Jahr 1 leichter als laufend. Auf jeder Karte stehen daher Jahr-1-Netto, laufender Ertrag ab Jahr 2 sowie 3-/5-Jahres-Summen; die Kartenliste ist nach Netto Jahr 1 sortiert.</li>
-      <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8% werden so z. B. ~8,7%. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr, Einzahlungskosten und USD-Float (und den Return vom Umsatz).</li>
+      <li><strong>Re-Spending:</strong> Ist <strong>Cashback wieder ausgeben</strong> aktiv, fließt monatlich erhaltenes Karten-Cashback (sowie ggf. der Krak Salary-Match-Bonus) wieder in den Kartenumsatz ein (Fixpunkt r/(1−r) inkl. Monats-Cap und Stufen; ausgenommen Lock/Sparplan/Punkte-Karten) — aus 8% werden so z. B. ~8,7%. Der Re-Spend-Umsatz erhöht dabei die Umsatzbasis von FX-Gebühr, Spread, Kaufgebühr und USD-Float (und den Return vom Umsatz); eine erneute Einzahlung fällt dafür nicht an.</li>
     </ul>
     <p><strong>Salary Match</strong> — Krak-Bonus auf das <strong>Netto-Gehalt</strong> (nicht auf den Kartenumsatz): 0,25/0,5/0,75/1% je Guthaben-Tier, harte Schwelle 2.500 € Netto-Gehalt/Monat (darunter null), anrechenbar bis 25.000 €, Cap 250 €/Monat bzw. 3.000 €/Jahr. Gehalt direkt an der Checkbox eingeben.</p>
-    <p><strong>Token-Lock &amp; Haltefrist</strong> — Pflichtbestand im Coin der Börse. Die Menge steht jetzt ohne Aufklappen direkt auf der Karte (z. B. „WPAY-Pflicht 450 € ≈ Tokenmenge zum Tageskurs“). <strong>Haltefrist bis zur Umwandlung in EUR/Stablecoin</strong> und daraus abgeleitete Volatilität: <em>Vol(H) = Vol p. a. × √(H/365)</em>. H = 1 Tag bei sofort (T+1) umtauschbarem Token-Cashback; H = 30 Tage bei COCA (Lock während der Mitgliedschaft, Kündigung + 30 Tage Cooldown); H = 365 Tage bei 12-Monats-Locks (Solid FUSE, Crypto.com CRO, Plasma One XPL), bei Pflichtbeständen ohne Lockup (Wirex WPAY, Nexo NEXO, ether.fi ETHFI — jederzeit verkaufbar, bei ether.fi dauert das Unstaking bis zu 14 Tage; 12 Monate nur als Nutzungsdauer angenommen) und bei eToro-StockBack (12 Monate Sperre); Trade-Republic-Sparplan (ETFs) ist jederzeit verkaufbar (T+1). Oobit-Rewards (OOB/XAUT) sind nicht in Fiat umtauschbar, sondern nur per Karte ausgebbar: 1–3 Tage pending bis zur Gutschrift (Bestätigung nach Zahlungsabschluss) + bis zur nächsten Zahlung (1 Tag) = 4 Tage. Beispiel XAUT: Gold-Vol 29,9% p. a. × √(1/365) = 1,6% × 0,5 = <strong>1% Default</strong> (vorher 15% aus 365-Tage-Vol). <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar (Profil „Ausgewogen“ = Vol über die Haltefrist × 0,5; ein Szenariofaktor, keine Verlustprognose): FUSE 99% → 49%, ETHFI 94% → 47%, WPAY 107% → 53%, NEXO 50% → 25%, CRO 56% → 28%, XPL 125% → 63% (jeweils bei 12 Monaten Haltefrist); Token-Cashback mit 1 Tag Haltefrist z. B. BTC 49% p. a. → 1%, CRO → 1%; ether.fi ETHFI hat 7 Tage Lock (93,9% p. a. × √(7/365) × 0,5 = 7%). XAUT ist Tether Gold: nur Goldpreis-Volatilität (29,9% p. a.), ohne Emittenten-/Peg-Aufschlag. COCA hat keinen Kurs (nicht gelistet): 50% p. a. Standard, über die Haltefrist skaliert (30 Tage → 14%). Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE, XAUT, OOB), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
+    <p><strong>Token-Lock &amp; Haltefrist</strong> — Pflichtbestand im Coin der Börse. Die Menge steht jetzt ohne Aufklappen direkt auf der Karte (z. B. „WPAY-Pflicht 450 € ≈ Tokenmenge zum Tageskurs“). <strong>Haltefrist bis zur Umwandlung in EUR/Stablecoin</strong> und daraus abgeleitete Volatilität: <em>Vol(H) = Vol p. a. × √(H/365)</em>. H = 1 Tag bei sofort (T+1) umtauschbarem Token-Cashback; H = 30 Tage bei COCA (Lock während der Mitgliedschaft, Kündigung + 30 Tage Cooldown); H = 365 Tage bei 12-Monats-Locks (Solid FUSE, Crypto.com CRO, Plasma One XPL), bei Pflichtbeständen ohne Lockup (Wirex WPAY, Nexo NEXO, ether.fi ETHFI — jederzeit verkaufbar, bei ether.fi dauert das Unstaking bis zu 14 Tage; 12 Monate nur als Nutzungsdauer angenommen) und bei eToro-StockBack (12 Monate Sperre); Trade-Republic-Sparplan (ETFs) ist jederzeit verkaufbar (T+1). Oobit-Rewards (OOB/XAUT) sind nicht in Fiat umtauschbar, sondern nur per Karte ausgebbar: 1–3 Tage pending bis zur Gutschrift (Bestätigung nach Zahlungsabschluss) + bis zur nächsten Zahlung (1 Tag) = 4 Tage. Beispiel XAUT: Gold-Vol 29,9% p. a. × √(4/365) = 3,1% × 0,5 ≈ <strong>2% Default</strong> (bzw. 1% bei 1 Tag; vorher 15% aus 365-Tage-Vol). <strong>Risikoabschlag auf Coin</strong> — je Eintrag als Dropdown einstellbar (Profil „Ausgewogen“ = Vol über die Haltefrist × 0,5; ein Szenariofaktor, keine Verlustprognose): FUSE 99% → 49%, ETHFI 94% → 47%, WPAY 107% → 53%, NEXO 50% → 25%, CRO 56% → 28%, XPL 125% → 63% (jeweils bei 12 Monaten Haltefrist); Token-Cashback mit 1 Tag Haltefrist z. B. BTC 49% p. a. → 1%, CRO → 1%; ether.fi ETHFI hat 7 Tage Lock (93,9% p. a. × √(7/365) × 0,5 = 7%). XAUT ist Tether Gold: nur Goldpreis-Volatilität (29,9% p. a.), ohne Emittenten-/Peg-Aufschlag. COCA und OOB haben keinen Kurs (nicht gelistet): 100% Vol p. a. Standard, über Haltefrist und Risikoprofil skaliert (bei Ausgewogen: COCA 30 Tage → 14%, OOB 4 Tage → 5%). Der Abschlag läuft auf den Lock und auf Token-Cashback (CRO, ETHFI, XPL, BTC, NEXO, FUSE, XAUT, OOB), jedes Jahr; der Lock-Restwert schrumpft mit dem Abschlag.</p>
     <p><strong>Token-Cashback</strong> — Karten, die in einem Token auszahlen (Nexo NEXO/BTC, ether.fi ETHFI, Crypto.com CRO, Plasma One XPL, Invity BTC, Solid FUSE), tragen zusätzlich zum Risikoabschlag die Kosten der Umwandlung in Euro: <em>Umwandlung Token→EUR</em> (Spread/Gebühr beim Verkauf, Default 1%) und ggf. <em>Steuer auf Token-Cashback</em>. Steuerlich ist Krypto-Cashback in Deutschland regelmäßig eine Kaufpreisminderung (kein Zufluss); der Wert bei Gutschrift ist Anschaffungskosten, und erst der Verkauf löst nach § 23 EStG Steuer auf den Gewinn aus (persönlicher Satz, Freigrenze 1.000 €/Jahr, nach 1 Jahr Haltefrist steuerfrei). Bei sofortiger Umwandlung ist der Gewinn ~0, also keine Steuer — der echte Verlust ist der Spread. Wer den Zufluss als Einkünfte behandelt, trägt den persönlichen Satz ein.</p>
     <p><strong>Gebühren/FX</strong> — setzt sich zusammen aus: <em>Abo/Jahresgebühr</em> + <em>Ausstellungsgebühr (einmalig, nur Jahr 1)</em> + <em>Fremdwährungsgebühr (FX)</em> = Jahresumsatz × Auslandsanteil × FX-Satz (greift auf den Auslandsanteil in Nicht-Euro; Ausnahme: bei USD-abgerechneten Karten wie MiniPay 1,5%, Tria 1%, BitMart 1,3%, Bitget 1,7% und Oobit 1,5% fällt FX bereits auf Euro-Zahlungen an) + <em>Wechselkurs-Markt-Spread</em> (Default 0,2%, editierbar oben; greift bei USD-Karten ohne explizite EUR→USD-FX-Gebühr wie Wirex One/OKX auf den Umsatz, bei reinem USD-Stablecoin-Cashback auf das Cashback) + <em>Spread</em> (auf jeden Umsatz bei Krypto-Verkauf pro Zahlung, z. B. Bitpanda ~1,49%) + <em>Kaufgebühr</em> (auf jeden Umsatz, z. B. Tria 0,5%) + <em>Einzahlungsweg</em> (Aufladegebühr in % + ggf. Fixgebühr/Monat + bei Krypto-Einzahlung die eingestellte Slippage) + <em>Kreditzins</em> (im Kredit-Modus, z. B. Nexo auf Ø halben Monatsumsatz). Die genaue Aufschlüsselung steht direkt auf der Karte und unter <em>Details &amp; Hinweise → Gebühren + FX</em>.</p>
     <p><strong>Startbonus</strong> — einmalige Willkommensprämie. Zählt nur ins 1. Jahr, weil er an Bedingungen hängt (Mindestumsatz, KwK, Befristung). Nicht erfasste Felder (z. B. Ausstellungs- oder FX-Gebühr, KYC-Details) werden in den Details als „nicht erfasst“ ausgewiesen und nicht geschätzt. <strong>Befristete Neukunden-/Aktions-Cashbacks</strong> (zeitlich begrenzte Extra-Prozente, Promo-Kategorien, Boosts) fließen bewusst <strong>nicht</strong> in die laufenden Raten ein; sie stehen ausschließlich unter „Details &amp; Hinweise“ der jeweiligen Karte.</p>
@@ -739,14 +739,14 @@ details.more summary:hover{color:var(--accent)}
     </label>
     <button type="button" class="combo-run ts-button" id="comboRun"><span>Beste Kombination berechnen</span></button>
   </div>
-  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 4 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden nur bis zu ihrem Budget aus dem Gesamtumsatz auf Karten mit passender Kategorie-Rate angerechnet (z. B. 20% Lebensmittel auf SumUp); der Rest läuft zur Basisrate. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
+  <div class="hint">Verteilt deinen Monatsumsatz per dynamischer Programmierung auf bis zu 4 Karten und zeigt die beste Aufteilung samt Vergleich zur besten Einzelkarte — gleiche Annahmen wie oben (Netto nach Kosten und modelliertem Risikoabschlag, Szenario statt Verlustprognose), je Karte höchstens ein Tarif bzw. eine Variante, Kosten und Risikoabschläge jeder Karte voll eingerechnet; die Summe aus Mindestkapital und festen Locks geteilter Karten überschreitet dein Portfolio nicht. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden nur bis zu ihrem Budget aus dem Gesamtumsatz auf Karten mit passender Kategorie-Rate angerechnet (z. B. 20% Lebensmittel auf SumUp); der Rest läuft zur Basisrate. Einmalige Startboni bleiben hier bewusst außen vor (sonst würden Bonuskarten schon mit Mini-Anteil gewinnen); sie zählen weiterhin in der Kartenliste oben.</div>
   <div id="comboResult" class="combo-result" aria-live="polite"></div>
 </section>
 
 <script src="data/cards.js"></script>
 <script>
 // === KARTEN-DATEN (Stand 24.12.2026) ===
-const EUR_USD = 1.16; // Umrechnungskurs für $-Caps und $-Schwellen
+const EUR_USD = globalThis.EUR_USD || 1.16; // Umrechnungskurs für $-Caps und $-Schwellen (Quelle: data/cards.js)
 // Token-Kurse: Fallback-Werte vom 17.12.2026, werden live von CoinGecko überschrieben
 globalThis.TOKEN_PRICES = {
   FUSE: { id: "fuse-network-token", usd: 0.00676 },
@@ -761,7 +761,7 @@ const TOKEN_PRICES = globalThis.TOKEN_PRICES;
 // Token-Risiko: gemessen aus 365 Tagen Tageskursen (CoinGecko, Stand 16.12.2026).
 // vol = annualisierte Volatilitaet der Tagesrenditen, maxDD = groesster Rueckgang
 // vom Hoch, y1 = Kursveraenderung ueber 12 Monate. Abschlag = Risikoaversion * vol.
-// COCA hat keinen Kurs (nicht gelistet) -> Fallback 50%.
+// COCA / OOB haben keinen Kurs (nicht gelistet) -> Fallback 100% Vol p.a. (bei Ausgewogen × 0,5 = 50%).
 globalThis.TOKEN_RISK = {
   FUSE:  { vol: 0.989, maxDD: -0.817, y1: -0.210 },
   ETHFI: { vol: 0.939, maxDD: -0.644, y1: -0.549 },
@@ -772,7 +772,7 @@ globalThis.TOKEN_RISK = {
   XPL:   { vol: 1.253, maxDD: -0.888, y1: -0.826 },
 };
 const TOKEN_RISK_ASOF = "16.12.2026";
-const TOKEN_RISK_FALLBACK = 0.5;
+const TOKEN_RISK_FALLBACK = 1.0;
 
 // Risikoprofile: bewusst gewählter Szenariofaktor auf die Volatilität,
 // keine statistisch kalibrierte Verlustprognose. 'custom' = eigene
@@ -861,16 +861,15 @@ function holdingPeriodLabel(holdingDays) {
 // Default-Abschlag je Coin/Asset in Prozent: Volatilitaet ueber die Haltedauer
 // * Szenariofaktor (Risikoprofil, Default 'balanced' = × 0,5), gerundet.
 // Ohne Haltedauer gilt 365 Tage (bisheriges Verhalten). Unbekannte Coins
-// (COCA) -> Fallback 50% p.a., ebenfalls ueber die Haltedauer skaliert.
+// (COCA, OOB) -> Fallback 100% Vol p.a., ebenfalls ueber Haltedauer & Risikoprofil skaliert.
 // Bewusstes Szenario, keine Verlustprognose.
 function tokenRiskDefaultPct(symbol, holdingDays) {
   const days = holdingDays == null ? 365 : holdingDays;
-  const scale = Math.sqrt(Math.min(365, Math.max(0, Number.isFinite(days) ? days : 365)) / 365);
   const r = globalThis.TOKEN_RISK[symbol] || ASSET_RISK[symbol];
-  if (!r) return Math.round(TOKEN_RISK_FALLBACK * scale * 100);
-  const vol = holdingPeriodVol(r.vol, days);
+  const baseVol = r ? r.vol : TOKEN_RISK_FALLBACK;
+  const vol = holdingPeriodVol(baseVol, days);
   const discount = calculateRiskDiscount(vol, currentRiskProfile());
-  return discount == null ? Math.round(TOKEN_RISK_FALLBACK * scale * 100) : Math.round(discount * 100);
+  return discount == null ? 0 : Math.round(discount * 100);
 }
 
 // Abschlag (0..1) fuer einen Coin: Override aus dem Dropdown oder Default.
@@ -881,12 +880,17 @@ function tokenRiskDiscount(symbol, overridePct, holdingDays) {
 
 // Anlage-Waehrung -> Risiko-Symbol, wenn sie volatil ist (Token, Aktien, Gold;
 // Stablecoins/EUR/Punkte = null).
+const EXTRA_VOLATILE_TOKENS = ['AVAX', 'OOB'];
 function cashbackTokenFromCurrency(cur) {
   if (!cur) return null;
   const c = String(cur).toUpperCase();
-  for (const sym of ["CRO", "ETHFI", "XPL", "NEXO", "FUSE", "BTC", "AVAX", "XAUT", "OOB"]) {
-    if (c === sym) return sym;
-  }
+  const knownSymbols = new Set([
+    ...Object.keys(globalThis.TOKEN_RISK || {}),
+    ...Object.keys(ASSET_RISK || {}),
+    ...EXTRA_VOLATILE_TOKENS,
+  ]);
+  knownSymbols.delete('AKTIEN');
+  if (knownSymbols.has(c)) return c;
   // Wertpapier-Cashback (Trade Republic Saveback, eToro StockBack) -> Aktien-Risiko
   if (/WERTPAPIER|AKTIEN|SPARPLAN|STOCKBACK/.test(c)) return "AKTIEN";
   return null;
@@ -905,17 +909,20 @@ function coinLink(symbol) {
   return `<a class="coin-link" href="${url}" target="_blank" rel="noopener" title="Kursverlauf ${symbol} (CoinGecko)">${symbol} ↗</a>`;
 }
 
-function tokenAmountFromEur(symbol, eurVal) {
-  const p = TOKEN_PRICES[symbol];
-  if (!p || !(p.usd > 0) || !(eurVal > 0)) return null;
-  return Math.round((eurVal * EUR_USD) / p.usd);
-}
-
 const DATA_VERIFIED_DEFAULT = "2026-12-24"; // globaler Datenstand; Karten können per lastVerified abweichen
 // === Karten-Daten: data/cards.js (wird vor diesem Skript geladen) ===
 const cards = globalThis.CARDS || [];
 
 // === BERECHNUNG ===
+
+// === PURE_HELPERS_BEGIN ===
+const SALE_FILTERS = ['all', 'noCrypto', 'noStablecoin', 'strict'];
+
+const CATEGORY_DEFS = Object.freeze([
+  { key: 'ai', field: 'aiRate', shareProp: 'aiSharePct', label: 'KI-Tools', detailLabel: 'KI-Tools', subSuffix: 'auf KI-/Dev-Tools' },
+  { key: 'amazon', field: 'amazonRate', shareProp: 'amazonSharePct', label: 'Amazon.de', detailLabel: 'Amazon.de', subSuffix: 'auf Amazon.de' },
+  { key: 'grocery', field: 'groceryRate', shareProp: 'grocerySharePct', label: 'Lebensmittel', detailLabel: 'Lebensmittel', subSuffix: 'auf Lebensmittel/Supermärkte' },
+]);
 
 function selectTier(card, portfolio) {
   // Wähle höchsten erreichbaren Tier
@@ -925,8 +932,72 @@ function selectTier(card, portfolio) {
   return card.tiers[card.tiers.length - 1]; // letzter = niedrigster
 }
 
-// === PURE_HELPERS_BEGIN ===
-const SALE_FILTERS = ['all', 'noCrypto', 'noStablecoin', 'strict'];
+function tokenAmountFromEur(symbol, eurVal, tokenPrices, eurUsd) {
+  const prices = tokenPrices || (typeof TOKEN_PRICES !== 'undefined' ? TOKEN_PRICES : null);
+  const fx = eurUsd != null ? eurUsd : (typeof EUR_USD !== 'undefined' ? EUR_USD : 1.16);
+  const p = prices && prices[symbol];
+  if (!p || !(p.usd > 0) || !(eurVal > 0)) return null;
+  return Math.round((eurVal * fx) / p.usd);
+}
+
+// Einheitliches Lock-Schema: lock = { symbol, amount | eurValue | portfolioPct,
+// priceUsd?, yieldPct?, yieldEstimated?, lockMonths? }.
+function resolveLock(tier, portfolio, tokenPrices, eurUsd) {
+  const lock = tier && tier.lock;
+  if (!lock || !lock.symbol) {
+    return { eur: 0, symbol: null, amount: null, yieldPct: 0, yieldEstimated: false, lockMonths: 0, isFixedEur: false };
+  }
+  const fx = eurUsd > 0 ? eurUsd : 1.16;
+  const symbol = lock.symbol;
+  let eur = 0;
+  let amount = null;
+  let isFixedEur = false;
+  if (lock.eurValue > 0) {
+    eur = lock.eurValue;
+    isFixedEur = true;
+    amount = tokenAmountFromEur(symbol, eur, tokenPrices, fx);
+  } else if (lock.amount > 0) {
+    const p = tokenPrices && tokenPrices[symbol];
+    const price = (p && typeof p.usd === 'number' && p.usd > 0) ? p.usd : (lock.priceUsd || 0);
+    eur = price > 0 ? (lock.amount * price) / fx : 0;
+    amount = lock.amount;
+  } else if (lock.portfolioPct > 0 && portfolio > 0) {
+    eur = portfolio * lock.portfolioPct;
+    amount = tokenAmountFromEur(symbol, eur, tokenPrices, fx);
+  }
+  return {
+    eur,
+    symbol,
+    amount,
+    yieldPct: lock.yieldPct || 0,
+    yieldEstimated: !!lock.yieldEstimated,
+    lockMonths: lock.lockMonths || 0,
+    isFixedEur,
+  };
+}
+
+function resolveFundingFee(fundingOpt, tierName) {
+  if (!fundingOpt) return { pct: 0, fixedEur: 0 };
+  const t = String(tierName || '');
+  const pctVal = (fundingOpt.pctByTier && typeof fundingOpt.pctByTier === 'object' && fundingOpt.pctByTier[t] != null)
+    ? fundingOpt.pctByTier[t]
+    : (fundingOpt.pct || 0);
+  const fixedEurVal = (fundingOpt.fixedEurByTier && typeof fundingOpt.fixedEurByTier === 'object' && fundingOpt.fixedEurByTier[t] != null)
+    ? fundingOpt.fixedEurByTier[t]
+    : (fundingOpt.fixedEur || 0);
+  return { pct: pctVal, fixedEur: fixedEurVal };
+}
+
+function resolveAnnualFeeEur(card, tier, variant, eurUsd) {
+  const fx = eurUsd > 0 ? eurUsd : 1.16;
+  for (const obj of [variant, tier, card]) {
+    if (!obj) continue;
+    if (obj.annualFeeEur != null) return Math.max(0, Number(obj.annualFeeEur) || 0);
+    if (obj.annualFeeUsd != null) return Math.max(0, (Number(obj.annualFeeUsd) || 0) / fx);
+    if (obj.annualFee != null) return Math.max(0, (Number(obj.annualFee) || 0) / fx);
+  }
+  return 0;
+}
 
 // Reine Funktionen ohne DOM-Zugriff (ausser injiziertem doc bei readNumber).
 // tests/review.test.js extrahiert diesen Block und prüft ihn isoliert.
@@ -1041,7 +1112,7 @@ function calculateLongTermReturns(netY1, includedBonusEur, lockEur, lockRiskPct,
     const yieldYear1 = Math.max(0, lock * yieldPct * (1 - risk));
     const riskYear = riskYear1 * factor;
     const yieldYear = yieldYear1 * factor;
-    return base - (riskYear1 - riskYear) + (yieldYear - yieldYear1);
+    return base + (riskYear1 - riskYear) + (yieldYear - yieldYear1);
   };
   const y1 = netForYear(1);
   const y2 = netForYear(2);
@@ -1134,19 +1205,24 @@ function getComboObjectiveValue(result, objectiveKey) {
 // verschiedene Karten-Gruppen (je Gruppe höchstens eine Variante, z. B. ein
 // Solid-Tarif) und verteilt totalUnits Umsatz-Einheiten so, dass die Summe der
 // Werte maximal wird. Jede genutzte Karte bekommt mindestens 1 Einheit, die
-// Summe der Einheiten ist exakt totalUnits.
-// groups: [{ id, variants: [{ id, values: number[] }] }], values[1..totalUnits]
-// Rückgabe: { total, parts: [{ groupId, variantId, units, value }] } oder null.
-function optimizeCardCombination(groups, totalUnits, maxCards) {
+// Summe der Einheiten ist exakt totalUnits. Optional begrenzt maxCapitalEur
+// die Summe der benötigten Kapitalbindungen (variant.capitalEur) per Pareto-DP.
+// groups: [{ id, variants: [{ id, values: number[], capitalEur?: number }] }]
+// Rückgabe: { total, parts: [{ groupId, variantId, units, value, capitalEur }], totalCapitalEur } oder null.
+function optimizeCardCombination(groups, totalUnits, maxCards, maxCapitalEur = Infinity) {
   const U = Math.floor(Number(totalUnits));
   const rawGroups = (groups || []).filter(g => g && Array.isArray(g.variants));
   const K = Math.min(Math.floor(Number(maxCards)) || 0, rawGroups.length, U);
   if (!(U >= 1) || !(K >= 1)) return null;
   const NEG = -Infinity;
+  const EPS = 1e-9;
+  const capBudget = Number.isFinite(maxCapitalEur) ? Math.max(0, maxCapitalEur) : Infinity;
   const clean = rawGroups.map(g => ({
     id: g.id,
     variants: g.variants.filter(v => {
       if (!v || !v.values || v.values.length <= U) return false;
+      const vCap = Math.max(0, Number(v.capitalEur) || 0);
+      if (vCap > capBudget + 1e-6) return false;
       for (let a = 1; a <= U; a++) if (Number.isFinite(v.values[a])) return true;
       return false;
     }),
@@ -1154,77 +1230,286 @@ function optimizeCardCombination(groups, totalUnits, maxCards) {
   if (!clean.length) return null;
   const K2 = Math.min(K, clean.length);
 
-  // layers[i][k][u] = bestes Netto mit den ersten i Gruppen, k Karten und
-  // genau u Einheiten Umsatz. Alle Schichten bleiben für die Rekonstruktion da.
-  const layer0 = [];
-  for (let k = 0; k <= K2; k++) layer0.push(new Float64Array(U + 1).fill(NEG));
-  layer0[0][0] = 0;
-  const layers = [layer0];
-  for (let gi = 0; gi < clean.length; gi++) {
-    const prev = layers[gi];
-    const cur = prev.map(arr => arr.slice());
-    const g = clean[gi];
-    const maxKHere = Math.min(K2, gi + 1);
-    for (const variant of g.variants) {
+  // Schneller Float64Array-DP für Gruppen ohne Kapitalbindung (und Stage 1 unbeschränkt)
+  const runZeroCapDp = (zGroups, maxK) => {
+    const layer0 = [];
+    for (let k = 0; k <= maxK; k++) layer0.push(new Float64Array(U + 1).fill(NEG));
+    layer0[0][0] = 0;
+    const layers = [layer0];
+    for (let gi = 0; gi < zGroups.length; gi++) {
+      const prev = layers[gi];
+      const cur = prev.map(arr => arr.slice());
+      const g = zGroups[gi];
+      const maxKHere = Math.min(maxK, gi + 1);
+      for (const variant of g.variants) {
+        const vals = variant.values;
+        for (let k = 1; k <= maxKHere; k++) {
+          const prevK = prev[k - 1];
+          const curK = cur[k];
+          for (let a = 1; a <= U; a++) {
+            const v = vals[a];
+            if (!Number.isFinite(v)) continue;
+            for (let u = a; u <= U; u++) {
+              const base = prevK[u - a];
+              if (base === NEG) continue;
+              const cand = base + v;
+              if (cand > curK[u]) curK[u] = cand;
+            }
+          }
+        }
+      }
+      layers.push(cur);
+    }
+    const reconstruct = (kTarget, uTarget) => {
+      const finalVal = layers[zGroups.length][kTarget][uTarget];
+      if (!Number.isFinite(finalVal)) return null;
+      const parts = [];
+      let k = kTarget;
+      let u = uTarget;
+      for (let gi = zGroups.length; gi >= 1 && k > 0; gi--) {
+        const prev = layers[gi - 1];
+        const cur = layers[gi];
+        if (cur[k][u] === prev[k][u]) continue;
+        const g = zGroups[gi - 1];
+        let found = null;
+        for (const variant of g.variants) {
+          const vals = variant.values;
+          for (let a = 1; a <= u; a++) {
+            const v = vals[a];
+            if (!Number.isFinite(v)) continue;
+            const base = prev[k - 1][u - a];
+            if (base === NEG) continue;
+            if (Math.abs(base + v - cur[k][u]) <= 1e-7) {
+              found = { variant, a, v };
+              break;
+            }
+          }
+          if (found) break;
+        }
+        if (!found) return null;
+        parts.push({
+          groupId: g.id,
+          variantId: found.variant.id,
+          units: found.a,
+          value: found.v,
+          capitalEur: Math.max(0, Number(found.variant.capitalEur) || 0),
+        });
+        u -= found.a;
+        k--;
+      }
+      if (u !== 0 || k !== 0) return null;
+      parts.reverse();
+      const totalCapitalEur = parts.reduce((s, p) => s + p.capitalEur, 0);
+      return { val: finalVal, parts, totalCapitalEur };
+    };
+    return { finalLayer: layers[zGroups.length], reconstruct };
+  };
+
+  // Stage 1: unbeschränkte DP zuerst. Passt das globale Optimum ins Kapitalbudget
+  // (oder ist kein Budget gesetzt), sind wir sofort fertig.
+  const unconstrained = runZeroCapDp(clean, K2);
+  let bestK = 0;
+  let bestVal = NEG;
+  for (let k = 1; k <= K2; k++) {
+    const v = unconstrained.finalLayer[k][U];
+    if (v > bestVal + EPS) { bestVal = v; bestK = k; }
+  }
+  if (!bestK || !Number.isFinite(bestVal)) return null;
+  const unRec = unconstrained.reconstruct(bestK, U);
+  if (!unRec) return null;
+  if (!Number.isFinite(capBudget) || unRec.totalCapitalEur <= capBudget + 1e-6) {
+    return { total: unRec.val, parts: unRec.parts, totalCapitalEur: unRec.totalCapitalEur };
+  }
+
+  // Stage 2: verknüpfte Knoten (ohne Array.concat) + Pareto-Frontier nur für
+  // k = 0..K2-1; Schicht K2 wird nur als Skalar bei u = U geführt.
+  const zeroCapGroups = [];
+  const capGroups = [];
+  for (const g of clean) {
+    if (g.variants.some(v => (Number(v.capitalEur) || 0) > 0)) {
+      // Strikt dominierte Varianten innerhalb derselben Gruppe entfernen
+      const vars = g.variants
+        .map(v => ({ ...v, _cap: Math.max(0, Number(v.capitalEur) || 0) }))
+        .sort((a, b) => a._cap - b._cap);
+      const kept = [];
+      for (const v of vars) {
+        let dominated = false;
+        for (const k of kept) {
+          if (k._cap > v._cap + 1e-9) continue;
+          let allGe = true;
+          for (let a = 1; a <= U; a++) {
+            const kv = k.values[a];
+            const vv = v.values[a];
+            if (!Number.isFinite(vv)) continue;
+            if (!Number.isFinite(kv) || kv < vv - EPS) { allGe = false; break; }
+          }
+          if (allGe) { dominated = true; break; }
+        }
+        if (!dominated) kept.push(v);
+      }
+      capGroups.push({ id: g.id, variants: kept });
+    } else {
+      zeroCapGroups.push(g);
+    }
+  }
+  // Gruppen mit höherer Mindest-Kapitalbindung zuerst -> besseres frühes Pruning
+  capGroups.sort((a, b) => {
+    const minPos = g => {
+      let m = Infinity;
+      for (const v of g.variants) if (v._cap > 0 && v._cap < m) m = v._cap;
+      return m === Infinity ? 0 : m;
+    };
+    return minPos(b) - minPos(a);
+  });
+
+  const zeroDp = runZeroCapDp(zeroCapGroups, K2);
+  let frontier = Array.from({ length: K2 }, (_, k) =>
+    Array.from({ length: U + 1 }, (__, u) => {
+      if (k === 0) return u === 0 ? [{ cap: 0, val: 0, zeroK: 0, zeroU: 0, prev: null, part: null }] : [];
+      if (u === 0) return [];
+      const val = zeroDp.finalLayer[k][u];
+      return Number.isFinite(val) ? [{ cap: 0, val, zeroK: k, zeroU: u, prev: null, part: null }] : [];
+    })
+  );
+  const initK2Val = zeroDp.finalLayer[K2][U];
+  let bestAtK2 = Number.isFinite(initK2Val)
+    ? { cap: 0, val: initK2Val, zeroK: K2, zeroU: U, prev: null, part: null }
+    : null;
+
+  const pruneFrontier = (list) => {
+    if (list.length <= 1) return list;
+    list.sort((a, b) => (a.cap !== b.cap ? a.cap - b.cap : b.val - a.val));
+    const out = [];
+    let bestV = NEG;
+    for (let i = 0; i < list.length; i++) {
+      const st = list[i];
+      if (st.val > bestV + EPS) {
+        out.push(st);
+        bestV = st.val;
+      }
+    }
+    return out;
+  };
+
+  for (let gi = 0; gi < capGroups.length; gi++) {
+    const g = capGroups[gi];
+    const maxKHere = Math.min(K2, zeroCapGroups.length + gi + 1);
+    const maxInnerK = Math.min(K2 - 1, maxKHere);
+    const nextFrontier = frontier.map(row => row.map(cell => cell.slice()));
+
+    for (let vi = 0; vi < g.variants.length; vi++) {
+      const variant = g.variants[vi];
+      const vCap = variant._cap;
+      if (vCap > capBudget + 1e-6) continue;
       const vals = variant.values;
-      for (let k = 1; k <= maxKHere; k++) {
-        const prevK = prev[k - 1];
-        const curK = cur[k];
+
+      // Schicht k = K2 (nur u = U)
+      if (maxKHere >= K2) {
+        if (K2 === 1) {
+          const v = vals[U];
+          if (Number.isFinite(v) && (!bestAtK2 || v > bestAtK2.val + EPS)) {
+            bestAtK2 = { cap: vCap, val: v, zeroK: 0, zeroU: 0, prev: null, part: { groupId: g.id, variantId: variant.id, units: U, value: v, capitalEur: vCap } };
+          }
+        } else {
+          for (let a = 1; a <= U; a++) {
+            const v = vals[a];
+            if (!Number.isFinite(v)) continue;
+            const prevList = frontier[K2 - 1][U - a];
+            if (!prevList.length) continue;
+            for (let si = 0; si < prevList.length; si++) {
+              const st = prevList[si];
+              const newCap = st.cap + vCap;
+              if (newCap > capBudget + 1e-6) break;
+              const cand = st.val + v;
+              if (!bestAtK2 || cand > bestAtK2.val + EPS) {
+                bestAtK2 = { cap: newCap, val: cand, zeroK: 0, zeroU: 0, prev: st, part: { groupId: g.id, variantId: variant.id, units: a, value: v, capitalEur: vCap } };
+              }
+            }
+          }
+        }
+      }
+
+      // Schicht k = 1 (nur u = a)
+      if (K2 > 1) {
+        for (let a = 1; a <= U; a++) {
+          const v = vals[a];
+          if (!Number.isFinite(v)) continue;
+          const prevCell = frontier[1][a];
+          const floor0 = (prevCell.length && prevCell[0].cap === 0) ? prevCell[0].val : NEG;
+          if (v <= floor0 + EPS) continue;
+          const target = nextFrontier[1][a];
+          target.push({ cap: vCap, val: v, zeroK: 0, zeroU: 0, prev: null, part: { groupId: g.id, variantId: variant.id, units: a, value: v, capitalEur: vCap } });
+          if (target.length >= 32) nextFrontier[1][a] = pruneFrontier(target);
+        }
+      }
+
+      // Schichten k = 2..min(K2-1, maxKHere)
+      for (let k = 2; k <= maxInnerK; k++) {
+        const prevLayer = frontier[k - 1];
+        const curLayer = frontier[k];
+        const nextLayer = nextFrontier[k];
         for (let a = 1; a <= U; a++) {
           const v = vals[a];
           if (!Number.isFinite(v)) continue;
           for (let u = a; u <= U; u++) {
-            const base = prevK[u - a];
-            if (base === NEG) continue;
-            const cand = base + v;
-            if (cand > curK[u]) curK[u] = cand;
+            const prevList = prevLayer[u - a];
+            if (!prevList.length) continue;
+            const curCell = curLayer[u];
+            const floor0 = (curCell.length && curCell[0].cap === 0) ? curCell[0].val : NEG;
+            const target = nextLayer[u];
+            for (let si = 0; si < prevList.length; si++) {
+              const st = prevList[si];
+              const newCap = st.cap + vCap;
+              if (newCap > capBudget + 1e-6) break;
+              const cand = st.val + v;
+              if (cand <= floor0 + EPS) continue;
+              target.push({ cap: newCap, val: cand, zeroK: 0, zeroU: 0, prev: st, part: { groupId: g.id, variantId: variant.id, units: a, value: v, capitalEur: vCap } });
+            }
+            if (target.length >= 32) nextLayer[u] = pruneFrontier(target);
           }
         }
       }
-    }
-    layers.push(cur);
-  }
 
-  const finalLayer = layers[clean.length];
-  let bestK = 0;
-  let bestVal = NEG;
-  for (let k = 1; k <= K2; k++) {
-    const v = finalLayer[k][U];
-    if (v > bestVal) { bestVal = v; bestK = k; }
-  }
-  if (!bestK || !Number.isFinite(bestVal)) return null;
-
-  const parts = [];
-  let k = bestK;
-  let u = U;
-  for (let gi = clean.length; gi >= 1 && k > 0; gi--) {
-    const prev = layers[gi - 1];
-    const cur = layers[gi];
-    if (cur[k][u] === prev[k][u]) continue;
-    const g = clean[gi - 1];
-    let found = null;
-    for (const variant of g.variants) {
-      const vals = variant.values;
-      for (let a = 1; a <= u; a++) {
-        const v = vals[a];
-        if (!Number.isFinite(v)) continue;
-        const base = prev[k - 1][u - a];
-        if (base === NEG) continue;
-        if (Math.abs(base + v - cur[k][u]) <= 1e-7) {
-          found = { variant, a, v };
-          break;
+      // Alle Zellen prunen (<= 1.200 Checks je Variante, ohne touched-Allokation)
+      for (let k = 1; k <= maxInnerK; k++) {
+        const layer = nextFrontier[k];
+        for (let u = 1; u <= U; u++) {
+          if (layer[u].length > 1) layer[u] = pruneFrontier(layer[u]);
         }
       }
-      if (found) break;
     }
-    if (!found) return null;
-    parts.push({ groupId: g.id, variantId: found.variant.id, units: found.a, value: found.v });
-    u -= found.a;
-    k--;
+
+    frontier = nextFrontier;
   }
-  if (u !== 0 || k !== 0) return null;
-  parts.reverse();
-  return { total: bestVal, parts };
+
+  let best = null;
+  for (let k = 1; k < K2; k++) {
+    const cell = frontier[k][U];
+    for (let i = 0; i < cell.length; i++) {
+      const st = cell[i];
+      if (!best || st.val > best.val + EPS) best = st;
+    }
+  }
+  if (bestAtK2 && (!best || bestAtK2.val > best.val + EPS)) best = bestAtK2;
+  if (!best || !Number.isFinite(best.val)) return null;
+
+  // Pfad genau einmal rekonstruieren
+  const chain = [];
+  let cur = best;
+  let rootZero = null;
+  while (cur) {
+    if (cur.part) chain.push(cur.part);
+    if (cur.zeroK > 0) rootZero = cur;
+    cur = cur.prev;
+  }
+  chain.reverse();
+  let parts = chain;
+  if (rootZero) {
+    const zRec = zeroDp.reconstruct(rootZero.zeroK, rootZero.zeroU);
+    if (!zRec) return null;
+    parts = zRec.parts.concat(chain);
+  }
+  return { total: best.val, parts, totalCapitalEur: best.cap };
 }
 
 function debounce(fn, delay) {
@@ -1295,6 +1580,7 @@ function calcFxMarketSpread({ usdCard, fxOnEur, payoutUsd, cryptoCashbackToken, 
 }
 function fixedLockEur(obj, tokenPrices, eurUsd) {
   if (!obj) return 0;
+  if (obj.lock && obj.lock.eurValue > 0) return obj.lock.eurValue;
   if (obj.lockEurValue != null && obj.lockEurValue > 0) return obj.lockEurValue;
   if (obj.lock && obj.lock.amount > 0) {
     const p = tokenPrices && tokenPrices[obj.lock.symbol];
@@ -1328,19 +1614,26 @@ function formatDateDe(iso) {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : 'nicht erfasst';
 }
 
-// Einmalige Ausstellungsgebühr in USD: Variante/Tarif vor Karte.
+// Einmalige Ausstellungsgebühr (Variante/Tarif vor Karte), EUR oder USD.
 // Kein Eintrag (null) = nicht erfasst, nicht mit 0 verwechseln.
-function resolveIssuanceFee(card, tier, variant) {
-  const candidates = [
-    variant && variant.issuanceFeeUsd,
-    tier && tier.issuanceFeeUsd,
-    card && card.issuanceFeeUsd,
-  ];
-  const raw = candidates.find(v => v != null);
-  if (raw == null) return { recorded: false, usd: 0 };
-  const value = Number(raw);
-  if (!Number.isFinite(value)) return { recorded: false, usd: 0 };
-  return { recorded: true, usd: Math.max(0, value) };
+function resolveIssuanceFee(card, tier, variant, eurUsd) {
+  const fx = eurUsd > 0 ? eurUsd : 1.16;
+  for (const obj of [variant, tier, card]) {
+    if (!obj) continue;
+    if (obj.issuanceFeeEur != null) {
+      const value = Number(obj.issuanceFeeEur);
+      if (!Number.isFinite(value)) return { recorded: false, eur: 0, usd: 0 };
+      const eur = Math.max(0, value);
+      return { recorded: true, eur, usd: eur * fx };
+    }
+    if (obj.issuanceFeeUsd != null) {
+      const value = Number(obj.issuanceFeeUsd);
+      if (!Number.isFinite(value)) return { recorded: false, eur: 0, usd: 0 };
+      const usd = Math.max(0, value);
+      return { recorded: true, eur: usd / fx, usd };
+    }
+  }
+  return { recorded: false, eur: 0, usd: 0 };
 }
 
 // Cashback-/Kartenwährung in USD bzw. USD-Stablecoin? (USD, USDC, USDT, USDG, mUSD)
@@ -1399,15 +1692,14 @@ function upcomingBandChanges(card, nowMs) {
     .map(([from, note]) => ({ from, note }));
 }
 
-// === PURE_HELPERS_END ===
-
 // Deckel je Einkauf (perPurchaseCapUsd) gilt erst ab optionalem Datum perPurchaseCapFrom
 // (z. B. Solid: 500 $ je Einkauf ab 26.12.2026).
-function activePerPurchaseCapUsd(card) {
+function activePerPurchaseCapUsd(card, nowMs) {
   if (!card.perPurchaseCapUsd) return null;
   if (card.perPurchaseCapFrom) {
-    const from = new Date(card.perPurchaseCapFrom + 'T00:00:00');
-    if (Date.now() < from.getTime()) return null;
+    const from = new Date(card.perPurchaseCapFrom + 'T00:00:00').getTime();
+    const now = nowMs != null ? nowMs : Date.now();
+    if (now < from) return null;
   }
   return card.perPurchaseCapUsd;
 }
@@ -1477,14 +1769,13 @@ function calcCard(cfg) {
     return v != null ? v : null;
   };
 
-  // Annual fee (pro Variante/Tier oder Karte), in $
-  let annualFee = tier.annualFee != null ? tier.annualFee : (card.annualFee || 0);
-  if (variant && variant.annualFeeUsd != null) annualFee = variant.annualFeeUsd;
+  // Annual fee (pro Variante/Tier oder Karte), EUR direkt oder USD/EUR_USD
+  const annualFeeEur = resolveAnnualFeeEur(card, tier, variant, EUR_USD);
 
-  // Einmalige Ausstellungsgebühr (pro Variante/Tier oder Karte), in $
-  const issuance = resolveIssuanceFee(card, tier, variant);
+  // Einmalige Ausstellungsgebühr (pro Variante/Tier oder Karte), EUR oder USD
+  const issuance = resolveIssuanceFee(card, tier, variant, EUR_USD);
   const issuanceFeeRecorded = issuance.recorded;
-  const issuanceFeeUsdEff = issuance.usd;
+  const issuanceFeeEur = issuance.eur;
 
   // Cashback berechnen
   let cashbackPerMonthUsd = 0;
@@ -1518,39 +1809,34 @@ function calcCard(cfg) {
     const rate = payoutOpt && payoutOpt.rate != null ? payoutOpt.rate : (tier.rate || 0);
     cashbackRateDisplay = pct(rate);
 
-    // Kategorie-Boni: KI-Tools (card.aiRate, z. B. MiniPay 5%),
-    // Amazon.de (card.amazonRate) und Lebensmittel/Supermärkte (card.groceryRate,
-    // z. B. SumUp 2%). Anteile kommen global aus den Eingaben; andere
-    // Bonus-Kategorien (Reisen, Fahrten, SumUp-Partner) bleiben Hinweis.
+    // Kategorie-Boni über CATEGORY_DEFS (KI-Tools, Amazon.de, Lebensmittel).
     const clampPct = v => Math.min(100, Math.max(0, v || 0));
-    let aiShare = card.aiRate != null ? clampPct(aiSharePct) / 100 : 0;
-    let amazonShare = card.amazonRate != null ? clampPct(amazonSharePct) / 100 : 0;
-    let groceryShare = card.groceryRate != null ? clampPct(grocerySharePct) / 100 : 0;
-    // Falls eine Karte mehrere Sonderraten hätte: Gesamtanteil auf 100% deckeln
-    const categoryShareSum = aiShare + amazonShare + groceryShare;
+    const shareInputs = { ai: aiSharePct, amazon: amazonSharePct, grocery: grocerySharePct };
+    const catEntries = CATEGORY_DEFS
+      .filter(def => card[def.field] != null)
+      .map(def => ({ def, share: clampPct(shareInputs[def.key]) / 100, rate: card[def.field] }));
+    const categoryShareSum = catEntries.reduce((sum, e) => sum + e.share, 0);
     if (categoryShareSum > 1) {
-      aiShare /= categoryShareSum;
-      amazonShare /= categoryShareSum;
-      groceryShare /= categoryShareSum;
+      for (const e of catEntries) e.share /= categoryShareSum;
     }
-    const categoryRates = [];
-    if (aiShare > 0) categoryRates.push({ key: 'ai', share: aiShare, rate: card.aiRate });
-    if (amazonShare > 0) categoryRates.push({ key: 'amazon', share: amazonShare, rate: card.amazonRate });
-    if (groceryShare > 0) categoryRates.push({ key: 'grocery', share: groceryShare, rate: card.groceryRate });
+    const categoryRates = catEntries
+      .filter(e => e.share > 0)
+      .map(e => ({ key: e.def.key, label: e.def.label, share: e.share, rate: e.rate }));
     const baseRate = rate;
     let effRate = categoryRates.length
       ? categoryAdjustedRate(baseRate, categoryRates, 1, 1)
       : baseRate;
     if (categoryRates.length) {
       const rateParts = [pct(baseRate)];
-      if (aiShare > 0) rateParts.push(`${pct(card.aiRate)} auf KI-Tools (Anteil ${Math.round(aiShare * 100)}%)`);
-      if (amazonShare > 0) rateParts.push(`${pct(card.amazonRate)} auf Amazon.de (Anteil ${Math.round(amazonShare * 100)}%)`);
-      if (groceryShare > 0) rateParts.push(`${pct(card.groceryRate)} auf Lebensmittel (Anteil ${Math.round(groceryShare * 100)}%)`);
+      for (const c of categoryRates) {
+        const def = CATEGORY_DEFS.find(d => d.key === c.key);
+        rateParts.push(`${pct(c.rate)} ${def ? def.subSuffix : c.label} (Anteil ${Math.round(c.share * 100)}%)`);
+      }
       cashbackRateDisplay = rateParts.join(' · ');
     }
     nominalRate = effRate;
 
-    // Cap (pro Auszahlungsweg, Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
+    // Monats-Cap (pro Auszahlungsweg, Tier oder Karte); capEur/monthlyCapEur sind in Euro angegeben
     if (payoutOpt && payoutOpt.capEur != null) { activeCap = payoutOpt.capEur * EUR_USD; activeCapIsEur = true; }
     else if (payoutOpt && payoutOpt.cap != null) activeCap = payoutOpt.cap;
     else if (tier.capEur != null) { activeCap = tier.capEur * EUR_USD; activeCapIsEur = true; }
@@ -1576,6 +1862,17 @@ function calcCard(cfg) {
     };
   }
 
+  // Jahres-Cap (z. B. Kast Premium 1.000 $/J, Private 10.000 $/J, Instabank 300 €/J)
+  let activeAnnualCapUsd = null;
+  let activeAnnualCapIsEur = false;
+  if (payoutOpt && payoutOpt.annualCapEur != null) { activeAnnualCapUsd = payoutOpt.annualCapEur * EUR_USD; activeAnnualCapIsEur = true; }
+  else if (payoutOpt && payoutOpt.annualCap != null) activeAnnualCapUsd = payoutOpt.annualCap;
+  else if (tier.annualCapEur != null) { activeAnnualCapUsd = tier.annualCapEur * EUR_USD; activeAnnualCapIsEur = true; }
+  else if (tier.annualCap != null) activeAnnualCapUsd = tier.annualCap;
+  else if (card.annualCapEur != null) { activeAnnualCapUsd = card.annualCapEur * EUR_USD; activeAnnualCapIsEur = true; }
+  else if (card.annualCap != null) activeAnnualCapUsd = card.annualCap;
+  const effectiveMonthlyAnnualCapUsd = activeAnnualCapUsd != null ? activeAnnualCapUsd / 12 : null;
+
   // Salary Match (Krak): Prozent des Netto-Gehalts, nicht des Umsatzes — Cap pro Monat, Mindestgehalt
   let salaryMatchEur = 0;
   let salaryMatchDisplay = "";
@@ -1591,22 +1888,33 @@ function calcCard(cfg) {
     }
   }
 
-  const baseCashbackMonthUsd = rawMonthCashback(monthlySpending);
+  const clampAnnualUsd = (mUsd) => effectiveMonthlyAnnualCapUsd != null ? Math.min(mUsd, effectiveMonthlyAnnualCapUsd) : mUsd;
+  const rawBaseCashbackMonthUsd = rawMonthCashback(monthlySpending);
+  const baseCashbackMonthUsd = clampAnnualUsd(rawBaseCashbackMonthUsd);
+  let reSpendSpendMonthEur = 0;
+  let annualCapBound = rawBaseCashbackMonthUsd > baseCashbackMonthUsd + 1e-6;
   if (reSpend && cardCanRespend && (baseCashbackMonthUsd > 0 || salaryMatchEur > 0) && factor > 0) {
     // Re-Spending-Fixpunkt: erhaltenes Cashback (+ ggf. Salary-Match-Bonus) wird wieder über die Karte ausgegeben (c = f(S + B + c))
     let cNetEur = baseCashbackMonthUsd * factor / EUR_USD;
     for (let i = 0; i < 20; i++) {
-      const nextEur = rawMonthCashback(monthlySpending + salaryMatchEur + cNetEur) * factor / EUR_USD;
+      const nextRawUsd = rawMonthCashback(monthlySpending + salaryMatchEur + cNetEur);
+      const nextUsd = clampAnnualUsd(nextRawUsd);
+      if (nextRawUsd > nextUsd + 1e-6) annualCapBound = true;
+      const nextEur = nextUsd * factor / EUR_USD;
       if (Math.abs(nextEur - cNetEur) < 1e-6) { cNetEur = nextEur; break; }
       cNetEur = nextEur;
     }
     cashbackPerMonthUsd = cNetEur * EUR_USD / factor;
+    reSpendSpendMonthEur = cNetEur + salaryMatchEur;
     reSpendBoostEur = Math.max(0, (cNetEur - baseCashbackMonthUsd * factor / EUR_USD) * 12);
   } else {
     cashbackPerMonthUsd = baseCashbackMonthUsd;
   }
-  if (activeCap != null && cashbackPerMonthUsd >= activeCap - 1e-6 && cashbackPerMonthUsd > 0) {
+  if (activeCap != null && cashbackPerMonthUsd >= activeCap - 1e-6 && cashbackPerMonthUsd > 0 && !annualCapBound) {
     cashbackRateDisplay += ` · Cap ${Math.round(activeCapIsEur ? activeCap / EUR_USD : activeCap)} ${activeCapIsEur ? '€' : '$'}/Monat`;
+  }
+  if (activeAnnualCapUsd != null && annualCapBound && cashbackPerMonthUsd > 0) {
+    cashbackRateDisplay += ` · Jahres-Cap ${Math.round(activeAnnualCapIsEur ? activeAnnualCapUsd / EUR_USD : activeAnnualCapUsd)} ${activeAnnualCapIsEur ? '€' : '$'}/Jahr`;
   }
   if (topRateSpendEur != null) {
     cashbackRateDisplay += ` · Höchstrate bis ${FORMAT.int.format(Math.round(topRateSpendEur))} €/Monat`;
@@ -1618,50 +1926,27 @@ function calcCard(cfg) {
     cashbackRateDisplay += ` · inkl. +${FORMAT.int.format(Math.round(reSpendBoostEur))} €/J Re-Spending`;
   }
 
-  const cashbackBruttoYearUsd = cashbackPerMonthUsd * 12;
+  const cashbackBruttoYearUsd = activeAnnualCapUsd != null
+    ? Math.min(cashbackPerMonthUsd * 12, activeAnnualCapUsd)
+    : cashbackPerMonthUsd * 12;
 
   // Auszahlungswaehrung frueh bestimmen (fuer Cashback-Risiko + Haltedauer).
   const payoutCur = payoutOpt && payoutOpt.currency ? payoutOpt.currency : card.cashbackCurrency;
   const payoutUsd = payoutOpt && payoutOpt.usd != null
     ? !!payoutOpt.usd
     : isUsdPayoutCurrency(payoutCur);
-  const cashbackToken = cashbackTokenFromCurrency(payoutCur)
+  const cashbackToken = (payoutOpt && payoutOpt.tokenSymbol)
+    || cashbackTokenFromCurrency(payoutCur)
     || (!payoutOpt && card.cashbackTokenSymbol ? card.cashbackTokenSymbol : null);
 
-  // Token-Lock berechnen
-  let tokenLockEur = 0;
-  let tokenName = card.tokenName;
-
-  let lockAmount = null;
-  let lockYieldPct = 0;
-  if (tier.lockEurValue) {
-    tokenLockEur = tier.lockEurValue;
-    tokenName = "CRO";
-    lockAmount = tokenAmountFromEur("CRO", tier.lockEurValue);
-    lockYieldPct = tier.lockYieldPct || 0;
-  } else if (tier.lock) {
-    // Fester Token-Betrag (Solid FUSE, ether.fi VIP ETHFI)
-    const price = (TOKEN_PRICES[tier.lock.symbol] || {}).usd || tier.lock.priceUsd || 0;
-    tokenLockEur = tier.lock.amount * price / EUR_USD;
-    tokenName = tier.lock.symbol;
-    lockAmount = tier.lock.amount;
-    lockYieldPct = tier.lock.yieldPct || 0;
-  } else if (card.tokenLockPct != null && card.tokenLockPct > 0) {
-    tokenLockEur = portfolio * card.tokenLockPct;
-    lockAmount = tokenAmountFromEur(tokenName, tokenLockEur);
-  } else if (tier.wpayPct) {
-    tokenLockEur = portfolio * tier.wpayPct;
-    tokenName = "WPAY";
-    lockAmount = tokenAmountFromEur("WPAY", tokenLockEur);
-  } else if (tier.nexoPct) {
-    tokenLockEur = portfolio * tier.nexoPct;
-    tokenName = "NEXO";
-    lockAmount = tokenAmountFromEur("NEXO", tokenLockEur);
-  }
-
-  // Bindungsdauer des Locks in Monaten (0 = kein Lockup, z. B. ether.fi/Wirex/Nexo).
-  // Grundlage fuer den Filter "Ohne Staking" (Commitment ab 1 Monat, s. STAKING_MIN_MONTHS).
-  const lockMonths = (tier && tier.lockMonths) || (tier && tier.lock && tier.lock.lockMonths) || 0;
+  // Einheitliches Lock-Schema über resolveLock (amount | eurValue | portfolioPct)
+  const lockInfo = resolveLock(tier, portfolio, TOKEN_PRICES, EUR_USD);
+  const tokenLockEur = lockInfo.eur;
+  const tokenName = lockInfo.symbol;
+  const lockAmount = lockInfo.amount;
+  const lockYieldPct = lockInfo.yieldPct;
+  const lockYieldEstimated = lockInfo.yieldEstimated;
+  const lockMonths = lockInfo.lockMonths;
 
   // Haltedauer bis zur Umwandlung in EUR/Stablecoin (Tage) je Position:
   // - Lock mit Lockup: Monate * 365/12 (12 Monate = 365 Tage).
@@ -1723,16 +2008,14 @@ function calcCard(cfg) {
   const foreignShare = (foreignPct != null ? foreignPct : 10) / 100;
   const spreadPct = card.spreadPct || 0;
   // FX-Gebühr nur auf den Auslandsanteil, Spread (z. B. Bitpanda) immer;
-  // bei Re-Spending fließt der Re-Spend-Umsatz (respendBoostEur) zusätzlich in die Basis ein.
+  // bei Re-Spending fließt der gesamte wieder ausgegebene Betrag (Cashback + ggf. Salary Match) in die Umsatzbasis.
   // Karten mit USD-Abrechnung (fxOnEur) tragen die FX-Gebühr bereits auf Euro-Zahlungen (EUR→USD).
-  const spendBaseEur = monthlySpending * 12 + reSpendBoostEur;
+  const reSpendSpendYearEur = reSpendSpendMonthEur * 12;
+  const spendBaseEur = monthlySpending * 12 + reSpendSpendYearEur;
   const fxShare = card.fxOnEur ? 1 : foreignShare;
   const fxOnlyYearEur = spendBaseEur * (fxFeePct * fxShare);
   const spreadYearEur = spendBaseEur * spreadPct;
   const fxFeeYearEur = fxOnlyYearEur + spreadYearEur;
-  // Zusätzlicher Kartenumsatz durch Re-Spending (in Euro pro Monat, nach Faktor).
-  // Er wird wie normaler Umsatz behandelt: FX, Spread, Kaufgebühr, Einzahlung und Float.
-  const reSpendSpendMonthEur = reSpendBoostEur / 12;
 
   // Kreditzins (Nexo: auf ~50% des Umsatzes als durchschnittlichen Kreditstand)
   let creditInterestEur = 0;
@@ -1744,15 +2027,13 @@ function calcCard(cfg) {
   // Cashback in EUR umrechnen (für Vergleich)
   const cashbackBruttoYearEur = cashbackBruttoYearUsd / EUR_USD * factor + salaryMatchEur * 12;
 
-  // Einzahlungs-/Aufladekosten: Prozent auf den Jahresumsatz + Fixgebühr je Monatseinzahlung
+  // Einzahlungs-/Aufladekosten: Prozent auf den frischen Jahresumsatz + Fixgebühr je Monatseinzahlung.
+  // Wieder ausgegebenes Cashback / Salary Match liegt bereits im Karten-Konto (keine erneute Einzahlung).
   const annualSpendEur = monthlySpending * 12;
-  let fundingPct = fundingOpt ? (fundingOpt.pct || 0) : 0;
-  if (fundingOpt && fundingOpt.pctByTier) {
-    const t = String(tierName);
-    fundingPct = /Ultra/.test(t) ? 0 : (/Prime/.test(t) ? 0.0025 : 0.005);
-  }
-  const fundingFixedYearEur = fundingOpt && fundingOpt.fixedEur ? fundingOpt.fixedEur * 12 : 0;
-  const fundingBaseYearEur = annualSpendEur + reSpendBoostEur; // inkl. Re-Spending-Umsatz
+  const fundingFee = resolveFundingFee(fundingOpt, tierName);
+  const fundingPct = fundingFee.pct;
+  const fundingFixedYearEur = fundingFee.fixedEur * 12;
+  const fundingBaseYearEur = annualSpendEur;
   let fundingCostEur = fundingBaseYearEur * fundingPct + fundingFixedYearEur;
   // Slippage: Kryptokauf für die Einzahlung (nur bei fundingOpt.crypto, z. B. Einzahlungsweg Krypto)
   if (fundingOpt && fundingOpt.crypto) {
@@ -1762,15 +2043,13 @@ function calcCard(cfg) {
     ? fundingOpt.label + (fundingPct > 0 ? ` (${FORMAT.number.format(fundingPct * 100)}%)` : '')
     : null;
 
-  // annualFee in $ → €; Ausstellungsgebühr einmalig (Jahr 1), nicht wiederkehrend
   // Monatsgebühr unterhalb einer Umsatzschwelle (BBVA: 2 €/Monat, wenn der
   // Monatsumsatz 500 € nicht übersteigt). Die 6 Freimonate im Start sind hier
   // nicht gegengerechnet (Jahr 1 daher um bis zu 12 € zu pessimistisch).
   const feeBelowCfg = card.monthlyFeeBelow;
   const monthlyFeeBelowEur = feeBelowCfg && monthlySpending <= feeBelowCfg.spendEur ? feeBelowCfg.eur * 12 : 0;
-  const annualFeeEur = annualFee / EUR_USD + monthlyFeeBelowEur;
-  const issuanceFeeEur = issuanceFeeUsdEff / EUR_USD;
-  const spendFeeYearEur = (annualSpendEur + reSpendBoostEur) * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5%), inkl. Re-Spend-Umsatz
+  const totalAnnualFeeEur = annualFeeEur + monthlyFeeBelowEur;
+  const spendFeeYearEur = spendBaseEur * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5%), inkl. Re-Spend-Umsatz
   // Lock-Ertrag: wird im Token gezahlt -> mit demselben Tokenrisiko abwerten (bei 0% Risiko voll, bei 100% wertlos)
   const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - lockRiskPct));
   const bonusEur = includeBonus ? (card.bonusEur || 0) : 0; // Checkbox Startboni einrechnen
@@ -1783,7 +2062,7 @@ function calcCard(cfg) {
   const usdDenominated = usdCard || payoutUsd;
   const usdFloatEur = usdCard ? (monthlySpending + reSpendSpendMonthEur) * 0.5 : 0;
   const usdMinBalanceEur = usdCard && card.usdMinBalance
-    ? (variant && variant.minBalanceEur != null ? variant.minBalanceEur : (tier.minBalance || 0))
+    ? (variant && variant.minBalanceEur != null ? variant.minBalanceEur : (tier.minBalanceEur || 0))
     : 0;
   const fxRiskBaseEur = usdDenominated ? (cashbackBruttoYearEur + usdFloatEur + usdMinBalanceEur) : 0;
   const fxRiskEur = fxRiskBaseEur * fxRiskPctEff / 100;
@@ -1818,7 +2097,7 @@ function calcCard(cfg) {
     spreadPct: fxMarketSpreadPct,
   });
   const fxMarketSpreadYearEur = fxMarketSpread.amountEur;
-  const totalFeesEur = annualFeeEur + issuanceFeeEur + fxFeeYearEur + fxMarketSpreadYearEur + creditInterestEur + fundingCostEur + spendFeeYearEur;
+  const totalFeesEur = totalAnnualFeeEur + issuanceFeeEur + fxFeeYearEur + fxMarketSpreadYearEur + creditInterestEur + fundingCostEur + spendFeeYearEur;
   const cashbackTokenConvEur = cryptoCashbackToken ? cashbackBruttoYearEur * tokenConvPctEff / 100 : 0;
   const cashbackTokenTaxEur = cryptoCashbackToken ? cashbackBruttoYearEur * tokenTaxPctEff / 100 : 0;
   // Zwei getrennte Blöcke: sichere Kosten vs. erwartetes Risiko (kein Kostenposten).
@@ -1880,7 +2159,7 @@ function calcCard(cfg) {
       spreadPct: fxMarketSpreadPct,
     }).amountEur;
     const spreadEur = monthlySpending * spreadPct;
-    const fundingEur = monthlySpending * (fundingPct + ((fundingOpt && fundingOpt.crypto) ? Math.min(100, Math.max(0, slippagePct || 0)) / 100 : 0)) + (fundingOpt && fundingOpt.fixedEur ? fundingOpt.fixedEur : 0);
+    const fundingEur = monthlySpending * (fundingPct + ((fundingOpt && fundingOpt.crypto) ? Math.min(100, Math.max(0, slippagePct || 0)) / 100 : 0)) + fundingFee.fixedEur;
     const creditInterestEur = (card.requiresCreditMode && card.creditInterest) ? (monthlySpending * 0.5 * card.creditInterest) / 12 : 0;
     const cashbackTaxEur = card.taxableCashback ? uncappedCashbackEur * (Math.min(100, Math.max(0, cashbackTaxPct || 0)) / 100) : 0;
     const tokenConvEur = cryptoCashbackToken ? uncappedCashbackEur * (Math.min(100, Math.max(0, tokenConvPct || 0)) / 100) : 0;
@@ -1911,9 +2190,13 @@ function calcCard(cfg) {
   const longTerm = calculateLongTermReturns(netY1Eur, bonusEur, tokenLockEur, lockRiskPct, lockYieldPct, issuanceFeeEur);
   const returnMetrics = calculateReturnMetrics({
     annualNet: netY1Eur,
-    annualSpending: monthlySpending * 12 + reSpendBoostEur,
+    annualSpending: spendBaseEur,
     capital: capitalBaseEur,
   });
+  const requiredCapEur = Math.max(
+    (variant && variant.minBalanceEur != null ? variant.minBalanceEur : (tier.minBalanceEur || 0)),
+    tokenLockEur
+  );
 
   return {
     name: card.name,
@@ -1960,6 +2243,8 @@ function calcCard(cfg) {
     lockSymbol: tokenName,
     lockYieldEur: tokenLockEur * lockYieldPct,
     lockYieldNetEur,
+    lockYieldEstimated,
+    requiredCapEur,
     riskReserveEur,
     lockRiskPct,
     lockVolPct: (globalThis.TOKEN_RISK[tokenName] || ASSET_RISK[tokenName] || {}).vol || null,
@@ -2012,7 +2297,7 @@ function calcCard(cfg) {
     spreadPct,
     spreadYearEur,
     spendFeeYearEur,
-    annualFeeEur,
+    annualFeeEur: totalAnnualFeeEur,
     creditInterestEur,
     netY1: netY1Eur,
     netAfterCostsY1: netAfterCostsY1Eur,
@@ -2023,7 +2308,7 @@ function calcCard(cfg) {
     // Return in %: aufs eingesetzte Kapital (max(Portfolio, Lock)) bzw. auf den Jahresumsatz
     capitalBaseEur,
     returnPortfolioPct: capitalBaseEur > 0 ? (returnBaseEur / capitalBaseEur) * 100 : null,
-    returnSpendingPct: monthlySpending > 0 ? (returnBaseEur / (monthlySpending * 12 + reSpendBoostEur)) * 100 : null,
+    returnSpendingPct: spendBaseEur > 0 ? (returnBaseEur / spendBaseEur) * 100 : null,
     returnMonthlyEur: monthlyNetEur,
     returnMonthlyPct: monthlyRate != null ? monthlyRate * 100 : null,
     returnAnnualEffPct: annualEffRate != null ? annualEffRate * 100 : null,
@@ -2081,6 +2366,8 @@ function calcCard(cfg) {
     requiresCreditMode: card.requiresCreditMode,
   };
 }
+
+// === PURE_HELPERS_END ===
 
 // === FORMATIERUNG ===
 
@@ -2219,8 +2506,9 @@ function resetComboOutput(message) {
 
 // Bewertet jede Karte/jeden Tarif für jede Umsatz-Einheit neu (calcCard mit
 // variiertem monthlySpending) und lässt die DP die beste Aufteilung suchen.
-// Je Karte (cardName2) höchstens ein Tarif/eine Variante.
-function computeComboCombination(rows, spendingEur, objectiveKey, maxCards) {
+// Je Karte (cardName2) höchstens ein Tarif/eine Variante; maxCapitalEur begrenzt
+// das gemeinsam verfügbare Kapital über alle gewählten Karten.
+function computeComboCombination(rows, spendingEur, objectiveKey, maxCards, maxCapitalEur = Infinity) {
   const step = chooseComboStep(spendingEur);
   const units = Math.max(1, Math.min(400, Math.round(spendingEur / step) || 1));
   const sliceEur = spendingEur / units;
@@ -2237,16 +2525,17 @@ function computeComboCombination(rows, spendingEur, objectiveKey, maxCards) {
       const val = getComboObjectiveValue(res, objectiveKey);
       if (Number.isFinite(val)) values[a] = val;
     }
-    groups.get(groupId).variants.push({ id: variantId, values });
+    groups.get(groupId).variants.push({ id: variantId, values, capitalEur: row.requiredCapEur || 0 });
     variants.set(variantId, row);
   });
-  const opt = optimizeCardCombination([...groups.values()], units, maxCards);
+  const opt = optimizeCardCombination([...groups.values()], units, maxCards, maxCapitalEur);
   if (!opt) return null;
   const parts = opt.parts.map(p => ({
     row: variants.get(p.variantId),
     units: p.units,
     monthlyEur: p.units * sliceEur,
     value: p.value,
+    capitalEur: p.capitalEur || 0,
   })).sort((a, b) => b.monthlyEur - a.monthlyEur);
   let bestSingle = null;
   for (const row of rows) {
@@ -2255,7 +2544,7 @@ function computeComboCombination(rows, spendingEur, objectiveKey, maxCards) {
       bestSingle = { row, value: val };
     }
   }
-  return { parts, total: opt.total, units, sliceEur, bestSingle, maxCards };
+  return { parts, total: opt.total, totalCapitalEur: opt.totalCapitalEur || 0, units, sliceEur, bestSingle, maxCards, maxCapitalEur };
 }
 
 function renderComboResult(result, objectiveKey, spendingEur) {
@@ -2299,14 +2588,19 @@ function renderComboResult(result, objectiveKey, spendingEur) {
     val.textContent = fmtVal(part.value);
     box.append(name, alloc, val);
     const catBits = [];
-    const addCat = (label, rate, sharePct) => {
-      if (rate == null || !(sharePct > 0) || !(part.monthlyEur > 0) || !(spendingEur > 0)) return;
+    for (const def of CATEGORY_DEFS) {
+      const rate = part.row[def.field];
+      const sharePct = part.row[def.shareProp];
+      if (rate == null || !(sharePct > 0) || !(part.monthlyEur > 0) || !(spendingEur > 0)) continue;
       const used = Math.min(part.monthlyEur, spendingEur * sharePct / 100);
-      if (used > 0.5) catBits.push(`${FORMAT.int.format(Math.round(used))} € ${label} @ ${pct(rate)}`);
-    };
-    addCat('Lebensmittel', part.row.groceryRate, part.row.grocerySharePct);
-    addCat('KI-Tools', part.row.aiRate, part.row.aiSharePct);
-    addCat('Amazon', part.row.amazonRate, part.row.amazonSharePct);
+      if (used > 0.5) catBits.push(`${FORMAT.int.format(Math.round(used))} € ${def.detailLabel} @ ${pct(rate)}`);
+    }
+    if (part.row.requiredCapEur > 0) {
+      const capEl = document.createElement('div');
+      capEl.className = 'combo-part-alloc';
+      capEl.textContent = `Kapitalbindung: ${eur0(part.row.requiredCapEur)}`;
+      box.appendChild(capEl);
+    }
     if (catBits.length) {
       const catEl = document.createElement('div');
       catEl.className = 'combo-part-alloc';
@@ -2341,7 +2635,7 @@ function renderComboResult(result, objectiveKey, spendingEur) {
   const stepRounded = result.sliceEur != null
     ? Math.round(result.sliceEur * 100) / 100
     : 0;
-  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${FORMAT.int.format(stepRounded)} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden je Karte höchstens bis zu ihrem Budget aus dem Gesamtumsatz mit der Kategorie-Rate gerechnet, der Rest mit der Basisrate. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
+  note.textContent = `Näherung: Der Monatsumsatz wird in ${result.units} Schritten von ca. ${FORMAT.int.format(stepRounded)} € verteilt; je Karte zählt nur ein Tarif bzw. eine Variante, Kosten und modellierte Risikoabschläge jeder Karte sind voll eingerechnet, einmalige Startboni bleiben außen vor. Die Summe der benötigten Kapitalbindungen (Mindesteinlagen/feste Locks) übersteigt das verfügbare Portfolio${Number.isFinite(result.maxCapitalEur) ? ` (${eur0(result.maxCapitalEur)})` : ''} nicht. Kategorie-Anteile (KI-Tools, Amazon, Lebensmittel) werden je Karte höchstens bis zu ihrem Budget aus dem Gesamtumsatz mit der Kategorie-Rate gerechnet, der Rest mit der Basisrate. Gleiches Modell und gleiche Risikoannahmen wie die Kartenliste; berücksichtigt werden nur erreichbare, verfügbare Tarife, die aktiven Filter (Steuer/Gebühren/Staking/Curve) gelten, die Suche nicht.`;
   out.appendChild(note);
 }
 
@@ -2365,6 +2659,7 @@ function runCombo() {
   const maxCards = Math.min(4, Math.max(1, Math.floor(Number(maxEl && maxEl.value) || 2)));
   const rows = state.rows.slice();
   const spendingEur = state.spending;
+  const maxCapitalEur = Number.isFinite(state.portfolio) ? state.portfolio : Infinity;
   const runId = ++comboRunSeq;
   comboHasResult = false;
   out.textContent = 'Berechne beste Kombination …';
@@ -2373,7 +2668,7 @@ function runCombo() {
   setTimeout(() => {
     if (runId !== comboRunSeq) return;
     try {
-      const result = computeComboCombination(rows, spendingEur, objectiveKey, maxCards);
+      const result = computeComboCombination(rows, spendingEur, objectiveKey, maxCards, maxCapitalEur);
       if (runId !== comboRunSeq) return;
       renderComboResult(result, objectiveKey, spendingEur);
     } catch (err) {
@@ -2593,7 +2888,10 @@ function render() {
       variantObj = {
         tier: chosen.obj.name, path: picked.p.path,
         minBalanceEur: picked.p.minBalanceEur,
-        annualFeeUsd: picked.p.annualFeeUsd, issuanceFeeUsd: picked.p.issuanceFeeUsd, lock: picked.p.lock,
+        annualFeeEur: picked.p.annualFeeEur, annualFeeUsd: picked.p.annualFeeUsd,
+        issuanceFeeEur: picked.p.issuanceFeeEur, issuanceFeeUsd: picked.p.issuanceFeeUsd,
+        annualCapEur: picked.p.annualCapEur, annualCap: picked.p.annualCap,
+        lock: picked.p.lock,
         bandKey: picked.p.bandKey,
         interestAPY: picked.p.interestAPY, interestNote: picked.p.interestNote,
       };
@@ -2657,18 +2955,20 @@ function render() {
       r.condLabel = chosen.label;
       r.condReq = pathPicked.req
         || (pathPicked.minBalanceEur
-          ? `Einlage ${FORMAT.int.format(Math.round(pathPicked.minBalanceEur * EUR_USD))} $ Liquid-Vault (USD-Wert, verzinst, jederzeit abziehbar)`
-          : (pathPicked.annualFeeUsd
-            ? `Abo ${FORMAT.int.format(pathPicked.annualFeeUsd)} $/Jahr`
-            : (pathPicked.lock
-              ? `${FORMAT.int.format(pathPicked.lock.amount)} ${pathPicked.lock.symbol} gestakt`
-              : 'ohne Bedingung')));
+          ? `Einlage ab ${eur0(pathPicked.minBalanceEur)}`
+          : (pathPicked.annualFeeEur
+            ? `Abo ${FORMAT.int.format(Math.round(pathPicked.annualFeeEur))} €/Jahr`
+            : (pathPicked.annualFeeUsd
+              ? `Abo ${FORMAT.int.format(pathPicked.annualFeeUsd)} $/Jahr`
+              : (pathPicked.lock && pathPicked.lock.amount
+                ? `${FORMAT.int.format(pathPicked.lock.amount)} ${pathPicked.lock.symbol} gestakt`
+                : 'ohne Bedingung'))));
     } else {
       r.condLabel = chosen.label;
       const minBal = chosen.obj && chosen.obj.minBalanceEur > 0 ? chosen.obj.minBalanceEur : 0;
       const lockMin = chosen.obj ? fixedLockEur(chosen.obj, TOKEN_PRICES, EUR_USD) : 0;
       r.condReq = chosen.note || (lockMin > 0 && lockMin >= minBal
-        ? `Token-Lock ${chosen.obj.lockEurValue > 0 ? '' : '~'}${eur0(lockMin)}`
+        ? `Token-Lock ${(chosen.obj.lock && chosen.obj.lock.eurValue > 0) ? '' : '~'}${eur0(lockMin)}`
         : (chosen.minEur > 0
           ? `ab ${FORMAT.int.format(Math.round(chosen.minEur * EUR_USD))} $ Depotwert`
           : (chosen.maxEur ? `nur unter ${FORMAT.int.format(Math.round(chosen.maxEur * EUR_USD))} $ Depotwert` : 'ohne Bedingung')));
@@ -2718,6 +3018,7 @@ function render() {
   comboState = {
     rows: results.filter(r => r && !r.unavailable && r.eligible !== false && r.comboCfg && Number.isFinite(r.netY1)),
     spending,
+    portfolio,
   };
   if (comboCalcKey !== calcKey) {
     comboCalcKey = calcKey;
@@ -2835,8 +3136,9 @@ function cardHtml(r, isBest) {
     if (r.payoutRiskEur > 0) shownPayoutRisk = true;
   }
 
-  if (showCrypto && r.coinRisk && r.coinRisk.length) {
-    for (const c of r.coinRisk) {
+  const visibleCoinRisk = (r.coinRisk || []).filter(c => showCrypto || c.symbol === 'AKTIEN');
+  if (visibleCoinRisk.length) {
+    for (const c of visibleCoinRisk) {
       const ladder = [];
       for (let p = 0; p <= 100; p += 5) ladder.push(p);
       if (!ladder.includes(c.defaultPct)) ladder.push(c.defaultPct);
@@ -2859,7 +3161,7 @@ function cardHtml(r, isBest) {
         ? `${holdingText} → Vol über Haltefrist ${effVol}% (${baseVol}% p.a. × √(${c.holdingDays}/365)) × Szenariofaktor („Coin-Risiko“ oben) = ${c.defaultPct}% — ${c.assetNote || 'keine Kursprognose'}`
         : c.estimated
           ? `${holdingText} → Vol über Haltefrist ${effVol}% (geschätzte ${baseVol}% p.a. × √(${c.holdingDays}/365)) × Szenariofaktor (Aktien/ETF) = ${c.defaultPct}%`
-          : `${holdingText} → Standard-Annahme 50% p.a. × √(${c.holdingDays}/365) × Szenariofaktor = ${c.defaultPct}% (kein Kurs gemessen)`;
+          : `${holdingText} → Standard-Annahme 100% Vol p.a. × √(${c.holdingDays}/365) × Szenariofaktor = ${c.defaultPct}% (kein Kurs gemessen)`;
       const extraRisk = [];
       if (!shownLockRisk && r.riskReserveEur > 0 && r.lockSymbol === c.symbol) {
         extraRisk.push(`<div class="cond-req cond-risk">Tokenrisiko Lock <b>−${eur0(r.riskReserveEur)}</b> (${lockRiskDetail})</div>`);
@@ -2884,7 +3186,7 @@ function cardHtml(r, isBest) {
       ${!shownPayoutRisk && r.payoutRiskEur > 0 ? ` · ${riskCategoryLabel(r.cashbackToken)} Cashback <b>−${eur0(r.payoutRiskEur)}</b> (${Math.round(r.cashbackRiskPct * 100)}%${r.cashbackToken ? ` ${r.cashbackToken}` : ''}${r.cashbackHoldingDays ? `, Haltefrist ${holdingPeriodLabel(r.cashbackHoldingDays)}` : ''})` : ''}
       ${!shownFxRisk && r.fxRiskEur > 0 ? ` · Währungsrisiko <b>−${eur0(r.fxRiskEur)}</b>` : ''}
       </span></div>` : '';
-  const hasCoinRiskSelect = showCrypto && r.coinRisk && r.coinRisk.length > 0;
+  const hasCoinRiskSelect = visibleCoinRisk.length > 0;
   if (riskHintHtml && hasCoinRiskSelect && selects.length) {
     // In die Spalte des Coin-Risiko-Dropdowns einsetzen (letzter Select-Block)
     const last = selects.length - 1;
@@ -3077,7 +3379,7 @@ function cardDetailsHtml(r) {
         ${detail('KYC & Self-Custody', kycHtml)}
         ${detail('Cashback / Jahr', `${fmtEur(r.cashbackBruttoEur)}<span class="sub">${r.cashbackRateDisplay}${r.cashbackFactorPct && r.cashbackFactorPct < 1 ? ` · ${Math.round(r.cashbackFactorPct * 100)}% Wert` : ''}</span>`)}
         ${detail('Startbonus (nur Jahr 1)', r.bonusEur ? `<span class="bonus">${FORMAT.number.format(r.bonusEur)} €</span>${r.bonusNote ? `<span class="sub">${r.bonusNote}${r.bonusDealUrl ? ` · <a class="coin-link" href="${r.bonusDealUrl}" target="_blank" rel="noopener">mydealz-Deal ↗</a>` : ''}</span>` : ''}` : null)}
-        ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockSymbol === 'FUSE' ? ' (geschätzt)' : ''}, nach Tokenrisiko im Netto</span>` : '') : null)}
+        ${detail('Token-Lock', lockHtml ? lockHtml + reserveHtml + (r.lockYieldEur > 0 ? `<span class="sub">Ertrag +${eurPlain(r.lockYieldEur)} €/Jahr${r.lockYieldEstimated ? ' (geschätzt)' : ''}, nach Tokenrisiko im Netto</span>` : '') : null)}
         ${r.usdDenominated ? detail('Währungsrisiko USD', `−${eur0(r.fxRiskEur)}<span class="sub">${pct1(r.fxRiskPct)}/Jahr auf ${['Cashback', r.usdFloatEur > 0 ? `Ø Float ${eur0(r.usdFloatEur)}` : null, r.usdMinBalanceEur > 0 ? `Einlage ${eur0(r.usdMinBalanceEur)}` : null].filter(Boolean).join(' + ')} (Basis ${eur0(r.fxRiskBaseEur)}, EUR/USD-Schwankung)</span>`) : ''}
         ${r.taxableCashback ? detail('Steuerabzug Cashback', `−${eur0(r.cashbackTaxEur)}<span class="sub">${pct1(r.cashbackTaxPct)}/Jahr auf Saveback — Verkauf des Sparplans später nur auf den Gewinn, nicht auf den Cashback-Betrag</span>`) : ''}
         ${r.cashbackToken ? detail('Token-Cashback Umwandlung', `−${eur0(r.cashbackTokenConvEur)}<span class="sub">${pct1(r.tokenConvPct)} Spread beim Verkauf ${r.cashbackToken} → EUR; Steuer ${pct1(r.tokenTaxPct)} (0% = kein Steuerabzug auf den Erhalt des Cashbacks im gewählten Modell — keine Aussage zu Steuerfreiheit; steuerliche Behandlung und ein späterer Verkauf sind gesondert zu beurteilen)</span>`) : ''}
@@ -3098,9 +3400,7 @@ function cardDetailsHtml(r) {
         ${detail('Wiederanlage-Szenario (hypothetisch)', r.returnAnnualEffEur != null ? `${eur0(r.returnAnnualEffEur)}<span class="sub">${pct1(r.returnAnnualEffPct)}/Jahr aufs Kapital — nur wenn das Monats-Netto jeweils mit der Monatsrate verzinst/wiederangelegt würde; Cashback wächst nicht automatisch mit dem Kapital. Nicht Teil der Hauptansicht (§6).</span>` : null)}
         ${r.capitalReturnPct != null ? detail('Return aufs Kapital/Jahr', `${pct1(r.capitalReturnPct)}<span class="sub">Netto nach Risikoabschlag ÷ eingesetztes Kapital${r.tokenLockEur > 0 ? ` (${eur0(r.capitalBaseEur)}, davon Lock ${eur0(r.tokenLockEur)})` : ` (${eur0(r.capitalBaseEur)})`}</span>`) : ''}
         ${r.returnSpendingPct != null ? detail('Return vom Umsatz', `${pct1(r.returnSpendingPct)}<span class="sub">Netto nach Risikoabschlag ÷ Jahresumsatz (inkl. Re-Spending)</span>`) : ''}
-        ${r.aiRate != null ? detail('KI-Tools', `${pct1(r.aiRate * 100)} auf KI-/Dev-Tools<span class="sub">Anteil KI-Tools: ${r.aiSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
-        ${r.amazonRate != null ? detail('Amazon.de', `${pct1(r.amazonRate * 100)} auf Amazon.de<span class="sub">Anteil Amazon: ${r.amazonSharePct}% deines Umsatzes (Rest Basisrate)</span>`) : ''}
-        ${r.groceryRate != null ? detail('Lebensmittel', `${pct1(r.groceryRate * 100)} auf Lebensmittel/Supermärkte<span class="sub">Anteil Lebensmittel: ${r.grocerySharePct}% deines Umsatzes (Rest Basisrate, im Monats-Cap enthalten)</span>`) : ''}
+        ${CATEGORY_DEFS.map(def => r[def.field] != null ? detail(def.detailLabel, `${pct1(r[def.field] * 100)} ${def.subSuffix}<span class="sub">Anteil ${def.detailLabel}: ${r[def.shareProp]}% deines Umsatzes (Rest Basisrate${def.key === 'grocery' ? ', im Monats-Cap enthalten' : ''})</span>`) : '').join('')}
         ${detail('Einzahlung', r.fundingOptions && r.fundingOptions.length <= 1
           ? `${(r.fundingOptions && r.fundingOptions[0]) ? r.fundingOptions[0].label : (r.funding || '—')}${r.fundingCostEur > 0 ? `<span class="sub">−${eurPlain(r.fundingCostEur)} €/Jahr</span>` : ''}`
           : null)}
@@ -3508,15 +3808,19 @@ function cacheIsFresh(cached) {
 function applyTokenPrices() {
   for (const card of cards) {
     for (const v of card.variants || []) {
-      if (!v.lock) continue;
+      if (!v.lock || !(v.lock.amount > 0)) continue;
       const live = (TOKEN_PRICES[v.lock.symbol] || {}).usd;
       // Nur ueberschreiben, wenn ein Kurs bekannt ist — sonst bleibt der statisch
       // hinterlegte Preis (COCA, nicht gelistet) erhalten.
       if (typeof live === 'number' && live > 0) v.lock.priceUsd = live;
     }
     for (const t of card.tiers || []) {
+      if (t.lock && t.lock.amount > 0) {
+        const live = (TOKEN_PRICES[t.lock.symbol] || {}).usd;
+        if (typeof live === 'number' && live > 0) t.lock.priceUsd = live;
+      }
       for (const p of (t.paths || [])) {
-        if (!p.lock) continue;
+        if (!p.lock || !(p.lock.amount > 0)) continue;
         const live = (TOKEN_PRICES[p.lock.symbol] || {}).usd;
         if (typeof live === 'number' && live > 0) p.lock.priceUsd = live;
       }

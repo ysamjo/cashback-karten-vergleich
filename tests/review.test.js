@@ -20,7 +20,21 @@ function extractBetween(text, startMarker, endMarker) {
   return text.slice(a, b);
 }
 
-const ctx = { Intl, console, setTimeout, clearTimeout, TOKEN_RISK: {} };
+const ctx = {
+  Intl, console, setTimeout, clearTimeout,
+  TOKEN_RISK: {},
+  EUR_USD: 1.16,
+  TOKEN_PRICES: {
+    FUSE: { id: 'fuse-network-token', usd: 0.00676 },
+    ETHFI: { id: 'ether-fi', usd: 0.355 },
+    WPAY: { id: 'wpay', usd: 0.955 },
+    NEXO: { id: 'nexo', usd: 0.525 },
+    CRO: { id: 'crypto-com-chain', usd: 0.0355 },
+    XPL: { id: 'plasma', usd: 0.02436 },
+  },
+  DATA_VERIFIED_DEFAULT: '2026-12-24',
+  __TEST_PROFILE: 'balanced',
+};
 vm.createContext(ctx);
 vm.runInContext(
   extractBetween(html, 'const TOKEN_RISK_FALLBACK', 'function currentRiskProfile()') +
@@ -28,6 +42,8 @@ vm.runInContext(
   extractBetween(html, '// === PURE_HELPERS_BEGIN ===', '// === PURE_HELPERS_END ==='),
   ctx,
 );
+// Test-Helper zum Umschalten des Risikoprofils ohne DOM
+ctx.currentRiskProfile = () => ctx.__TEST_PROFILE;
 const {
   isEligible, getBestCard, getRecommendations, isHiddenBySaleFilter, breakEvenTokenDrop,
   cashbackKind, isHiddenByCashbackFilter,
@@ -39,7 +55,9 @@ const {
   chooseComboStep, getComboObjectiveValue, optimizeCardCombination,
   fixedLockEur, requiredCapitalEur,
   clampSettingNumber, buildSettingsQuery,
-  resolveIssuanceFee, isUsdPayoutCurrency, formatDateDe, activeBands, upcomingBandChanges,
+  resolveIssuanceFee, resolveAnnualFeeEur, resolveLock, resolveFundingFee,
+  calcCard, selectTier,
+  isUsdPayoutCurrency, formatDateDe, activeBands, upcomingBandChanges,
 } = ctx;
 
 // URL-Parameter der Einstellungen
@@ -263,17 +281,22 @@ test('calculateLongTermReturns: Startbonus nur in Jahr 1', () => {
 });
 
 test('calculateLongTermReturns: Lock schrumpft mit dem Risikoabschlag (Jahr 2/3)', () => {
+  // Jahr 1: 480 (inkl. −500 Risiko, +50 Lock-Ertrag).
+  // Jahr 2: Restwert 500 → Risiko −250 (+250 Ersparnis), Lock-Ertrag +25 (−25 weniger) → 480 + 250 − 25 = 705
+  // Jahr 3: Restwert 250 → Risiko −125 (+375 Ersparnis), Lock-Ertrag +12,5 (−37,5 weniger) → 480 + 375 − 37,5 = 817,5
   const r = calculateLongTermReturns(480, 0, 1000, 0.5, 0.1);
-  // Jahr 2: Risiko 250 statt 500, Lock-Ertrag 25 statt 50 → 205
-  assert.ok(Math.abs(r.year2 - 205) < 1e-9, `year2=${r.year2}`);
-  assert.ok(Math.abs(r.year3 - 67.5) < 1e-9, `year3=${r.year3}`);
-  assert.ok(Math.abs(r.total3Years - 752.5) < 1e-9);
+  assert.ok(Math.abs(r.year2 - 705) < 1e-9, `year2=${r.year2}`);
+  assert.ok(Math.abs(r.year3 - 817.5) < 1e-9, `year3=${r.year3}`);
+  assert.ok(Math.abs(r.total3Years - 2002.5) < 1e-9, `total3Years=${r.total3Years}`);
   // Jahr 1 ist unverändert netY1
   assert.equal(r.year1, 480);
+  // Bei höherem Risiko als Ertrag muss Jahr 2 besser sein als Jahr 1
+  assert.ok(r.year2 > r.year1 && r.year3 > r.year2);
 });
 test('calculateLongTermReturns: Startbonus nur Jahr 1, auch mit Lock', () => {
+  // Jahr 2: 480 − 100 Bonus + (500 − 250) Risikoersparnis = 630
   const r = calculateLongTermReturns(480, 100, 1000, 0.5, 0);
-  assert.ok(Math.abs(r.year2 - 130) < 1e-9, `year2=${r.year2}`);
+  assert.ok(Math.abs(r.year2 - 630) < 1e-9, `year2=${r.year2}`);
 });
 test('calculateLongTermReturns: Ausstellungsgebühr mindert nur Jahr 1', () => {
   // netY1 = 100 (nach 12 € Ausstellungsgebühr); ab Jahr 2 entfällt die Einmalgebühr → 112
@@ -291,8 +314,8 @@ test('calculateLongTermReturns: Startbonus + Ausstellungsgebühr zusammen', () =
   assert.equal(r.netRecurringEur, 42);
 });
 test('calcCard: Ausstellungsgebühr ist in Jahr 1 und im 3-Jahres-Wert verdrahtet', () => {
-  assert.ok(html.includes('const issuance = resolveIssuanceFee(card, tier, variant);'));
-  assert.ok(html.includes('const totalFeesEur = annualFeeEur + issuanceFeeEur +'));
+  assert.ok(html.includes('const issuance = resolveIssuanceFee(card, tier, variant, EUR_USD);'));
+  assert.ok(html.includes('const totalFeesEur = totalAnnualFeeEur + issuanceFeeEur +'));
   assert.ok(html.includes('calculateLongTermReturns(netY1Eur, bonusEur, tokenLockEur, lockRiskPct, lockYieldPct, issuanceFeeEur)'));
   assert.ok(html.includes('const payoutUsd = payoutOpt && payoutOpt.usd != null'));
   assert.ok(html.includes('isUsdPayoutCurrency(payoutCur)'));
@@ -618,7 +641,7 @@ test('Kombinationsrechner: UI, DP und calcCard-Verdrahtung vorhanden', () => {
   assert.ok(html.includes('id="comboResult"'));
   assert.ok(html.includes('r.comboCfg = {'));
   assert.ok(html.includes('rows: results.filter(r => r && !r.unavailable && r.eligible !== false && r.comboCfg'));
-  assert.ok(html.includes('optimizeCardCombination([...groups.values()], units, maxCards)'));
+  assert.ok(html.includes('optimizeCardCombination([...groups.values()], units, maxCards, maxCapitalEur)'));
   assert.ok(html.includes('calcCard({ ...row.comboCfg, monthlySpending: a * sliceEur })'));
 });
 
@@ -638,11 +661,9 @@ const cards = loadCards();
 test('Karten-Daten liegen in data/cards.js und index.html laedt sie', () => {
   assert.match(html, /<script src="data\/cards\.js"><\/script>/);
   assert.match(html, /const cards = globalThis\.CARDS \|\| \[\]/);
-  // EUR_USD wird in beiden Dateien gehalten und muss gleich sein
-  const idx = html.match(/const EUR_USD = ([0-9.]+);/);
-  const data = readFileSync(join(root, 'data/cards.js'), 'utf8').match(/const EUR_USD = ([0-9.]+);/);
-  assert.ok(idx && data, 'EUR_USD fehlt in index.html oder data/cards.js');
-  assert.equal(Number(idx[1]), Number(data[1]), 'EUR_USD laeuft auseinander');
+  // EUR_USD hat genau eine Quelle: data/cards.js exportiert globalThis.EUR_USD, index.html übernimmt ihn
+  assert.match(cardsSrc, /globalThis\.EUR_USD = EUR_USD;/);
+  assert.match(html, /const EUR_USD = globalThis\.EUR_USD \|\| 1\.16;/);
 });
 
 test('Karten-Daten: Schema (Pflichtfelder, Typen, erlaubte Werte)', () => {
@@ -865,12 +886,12 @@ test('Zwei gleich gestaltete, eingeklappte Kästen: Krypto-Filter und zusammenge
   assert.ok(html.includes("document.getElementById('otherSummary')"), 'otherSummary wird nicht aktualisiert');
 });
 
-test('„Krypto halten möglich" aus: Coin-Risiko-Dropdowns und Token-Lock-Zeile entfallen', () => {
+test('„Krypto halten möglich" aus: Coin-Risiko-Dropdowns (außer AKTIEN) und Token-Lock-Zeile entfallen', () => {
   assert.ok(html.includes('function cryptoHoldAllowed()'));
   assert.ok(html.includes("const showCrypto = cryptoHoldAllowed();"));
-  assert.ok(html.includes('if (showCrypto && r.coinRisk && r.coinRisk.length) {'), 'Coin-Risiko-Selects nur mit Krypto');
+  assert.ok(html.includes("const visibleCoinRisk = (r.coinRisk || []).filter(c => showCrypto || c.symbol === 'AKTIEN');"), 'Krypto-Coin-Risiko-Selects aus, AKTIEN bleibt');
   assert.ok(html.includes('const lockVisibleHtml = showCrypto && r.tokenLockEur > 0'), 'Token-Lock-Zeile nur mit Krypto');
-  assert.ok(html.includes('const hasCoinRiskSelect = showCrypto && r.coinRisk && r.coinRisk.length > 0;'));
+  assert.ok(html.includes('const hasCoinRiskSelect = visibleCoinRisk.length > 0;'));
 });
 
 test('Risiko-Hinweis sitzt in der Coin-Risiko-Spalte statt als Vollbreiten-Balken', () => {
@@ -1002,10 +1023,11 @@ test('Karten: Ausstellungsgebühren, Status und KYC-Felder der Bestandskarten', 
   assert.equal(byName('COCA').issuanceFeeUsd, 0);
   assert.equal(byName('Bitget Wallet Card').issuanceFeeUsd, 10);
   const cdc = byName('Crypto.com');
-  const midnight = cdc.variants.find(v => v.tier === 'Midnight' && v.annualFeeUsd === 0);
-  assert.ok(Math.abs(midnight.issuanceFeeUsd - 4.99 * 1.16) < 1e-9);
+  const midnight = cdc.variants.find(v => v.tier === 'Midnight' && v.annualFeeEur === 0);
+  assert.ok(midnight, 'Crypto.com Midnight fehlt');
+  assert.equal(midnight.issuanceFeeEur, 4.99);
   for (const v of cdc.variants.filter(v => v.tier !== 'Midnight')) {
-    assert.ok(Math.abs(v.issuanceFeeUsd - 24.99 * 1.16) < 1e-9, `${v.tier}: ${v.issuanceFeeUsd}`);
+    assert.equal(v.issuanceFeeEur, 24.99, `${v.tier}: ${v.issuanceFeeEur}`);
   }
   assert.equal(cdc.sourceOfFundsChecks, true);
   assert.equal(cdc.proofOfAddressRequirement, 'required');
@@ -1017,6 +1039,7 @@ test('Karten: Ausstellungsgebühren, Status und KYC-Felder der Bestandskarten', 
   for (const c of cards) {
     if (c.lifecycleStatus != null) assert.ok(statuses.has(c.lifecycleStatus), `${c.name}: Status ${c.lifecycleStatus}`);
     if (c.issuanceFeeUsd != null) assert.ok(Number.isFinite(c.issuanceFeeUsd) && c.issuanceFeeUsd >= 0, `${c.name}: issuanceFeeUsd`);
+    if (c.issuanceFeeEur != null) assert.ok(Number.isFinite(c.issuanceFeeEur) && c.issuanceFeeEur >= 0, `${c.name}: issuanceFeeEur`);
     if (c.kyc != null) assert.equal(typeof c.kyc, 'boolean', `${c.name}: kyc`);
     if (c.selfCustody != null) assert.equal(typeof c.selfCustody, 'boolean', `${c.name}: selfCustody`);
     if (c.sourceOfFundsChecks != null) assert.equal(typeof c.sourceOfFundsChecks, 'boolean', `${c.name}: sourceOfFundsChecks`);
@@ -1130,39 +1153,239 @@ test('Oobit: OOB-Cashback bekommt Risiko-Abschlag (Tokenrisk, Fallback 50 % p.a.
   assert.equal(tokenRiskDefaultPct('OOB', 4), 5);
 });
 
-test('Reale Rate / Monat: Cap wird nicht in realPct eingerechnet, sondern separat ausgewiesen', () => {
+test('Reale Rate / Monat: Cap wird nicht in realPct eingerechnet, sondern separat ausgewiesen (echtes calcCard)', () => {
   // UI-Verdrahtung: Cap sitzt in der Titelzeile, nicht mehr als Verlust-Chip in der Rate-Zeile
   assert.doesNotMatch(html, /capBandLossEur > 0\.5/);
   assert.match(html, /const capTitleHtml = \(capEurTxt && !capInTierName\)/);
-  // Echte monthlyRateEq-Logik aus index.html gegen eToro-Platinum-Zahlen (3 %, 25 $/Monat Cap, 26,375 % Steuer) ausführen
-  const match = html.match(/const monthlyRateEq = monthlySpending > 0 \? \(\(\) => \{[\s\S]*?\}\)\(\) : null;/);
-  assert.ok(match, 'monthlyRateEq-Block fehlt in index.html');
-  const fn = new Function(
-    'monthlySpending', 'baseCashbackMonthUsd', 'EUR_USD', 'factor', 'nominalRate',
-    'card', 'activeCap', 'calcFxMarketSpread', 'usdCard', 'payoutUsd', 'cryptoCashbackToken',
-    'fxMarketSpreadPct', 'fxFeePct', 'fxShare', 'spreadPct', 'fundingPct', 'fundingOpt',
-    'slippagePct', 'cashbackTaxPct', 'tokenConvPct', 'tokenTaxPct',
-    `${match[0]}; return monthlyRateEq;`,
-  );
-  const m = fn(
-    4000, // 4.000 €/Monat Umsatz
-    25,   // 25 $/Monat Cap
-    1.16, // EUR/USD
-    1,    // Auszahlungsfaktor 100 %
-    0.03, // 3 % StockBack
-    { hasBands: false, spendFeePct: 0, requiresCreditMode: false, creditInterest: 0, taxableCashback: true },
-    25,   // activeCap = 25 $
-    calcFxMarketSpread,
-    false, false, false,
-    0, 0, 0, 0, 0, null, 0,
-    26.375, // Kapitalertragsteuer
-    0, 0,
-  );
+  const etoro = cards.find(c => c.name === 'eToro Visa');
+  const plat = etoro.variants.find(v => v.tier === 'Platinum');
+  const res = calcCard({
+    card: etoro,
+    portfolio: 50000,
+    monthlySpending: 4000,
+    salaryChecked: false,
+    variant: plat,
+    foreignPct: 0,
+    highSharePct: 0,
+    salary: 0,
+    fundingOpt: etoro.fundingOptions[0],
+    aiSharePct: 0,
+    fxRiskPct: 0,
+    cashbackTaxPct: 26.375,
+    includeBonus: false,
+    slippagePct: 0,
+    payoutOpt: null,
+    reSpend: false,
+  });
+  const m = res.monthlyRateEq;
   assert.ok(m, 'monthlyRateEq ist null');
   // 3,00 % × (1 − 0,26375) = 2,20875 % (nicht durch das 25-$-Cap gedrückt)
   assert.ok(Math.abs(m.realPct - 2.20875) < 0.01, `realPct sollte ~2,21 % sein, ist ${m.realPct}`);
   assert.ok(Math.abs((m.cashbackTaxEur / m.spendEur) * 100 - 0.79125) < 0.01, `Steuer sollte ~0,79 % sein, ist ${(m.cashbackTaxEur / m.spendEur) * 100}`);
-  // Cap-Verlust wird separat geführt (120 € ungedeckelt − 21,55 € gecappt ≈ 98,45 €/Monat)
+  // Cap-Verlust wird separat geführt (120 € ungedeckelt − 25/1,16 € gecappt)
   assert.ok(Math.abs(m.capBandLossEur - (120 - 25 / 1.16)) < 0.01, `capBandLossEur unerwartet: ${m.capBandLossEur}`);
   assert.equal(m.capBandLabel, 'Cap');
+});
+
+// === Neue Regressionstests (Logikfehler & Normalisierung) ===
+
+test('Unbekannte Coins (COCA, OOB) skalieren mit dem Risikoprofil', () => {
+  const prev = ctx.__TEST_PROFILE;
+  try {
+    ctx.__TEST_PROFILE = 'none';
+    assert.equal(tokenRiskDefaultPct('COCA', 30), 0);
+    assert.equal(tokenRiskDefaultPct('OOB', 4), 0);
+    ctx.__TEST_PROFILE = 'balanced';
+    assert.equal(tokenRiskDefaultPct('COCA', 30), 14);
+    assert.equal(tokenRiskDefaultPct('OOB', 4), 5);
+    ctx.__TEST_PROFILE = 'stress';
+    assert.equal(tokenRiskDefaultPct('COCA', 30), 29);
+    assert.equal(tokenRiskDefaultPct('OOB', 4), 10);
+  } finally {
+    ctx.__TEST_PROFILE = prev;
+  }
+});
+
+test('Re-Spending: FX/Kaufgebühr auf volles Re-Spend-Volumen, keine Einzahlungsgebühr darauf', () => {
+  const mockCard = {
+    name: 'TestRespend',
+    cardType: 'Debit',
+    url: 'https://example.com',
+    tiers: [{ name: 'Std', minBalanceEur: 0, rate: 0.02 }],
+    cashbackCurrency: 'EUR',
+    fxFee: 0.03,
+    fxOnEur: true,
+    spendFeePct: 0.01,
+    interestAPY: 0,
+  };
+  const fundingOpt = { label: 'SEPA', pct: 0.02 };
+  const baseCfg = {
+    card: mockCard, portfolio: 0, monthlySpending: 1000, salaryChecked: false,
+    variant: null, foreignPct: 0, highSharePct: 0, salary: 0, fundingOpt,
+    aiSharePct: 0, fxRiskPct: 0, cashbackTaxPct: 0, includeBonus: false,
+    slippagePct: 0, payoutOpt: null,
+  };
+  const off = calcCard({ ...baseCfg, reSpend: false });
+  const on = calcCard({ ...baseCfg, reSpend: true });
+  // Ohne Re-Spending: 2 % Cashback (240 €), aber 3 % FX + 1 % Kaufgebühr + 2 % Einzahlung = 6 % (720 €)
+  // Mit Re-Spending: das wieder ausgegebene Cashback (~244,90 €) zahlt 4 % FX+Kaufgebühr (~9,80 €), NICHT nur 4 % auf ~4,90 € Delta!
+  // Einzahlungskosten bleiben exakt 240 € (keine erneute SEPA-Einzahlung nötig).
+  assert.ok(Math.abs(off.fundingCostEur - 240) < 1e-6);
+  assert.ok(Math.abs(on.fundingCostEur - 240) < 1e-6, `fundingCostEur sollte nicht steigen: ${on.fundingCostEur}`);
+  assert.ok(Math.abs(on.spendBaseEur - (12000 + on.cashbackBruttoEur)) < 1e-4);
+  assert.ok(on.fxOnlyYearEur > off.fxOnlyYearEur + 7, `FX auf Re-Spend zu klein: ${on.fxOnlyYearEur - off.fxOnlyYearEur}`);
+  // Karte mit Kosten (4 %) > Cashback (2 %) darf durch Re-Spending NICHT besser werden
+  assert.ok(on.netY1 < off.netY1, `Re-Spending bei negativer Marge muss schlechter sein: ${on.netY1} vs ${off.netY1}`);
+});
+
+test('resolveLock & resolveFundingFee & resolveAnnualFeeEur & resolveIssuanceFee', () => {
+  const prices = { FUSE: { usd: 0.0058 }, WPAY: { usd: 1.16 } };
+  // amount
+  const lAmt = resolveLock({ lock: { symbol: 'FUSE', amount: 1000000, yieldPct: 0.1, yieldEstimated: true, lockMonths: 12 } }, 50000, prices, 1.16);
+  assert.ok(Math.abs(lAmt.eur - 5000) < 1e-9);
+  assert.equal(lAmt.yieldEstimated, true);
+  assert.equal(lAmt.lockMonths, 12);
+  // eurValue
+  const lEur = resolveLock({ lock: { symbol: 'CRO', eurValue: 4500, lockMonths: 12 } }, 10000, { CRO: { usd: 0.058 } }, 1.16);
+  assert.equal(lEur.eur, 4500);
+  assert.equal(lEur.isFixedEur, true);
+  assert.equal(lEur.amount, 90000);
+  // portfolioPct
+  const lPct = resolveLock({ lock: { symbol: 'WPAY', portfolioPct: 0.03, lockMonths: 0 } }, 10000, prices, 1.16);
+  assert.equal(lPct.eur, 300);
+  assert.equal(lPct.amount, 300);
+  // pctByTier & fixedEurByTier (spread wegen VM-Realm-Prototyp)
+  const fOpt = { pctByTier: { Core: 0.005, Prime: 0.0025, Ultra: 0 }, fixedEurByTier: { Core: 0.5, Ultra: 0 } };
+  assert.deepEqual({ ...resolveFundingFee(fOpt, 'Core') }, { pct: 0.005, fixedEur: 0.5 });
+  assert.deepEqual({ ...resolveFundingFee(fOpt, 'Ultra') }, { pct: 0, fixedEur: 0 });
+  // annualFeeEur vor annualFeeUsd vor legacy annualFee
+  assert.equal(resolveAnnualFeeEur({ annualFee: 116 }, null, { annualFeeEur: 29 }, 1.16), 29);
+  assert.equal(resolveAnnualFeeEur({ annualFee: 116 }, null, { annualFeeUsd: 116 }, 1.16), 100);
+  // issuanceFeeEur & issuanceFeeUsd
+  const iEur = resolveIssuanceFee({}, {}, { issuanceFeeEur: 24.99 }, 1.16);
+  assert.equal(iEur.recorded, true);
+  assert.equal(iEur.eur, 24.99);
+  const iUsd = resolveIssuanceFee({ issuanceFeeUsd: 116 }, {}, {}, 1.16);
+  assert.equal(iUsd.recorded, true);
+  assert.equal(iUsd.eur, 100);
+});
+
+test('Kast Jahres-Cap (1.000 $ / 10.000 $) und Instabank Jahres-Cap (300 €) greifen', () => {
+  const kast = cards.find(c => c.name === 'Kast');
+  const prem = kast.variants.find(v => v.tier === 'Premium');
+  const priv = kast.variants.find(v => v.tier === 'Private');
+  const baseCfg = {
+    card: kast, portfolio: 0, monthlySpending: 30000, salaryChecked: false,
+    foreignPct: 0, highSharePct: 0, salary: 0, fundingOpt: kast.fundingOptions[0],
+    aiSharePct: 0, fxRiskPct: 0, cashbackTaxPct: 0, includeBonus: false,
+    slippagePct: 0, payoutOpt: null, reSpend: false,
+  };
+  const rPrem = calcCard({ ...baseCfg, variant: prem });
+  const rPriv = calcCard({ ...baseCfg, variant: priv });
+  assert.ok(Math.abs(rPrem.cashbackBruttoEur - 1000 / 1.16) < 0.05, `Kast Premium Cap verletzt: ${rPrem.cashbackBruttoEur}`);
+  assert.ok(Math.abs(rPriv.cashbackBruttoEur - 10000 / 1.16) < 0.05, `Kast Private Cap verletzt: ${rPriv.cashbackBruttoEur}`);
+  // Instabank monthlyCapEur
+  const insta = cards.find(c => c.name === 'Instabank');
+  assert.equal(insta.monthlyCapEur, 50);
+  assert.equal(insta.annualCapEur, 300);
+});
+
+test('usdMinBalanceEur nutzt tier.minBalanceEur (nicht totes tier.minBalance)', () => {
+  const wirex = cards.find(c => c.name === 'Wirex One');
+  const res = calcCard({
+    card: wirex, portfolio: 5000, monthlySpending: 0, salaryChecked: false,
+    variant: null, foreignPct: 0, highSharePct: 0, salary: 0,
+    fundingOpt: wirex.fundingOptions[0], aiSharePct: 0, fxRiskPct: 3,
+    cashbackTaxPct: 0, includeBonus: false, slippagePct: 0, payoutOpt: null, reSpend: false,
+  });
+  // Elite tier minBalanceEur = 2500 / 1.16 ≈ 2155,17 €
+  assert.ok(Math.abs(res.usdMinBalanceEur - 2500 / 1.16) < 0.01, `usdMinBalanceEur=${res.usdMinBalanceEur}`);
+});
+
+test('optimizeCardCombination: teilt gemeinsames Kapitalbudget (maxCapitalEur)', () => {
+  // Zwei Karten mit je 15.000 € Kapitalbindung und eine ohne Kapitalbindung.
+  const a = [0, 10, 20, 30, 40];
+  const b = [0, 10, 20, 30, 40];
+  const c = [0, 4, 8, 12, 16];
+  const groups = [
+    { id: 'A', variants: [{ id: 'A1', values: a, capitalEur: 15000 }] },
+    { id: 'B', variants: [{ id: 'B1', values: b, capitalEur: 15000 }] },
+    { id: 'C', variants: [{ id: 'C1', values: c, capitalEur: 0 }] },
+  ];
+  // Budget 15.000 €: A + B zusammen (30.000 €) ist unzulässig!
+  const constrained = optimizeCardCombination(groups, 4, 2, 15000);
+  assert.ok(constrained.totalCapitalEur <= 15000);
+  assert.equal(constrained.total, 40);
+  assert.equal(constrained.parts.length, 1);
+  // Budget 30.000 €: auch hier nicht nötig weil keine Caps, also testen wir mit Caps:
+  const aCap = [0, 10, 20, 20, 20];
+  const bCap = [0, 10, 20, 20, 20];
+  const cappedGroups = [
+    { id: 'A', variants: [{ id: 'A1', values: aCap, capitalEur: 15000 }] },
+    { id: 'B', variants: [{ id: 'B1', values: bCap, capitalEur: 15000 }] },
+    { id: 'C', variants: [{ id: 'C1', values: c, capitalEur: 0 }] },
+  ];
+  const res15 = optimizeCardCombination(cappedGroups, 4, 2, 15000);
+  assert.equal(res15.totalCapitalEur, 15000);
+  assert.equal(res15.total, 28); // A(2)=20 + C(2)=8
+  const res30 = optimizeCardCombination(cappedGroups, 4, 2, 30000);
+  assert.equal(res30.totalCapitalEur, 30000);
+  assert.equal(res30.total, 40); // A(2)=20 + B(2)=20
+  // Unbeschränkt (Infinity): totalCapitalEur und parts[].capitalEur müssen trotzdem stimmen
+  const unl = optimizeCardCombination(cappedGroups, 4, 2);
+  assert.equal(unl.total, 40);
+  assert.equal(unl.totalCapitalEur, 30000);
+  assert.ok(unl.parts.every(p => p.capitalEur === 15000));
+  // maxCards = 1 erzwungen (Stage 2 wenn K2 === 1 nicht auslöst, aber Korrektheit)
+  const k1 = optimizeCardCombination(cappedGroups, 4, 1, 15000);
+  assert.equal(k1.parts.length, 1);
+  assert.equal(k1.total, 20);
+  assert.equal(k1.totalCapitalEur, 15000);
+  // XAUT bei 4 Tagen Haltefrist (Oobit) = 2 % Default (29,9 % × √(4/365) × 0,5 ≈ 1,56 % → 2 %)
+  assert.equal(tokenRiskDefaultPct('XAUT', 4), 2);
+});
+
+test('Smoke-Test: alle Karten × Tarife/Varianten/Pfade × Portfolios × Risikoprofile ohne NaN', () => {
+  const prevProfile = ctx.__TEST_PROFILE;
+  let checked = 0;
+  try {
+    for (const profile of ['none', 'balanced', 'stress']) {
+      ctx.__TEST_PROFILE = profile;
+      for (const portfolio of [0, 5000, 15000, 100000]) {
+        for (const card of cards) {
+          const variantList = card.variants
+            ? card.variants
+            : card.tiers.flatMap(t => (t.paths && t.paths.length)
+              ? t.paths.map(p => ({ ...p, tier: t.name, path: p.path }))
+              : [t]);
+          for (const v of variantList) {
+            const res = calcCard({
+              card, portfolio, monthlySpending: 1500, salaryChecked: true,
+              variant: v, foreignPct: 10, highSharePct: 20, salary: 3500,
+              fundingOpt: card.fundingOptions && card.fundingOptions[0],
+              aiSharePct: 5, amazonSharePct: 5, grocerySharePct: 20,
+              fxRiskPct: 3, fxMarketSpreadPct: 0.2, cashbackTaxPct: 26.375,
+              includeBonus: true, slippagePct: 0.2,
+              payoutOpt: card.payouts && card.payouts[0],
+              reSpend: true, tokenConvPct: 1, tokenTaxPct: 0,
+            });
+            for (const key of ['netY1', 'netRecurringEur', 'net3YearsEur', 'net5YearsEur', 'feesEur', 'cashbackBruttoEur']) {
+              assert.ok(Number.isFinite(res[key]), `${card.name}/${v.tier || v.name}/${profile}/${portfolio}: ${key}=${res[key]}`);
+            }
+            checked++;
+          }
+        }
+      }
+    }
+  } finally {
+    ctx.__TEST_PROFILE = prevProfile;
+  }
+  assert.ok(checked > 500, `zu wenig Kombinationen geprüft: ${checked}`);
+});
+
+test('data/cards.js: keine Altlasten (tokenLockPct/tokenName/wpayPct/nexoPct/lockEurValue)', () => {
+  assert.ok(!/\b(tokenLockPct|tokenName|wpayPct|nexoPct|lockEurValue|lockYieldPct)\s*:/.test(cardsSrc));
+  assert.ok(cardsSrc.includes('yieldEstimated: true'), 'Solid FUSE yieldEstimated fehlt');
+  assert.ok(cardsSrc.includes('pctByTier: { Core: 0.005'), 'Solid pctByTier Objekt fehlt');
+  assert.ok(cardsSrc.includes('pctByTier: { Standard: 0.001, Premium: 0.001, Platinum: 0 }'), 'Plasma One pctByTier fehlt');
 });
