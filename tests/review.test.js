@@ -373,8 +373,9 @@ test('WPAY-Menge + Haltefrist ohne Ausklappen auf der Karte, Haltedauer je Coin'
   assert.ok(html.includes('cashbackHoldingDays'));
   assert.ok(html.includes('cashbackHoldingNote'));
   assert.ok(html.includes('lockHoldingNote'));
-  assert.ok(cardsSrc.includes('cashbackHoldingDays: 365'), 'eToro 12 Monate Sperre fehlt');
-  assert.ok(cardsSrc.includes('12 Monate Sperre (StockBack)'));
+  // StockBack: monatliche Gutschrift (30 Tage) + 12 Monate Sperre = 395 Tage
+  assert.ok(cardsSrc.includes('cashbackHoldingDays: 395'), 'eToro 12 Monate Sperre fehlt');
+  assert.ok(cardsSrc.includes('StockBack wird monatlich gutgeschrieben'));
   assert.ok(html.includes('nicht in Fiat umtauschbar'));
   assert.ok(html.includes('Vol(H) = Vol p. a. × √(H/365)'), 'Formel in Hilfe/README fehlt');
   assert.ok(html.includes('WPAY-Pflicht'), 'WPAY-Pflicht Label in Hilfe fehlt');

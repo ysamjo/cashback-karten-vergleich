@@ -408,8 +408,10 @@ const cards = [
         interestAPY: 0, interestNote: "kein Zins — Guthaben liegt in Krypto" },
     ],
     cashbackCurrency: "Sparplan (Wertpapiere)",
-    cashbackHoldingDays: 1,
-    cashbackHoldingNote: "Sparplan jederzeit verkaufbar (T+1)",
+    // Saveback wird monatlich gutgeschrieben (Sparplan-Ausführung), nicht T+1:
+    // bis zu 30 Tage von Einkauf bis Gutschrift, danach jederzeit verkaufbar (T+1).
+    cashbackHoldingDays: 30,
+    cashbackHoldingNote: "Saveback wird monatlich gutgeschrieben (bis zu 30 Tage nach dem Einkauf), danach jederzeit verkaufbar (T+1)",
     canRespend: false,
     monthlyCap: null,
     annualFee: 0,
@@ -468,8 +470,10 @@ const cards = [
       { tier: "Unlocked", path: "3% StockBack", minBalanceEur: 0, maxBalanceEur: 25000 / EUR_USD, rate: 0.03, cap: 25, annualFeeEur: 59.88 }, // Zugang unter 25k $ Depotwert per Abo (Gebühr in Aufschlüsselung/Details, nicht im Titel)
     ],
     cashbackCurrency: "Aktien (StockBack)",
-    cashbackHoldingDays: 365,
-    cashbackHoldingNote: "12 Monate Sperre (StockBack)",
+    // StockBack wird monatlich gutgeschrieben, danach 12 Monate Sperre:
+    // 30 Tage bis zur Gutschrift + 365 Tage Sperre (Vol-Formel kappt bei 365).
+    cashbackHoldingDays: 395,
+    cashbackHoldingNote: "StockBack wird monatlich gutgeschrieben (bis zu 30 Tage), danach 12 Monate Sperre",
     canRespend: false,
     monthlyCap: null, // Cap pro Stufe
     annualFee: 0,
