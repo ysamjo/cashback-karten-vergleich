@@ -10,6 +10,8 @@ import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
+// Kartendaten liegen in data/cards.js (vor dem Hauptskript geladen)
+const cardsSrc = readFileSync(join(root, 'data/cards.js'), 'utf8');
 
 function extractBetween(text, startMarker, endMarker) {
   const a = text.indexOf(startMarker);
@@ -348,8 +350,8 @@ test('WPAY-Menge + Haltefrist ohne Ausklappen auf der Karte, Haltedauer je Coin'
   assert.ok(html.includes('cashbackHoldingDays'));
   assert.ok(html.includes('cashbackHoldingNote'));
   assert.ok(html.includes('lockHoldingNote'));
-  assert.ok(html.includes('cashbackHoldingDays: 365'), 'eToro 12 Monate Sperre fehlt');
-  assert.ok(html.includes('12 Monate Sperre (StockBack)'));
+  assert.ok(cardsSrc.includes('cashbackHoldingDays: 365'), 'eToro 12 Monate Sperre fehlt');
+  assert.ok(cardsSrc.includes('12 Monate Sperre (StockBack)'));
   assert.ok(html.includes('nicht in Fiat umtauschbar'));
   assert.ok(html.includes('Vol(H) = Vol p. a. × √(H/365)'), 'Formel in Hilfe/README fehlt');
   assert.ok(html.includes('WPAY-Pflicht'), 'WPAY-Pflicht Label in Hilfe fehlt');
@@ -446,8 +448,8 @@ test('Eingaben laufen über readNumber statt parseFloat', () => {
   assert.ok(html.includes("readNumber('portfolio', { max: 500000 })"));
 });
 test('Tier-Schwellen heißen minBalanceEur (EUR), keine USD-Rohwerte mehr', () => {
-  assert.ok(!/\bminBalance:/.test(html), 'minBalance (USD-unklar) darf nicht mehr vorkommen');
-  assert.ok(html.includes('minBalanceEur: 50000, rate: 0.02'));
+  assert.ok(!/\bminBalance:/.test(cardsSrc), 'minBalance (USD-unklar) darf nicht mehr vorkommen');
+  assert.ok(cardsSrc.includes('minBalanceEur: 50000, rate: 0.02'));
   assert.ok(html.includes('selectTier(card, portfolio)'));
   assert.ok(html.includes('portfolio >= tier.minBalanceEur'));
 });
@@ -623,14 +625,65 @@ test('Kombinationsrechner: UI, DP und calcCard-Verdrahtung vorhanden', () => {
 // §Karten-Daten: Struktur-/Konsistenzprüfung aller Einträge (fängt Fehler beim
 // Ergänzen neuer Karten ab — z. B. fehlende Raten, falsche Cap-Einheiten).
 function loadCards() {
-  const m = html.match(/const cards = \[[\s\S]*?\n\];/);
-  assert.ok(m, 'const cards = [...] nicht gefunden');
-  const cardsCtx = { EUR_USD: 1.16, FUSE_PRICE_USD: 0.00676, Infinity, Math };
+  const src = readFileSync(join(root, 'data/cards.js'), 'utf8');
+  assert.ok(src.includes('globalThis.CARDS = cards'), 'data/cards.js exportiert CARDS nicht');
+  const cardsCtx = { Infinity, Math };
+  cardsCtx.globalThis = cardsCtx;
   vm.createContext(cardsCtx);
-  vm.runInContext(m[0] + '\n;globalThis.__cards = cards;', cardsCtx);
-  return cardsCtx.__cards;
+  vm.runInContext(src, cardsCtx);
+  return cardsCtx.CARDS;
 }
 const cards = loadCards();
+
+test('Karten-Daten liegen in data/cards.js und index.html laedt sie', () => {
+  assert.match(html, /<script src="data\/cards\.js"><\/script>/);
+  assert.match(html, /const cards = globalThis\.CARDS \|\| \[\]/);
+  // EUR_USD wird in beiden Dateien gehalten und muss gleich sein
+  const idx = html.match(/const EUR_USD = ([0-9.]+);/);
+  const data = readFileSync(join(root, 'data/cards.js'), 'utf8').match(/const EUR_USD = ([0-9.]+);/);
+  assert.ok(idx && data, 'EUR_USD fehlt in index.html oder data/cards.js');
+  assert.equal(Number(idx[1]), Number(data[1]), 'EUR_USD laeuft auseinander');
+});
+
+test('Karten-Daten: Schema (Pflichtfelder, Typen, erlaubte Werte)', () => {
+  for (const c of cards) {
+    // Pflichtfelder
+    for (const f of ['name', 'cardType', 'url']) {
+      assert.ok(c[f] !== undefined && c[f] !== null, `${c.name}: Feld ${f} fehlt`);
+    }
+    assert.equal(typeof c.name, 'string');
+    assert.equal(typeof c.url, 'string');
+    assert.match(c.url, /^https?:\/\//, `${c.name}: url muss http(s) sein`);
+    // sellsCrypto/sellsStablecoin: optional, aber wenn gesetzt boolean
+    for (const f of ['sellsCrypto', 'sellsStablecoin', 'requiresSalary', 'cashbackInternalCurrency']) {
+      if (c[f] !== undefined) assert.equal(typeof c[f], 'boolean', `${c.name}: ${f} muss boolean sein`);
+    }
+    // curve: true | false (fehlend = nicht geprueft, aber im UI wie kompatibel behandelt)
+    if (c.curve !== undefined) {
+      assert.ok([true, false].includes(c.curve), `${c.name}: curve muss true/false sein (kein String)`);
+    }
+    // Raten/Tarife: entweder tiers oder variants, nicht beides
+    const hatTiers = Array.isArray(c.tiers) && c.tiers.length > 0;
+    const hatVariants = Array.isArray(c.variants) && c.variants.length > 0;
+    assert.ok(hatTiers || hatVariants, `${c.name}: keine tiers und keine variants`);
+    assert.ok(!(hatTiers && hatVariants), `${c.name}: tiers und variants gleichzeitig`);
+    for (const t of (c.tiers || c.variants || [])) {
+      assert.ok(t.rate == null || (typeof t.rate === 'number' && t.rate >= 0 && t.rate <= 0.2),
+        `${c.name}: rate unplausibel (${t.rate})`);
+    }
+    // Caps in Euro bzw. Dollar: nur eine der beiden Einheiten je Karte
+    assert.ok(!(c.monthlyCap != null && c.monthlyCapEur != null), `${c.name}: monthlyCap und monthlyCapEur gesetzt`);
+    // Monatsgebuehr unter Umsatzschwelle: vollstaendig oder gar nicht
+    if (c.monthlyFeeBelow !== undefined) {
+      assert.equal(typeof c.monthlyFeeBelow.eur, 'number', `${c.name}: monthlyFeeBelow.eur fehlt`);
+      assert.equal(typeof c.monthlyFeeBelow.spendEur, 'number', `${c.name}: monthlyFeeBelow.spendEur fehlt`);
+    }
+    // Interne Anbieter-Waehrung braucht keinen Krypto-Token
+    if (c.cashbackInternalCurrency) {
+      assert.ok(!c.cashbackTokenSymbol, `${c.name}: interne Waehrung + Token-Symbol schliessen sich aus`);
+    }
+  }
+});
 
 test('Karten: Liste geladen, eindeutige Namen, Pflichtfelder', () => {
   assert.ok(Array.isArray(cards) && cards.length >= 30, 'zu wenige Karten');

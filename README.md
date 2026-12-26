@@ -20,7 +20,8 @@ node --test tests/review.test.js
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, Kartendaten (`cards`), reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` |
+| `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` (Kartendaten werden extern geladen, s. u.) |
+| `data/cards.js` | Kartendaten: Array `cards` (41 Karten), als klassisches Skript vor dem Hauptskript geladen und nach `globalThis.CARDS` exportiert; eigene Konstanten `EUR_USD` (muss zu `index.html` passen, Test prüft das) und `FUSE_PRICE_USD` |
 | `tests/review.test.js` | 67 Node-Tests für Helper, Rechenlogik, Datenkonsistenz und Regressionsschutz |
 | `OFL.txt` | Lizenz der eingebetteten Schrift Figtree (SIL Open Font License) |
 | `README.md` | Diese Dokumentation |
@@ -97,7 +98,7 @@ Default-Abschlag = Vol(H) × Szenariofaktor (Ausgewogen = 0,5)
 
 ## Daten aktualisieren
 
-Alle Kartenbedingungen stehen als JavaScript-Objekte im Array `cards` in `index.html`. Quellen sind je Karte unter `url`/`pricingUrl` hinterlegt.
+Alle Kartenbedingungen stehen als JavaScript-Objekte im Array `cards` in `data/cards.js` (wird von `index.html` per `<script src="data/cards.js">` geladen). `index.html` enthält nur den Rechenkern und das Rendering. Quellen sind je Karte unter `url`/`pricingUrl` hinterlegt.
 
 Wichtige Felder:
 
