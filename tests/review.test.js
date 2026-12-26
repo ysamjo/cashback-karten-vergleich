@@ -826,9 +826,15 @@ test('Krypto-Filter in eigenem, einklappbarem Kasten mit Status-Pill', () => {
   const box = m[0];
   assert.ok(!/^<details[^>]*\bopen\b/.test(box), 'Krypto-Box soll standardmäßig eingeklappt sein');
   assert.ok(box.includes('id="cryptoSummary"'), 'Live-Status-Pill fehlt');
-  for (const id of ['holdCrypto', 'saleFilter', 'cashbackFilter', 'noStaking']) {
+  for (const id of ['saleFilter', 'cashbackFilter', 'noStaking']) {
     assert.ok(box.includes(`id="${id}"`), `${id} sollte in der Krypto-Box liegen`);
   }
+  // Der uebergreifende Schalter liegt auf der Oberflaeche, nicht im Klappkasten
+  assert.ok(!box.includes('id="holdCrypto"'), 'holdCrypto darf nicht im Klappkasten liegen');
+  const masterIdx = html.indexOf('id="holdCrypto"');
+  const detailsIdx = html.indexOf('<details class="crypto-box" id="cryptoFilterBox">');
+  assert.ok(masterIdx > 0 && masterIdx < detailsIdx, 'holdCrypto-Schalter muss vor der Krypto-Box stehen');
+  assert.ok(html.includes('class="filter crypto-master crypto-master-top"'), 'Top-Level-Style fuer den Schalter fehlt');
   assert.ok(box.includes('DAC8-Meldung'), 'DAC8-Hinweis sollte in der Krypto-Box liegen');
   assert.ok(html.includes("document.getElementById('cryptoSummary')"), 'Status-Pill wird nicht aktualisiert');
   assert.ok(box.includes('id="noStakingBox"'), 'noStakingBox ID fehlt für Ausgrauen');
