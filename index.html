@@ -262,9 +262,16 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .net-big.neg{color:var(--red)}
 .net-tip{position:relative;display:inline-flex}
 .net-tip>.net-big{cursor:help;border-bottom:1px dotted var(--line);outline:none}
-.net-derive{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:max-content;max-width:min(340px,80vw);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:.78rem;line-height:1.5;text-align:left;white-space:normal;font-weight:400;letter-spacing:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease}
-.net-tip:hover .net-derive,.net-tip:focus .net-derive,.net-tip:focus-within .net-derive{opacity:1;visibility:visible}
-.net-derive .d-title{font-weight:650;font-size:.8rem;margin-bottom:6px}
+.net-derive{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:max-content;max-width:min(340px,80vw);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:.78rem;line-height:1.5;text-align:left;white-space:normal;overflow-wrap:break-word;font-weight:400;letter-spacing:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease}
+.net-derive::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.net-tip:hover .net-derive,.net-tip:focus .net-derive,.net-tip:focus-within .net-derive,.net-tip.is-open .net-derive{opacity:1;visibility:visible;pointer-events:auto}
+.net-tip.tip-dismissed .net-derive{opacity:0;visibility:hidden;pointer-events:none}
+.card:has(.net-tip:hover,.net-tip:focus-within,.net-tip.is-open){position:relative;z-index:20}
+.change-tip{margin-left:4px;vertical-align:middle}
+.change-tip>.change-badge{margin-left:0;cursor:help}
+.change-tip .net-derive{left:0;right:auto}
+.net-derive .d-title{display:block;font-weight:650;font-size:.8rem;margin-bottom:6px}
+.net-derive .d-body{display:block}
 .net-derive .d-row{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
 .net-derive .d-row b{font-weight:600;white-space:nowrap}
 .net-derive .d-row.neg b{color:var(--red)}
@@ -460,6 +467,7 @@ details.more summary:hover{color:var(--accent)}
   .card-top{flex-wrap:wrap;gap:10px 14px}
   .net{width:100%;max-width:none;text-align:left;margin-left:0;padding-top:10px;border-top:1px solid var(--line-soft)}
   .net-big-row{justify-content:flex-start}
+  .net-derive{left:0;right:auto}
   .net-big{font-size:1.65rem}
   .card-name{font-size:1rem}
   .selects{grid-template-columns:1fr;gap:12px}
@@ -1622,6 +1630,17 @@ function clampSettingNumber(raw, opts) {
 function formatDateDe(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
   return m ? `${m[3]}.${m[2]}.${m[1]}` : 'nicht erfasst';
+}
+
+// Custom-Tooltip-Badges für anstehende Konditionsänderungen (wie .net-tip + .net-derive).
+function changeBadgesHtml(upcomingChanges, idPrefix = 'tip-change') {
+  if (!Array.isArray(upcomingChanges) || !upcomingChanges.length) return '';
+  return upcomingChanges.map((ch, idx) => {
+    const tipId = `${idPrefix}-${idx}`;
+    const dateStr = formatDateDe(ch && ch.from);
+    const noteText = escHtml((ch && ch.note) || 'Anstehende Konditionsänderung laut Anbieter');
+    return `<span class="net-tip change-tip" tabindex="0" aria-label="ab ${dateStr}" aria-describedby="${tipId}"><span class="change-badge">ab ${dateStr}</span><span id="${tipId}" class="net-derive" role="tooltip"><span class="d-title">Änderung ab ${dateStr}</span><span class="d-body">${noteText}</span></span></span>`;
+  }).join('');
 }
 
 // Einmalige Ausstellungsgebühr (Variante/Tarif vor Karte), EUR oder USD.
@@ -3102,6 +3121,8 @@ function cryptoHoldAllowed() {
   return !el || el.checked;
 }
 
+let tipIdSeq = 0;
+
 function cardHtml(r, isBest) {
   const showCrypto = cryptoHoldAllowed();
   const neg = r.netY1 < 0;
@@ -3259,7 +3280,8 @@ function cardHtml(r, isBest) {
     if (r.fxRiskEur > 0) deriveRows.push(dSub('· Währungsrisiko (USD)', dMoney(r.fxRiskEur, '−'), 'neg'));
   }
   deriveRows.push(dRow('Return nach erstem Jahr', signed0(r.netY1), 'sum total'));
-  const deriveHtml = `<div class="net-derive" role="tooltip">
+  const netTipId = `tip-net-${++tipIdSeq}`;
+  const deriveHtml = `<div id="${netTipId}" class="net-derive" role="tooltip">
       <div class="d-title">So wird der Betrag gerechnet</div>
       ${deriveRows.join('')}
       ${r.interestEur > 0 ? `<div class="d-note">Zins Portfolio +${eur0(r.interestEur)} ist nicht enthalten.</div>` : ''}
@@ -3301,7 +3323,7 @@ function cardHtml(r, isBest) {
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
-        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${capTitleHtml}${r.titleWarning ? `<span class="title-warning">${r.titleWarning}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${(r.upcomingChanges || []).map(ch => `<span class="change-badge" title="${ch.note ? ch.note.replace(/"/g, '&quot;') : 'Anstehende Konditionsänderung laut Anbieter'}">ab ${formatDateDe(ch.from)}</span>`).join('')}</div>
+        <div class="card-name">${logoHtml}<a href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">${r.name}</a>${r.tierName ? `<span class="tier-name">· ${r.tierName}</span>` : ''}${capTitleHtml}${r.titleWarning ? `<span class="title-warning">${r.titleWarning}</span>` : ''}${r.lifecycleStatus === 'paused' ? `<span class="paused-badge">Pausiert</span>` : ''}${r.lifecycleStatus === 'closed' ? `<span class="unavailable-badge">Eingestellt</span>` : ''}${r.unavailable && r.lifecycleStatus !== 'closed' ? `<span class="unavailable-badge">Nicht verfügbar</span>` : ''}${r.eligible === false ? `<span class="eligibility-badge">Voraussetzung nicht erfüllt</span>` : ''}${changeBadgesHtml(r.upcomingChanges, `tip-ch-${++tipIdSeq}`)}</div>
         ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
@@ -3309,7 +3331,7 @@ function cardHtml(r, isBest) {
       </div>
       <div class="net">
         <div class="net-label">Return nach erstem Jahr${(() => { const sub = [r.riskTotalEur > 0 ? 'nach modelliertem Risikoabschlag' : '', r.bonusEur > 0 ? 'inkl. Startbonus' : ''].filter(Boolean).join(' · '); return sub ? ` <span>${sub}</span>` : ''; })()}</div>
-        <div class="net-big-row"><span class="net-tip" tabindex="0" aria-label="Return nach erstem Jahr, Rechnung anzeigen"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${deriveHtml}</span></div>
+        <div class="net-big-row"><span class="net-tip" tabindex="0" aria-label="Return nach erstem Jahr, Rechnung anzeigen" aria-describedby="${netTipId}"><span class="net-big${neg ? ' neg' : ''}">${fmtEur(r.netY1, true)}</span>${deriveHtml}</span></div>
         ${returnHtml}
       </div>
     </div>
@@ -3908,6 +3930,80 @@ async function loadTokenPrices() {
   }
 }
 
+
+// Tooltip Viewport-Clamping & Escape-Dismiss (WCAG 1.4.13)
+function clampTooltipPosition(tip) {
+  const box = tip && tip.querySelector('.net-derive');
+  if (!box) return;
+  box.style.transform = '';
+  const rect = box.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const pad = 12;
+  let dx = 0;
+  if (rect.right > vw - pad) {
+    dx = Math.max(pad - rect.left, (vw - pad) - rect.right);
+  } else if (rect.left < pad) {
+    dx = pad - rect.left;
+  }
+  box.style.transform = dx ? `translateX(${Math.round(dx)}px)` : '';
+}
+
+document.addEventListener('mouseenter', e => {
+  if (e.target instanceof Element && e.target.classList.contains('net-tip')) {
+    e.target.classList.remove('tip-dismissed');
+    clampTooltipPosition(e.target);
+  }
+}, true);
+
+document.addEventListener('focusin', e => {
+  const tip = e.target instanceof Element ? e.target.closest('.net-tip') : null;
+  if (tip) {
+    tip.classList.remove('tip-dismissed');
+    clampTooltipPosition(tip);
+  }
+});
+
+document.addEventListener('mouseleave', e => {
+  if (e.target instanceof Element && e.target.classList.contains('net-tip') && !e.target.matches(':focus, :focus-within')) {
+    e.target.classList.remove('tip-dismissed');
+  }
+}, true);
+
+document.addEventListener('focusout', e => {
+  const tip = e.target instanceof Element ? e.target.closest('.net-tip') : null;
+  if (tip && !tip.contains(e.relatedTarget) && !tip.matches(':hover')) tip.classList.remove('tip-dismissed');
+});
+
+document.addEventListener('click', e => {
+  if (!(e.target instanceof Element)) return;
+  const tip = e.target.closest('.net-tip');
+  if (tip) {
+    if (!e.target.closest('.net-derive')) {
+      document.querySelectorAll('.net-tip.is-open').forEach(el => {
+        if (el !== tip) el.classList.remove('is-open');
+      });
+      const willOpen = !tip.classList.contains('is-open');
+      tip.classList.toggle('is-open', willOpen);
+      if (willOpen) {
+        tip.classList.remove('tip-dismissed');
+        clampTooltipPosition(tip);
+      } else {
+        tip.classList.add('tip-dismissed');
+      }
+    }
+    return;
+  }
+  document.querySelectorAll('.net-tip.is-open').forEach(el => el.classList.remove('is-open'));
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.net-tip:hover, .net-tip:focus, .net-tip:focus-within, .net-tip.is-open').forEach(tip => {
+      tip.classList.add('tip-dismissed');
+      tip.classList.remove('is-open');
+    });
+  }
+});
 
 // Init
 // Drei getrennte Zeitangaben (§10.3): Konditionen-Prüfdatum ist eine
