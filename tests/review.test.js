@@ -57,7 +57,7 @@ const {
   clampSettingNumber, buildSettingsQuery,
   resolveIssuanceFee, resolveAnnualFeeEur, resolveLock, resolveFundingFee,
   calcCard, selectTier,
-  isUsdPayoutCurrency, formatDateDe, activeBands, upcomingBandChanges,
+  isUsdPayoutCurrency, formatDateDe, changeBadgesHtml, activeBands, upcomingBandChanges,
 } = ctx;
 
 // URL-Parameter der Einstellungen
@@ -1415,4 +1415,48 @@ test('Haltedauer Token-Cashback: Pending- und Claim-Fristen gesetzt, kein Lock d
   assert.ok(fuseLock, 'Solid FUSE-Lock-Pfad fehlt');
   assert.equal(fuseLock.lock.lockMonths, 12);
   assert.ok(solid.cashbackHoldingDays < 365, 'Cashback-Haltedauer darf den Lock nicht ersetzen');
+});
+
+test('changeBadgesHtml: leer/null -> ""', () => {
+  assert.equal(changeBadgesHtml([]), '');
+  assert.equal(changeBadgesHtml(null), '');
+  assert.equal(changeBadgesHtml(undefined), '');
+});
+
+test('changeBadgesHtml: Custom-Tooltip mit ARIA, deutschem Datum, escaptem Text und ohne title', () => {
+  const out = changeBadgesHtml([{ from: '2027-01-21', note: 'Fee <1% & "neu"' }], 'tip-ch-7');
+  assert.ok(out.includes('class="net-tip change-tip"'));
+  assert.ok(out.includes('tabindex="0"'));
+  assert.ok(out.includes('aria-label="ab 21.01.2027"'));
+  assert.ok(out.includes('aria-describedby="tip-ch-7-0"'));
+  assert.ok(out.includes('id="tip-ch-7-0" class="net-derive" role="tooltip"'));
+  assert.ok(out.includes('<span class="change-badge">ab 21.01.2027</span>'));
+  assert.ok(out.includes('<span class="d-title">Änderung ab 21.01.2027</span>'));
+  assert.ok(out.includes('<span class="d-body">Fee &lt;1% &amp; &quot;neu&quot;</span>'));
+  assert.ok(!/\btitle=/.test(out), 'kein natives title-Attribut erlaubt');
+});
+
+test('changeBadgesHtml: fehlende note nutzt Fallback-Text', () => {
+  const out = changeBadgesHtml([{ from: '2027-02-01' }], 'tip-ch-1');
+  assert.ok(out.includes('<span class="d-body">Anstehende Konditionsänderung laut Anbieter</span>'));
+});
+
+test('changeBadgesHtml: mehrere Einträge erzeugen eindeutige IDs', () => {
+  const out = changeBadgesHtml([
+    { from: '2027-01-15', note: 'Änderung A' },
+    { from: '2027-03-01', note: 'Änderung B' },
+  ], 'tip-ch-42');
+  const ids = [...out.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  const described = [...out.matchAll(/\baria-describedby="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids, ['tip-ch-42-0', 'tip-ch-42-1']);
+  assert.deepEqual(described, ['tip-ch-42-0', 'tip-ch-42-1']);
+});
+
+test('index.html: change-badge Tooltip ist verdrahtet (kein natives title, clamp + Escape)', () => {
+  assert.ok(html.includes('changeBadgesHtml(r.upcomingChanges,'));
+  assert.ok(!html.includes('<span class="change-badge" title='));
+  assert.ok(html.includes('function clampTooltipPosition(tip)'));
+  assert.ok(html.includes('tip-dismissed'));
+  assert.ok(html.includes("e.key === 'Escape'"));
+  assert.ok(html.includes('.net-tip.is-open .net-derive'));
 });
