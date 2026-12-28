@@ -21,14 +21,14 @@ node --test tests/review.test.js
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` (Kartendaten werden extern geladen, s. u.) |
-| `data/cards.js` | Kartendaten: Array `cards` (41 Karten), als klassisches Skript vor dem Hauptskript geladen und nach `globalThis.CARDS` exportiert; exportiert `EUR_USD` (`globalThis.EUR_USD`, einzige Quelle — `index.html` übernimmt sie) sowie `FUSE_PRICE_USD` |
-| `tests/review.test.js` | 96 Node-Tests für Helper, `calcCard`, Rechenlogik, Datenkonsistenz, Smoke-Tests und Regressionsschutz |
+| `data/cards.js` | Kartendaten: Array `cards` (42 Karten), als klassisches Skript vor dem Hauptskript geladen und nach `globalThis.CARDS` exportiert; exportiert `EUR_USD` (`globalThis.EUR_USD`, einzige Quelle — `index.html` übernimmt sie) sowie `FUSE_PRICE_USD` |
+| `tests/review.test.js` | 103 Node-Tests für Helper, `calcCard`, Rechenlogik, Datenkonsistenz, Smoke-Tests und Regressionsschutz |
 | `OFL.txt` | Lizenz der eingebetteten Schrift Figtree (SIL Open Font License) |
 | `README.md` | Diese Dokumentation |
 
 ## Funktionen
 
-- **Kartenliste:** 41 Karten (Stand 24.12.2026), je nach Portfolio bis zu 83 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
+- **Kartenliste:** 42 Karten (Stand 29.12.2026), je nach Portfolio bis zu 87 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
 - **Sichtbare Pflichtbestände:** Token-Lock bzw. Pflichtbestand stehen ohne Ausklappen direkt auf der Karte, mit Euro-Wert, Token-Menge zum Tageskurs, Haltefrist und Vol über die Haltefrist (z. B. `WPAY-Pflicht 450 € ≈ 507 WPAY`).
 - **Details aufklappbar:** Kartentyp, Status & Datenstand (`lifecycleStatus`, `lastVerified`), KYC & Self-Custody, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Ausstellungsgebühr (einmalig), Gebühren inkl. weiterer strukturierter Gebühren, Bedingungen, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info. Fehlende Angaben erscheinen als „nicht erfasst“ statt als 0.
 - **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack (Pareto-Frontier mit gemeinsamem `Portfolio`-Kapitalbudget) auf bis zu 4 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
@@ -143,13 +143,13 @@ Abgedeckt: Eligibility, Best-Karte/Empfehlungen, Risikoprofile, Haltefrist-Skali
 2. GitHub Actions baut und veröffentlicht GitHub Pages (`Settings → Pages → Source: main / root`).
 3. Live-URL: <https://ysamjo.github.io/cashback-karten-vergleich/>
 
-## Karten (Stand 24.12.2026)
+## Karten (Stand 29.12.2026)
 
-Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Crypto.com, Bleap, COCA, Revolut, C24, N26, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amex Gold, Instabank, Amex Green, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase, Amex Platinum, BBVA Kreditkarte, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Kast (Standard/Premium/Private), MetaMask Card, RedotPay Virtual Card, RedotPay Card.
+Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic, Bitpanda Card, eToro Visa, Amazon Visa, PAYBACK Visa, PAYBACK Amex, Crypto.com, Bleap, COCA, Revolut, C24, N26, Tria, Plasma One, Invity, SumUp, Magenta Pay, Amex Gold, Instabank, Amex Green, OKX, BitMart, Bitget Wallet Card, Pulsar Money, Oobit, Coinbase, Amex Platinum, BBVA Kreditkarte, Ethena Pay (nicht verfügbar, ausgegraut), Tangem Pay (nicht verfügbar, ausgegraut), Kast (Standard/Premium/Private), MetaMask Card, RedotPay Virtual Card, RedotPay Card, Bitunix Visa Card.
 
 ## Hinweise & Grenzen
 
-- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 24.12.2026; Bestandskarten 17.12.2026, neue Karten mit individuellem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
+- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 29.12.2026; Bestandskarten 17.12.2026, neue Karten mit individuellem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026, Bitunix 29.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
 - **Modellcharakter:** Risikoabschläge sind Szenarien, keine Prognosen. Haltefristen ohne Lockup (WPAY, NEXO, ETHFI) sind mit 12 Monaten Nutzungsdauer angenommen; Oobit-Rewards sind nicht in Fiat umtauschbar.
 - **Steuer:** § 23 EStG, Kaufpreisminderung, Freigrenze 1.000 €/Jahr und 1-Jahres-Haltefrist sind modellhaft vereinfacht; Trade Republic/eToro werden mit 26,375 % Kapitalertragsteuer als Modellabzug gerechnet.
 - **Datenschutz:** Alles läuft im Browser. Externe Verbindungen nur zu CoinGecko (Token-Kurse) und Google-Favicons (Anbieterlogos, `referrerpolicy="no-referrer"`); keine Tracking-Cookies.

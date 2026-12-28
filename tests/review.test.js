@@ -1460,3 +1460,55 @@ test('index.html: change-badge Tooltip ist verdrahtet (kein natives title, clamp
   assert.ok(html.includes("e.key === 'Escape'"));
   assert.ok(html.includes('.net-tip.is-open .net-derive'));
 });
+
+test('Bitunix Visa Card: USDT-Debit, VIP-Tiers, 1,5% EUR-FX, kein Curve, 5 USDT KwK-Bonus', () => {
+  const c = cards.find(x => x.name === 'Bitunix Visa Card');
+  assert.ok(c, 'Bitunix Visa Card fehlt in data/cards.js');
+  assert.equal(c.curve, false);
+  assert.ok(c.curveUrl && c.curveUrl.includes('#reply-60605443'));
+  assert.equal(c.sellsCrypto, false);
+  assert.equal(c.sellsStablecoin, true);
+  assert.equal(c.usdDenominated, true);
+  assert.equal(c.usdMinBalance, true);
+  assert.equal(c.cashbackCurrency, 'USDT');
+  assert.equal(c.cashbackHoldingDays, 3);
+  assert.equal(c.fxFee, 0.015);
+  assert.equal(c.fxOnEur, true);
+  assert.equal(c.issuanceFeeUsd, 0);
+  assert.equal(c.annualFee, 0);
+  assert.equal(c.selfCustody, false);
+  assert.equal(c.kyc, true);
+  assert.equal(c.lifecycleStatus, 'active');
+  assert.ok(Math.abs(c.bonusEur - 5 / ctx.EUR_USD) < 1e-9);
+  assert.equal(c.tiers.length, 8);
+  const vip0 = c.tiers.find(t => t.name === 'VIP 0');
+  const vip2 = c.tiers.find(t => t.name === 'VIP 2');
+  assert.equal(vip0.rate, 0);
+  assert.equal(vip2.rate, 0.02);
+  assert.equal(vip2.cap, 12);
+
+  // Rechenprüfung VIP 2 bei 1.000 €/Monat Umsatz (1,5% EUR->USD FX = 180 €/Jahr, kein doppelter Markt-Spread)
+  const r = calcCard({
+    card: c,
+    tier: vip2,
+    portfolio: 10000,
+    monthlySpending: 1000,
+    foreignPct: 0,
+    highPurchasePct: 0,
+    aiPct: 0,
+    amazonPct: 0,
+    groceryPct: 0,
+    tokenTaxPct: 0,
+    tokenConvPct: 1,
+    fxRiskPct: 3,
+    fxMarketSpreadPct: 0.2,
+    cryptoSlippagePct: 0,
+    applyTax: false,
+    includeBonus: true,
+    includeRespend: false,
+    salaryEur: 0,
+  });
+  assert.ok(Math.abs(r.capEurPerMonth - 12 / ctx.EUR_USD) < 1e-6);
+  assert.ok(Math.abs(r.fxOnlyYearEur - 180) < 1e-6);
+  assert.equal(r.fxMarketSpreadYearEur, 0);
+});
