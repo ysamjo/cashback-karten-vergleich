@@ -747,7 +747,7 @@ details.more summary:hover{color:var(--accent)}
   <p><strong>Gebühren / FX</strong> — Die <em>FX-Gebühr</em> berechnet sich als Jahresumsatz × Auslandsanteil × karten-/tarifspezifischer FX-Satz (bei 0% Auslandsanteil fällt keine FX-Gebühr an). Ausnahme: Bei USD-abgerechneten Karten (MiniPay 1,5%, Tria 1%, BitMart 1,3%) fällt die FX-Gebühr bereits auf Euro-Zahlungen an (EUR→USD), unabhängig vom Auslandsanteil. Bei USD-Karten ohne explizite EUR→USD-FX-Gebühr (z. B. Wirex One, OKX) wird stattdessen der editierbare <em>Wechselkurs-Markt-Spread</em> (Default 0,2%) auf den Umsatz gerechnet; bei reinem USD-Stablecoin-Cashback ohne USD-Karte nur auf das Cashback. Zusätzlich fließen in „Gebühren/FX“ ein: dauerhafter <em>Spread</em> bei Krypto-Verkauf pro Zahlung (z. B. Bitpanda 1,49%), pauschale <em>Kaufgebühr</em> (z. B. Tria 0,5%), Kosten des gewählten <em>Einzahlungswegs</em> (inkl. Slippage bei Krypto-Einzahlung), <em>Abo/Jahresgebühr</em> sowie <em>Kreditzins</em> (Nexo). Davon getrennt ist das <em>Währungsrisiko USD</em> für USD-Karten.</p>
   <p><strong>Währungsrisiko USD</strong> — Karten mit USD-Konto/-Cashback (Wirex One, Tria, OKX, BitMart, MiniPay) sowie Cashback in USD-Stablecoin (USDC/USDT/USDG/USD: z. B. Bybit Auto-Cashback USDC, Bleap, COCA mit USDC-Auszahlung) verlieren in Euro, wenn EUR/USD steigt. EUR/USD letzte 365 Tage (Frankfurter/ECB, 17.12.2025–16.12.2026): annualisierte Volatilität 6,7%, gewählter Szenario-Abschlag 3% (2025 lag die Volatilität bei 9,4%). Abzug jedes Jahr auf USD-Cashback + Ø halber Monatsumsatz (laufender USD-Karten-Float, nur bei USD-Karten) + USD-Mindesteinlage bei Karten mit Pflichteinlage in USD (Wirex One, BitMart; Parameter oben).</p>
   <p><strong>Cashback-Währungen</strong> - Krak: EUR/BTC · C24: EUR · Tria: USDT · Plasma One: XPL · Invity: BTC · COCA: Stablecoins · Revolut: RevPoints · N26: EUR (nur Aura) · Wirex: USD · Nexo: NEXO · ether.fi: ETHFI (7 Tage Lock, kein Stablecoin-Cashback) · Solid: EUR/USD/BTC (90% Wert) oder FUSE (100%, Standard in der App) · Bybit: Punkte (EUR) · SumUp: EUR · Trade Republic: Sparplan · Bitpanda: Krypto · eToro: Aktien · Magenta Pay: Coins (Telekom-intern, 1:1 EUR, kein Krypto) · Bleap: USDC · Crypto.com: CRO · Amazon: Amazon-Punkte · PAYBACK/Amex: Punkte · OKX: USDG · BitMart: USDT · Bitget: USDC/BTC/Gold/Aktien · Pulsar: USDC (Points) · Oobit: OOB/XAUT (EEA) bzw. USDT (US) · Coinbase: kein Cashback (EU).</p>
-  <p><strong>Solid</strong> — 3/4/5% auf die ersten 250/2.000/4.000 $ Monatsumsatz (Core seit 22.12.2026: 250 $ statt 500 $; ab 21.01.2027 Prime 1.250 $ / Ultra 3.000 $), danach 1%, kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo (299 / 1.199 $/Jahr), 12-Monats-FUSE-Lock (250.000 / 1.000.000 FUSE) oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (2 / 0,75 / 0%). Cashback wahlweise in FUSE (100%, Standard in der App) oder EUR/USD/BTC (90%), Abholung über „Claim rewards“ im Rewards-Tab.</p>
+  <p><strong>Solid</strong> — aktuell 3/4/5% auf die ersten 250/2.000/4.000 $ Monatsumsatz (Core seit 22.12.2026: 250 $ statt 500 $), danach 1%, 0% Kaufgebühr; ab 04.01.2027: 0,5% Kaufgebühr (Core/Prime; Ultra 0%) sowie 2/3/5% auf die ersten 250/1.250/3.000 $, darüber 0,5%. Kein Monats-Cap; ab 26.12.2026 sind je Einkauf nur 500 $ cashback-fähig. Prime/Ultra über Abo (299 / 1.199 $/Jahr), 12-Monats-FUSE-Lock (250.000 / 1.000.000 FUSE) oder Earn-Guthaben (15.000 / 75.000 $). FX nur beim Konvertieren vom $-Guthaben (2 / 0,75 / 0%). Cashback wahlweise in FUSE (100%, Standard in der App) oder EUR/USD/BTC (90%), Abholung über „Claim rewards“ im Rewards-Tab.</p>
   <p><strong>Steuer</strong> — Modellannahmen, keine Steuerberatung: Die steuerliche Behandlung hängt von Produkt und persönlicher Situation ab (Kaufpreisminderung, Kapitalertrag, Zufluss, Verkauf nach § 23 EStG u. a.). Im Modell wird auf Token-Cashback per Default kein Steuerabzug angesetzt (0% = kein Abzug im Modell, keine Aussage zur Steuerfreiheit). Trade Republic &amp; eToro: Saveback/StockBack werden hier mit dem konfigurierbaren Modellabzug von 26,375% (25% Abgeltungsteuer + Soli, ohne Kirchensteuer) als Kapitalertrag modelliert — für andere Cashback-Arten kann ein anderer Satz oder gar kein Abzug richtig sein. Checkbox „Steuerabzug auf Cashback“ oben (per Default an; abschalten, wenn der Sparerpauschbetrag noch frei ist).</p>
   <p><strong>Datenschutz</strong> — Diese Seite läuft komplett in deinem Browser. Externe Verbindungen: CoinGecko (Token-Kurse, Cache im localStorage) und Google-Favicons für Anbieterlogos (mit <code>referrerpolicy="no-referrer"</code>). Keine Tracking-Cookies, keine Weitergabe deiner Eingaben.</p>
   <div class="disclaimer">Alle Daten ohne Gewähr — Stand <span data-stand>24.12.2026</span>, aus öffentlichen Quellen recherchiert. Konditionen können sich jederzeit ändern. Prüfe immer die aktuelle Preisseite des Anbieters.</div>
@@ -1700,17 +1700,20 @@ function buildSettingsQuery(values, defaults) {
 }
 
 // Bänder einer Tarifstufe inkl. datumsgesteuerter Änderungen (bandChanges,
-// z. B. Solid: Prime 1.250 $ / Ultra 3.000 $ ab 21.01.2027).
+// z. B. Solid ab 04.01.2027: Core 2% bis 250 $, Prime 3% bis 1.250 $, Ultra 5% bis 3.000 $, darüber 0,5%).
 function activeBands(card, tierName, variant, nowMs) {
   const key = (variant && variant.bandKey) || tierName;
   let bands = card.bands ? card.bands[key] : null;
   if (!bands) return null;
   if (Array.isArray(card.bandChanges)) {
     const now = nowMs != null ? nowMs : Date.now();
-    for (const ch of card.bandChanges) {
-      if (!ch || !ch.from || !ch.tiers) continue;
-      const from = new Date(ch.from + 'T00:00:00').getTime();
-      if (Number.isFinite(from) && now >= from && ch.tiers[key]) bands = ch.tiers[key];
+    const changes = card.bandChanges
+      .filter(ch => ch && ch.from && ch.tiers)
+      .map(ch => ({ ch, from: new Date(ch.from + 'T00:00:00').getTime() }))
+      .filter(x => Number.isFinite(x.from) && now >= x.from)
+      .sort((a, b) => a.from - b.from);
+    for (const { ch } of changes) {
+      if (ch.tiers[key]) bands = ch.tiers[key];
     }
   }
   return bands;
@@ -1748,6 +1751,35 @@ function activePerPurchaseCapUsd(card, nowMs) {
     if (now < from) return null;
   }
   return card.perPurchaseCapUsd;
+}
+
+// Kaufgebühr je Tarifstufe inkl. datumsgesteuerter Änderungen (bandChanges,
+// z. B. Solid ab 04.01.2027: Core/Prime 0,5%, Ultra 0%).
+function activeSpendFeePct(card, tierName, variant, nowMs) {
+  const bandKey = variant && variant.bandKey;
+  const pickTierFee = map => {
+    if (!map) return null;
+    if (bandKey && map[bandKey] != null) return map[bandKey];
+    if (tierName && map[tierName] != null) return map[tierName];
+    return null;
+  };
+  let fee = card.spendFeePct || 0;
+  const baseTierFee = pickTierFee(card.spendFeePerTier);
+  if (baseTierFee != null) fee = baseTierFee;
+  if (Array.isArray(card.bandChanges)) {
+    const now = nowMs != null ? nowMs : Date.now();
+    const changes = card.bandChanges
+      .filter(ch => ch && ch.from)
+      .map(ch => ({ ch, from: new Date(ch.from + 'T00:00:00').getTime() }))
+      .filter(x => Number.isFinite(x.from) && now >= x.from)
+      .sort((a, b) => a.from - b.from);
+    for (const { ch } of changes) {
+      if (ch.spendFeePct != null) fee = ch.spendFeePct;
+      const chTierFee = pickTierFee(ch.spendFeePerTier);
+      if (chTierFee != null) fee = chTierFee;
+    }
+  }
+  return fee;
 }
 
 // Cashback-fähiger Umsatzanteil bei einem Deckel je Einkauf (z. B. Solid
@@ -1799,10 +1831,12 @@ function calcCard(cfg) {
     cashbackTaxPct, includeBonus, slippagePct, payoutOpt,
     reSpend = false, tokenConvPct = 0, tokenTaxPct = 0, amazonSharePct = 0,
     grocerySharePct = 0, comboTotalSpendingEur = null, fxMarketSpreadPct = 0,
+    nowMs = null,
   } = cfg || {};
   const tier = variant || selectTier(card, portfolio);
   // variant kann ein Varianten-Objekt (tier/path) oder ein direkt gewählter Tarif sein
   const tierName = variant ? (variant.tier || variant.name) : tier.name;
+  const spendFeePct = activeSpendFeePct(card, tierName, variant, nowMs);
   const tierDisplay = variant
     ? (variant.tier ? `${variant.tier} · ${variant.path}` : variant.name)
     : tier.name;
@@ -1839,10 +1873,10 @@ function calcCard(cfg) {
 
   if (card.hasBands) {
     // ether.fi / Tria / Plasma One: Bänder
-    const bands = activeBands(card, tierName, variant);
+    const bands = activeBands(card, tierName, variant, nowMs);
     if (bands) {
       nominalRate = bands[0] ? bands[0].rate : 0;
-      rawMonthCashback = (spendEur) => calcBandCashband(bands, spendEur, highSharePct, activePerPurchaseCapUsd(card));
+      rawMonthCashback = (spendEur) => calcBandCashband(bands, spendEur, highSharePct, activePerPurchaseCapUsd(card, nowMs));
       cashbackRateDisplay = bands
         .map(b => b.upto === Infinity
           ? pct(b.rate) + ' darüber'
@@ -1902,7 +1936,7 @@ function calcCard(cfg) {
       const adjustedRate = categoryRates.length
         ? categoryAdjustedRate(baseRate, categoryRates, spendEur, totalForCats)
         : baseRate;
-      let c = capEligibleUsd(spendEur, highSharePct, activePerPurchaseCapUsd(card)) * adjustedRate;
+      let c = capEligibleUsd(spendEur, highSharePct, activePerPurchaseCapUsd(card, nowMs)) * adjustedRate;
       if (activeCap != null && c > activeCap) c = activeCap;
       return c;
     };
@@ -2094,7 +2128,7 @@ function calcCard(cfg) {
   const feeBelowCfg = card.monthlyFeeBelow;
   const monthlyFeeBelowEur = feeBelowCfg && monthlySpending <= feeBelowCfg.spendEur ? feeBelowCfg.eur * 12 : 0;
   const totalAnnualFeeEur = annualFeeEur + monthlyFeeBelowEur;
-  const spendFeeYearEur = spendBaseEur * (card.spendFeePct || 0); // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5%), inkl. Re-Spend-Umsatz
+  const spendFeeYearEur = spendBaseEur * spendFeePct; // Kaufgebühr auf jeden Umsatz (z. B. Tria 0,5%, Solid Core/Prime 0,5% ab 04.01.2027), inkl. Re-Spend-Umsatz
   // Lock-Ertrag: wird im Token gezahlt -> mit demselben Tokenrisiko abwerten (bei 0% Risiko voll, bei 100% wertlos)
   const lockYieldNetEur = r0(tokenLockEur * lockYieldPct * (1 - lockRiskPct));
   const bonusEur = includeBonus ? (card.bonusEur || 0) : 0; // Checkbox Startboni einrechnen
@@ -2192,7 +2226,7 @@ function calcCard(cfg) {
     const capBandLossEur = Math.max(0, uncappedBeforeFactorEur - rawBeforeFactorEur);
     const capBandLabel = card.hasBands ? "Stufen/Cap" : (activeCap != null ? "Cap" : "Deckel");
     const payoutFactorLossEur = Math.max(0, uncappedBeforeFactorEur * (1 - factor));
-    const spendFeeEur = monthlySpending * (card.spendFeePct || 0);
+    const spendFeeEur = monthlySpending * spendFeePct;
     const fxOnlyEur = monthlySpending * (fxFeePct * fxShare);
     const fxMarketSpreadEur = calcFxMarketSpread({
       usdCard,
@@ -2253,7 +2287,7 @@ function calcCard(cfg) {
     unavailableNote: card.unavailableNote || null,
     lifecycleStatus: card.lifecycleStatus || (card.unavailable ? 'unavailable' : 'active'),
     lastVerified: card.lastVerified || DATA_VERIFIED_DEFAULT,
-    upcomingChanges: upcomingBandChanges(card),
+    upcomingChanges: upcomingBandChanges(card, nowMs),
     selfCustody: card.selfCustody != null ? !!card.selfCustody : null,
     kyc: card.kyc != null ? !!card.kyc : null,
     kycLevel: card.kycLevel || null,
@@ -2367,7 +2401,7 @@ function calcCard(cfg) {
     amazonSharePct: card.amazonRate != null ? Math.min(100, Math.max(0, amazonSharePct || 0)) : 0,
     groceryRate: card.groceryRate != null ? card.groceryRate : null,
     grocerySharePct: card.groceryRate != null ? Math.min(100, Math.max(0, grocerySharePct || 0)) : 0,
-    spendFeePct: card.spendFeePct || 0,
+    spendFeePct,
     usdDenominated,
     usdFloatEur,
     usdMinBalanceEur,
