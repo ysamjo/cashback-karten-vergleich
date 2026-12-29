@@ -104,7 +104,7 @@ Wichtige Felder:
 
 - `tiers` / `variants` / `paths`: Tarife, Varianten und Wege zum Tarif (Abo, Einlage, Lock)
 - `bands`, `monthlyCap`, `monthlyCapEur`, `annualCap`, `annualCapEur`, `cap`, `capEur`: Raten, Monats- und Jahresdeckel
-- `bandChanges`: datumsgesteuerte Bänderwechsel mit `from` (ISO) und `tiers` (z. B. Solid ab 21.01.2027, ether.fi Luxe/Pinnacle ab 08.01.2027 und Core 2 % ab 08.02.2027)
+- `bandChanges`: datumsgesteuerte Bänder- und Kaufgebührwechsel mit `from` (ISO), `tiers` und optionalem `spendFeePct`/`spendFeePerTier` (z. B. Solid ab 04.01.2027 inkl. `spendFeePerTier`: Core/Prime 0,5 %, Ultra 0 %; ether.fi Luxe/Pinnacle ab 08.01.2027 und Core 2 % ab 08.02.2027)
 - `fundingOptions`: Einzahlungswege inkl. `pct`, `fixedEur`, `pctByTier` (Objekt `{ Tier: Satz }`), `fixedEurByTier`, `crypto`
 - `payouts`: wählbare Cashback-Auszahlung (`factor`, `currency`, `rate`, `cap`, `annualCap`, `tokenSymbol`)
 - `lock`: einheitliches Lock-/Pflichtbestand-Schema `{ symbol, amount | eurValue | portfolioPct, priceUsd?, yieldPct?, yieldEstimated?, lockMonths? }`

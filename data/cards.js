@@ -285,22 +285,28 @@ const cards = [
     pricingUrl: "https://support.solid.xyz/articles/how-does-solid-rewards-work",
     // Cashback-Bänder in $ pro Monat, danach 1% — kein Monats-Cap (seit 09.12.2026)
     // Core-Band seit 22.12.2026: 250 $ (vorher 500 $)
-    // Prime/Ultra-Bänder ab 21.01.2027: 1.250 / 3.000 $ (vorher 2.000 / 4.000 $)
+    // Ab 04.01.2027: Kaufgebühr 0,5% (Core/Prime; Ultra 0%); Core 2% bis 250 $, Prime 3% bis 1.250 $, Ultra 5% bis 3.000 $, darüber 0,5%
     bands: {
       Core: [{ upto: 250, rate: 0.03 }, { upto: Infinity, rate: 0.01 }],
       Prime: [{ upto: 2000, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
       Ultra: [{ upto: 4000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }],
     },
-    lastVerified: "2026-12-22",
+    lastVerified: "2026-12-29",
     hasBands: true,
     perPurchaseCapUsd: 500, // ab 26.12.2026: je Einkauf nur 500 $ cashback-fähig
     perPurchaseCapFrom: "2026-12-26", // Datum, ab dem der Deckel je Einkauf gilt (ISO)
-    // Ab 21.01.2027: Prime-Band 2.000 → 1.250 $, Ultra 4.000 → 3.000 $
+    // Ab 04.01.2027: Kaufgebühr 0,5% (Core/Prime; Ultra 0%) sowie neue Bänder/Raten
     bandChanges: [
-      { from: "2027-01-21", note: "Prime 4% nur bis 1.250 $ statt 2.000 $, Ultra 5% bis 3.000 $ statt 4.000 $", tiers: {
-        Prime: [{ upto: 1250, rate: 0.04 }, { upto: Infinity, rate: 0.01 }],
-        Ultra: [{ upto: 3000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }],
-      }},
+      {
+        from: "2027-01-04",
+        note: "Kaufgebühr 0,5% (Core/Prime; Ultra 0%); Core 2% bis 250 $, Prime 3% bis 1.250 $, Ultra 5% bis 3.000 $, darüber 0,5%",
+        spendFeePerTier: { Core: 0.005, Prime: 0.005, Ultra: 0 },
+        tiers: {
+          Core: [{ upto: 250, rate: 0.02 }, { upto: Infinity, rate: 0.005 }],
+          Prime: [{ upto: 1250, rate: 0.03 }, { upto: Infinity, rate: 0.005 }],
+          Ultra: [{ upto: 3000, rate: 0.05 }, { upto: Infinity, rate: 0.005 }],
+        },
+      },
     ],
     sellsCrypto: false, // keine volatilen Coins
     sellsStablecoin: true, // zahlt aus EURC/USDC (EUR-Bestand ist EURC)
@@ -344,7 +350,7 @@ const cards = [
     interestAPY: 0, // Earn-Ertrag: die Karte zahlt in Cash mode aus dem Wallet, nicht aus Earn
     interestNote: "Earn ~4,5%, aber nicht kartenverfügbar",
     funding: "SEPA 0,5% (Core), 0,25% (Prime), 0% (Ultra) · Krypto: Fuse kostenlos, andere Chains 0,03–0,1%",
-    notes: "Kein Monats-Cap; Core 3% nur auf die ersten 250 $/Monat (seit 22.12.2026), ab 21.01.2027 automatisch Prime 1.250 $ / Ultra 3.000 $; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); Cashback in FUSE 100% (Standard in der App) oder EUR/USD/BTC 90%, Abholung über Claim rewards; FX vom $-Guthaben 2% / 0,75% / 0%; Swap 1% / 0,25% (0,5% ab 21.01.2027) / 0%",
+    notes: "Kein Monats-Cap; aktuell Core 3% bis 250 $ (seit 22.12.2026), Prime 4% bis 2.000 $, Ultra 5% bis 4.000 $, darüber 1% und 0% Kaufgebühr; ab 04.01.2027 automatisch 0,5% Kaufgebühr (Core/Prime; Ultra 0%) sowie Core 2% bis 250 $, Prime 3% bis 1.250 $, Ultra 5% bis 3.000 $, darüber 0,5%; je Einkauf nur 500 $ cashback-fähig (ab 26.12.2026); Cashback in FUSE 100% (Standard in der App) oder EUR/USD/BTC 90%, Abholung über Claim rewards; FX vom $-Guthaben 2% / 0,75% / 0%; Swap 1% / 0,25% (0,5% ab 21.01.2027) / 0%",
     requiresSalary: false,
   },
   {

@@ -57,7 +57,7 @@ const {
   clampSettingNumber, buildSettingsQuery,
   resolveIssuanceFee, resolveAnnualFeeEur, resolveLock, resolveFundingFee,
   calcCard, selectTier,
-  isUsdPayoutCurrency, formatDateDe, changeBadgesHtml, activeBands, upcomingBandChanges,
+  isUsdPayoutCurrency, formatDateDe, changeBadgesHtml, activeBands, activeSpendFeePct, upcomingBandChanges,
 } = ctx;
 
 // URL-Parameter der Einstellungen
@@ -740,7 +740,13 @@ test('Karten: Raten 0–1, Caps >= 0, Bänder aufsteigend', () => {
       for (const cap of [v.cap, v.capEur]) if (cap != null) assert.ok(nonNeg(cap), `${c.name}/${v.tier || v.name}: Cap ${cap}`);
     }
     for (const cap of [c.monthlyCap, c.monthlyCapEur]) if (cap != null) assert.ok(nonNeg(cap), `${c.name}: monthlyCap ${cap}`);
-    for (const fee of [c.annualFee, c.fxFee]) if (fee != null) assert.ok(nonNeg(fee), `${c.name}: Gebühr ${fee}`);
+    for (const fee of [c.annualFee, c.fxFee, c.spendFeePct]) if (fee != null) assert.ok(nonNeg(fee), `${c.name}: Gebühr ${fee}`);
+    if (c.spendFeePct != null) assert.ok(inUnit(c.spendFeePct), `${c.name}: spendFeePct ${c.spendFeePct}`);
+    if (c.spendFeePerTier != null) {
+      for (const [tk, tv] of Object.entries(c.spendFeePerTier)) {
+        assert.ok(inUnit(tv), `${c.name}: spendFeePerTier.${tk} ${tv}`);
+      }
+    }
     if (c.hasBands) {
       const keys = Object.keys(c.bands || {});
       assert.ok(keys.length > 0, `${c.name}: hasBands ohne bands`);
@@ -752,6 +758,29 @@ test('Karten: Raten 0–1, Caps >= 0, Bänder aufsteigend', () => {
           assert.ok(inUnit(b.rate), `${c.name}/${k}: Band-Rate ${b.rate}`);
           assert.ok(b.upto > prev, `${c.name}/${k}: Bänder nicht aufsteigend`);
           prev = b.upto;
+        }
+      }
+    }
+    if (c.bandChanges != null) {
+      assert.ok(Array.isArray(c.bandChanges), `${c.name}: bandChanges muss Array sein`);
+      for (const ch of c.bandChanges) {
+        assert.match(ch.from, /^\d{4}-\d{2}-\d{2}$/, `${c.name}: bandChanges.from`);
+        if (ch.spendFeePct != null) assert.ok(inUnit(ch.spendFeePct), `${c.name}: bandChanges.spendFeePct ${ch.spendFeePct}`);
+        if (ch.spendFeePerTier != null) {
+          for (const [tk, tv] of Object.entries(ch.spendFeePerTier)) {
+            assert.ok(inUnit(tv), `${c.name}: bandChanges.spendFeePerTier.${tk} ${tv}`);
+          }
+        }
+        if (ch.tiers != null) {
+          for (const [k, arr] of Object.entries(ch.tiers)) {
+            assert.ok(Array.isArray(arr) && arr.length > 0, `${c.name}/bandChanges/${ch.from}/${k}: leeres Band`);
+            let prev = -Infinity;
+            for (const b of arr) {
+              assert.ok(inUnit(b.rate), `${c.name}/bandChanges/${ch.from}/${k}: Band-Rate ${b.rate}`);
+              assert.ok(b.upto > prev, `${c.name}/bandChanges/${ch.from}/${k}: Bänder nicht aufsteigend`);
+              prev = b.upto;
+            }
+          }
         }
       }
     }
@@ -1055,17 +1084,146 @@ test('Karten: Ausstellungsgebühren, Status und KYC-Felder der Bestandskarten', 
   }
 });
 
-test('Solid: Core-Band 250 $ und datumsgesteuerte Bänder ab 21.01.2027', () => {
+test('Solid: Core-Band 250 $ sowie datumsgesteuerte Bänder & Kaufgebühr ab 04.01.2027', () => {
   const solid = cards.find(c => c.name === 'Solid');
   assert.ok(solid, 'Solid fehlt');
-  const before = Date.parse('2027-01-20T23:59:59');
-  const after = Date.parse('2027-01-21T00:00:00');
-  assert.equal(activeBands(solid, 'Core', null, before)[0].upto, 250);
-  assert.equal(activeBands(solid, 'Prime', null, before)[0].upto, 2000);
-  assert.equal(activeBands(solid, 'Ultra', null, before)[0].upto, 4000);
-  assert.equal(activeBands(solid, 'Prime', null, after)[0].upto, 1250);
-  assert.equal(activeBands(solid, 'Ultra', null, after)[0].upto, 3000);
-  assert.equal(activeBands(solid, 'Core', null, after)[0].upto, 250);
+  const before = Date.parse('2027-01-03T23:59:59');
+  const after = Date.parse('2027-01-04T00:00:00');
+  const plain = bands => Array.from(bands, b => ({ upto: b.upto, rate: b.rate }));
+  // Vor 04.01.2027: Bänder 3/4/5% bis 250/2.000/4.000 $, darüber 1%, Kaufgebühr 0%
+  assert.deepEqual(plain(activeBands(solid, 'Core', null, before)), [{ upto: 250, rate: 0.03 }, { upto: Infinity, rate: 0.01 }]);
+  assert.deepEqual(plain(activeBands(solid, 'Prime', null, before)), [{ upto: 2000, rate: 0.04 }, { upto: Infinity, rate: 0.01 }]);
+  assert.deepEqual(plain(activeBands(solid, 'Ultra', null, before)), [{ upto: 4000, rate: 0.05 }, { upto: Infinity, rate: 0.01 }]);
+  assert.equal(activeSpendFeePct(solid, 'Core', null, before), 0);
+  assert.equal(activeSpendFeePct(solid, 'Prime', null, before), 0);
+  assert.equal(activeSpendFeePct(solid, 'Ultra', null, before), 0);
+  // Ab 04.01.2027: Bänder 2/3/5% bis 250/1.250/3.000 $, darüber 0,5%, Kaufgebühr Core/Prime 0,5% (Ultra 0%)
+  assert.deepEqual(plain(activeBands(solid, 'Core', null, after)), [{ upto: 250, rate: 0.02 }, { upto: Infinity, rate: 0.005 }]);
+  assert.deepEqual(plain(activeBands(solid, 'Prime', null, after)), [{ upto: 1250, rate: 0.03 }, { upto: Infinity, rate: 0.005 }]);
+  assert.deepEqual(plain(activeBands(solid, 'Ultra', null, after)), [{ upto: 3000, rate: 0.05 }, { upto: Infinity, rate: 0.005 }]);
+  assert.equal(activeSpendFeePct(solid, 'Core', null, after), 0.005);
+  assert.equal(activeSpendFeePct(solid, 'Prime', null, after), 0.005);
+  assert.equal(activeSpendFeePct(solid, 'Ultra', null, after), 0);
+});
+
+test('Solid E2E calcCard: Core, Prime, Ultra vor vs. ab 04.01.2027', () => {
+  const solid = cards.find(c => c.name === 'Solid');
+  assert.ok(solid, 'Solid fehlt');
+  const before = Date.parse('2027-01-03T23:59:59');
+  const after = Date.parse('2027-01-04T00:00:00');
+  const monthlySpending = 2000;
+  const annualSpend = monthlySpending * 12;
+  const eurPayout = solid.payouts[0]; // 90% EUR (soEURC)
+  const run = (tierName, nowMs, opts = {}) => {
+    const t = solid.tiers.find(x => x.name === tierName);
+    const variant = t.paths ? { ...t.paths.find(p => /Abo/.test(p.path)), tier: t.name } : t;
+    return calcCard({
+      card: solid,
+      portfolio: 0,
+      monthlySpending: opts.monthlySpending != null ? opts.monthlySpending : monthlySpending,
+      salaryChecked: false,
+      variant,
+      foreignPct: 0,
+      highSharePct: 0,
+      salary: 0,
+      fundingOpt: solid.fundingOptions[1], // Krypto (Fuse) 0%
+      aiSharePct: 0,
+      fxRiskPct: 0,
+      cashbackTaxPct: 0,
+      includeBonus: false,
+      slippagePct: 0,
+      payoutOpt: eurPayout,
+      reSpend: !!opts.reSpend,
+      tokenConvPct: 0,
+      tokenTaxPct: 0,
+      nowMs,
+    });
+  };
+  const approx = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-4, `${msg}: ${a} != ${b}`);
+
+  // Core
+  const coreB = run('Core', before);
+  const coreA = run('Core', after);
+  assert.equal(coreB.spendFeePct, 0);
+  assert.equal(coreB.spendFeeYearEur, 0);
+  assert.equal(coreB.monthlyRateEq.spendFeeEur, 0);
+  assert.deepEqual(Array.from(coreB.upcomingChanges, u => u.from), ['2027-01-04']);
+  assert.equal(coreA.spendFeePct, 0.005);
+  approx(coreA.spendFeeYearEur, annualSpend * 0.005, 'coreA spendFeeYearEur');
+  approx(coreA.monthlyRateEq.spendFeeEur, monthlySpending * 0.005, 'coreA monthly spendFeeEur');
+  assert.equal(coreA.upcomingChanges.length, 0);
+  approx(coreB.cashbackBruttoEur, ((250 * 0.03 + (2000 * 1.16 - 250) * 0.01) / 1.16) * 12 * 0.9, 'coreB cashback');
+  approx(coreA.cashbackBruttoEur, ((250 * 0.02 + (2000 * 1.16 - 250) * 0.005) / 1.16) * 12 * 0.9, 'coreA cashback');
+  approx(coreB.monthlyRateEq.realPct, 3 * 0.9, 'coreB realPct');
+  approx(coreA.monthlyRateEq.realPct, 2 * 0.9 - 0.5, 'coreA realPct');
+
+  // Prime
+  const primeB = run('Prime', before);
+  const primeA = run('Prime', after);
+  assert.equal(primeB.spendFeePct, 0);
+  assert.equal(primeB.spendFeeYearEur, 0);
+  assert.equal(primeB.monthlyRateEq.spendFeeEur, 0);
+  assert.deepEqual(Array.from(primeB.upcomingChanges, u => u.from), ['2027-01-04']);
+  assert.equal(primeA.spendFeePct, 0.005);
+  approx(primeA.spendFeeYearEur, annualSpend * 0.005, 'primeA spendFeeYearEur');
+  approx(primeA.monthlyRateEq.spendFeeEur, monthlySpending * 0.005, 'primeA monthly spendFeeEur');
+  assert.equal(primeA.upcomingChanges.length, 0);
+  approx(primeB.cashbackBruttoEur, ((2000 * 0.04 + (2000 * 1.16 - 2000) * 0.01) / 1.16) * 12 * 0.9, 'primeB cashback');
+  approx(primeA.cashbackBruttoEur, ((1250 * 0.03 + (2000 * 1.16 - 1250) * 0.005) / 1.16) * 12 * 0.9, 'primeA cashback');
+  approx(primeB.monthlyRateEq.realPct, 4 * 0.9, 'primeB realPct');
+  approx(primeA.monthlyRateEq.realPct, 3 * 0.9 - 0.5, 'primeA realPct');
+
+  // Ultra (Kaufgebühr bleibt 0%)
+  const ultraB = run('Ultra', before);
+  const ultraA = run('Ultra', after);
+  assert.equal(ultraB.spendFeePct, 0);
+  assert.equal(ultraB.spendFeeYearEur, 0);
+  assert.equal(ultraB.monthlyRateEq.spendFeeEur, 0);
+  assert.deepEqual(Array.from(ultraB.upcomingChanges, u => u.from), ['2027-01-04']);
+  assert.equal(ultraA.spendFeePct, 0);
+  assert.equal(ultraA.spendFeeYearEur, 0);
+  assert.equal(ultraA.monthlyRateEq.spendFeeEur, 0);
+  assert.equal(ultraA.upcomingChanges.length, 0);
+  approx(ultraB.cashbackBruttoEur, 2000 * 0.05 * 12 * 0.9, 'ultraB cashback');
+  approx(ultraA.cashbackBruttoEur, 2000 * 0.05 * 12 * 0.9, 'ultraA cashback');
+  approx(ultraB.monthlyRateEq.realPct, 5 * 0.9, 'ultraB realPct');
+  approx(ultraA.monthlyRateEq.realPct, 5 * 0.9, 'ultraA realPct');
+
+  // Ultra bei 4.000 €/Monat (= 4.640 $): Bandkürzung 4.000 -> 3.000 $ & Überschussrate 1% -> 0,5%
+  const ultra4kB = run('Ultra', before, { monthlySpending: 4000 });
+  const ultra4kA = run('Ultra', after, { monthlySpending: 4000 });
+  approx(ultra4kB.cashbackBruttoEur, ((4000 * 0.05 + (4000 * 1.16 - 4000) * 0.01) / 1.16) * 12 * 0.9, 'ultra4kB cashback');
+  approx(ultra4kA.cashbackBruttoEur, ((3000 * 0.05 + (4000 * 1.16 - 3000) * 0.005) / 1.16) * 12 * 0.9, 'ultra4kA cashback');
+  assert.equal(ultra4kA.spendFeePct, 0);
+  assert.equal(ultra4kA.spendFeeYearEur, 0);
+
+  // Core mit Re-Spending ab 04.01.2027: Kaufgebühr auf volles spendBaseEur inkl. Re-Spend-Umsatz
+  const coreReSpend = run('Core', after, { reSpend: true });
+  assert.ok(coreReSpend.spendBaseEur > annualSpend, 'Re-Spend sollte spendBaseEur erhöhen');
+  approx(coreReSpend.spendFeeYearEur, coreReSpend.spendBaseEur * 0.005, 'coreReSpend spendFeeYearEur');
+});
+
+test('activeSpendFeePct: unsortierte bandChanges, Top-Level spendFeePerTier und bandKey->tierName Fallback', () => {
+  const mock = {
+    spendFeePct: 0.01,
+    spendFeePerTier: { Luxe: 0.002, 'Luxe (199 $/J)': 0.003 },
+    bandChanges: [
+      { from: '2027-06-01', spendFeePerTier: { Luxe: 0.007 } },
+      { from: '2027-02-01', spendFeePct: 0.005, spendFeePerTier: { 'Luxe (199 $/J)': 0.004 } },
+    ],
+  };
+  const vBand = { bandKey: 'Luxe (199 $/J)' };
+  const vFallback = { bandKey: 'Luxe (Einlage)' }; // kein Eintrag in spendFeePerTier -> Fallback auf tierName 'Luxe'
+  // Vor allen Wechseln: Top-Level
+  assert.equal(activeSpendFeePct(mock, 'Luxe', vBand, Date.parse('2027-01-01T00:00:00')), 0.003);
+  assert.equal(activeSpendFeePct(mock, 'Luxe', vFallback, Date.parse('2027-01-01T00:00:00')), 0.002);
+  assert.equal(activeSpendFeePct(mock, 'Core', null, Date.parse('2027-01-01T00:00:00')), 0.01);
+  // Ab 01.02.2027 (unsortierter zweiter Eintrag im Array)
+  assert.equal(activeSpendFeePct(mock, 'Luxe', vBand, Date.parse('2027-03-01T00:00:00')), 0.004);
+  assert.equal(activeSpendFeePct(mock, 'Luxe', vFallback, Date.parse('2027-03-01T00:00:00')), 0.005);
+  // Ab 01.06.2027: chronologisch letzter Eintrag greift trotz umgekehrter Array-Reihenfolge
+  assert.equal(activeSpendFeePct(mock, 'Luxe', vBand, Date.parse('2027-07-01T00:00:00')), 0.007);
+  assert.equal(activeSpendFeePct(mock, 'Luxe', vFallback, Date.parse('2027-07-01T00:00:00')), 0.007);
 });
 
 test('upcomingBandChanges: nur zukünftige Wechsel, chronologisch, Hinweis je Datum', () => {
