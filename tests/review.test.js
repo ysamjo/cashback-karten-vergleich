@@ -677,8 +677,11 @@ test('Karten-Daten: Schema (Pflichtfelder, Typen, erlaubte Werte)', () => {
     assert.equal(typeof c.url, 'string');
     assert.match(c.url, /^https?:\/\//, `${c.name}: url muss http(s) sein`);
     // sellsCrypto/sellsStablecoin: optional, aber wenn gesetzt boolean
-    for (const f of ['sellsCrypto', 'sellsStablecoin', 'requiresSalary', 'cashbackInternalCurrency']) {
+    for (const f of ['sellsCrypto', 'sellsStablecoin', 'requiresSalary', 'cashbackInternalCurrency', 'isRef']) {
       if (c[f] !== undefined) assert.equal(typeof c[f], 'boolean', `${c.name}: ${f} muss boolean sein`);
+    }
+    if (c.refCode !== undefined) {
+      assert.ok(typeof c.refCode === 'string' && c.refCode.trim().length > 0, `${c.name}: refCode muss nicht-leerer string sein`);
     }
     // curve: true | false (fehlend = nicht geprueft, aber im UI wie kompatibel behandelt)
     if (c.curve !== undefined) {
@@ -1511,4 +1514,49 @@ test('Bitunix Visa Card: USDT-Debit, VIP-Tiers, 1,5% EUR-FX, kein Curve, 5 USDT 
   assert.ok(Math.abs(r.capEurPerMonth - 12 / ctx.EUR_USD) < 1e-6);
   assert.ok(Math.abs(r.fxOnlyYearEur - 180) < 1e-6);
   assert.equal(r.fxMarketSpreadYearEur, 0);
+});
+
+test('BBVA Kreditkarte: Referral-Link, refCode und Copy-Button in index.html', () => {
+  const c = cards.find(card => card.name === 'BBVA Kreditkarte');
+  assert.ok(c, 'BBVA Kreditkarte fehlt');
+  assert.equal(c.url, 'https://www.bbva.de/allgemein/landings/freunde-werben.html');
+  assert.equal(c.isRef, true);
+  assert.equal(c.refCode, '77560315027517');
+  assert.equal(c.logoDomain, 'bbva.de');
+
+  // Laufzeit-Prüfung von calcCard: refCode/isRef durchgereicht, Berechnung unverändert
+  const r = calcCard({
+    card: c,
+    variant: c.variants[0],
+    portfolio: 0,
+    monthlySpending: 500,
+    foreignPct: 0,
+    highPurchasePct: 0,
+    aiPct: 0,
+    amazonPct: 0,
+    groceryPct: 0,
+    tokenTaxPct: 0,
+    tokenConvPct: 1,
+    fxRiskPct: 3,
+    fxMarketSpreadPct: 0.2,
+    cryptoSlippagePct: 0,
+    applyTax: false,
+    includeBonus: true,
+    includeRespend: false,
+    salaryEur: 0,
+  });
+  assert.equal(r.isRef, true);
+  assert.equal(r.url, 'https://www.bbva.de/allgemein/landings/freunde-werben.html');
+  assert.equal(r.refCode, '77560315027517');
+  assert.equal(r.bonusEur, 0);
+  assert.equal(r.cashbackBruttoEur, 300); // 25 €/Monat Cap × 12
+  assert.equal(r.feesEur, 24); // ≤ 500 €/Monat -> 2 €/Monat Grundgebühr
+
+  assert.ok(html.includes('refCode: card.refCode || null,'), 'calcCard reicht refCode nicht durch');
+  assert.ok(html.includes('escHtml(r.refCode)'), 'refCode wird nicht escaped gerendert');
+  assert.ok(html.includes('command="--copy"'), 'Copy-Button command="--copy" fehlt');
+  assert.ok(html.includes('role="status"'), 'Copy-Status-Tooltip role="status" fehlt');
+  assert.ok(html.includes("'CommandEvent' in window && 'commandForElement' in HTMLButtonElement.prototype"), 'CommandEvent-Prüfung fehlt');
+  assert.ok(html.includes("document.addEventListener('command'"), 'Command-Listener fehlt');
+  assert.ok(html.includes('legacyCopy(text)'), 'Fallback legacyCopy fehlt');
 });

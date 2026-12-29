@@ -1267,7 +1267,9 @@ const cards = [
     curve: true,
     curveNote: "Curve: kompatibel? (nicht belegt; Mastercard Kreditkarte, sollte technisch gehen)",
     cardType: "Mastercard Kreditkarte (zu BBVA Girokonto)",
-    url: "https://www.bbva.de/",
+    url: "https://www.bbva.de/allgemein/landings/freunde-werben.html",
+    isRef: true,
+    refCode: "77560315027517",
     logoDomain: "bbva.de",
     fundingOptions: [
       { label: "Monatsrechnung (BBVA Girokonto)", pct: 0, note: "DE-IBAN, kostenloses Konto" },

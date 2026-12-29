@@ -289,6 +289,22 @@ h1.ts-title{font-size:clamp(1.8rem,3.1vw,2.15rem);line-height:1.12;color:var(--i
 .pill.fee-pill{color:var(--ink);font-weight:600;background:#fff;border-color:#cfd8d0}
 .provider-link{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:550;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;padding:1px 0;transition:border-color .15s}
 .provider-link:hover{border-bottom-color:var(--accent)}
+.ref-code-pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted);background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:6px;padding:1px 4px 1px 8px;line-height:1.4}
+.ref-code-pill code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;font-weight:600;color:var(--ink);user-select:all}
+.copy{position:relative;display:inline-flex;align-items:center}
+.copy-button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-inline-size:24px;min-block-size:24px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.copy-button:hover{background:var(--accent-soft);color:var(--accent)}
+.copy-button .icon-check{display:none}
+.copy-button[data-copied]{color:var(--green)}
+.copy-button[data-copied] .icon-copy{display:none}
+.copy-button[data-copied] .icon-check{display:block}
+.copy-button[data-failed]{color:var(--red)}
+.copy-tip{position:absolute;z-index:30;bottom:calc(100% + 6px);right:0;left:auto;white-space:nowrap;pointer-events:none;font-size:.72rem;font-weight:600;padding:3px 7px;border-radius:6px;background:var(--ink);color:#fff;opacity:0;transition:opacity .15s}
+.copy-button[data-copied] + .copy-tip,.copy-button[data-failed] + .copy-tip{opacity:1}
+.copy-button[data-failed] + .copy-tip{background:var(--red)}
+@media(pointer:coarse){
+  .copy-button::after{content:'';position:absolute;inset:-10px}
+}
 .rate-eq{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-top:12px;padding:9px 12px;
   background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
@@ -490,6 +506,7 @@ details.more summary:hover{color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
+  .copy-tip{transition:opacity .15s!important}
 }
 
 </style>
@@ -2231,6 +2248,7 @@ function calcCard(cfg) {
     cardType: card.cardType || null,
     url: card.url,
     isRef: !!card.isRef,
+    refCode: card.refCode || null,
     unavailable: !!card.unavailable,
     unavailableNote: card.unavailableNote || null,
     lifecycleStatus: card.lifecycleStatus || (card.unavailable ? 'unavailable' : 'active'),
@@ -3320,6 +3338,9 @@ function cardHtml(r, isBest) {
       ${rateExtras.length ? `<span class="eq-sep">|</span>${rateExtras.join(' ')}` : ''}
     </div>` : '';
 
+  const refCodeId = r.refCode ? `ref-code-${++tipIdSeq}` : null;
+  const refCodeHtml = r.refCode ? `<span class="ref-code-pill">Code: <code id="${refCodeId}">${escHtml(r.refCode)}</code><span class="copy"><button type="button" class="copy-button" command="--copy" commandfor="${refCodeId}" aria-label="Empfehlungscode für ${escHtml(r.name)} kopieren"><svg class="icon-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="icon-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="copy-tip" role="status"></span></span></span>` : '';
+
   return `<article class="card${isBest ? ' best' : ''}${r.unavailable ? ' unavailable' : ''}${r.eligible === false ? ' ineligible' : ''}" data-entry="${r.entryId || r.cardName2}" data-card-name="${r.cardName2}">
     <div class="card-top">
       <div>
@@ -3327,7 +3348,7 @@ function cardHtml(r, isBest) {
         ${r.eligible === false ? `<div class="eligibility-note">Nicht im Ranking berücksichtigt.<br>Mindestkapital <b>${eur0(r.minRequiredEur || 0)}</b> · Dein Portfolio <b>${eur0(r.portfolioEur || 0)}</b> · Fehlendes Kapital <b>${eur0(r.missingEur || 0)}</b></div>` : ''}
         ${r.unavailable && r.unavailableNote ? `<div class="tier">${r.unavailableNote}</div>` : ''}
         ${r.depositNote ? `<div class="tier">${r.depositNote}</div>` : ''}
-        <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.annualFeeEur > 0 ? `<span class="pill fee-pill">Abo ${eur0(r.annualFeeEur / 12)}/Monat · ${eur0(r.annualFeeEur)}/Jahr</span>` : ''}${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}</div>
+        <div class="pill-row"><span class="pill">${r.cashbackCurrency}</span>${r.annualFeeEur > 0 ? `<span class="pill fee-pill">Abo ${eur0(r.annualFeeEur / 12)}/Monat · ${eur0(r.annualFeeEur)}/Jahr</span>` : ''}${r.url ? `<a class="provider-link" href="${r.url}" target="_blank" rel="noopener${r.isRef ? " sponsored" : ""}">Zum Anbieter ↗${r.isRef ? " (Ref)" : ""}</a>` : ""}${refCodeHtml}</div>
       </div>
       <div class="net">
         <div class="net-label">Return nach erstem Jahr${(() => { const sub = [r.riskTotalEur > 0 ? 'nach modelliertem Risikoabschlag' : '', r.bonusEur > 0 ? 'inkl. Startbonus' : ''].filter(Boolean).join(' · '); return sub ? ` <span>${sub}</span>` : ''; })()}</div>
@@ -4004,6 +4025,88 @@ document.addEventListener('keydown', e => {
     });
   }
 });
+
+// Empfehlungscode kopieren (Invoker Commands + Fallback ohne Doppelfeuer)
+const copyTimers = new WeakMap();
+let lastCopyMessage = '';
+
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;font-size:16px;opacity:0;pointer-events:none';
+  document.body.appendChild(area);
+  area.focus({ preventScroll: true });
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+    previousFocus?.focus?.({ preventScroll: true });
+  }
+}
+
+function reportCopy(button, ok) {
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+  const tip = button.nextElementSibling;
+  const baseMessage = ok ? 'Kopiert' : 'Kopieren fehlgeschlagen';
+  if (tip) tip.textContent = '';
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  if (tip) {
+    const msg = baseMessage === lastCopyMessage ? `${baseMessage}\u00A0` : baseMessage;
+    lastCopyMessage = msg;
+    requestAnimationFrame(() => {
+      if (button.hasAttribute('data-copied') || button.hasAttribute('data-failed')) {
+        tip.textContent = msg;
+      }
+    });
+  }
+  copyTimers.set(button, setTimeout(() => {
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    if (tip) tip.textContent = '';
+  }, 2000));
+}
+
+async function copyCodeTarget(button, target) {
+  const text = (target.innerText || target.textContent || '').trim();
+  if (!text) return;
+  let ok = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      ok = legacyCopy(text);
+    }
+  } else {
+    ok = legacyCopy(text);
+  }
+  reportCopy(button, ok);
+}
+
+if ('CommandEvent' in window && 'commandForElement' in HTMLButtonElement.prototype) {
+  document.addEventListener('command', (event) => {
+    if (event.command === '--copy' && event.source && event.target) {
+      copyCodeTarget(event.source, event.target);
+    }
+  }, true);
+} else {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    const button = event.target.closest('button[command="--copy"]');
+    if (!button) return;
+    const target = document.getElementById(button.getAttribute('commandfor'));
+    if (target) copyCodeTarget(button, target);
+  });
+}
 
 // Init
 // Drei getrennte Zeitangaben (§10.3): Konditionen-Prüfdatum ist eine
