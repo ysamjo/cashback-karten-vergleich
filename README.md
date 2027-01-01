@@ -1,6 +1,6 @@
 # Cashback-Karten im Vergleich
 
-Statischer Single-File-Vergleich für Cashback-Karten — klassische Karten und Krypto-/Token-Karten in einem Rechner. Die Seite berechnet pro Tarif das **Netto Jahr 1 nach Gebühren, Steuern und modelliertem Risikoabschlag**, zeigt Token-Locks und Pflichtbestände direkt auf der Karte und bietet Filter, Suche, Empfehlungen sowie einen Kombinationsrechner für bis zu drei Karten.
+Statischer Single-File-Vergleich für Cashback-Karten — klassische Karten und Krypto-/Token-Karten in einem Rechner. Die Seite berechnet pro Tarif das **Netto Jahr 1 nach Gebühren, Steuern und modelliertem Risikoabschlag**, zeigt Token-Locks und Pflichtbestände direkt auf der Karte und bietet Filter, Suche, Empfehlungen sowie einen Kombinationsrechner für bis zu vier Karten (Default 3, per Dropdown wählbar).
 
 Kein Build, kein Backend: `index.html` läuft direkt im Browser und wird über GitHub Pages veröffentlicht.
 
@@ -22,7 +22,7 @@ node --test tests/review.test.js
 | --- | --- |
 | `index.html` | Komplette App: HTML, CSS, JavaScript, eingebettete Schrift Figtree, reine Helper zwischen `PURE_HELPERS_BEGIN` und `PURE_HELPERS_END` (Kartendaten werden extern geladen, s. u.) |
 | `data/cards.js` | Kartendaten: Array `cards` (42 Karten), als klassisches Skript vor dem Hauptskript geladen und nach `globalThis.CARDS` exportiert; exportiert `EUR_USD` (`globalThis.EUR_USD`, einzige Quelle — `index.html` übernimmt sie) sowie `FUSE_PRICE_USD` |
-| `tests/review.test.js` | 103 Node-Tests für Helper, `calcCard`, Rechenlogik, Datenkonsistenz, Smoke-Tests und Regressionsschutz |
+| `tests/review.test.js` | 106 Node-Tests für Helper, `calcCard`, Rechenlogik, Datenkonsistenz, Smoke-Tests und Regressionsschutz |
 | `OFL.txt` | Lizenz der eingebetteten Schrift Figtree (SIL Open Font License) |
 | `README.md` | Diese Dokumentation |
 
@@ -31,8 +31,9 @@ node --test tests/review.test.js
 - **Kartenliste:** 42 Karten (Stand 29.12.2026), je nach Portfolio bis zu 87 Tarif-/Variantenzeilen. Sortierung fest nach Netto Jahr 1; nicht verfügbare (z. B. Ethena Pay, Tangem Pay) und nicht erreichbare Tarife stehen ausgegraut am Ende. Beste Karte und Empfehlungsleiste richten sich nach dem höchsten positiven Netto der sichtbaren Ergebnisse.
 - **Sichtbare Pflichtbestände:** Token-Lock bzw. Pflichtbestand stehen ohne Ausklappen direkt auf der Karte, mit Euro-Wert, Token-Menge zum Tageskurs, Haltefrist und Vol über die Haltefrist (z. B. `WPAY-Pflicht 450 € ≈ 507 WPAY`).
 - **Details aufklappbar:** Kartentyp, Status & Datenstand (`lifecycleStatus`, `lastVerified`), KYC & Self-Custody, Cashback, Startbonus, Token-Lock mit Break-even und Lock-Szenarien, Währungsrisiko, Steuern, Umwandlung, Ausstellungsgebühr (einmalig), Gebühren inkl. weiterer strukturierter Gebühren, Bedingungen, Jahr 1 vs. Folgejahre, 3-/5-Jahres-Summen, Kapitalrendite, Zins, Earn, Hinweise und Curve-Info. Fehlende Angaben erscheinen als „nicht erfasst“ statt als 0.
-- **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack (Pareto-Frontier mit gemeinsamem `Portfolio`-Kapitalbudget) auf bis zu 4 Karten; Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
+- **Kombinationsrechner:** verteilt den Monatsumsatz per Multiple-Choice-Knapsack (Pareto-Frontier mit gemeinsamem `Portfolio`-Kapitalbudget) auf bis zu 4 Karten (Dropdown: bis zu 3 (Default) oder 4); Zielwert Netto Jahr 1, laufender Ertrag ab Jahr 2, Gesamt 3 Jahre oder Gesamt 5 Jahre — ohne einmalige Startboni, mit allen Kosten und Risikoabschlägen. Raster mit ca. ≤400 Umsatzschritten (Näherung).
 - **Live-Kurse:** CoinGecko für FUSE, ETHFI, WPAY, NEXO, CRO und XPL; 12 Stunden Cache in `localStorage`, Fallback-Kurse in `TOKEN_PRICES` (Stand 24.12.2026).
+- **Referral-Links & -Codes:** Karten können `isRef` (sponsoring-markierter Anbieterlink „Zum Anbieter ↗ (Ref)“) und `refCode` hinterlegen; der Code erscheint als Pill mit Copy-Button auf der Karte (z. B. BBVA Kreditkarte).
 
 ## Eingaben & Filter
 
@@ -85,9 +86,9 @@ Default-Abschlag = Vol(H) × Szenariofaktor (Ausgewogen = 0,5)
 | NEXO (Nexo) | 365 Tage | Pflichtbestand ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 25 % |
 | ETHFI-Stake (ether.fi) | 365 Tage | Pflicht-Stake ohne Lockup, 12 Monate Nutzungsdauer angesetzt | 47 % |
 | COCA | 30 Tage | Lock während Mitgliedschaft, Kündigung + 30 Tage Cooldown | 14 % (Fallback 100 % Vol p. a.) |
-| eToro StockBack (`AKTIEN`) | 365 Tage | 12 Monate Sperre | 8 % |
-| Trade Republic Saveback (`AKTIEN`) | 1 Tag | Sparplan jederzeit verkaufbar (T+1) | 0 % |
-| Token-Cashback (BTC, CRO, NEXO, FUSE, XPL …) | 1 Tag | sofort (T+1) umtauschbar | z. B. BTC 1 %, CRO 1 %, XPL 3 % |
+| eToro StockBack (`AKTIEN`) | 395 Tage | monatliche Gutschrift (bis zu 30 Tage) + 12 Monate Sperre | 8 % |
+| Trade Republic Saveback (`AKTIEN`) | 30 Tage | monatliche Gutschrift, danach jederzeit verkaufbar (T+1) | 2 % |
+| Token-Cashback (BTC, CRO, NEXO, FUSE, XPL …) | 14 Tage | Default-Haltefrist Einkauf → Gutschrift, danach umtauschbar | z. B. BTC 5 %, CRO 5 %, XPL 12 % |
 | ETHFI-Cashback (ether.fi) | 7 Tage | 7-Tage-Lock nach Clearing, danach manueller Claim ab 5 $ | 7 % |
 | Oobit OOB / XAUT | 4 Tage | 1–3 Tage pending + bis zur nächsten Zahlung (1 Tag); OOB nicht in Fiat umtauschbar | OOB 5 % (Fallback 100 % Vol p. a.), XAUT 2 % |
 
@@ -108,7 +109,7 @@ Wichtige Felder:
 - `fundingOptions`: Einzahlungswege inkl. `pct`, `fixedEur`, `pctByTier` (Objekt `{ Tier: Satz }`), `fixedEurByTier`, `crypto`
 - `payouts`: wählbare Cashback-Auszahlung (`factor`, `currency`, `rate`, `cap`, `annualCap`, `tokenSymbol`)
 - `lock`: einheitliches Lock-/Pflichtbestand-Schema `{ symbol, amount | eurValue | portfolioPct, priceUsd?, yieldPct?, yieldEstimated?, lockMonths? }`
-- `lockHoldingNote`, `cashbackHoldingDays`, `cashbackHoldingNote`: Haltefrist-Overrides
+- `lockHoldingNote`, `cashbackHoldingDays`, `cashbackHoldingNote`: Haltefrist-Overrides (Default ohne Angabe: 14 Tage vom Einkauf bis zur Gutschrift; z. B. eToro 395, Trade Republic 30, ether.fi 7)
 - `cashbackTokenSymbol`, `usdDenominated`, `usdMinBalance`, `sellsCrypto`, `sellsStablecoin`: Risiko- und Filter-Flags
 - `annualFeeEur` / `annualFeeUsd` und `issuanceFeeEur` / `issuanceFeeUsd`: laufende und einmalige Gebühren direkt in EUR oder USD. Fehlt die Ausstellungsgebühr, gilt „nicht erfasst“ — nicht 0.
 - `lifecycleStatus` (`active`, `paused`, `closed`, `unavailable`) und `lastVerified` (ISO-Datum, Default `DATA_VERIFIED_DEFAULT` = 24.12.2026): Status und Prüfdatum je Karte
@@ -149,7 +150,7 @@ Krak (Kraken), MiniPay, Wirex One, Nexo, ether.fi, Solid, Bybit, Trade Republic,
 
 ## Hinweise & Grenzen
 
-- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 29.12.2026; Bestandskarten 17.12.2026, neue Karten mit individuellem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026, Bitunix 29.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
+- **Keine Finanz- oder Steuerberatung.** Alle Angaben ohne Gewähr, aus öffentlichen Quellen recherchiert (Konditionen-Stand 29.12.2026; Bestandskarten 17.12.2026, individuell geprüfte Karten mit eigenem `lastVerified`: MetaMask 26.11.2026, Kast 20.12.2026, RedotPay 22.12.2026, Ethena Pay 23.12.2026, N26 24.12.2026, Solid 29.12.2026 (Konditionswechsel ab 04.01.2027), Bitunix 29.12.2026); Anbieter können Bedingungen jederzeit ändern — prüfe immer die aktuelle Preisseite.
 - **Modellcharakter:** Risikoabschläge sind Szenarien, keine Prognosen. Haltefristen ohne Lockup (WPAY, NEXO, ETHFI) sind mit 12 Monaten Nutzungsdauer angenommen; Oobit-Rewards sind nicht in Fiat umtauschbar.
 - **Steuer:** § 23 EStG, Kaufpreisminderung, Freigrenze 1.000 €/Jahr und 1-Jahres-Haltefrist sind modellhaft vereinfacht; Trade Republic/eToro werden mit 26,375 % Kapitalertragsteuer als Modellabzug gerechnet.
 - **Datenschutz:** Alles läuft im Browser. Externe Verbindungen nur zu CoinGecko (Token-Kurse) und Google-Favicons (Anbieterlogos, `referrerpolicy="no-referrer"`); keine Tracking-Cookies.
