@@ -1,7 +1,7 @@
 // === KARTEN-DATEN ===
 // Reine Daten, kein DOM-Zugriff. Wird von index.html vor dem Hauptskript geladen
 // (<script src="data/cards.js"></script>) und in den Tests per Node gelesen.
-// Stand: 24.12.2026 — Quellen stehen je Karte in notes/curveNote/pricingUrl.
+// Stand: 01.01.2027 — Quellen stehen je Karte in notes/curveNote/pricingUrl.
 (function () {
   // Einzige Quelle für EUR_USD (index.html übernimmt globalThis.EUR_USD).
   const EUR_USD = 1.16;
@@ -1629,6 +1629,109 @@ const cards = [
     lifecycleStatus: "active",
     lastVerified: "2026-12-29",
     requiresSalary: false,
+  },
+  {
+    name: "Kolo EUR-Karte",
+    cardType: "Visa Debit (virtuell, EUR-Karte; Emittent WIREX, Ltd. UK, BIN 442601)",
+    curve: false,
+    curveNote: "Curve: nicht bestätigt",
+    url: "https://kolo.xyz/",
+    logoDomain: "kolo.xyz",
+    fundingOptions: [
+      { label: "Krypto (USDT/USDC/BTC u. a.)", pct: 0, note: "nur Netzwerkgebühr; Mindest-Guthaben 12 USDT/USDC (wird als Kartenausstellungs-Bonus erstattet)", crypto: true },
+    ],
+    funding: "Krypto-Einzahlung kostenlos (7 Netzwerke: BTC, ETH, TRON, SOL, BSC, Polygon, Arbitrum); Mindest-Guthaben 12 USDT/USDC",
+    sellsCrypto: true, // jede Zahlung rechnet ein beliebiges gehaltenes Coin zum POS ab
+    sellsStablecoin: true,
+    pricingUrl: "https://kolo.xyz/",
+    tiers: [
+      { name: "Standard", minBalanceEur: 12, rate: 0.005 },
+    ],
+    cashbackCurrency: "BTC",
+    monthlyCap: 100, // 100 $ Äquivalent in BTC pro Monat
+    annualFee: 0,
+    issuanceFeeUsd: 0,
+    spendFeePct: 0.01, // 1% Konversionsgebühr auf JEDE Kartenzahlung (auch Stablecoin)
+    fxFee: 0.0135, // Fremdwährung: Visa-Rate + 0,55–1,35% (USD meist 1,35%; GBP/EUR-nahe Währungen 0,55–0,65%)
+    interestAPY: 0,
+    interestNote: "kein Zins auf Karten-Guthaben",
+    notes: "Virtuelle Visa-Platinum-Debitkarte (Hybrid-MPC-Wallet + Telegram-Mini-App); neue EUR-Karten (Ausstellung ab 01.12.2026) 1% Cashback im ersten Monat, danach 0,5% in BTC, Cap 1 $ pro Transaktion (bei 0,5% effektiv nur bis 200 $/Tx) und 100 $/Monat; 1% Konversionsgebühr auf jede Kartenzahlung (auch bei Stablecoin-Zahlung — trotz Website-Aussage no extra fee); USD-Karte behält 2% (1. Monat)/1% für Bestandskunden; physische Karte erst 2027 geplant; ATM nur auf der USD-Karte; Limits 9.000 $/Tag und -Monat (Standard); Trustpilot ~3,2/5 mit Beschwerden zu blockierten Deposits/geschlossenen Accounts (Nov 2026) — nur Kleinguthaben",
+    requiresSalary: false,
+    conditions: [
+      "Volles KYC über Sumsub (Ausweis + Adressnachweis, ~1 Minute)",
+      "Mindest-Guthaben 12 USDT/USDC zur Kartenausstellung (erstattbar als Kartenausstellungs-Bonus)",
+      "1% Konversionsgebühr auf jede Kartenzahlung, inklusive Stablecoin-Zahlungen",
+      "Cashback-Caps: 1 $ pro Transaktion, 100 $ pro Monat (in BTC); 1% im ersten Monat, danach 0,5% (EUR-Karten ab 01.12.2026)",
+      "Nicht verfügbar für Ansässige in Kuba, Iran, Nordkorea, Sudan, Syrien, Venezuela; USA ausgeschlossen",
+    ],
+    otherFees: {
+      "Konversionsgebühr": "1% auf jede Kartenzahlung (auch Stablecoin)",
+      "Fremdwährung": "Visa-Rate + 0,55–1,35% (USD meist 1,35%)",
+      "Krypto-Einzahlung": "0% (nur Netzwerkgebühr)",
+      "SEPA-Auszahlung": "1 € pro Überweisung",
+      "ATM": "nicht verfügbar (nur USD-Karte)",
+    },
+    selfCustody: false,
+    kyc: true,
+    kycLevel: "basic",
+    kycDocs: "Ausweis + Adressnachweis (Sumsub)",
+    proofOfAddressRequirement: "required",
+    sourceOfFundsChecks: true, // Source-of-Funds-Unterlagen können das Tageslimit anheben
+    lifecycleStatus: "active",
+    lastVerified: "2027-01-01",
+  },
+  {
+    name: "Kolo USD-Karte",
+    cardType: "Visa Debit (virtuell, USD-Karte; Emittent Banco Popular de Puerto Rico, BIN 454905)",
+    curve: false,
+    curveNote: "Curve: nicht bestätigt",
+    url: "https://kolo.xyz/",
+    logoDomain: "kolo.xyz",
+    fundingOptions: [
+      { label: "Krypto (USDT/USDC/BTC u. a.)", pct: 0, note: "nur Netzwerkgebühr; Mindest-Guthaben ~10 USDC", crypto: true },
+    ],
+    funding: "Krypto-Einzahlung kostenlos (7 Netzwerke: BTC, ETH, TRON, SOL, BSC, Polygon, Arbitrum); Mindest-Guthaben ~10 USDC",
+    sellsCrypto: true,
+    sellsStablecoin: true,
+    usdDenominated: true,
+    usdMinBalance: true,
+    pricingUrl: "https://kolo.xyz/",
+    tiers: [
+      { name: "Standard", minBalanceEur: 10, rate: 0.01 },
+    ],
+    cashbackCurrency: "BTC",
+    monthlyCap: 100, // 100 $ Äquivalent in BTC pro Monat
+    annualFee: 0,
+    issuanceFeeUsd: 0,
+    spendFeePct: 0.01, // 1% Konversionsgebühr auf JEDE Kartenzahlung (auch Stablecoin)
+    fxFee: 0.01, // Nicht-USD-Zahlungen: Visa-Rate + 1%; zusätzlich +1% bei USD-Zahlung außerhalb der USA (in notes)
+    fxOnEur: true, // USD-Karte: EUR-Zahlungen sind Fremdwährung
+    interestAPY: 0,
+    interestNote: "kein Zins auf Karten-Guthaben",
+    notes: "Virtuelle Visa-Platinum-Debitkarte in USD; USD-Karte behält 2% Cashback (erster Monat)/1% danach in BTC, Cap 2 $/1 $ pro Transaktion und 100 $/Monat; 1% Konversionsgebühr auf jede Kartenzahlung; im Nicht-USD-Raum zusätzlich +1% über Visa-Rate, bei USD-Zahlung außerhalb der USA nochmals +1% (meist ~2% Gesamtkosten bei EUR-Käufen); einzige Karte mit ATM: 1 $ + 0,65%, 500 $/Abhebung, 3×/24 h, Kontostand-Check/Ablehnung 0,60 $; USD-Karte laut Nutzern auch in der Ukraine nicht akzeptiert; Trustpilot ~3,2/5 (Nov 2026) — nur Kleinguthaben",
+    requiresSalary: false,
+    conditions: [
+      "Volles KYC über Sumsub (Ausweis + Adressnachweis, ~1 Minute)",
+      "Mindest-Guthaben ~10 USDC zur Kartenausstellung",
+      "1% Konversionsgebühr auf jede Kartenzahlung, inklusive Stablecoin-Zahlungen",
+      "Cashback-Caps: 2 $ (1%-Phase 1 $) pro Transaktion, 100 $ pro Monat (in BTC); 2% im ersten Monat, danach 1%",
+      "USA ausgeschlossen; USD-Karte laut Nutzern auch in der Ukraine nicht akzeptiert",
+    ],
+    otherFees: {
+      "Konversionsgebühr": "1% auf jede Kartenzahlung (auch Stablecoin)",
+      "Fremdwährung": "Visa-Rate + 1% (USD-Zahlung außerhalb der USA: +1% additional)",
+      "Krypto-Einzahlung": "0% (nur Netzwerkgebühr)",
+      "ATM": "1 $ + 0,65% (500 $/Abhebung, 3×/24 h); Kontostand-Check/Ablehnung 0,60 $",
+      "SEPA-Auszahlung": "1 € pro Überweisung",
+    },
+    selfCustody: false,
+    kyc: true,
+    kycLevel: "basic",
+    kycDocs: "Ausweis + Adressnachweis (Sumsub)",
+    proofOfAddressRequirement: "required",
+    sourceOfFundsChecks: true,
+    lifecycleStatus: "active",
+    lastVerified: "2027-01-01",
   },
 ];
 

@@ -1674,6 +1674,63 @@ test('Bitunix Visa Card: USDT-Debit, VIP-Tiers, 1,5% EUR-FX, kein Curve, 5 USDT 
   assert.equal(r.fxMarketSpreadYearEur, 0);
 });
 
+test('Kolo EUR-/USD-Karte: 1% Konversionsgebühr auf jede Zahlung, BTC-Cashback mit 100-$-Cap', () => {
+  const eur = cards.find(x => x.name === 'Kolo EUR-Karte');
+  const usd = cards.find(x => x.name === 'Kolo USD-Karte');
+  assert.ok(eur, 'Kolo EUR-Karte fehlt in data/cards.js');
+  assert.ok(usd, 'Kolo USD-Karte fehlt in data/cards.js');
+  for (const c of [eur, usd]) {
+    assert.equal(c.curve, false);
+    assert.equal(c.sellsCrypto, true);
+    assert.equal(c.sellsStablecoin, true);
+    assert.equal(c.cashbackCurrency, 'BTC');
+    assert.equal(c.monthlyCap, 100); // USD pro Monat
+    assert.equal(c.spendFeePct, 0.01); // Konversionsgebühr auf jede Zahlung
+    assert.equal(c.issuanceFeeUsd, 0);
+    assert.equal(c.annualFee, 0);
+    assert.equal(c.selfCustody, false);
+    assert.equal(c.kyc, true);
+    assert.equal(c.lifecycleStatus, 'active');
+    assert.match(c.lastVerified, /^\d{4}-\d{2}-\d{2}$/);
+  }
+  // EUR-Karte: neue Kohorte ab 01.12.2026 danach 0,5%, EUR-Zahlung ist Hauswährung
+  assert.equal(eur.tiers[0].rate, 0.005);
+  assert.equal(eur.fxOnEur, undefined);
+  assert.ok(eur.fxFee >= 0.0055 && eur.fxFee <= 0.0135);
+  // USD-Karte: 1% danach, USD-Float mit Mindesteinlage, EUR-Zahlung = Fremdwährung
+  assert.equal(usd.tiers[0].rate, 0.01);
+  assert.equal(usd.usdDenominated, true);
+  assert.equal(usd.usdMinBalance, true);
+  assert.equal(usd.fxFee, 0.01);
+  assert.equal(usd.fxOnEur, true);
+
+  // Rechenprüfung EUR-Karte: 500 €/Monat, 0% Ausland -> Cashback 0,5%, Kaufgebühr 1%
+  const r = calcCard({
+    card: eur,
+    portfolio: 100,
+    monthlySpending: 500,
+    foreignPct: 0,
+    highPurchasePct: 0,
+    aiPct: 0,
+    amazonPct: 0,
+    groceryPct: 0,
+    tokenTaxPct: 0,
+    tokenConvPct: 1,
+    fxRiskPct: 3,
+    fxMarketSpreadPct: 0.2,
+    cryptoSlippagePct: 0,
+    applyTax: false,
+    includeBonus: false,
+    includeRespend: false,
+    salaryEur: 0,
+  });
+  assert.ok(Math.abs(r.spendFeePct - 0.01) < 1e-9);
+  assert.ok(Math.abs(r.capEurPerMonth - 100 / ctx.EUR_USD) < 1e-6);
+  assert.ok(Math.abs(r.fxOnlyYearEur) < 1e-6, 'EUR-Zahlung auf EUR-Karte ohne FX');
+  // Cashback brutto: 0,5% auf 500 €/Monat, aber Cap 100 $/Monat greift erst ab 20.000 $
+  assert.ok(Math.abs(r.cashbackBruttoEur - 500 * 12 * 0.005) < 1e-6);
+});
+
 test('BBVA Kreditkarte: Referral-Link, refCode und Copy-Button in index.html', () => {
   const c = cards.find(card => card.name === 'BBVA Kreditkarte');
   assert.ok(c, 'BBVA Kreditkarte fehlt');
